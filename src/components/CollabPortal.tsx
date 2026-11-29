@@ -1,5 +1,6 @@
 'use client';
 
+import { collabHtml } from '@/lib/collabEmailHtml';
 import { useCallback, useEffect, useState } from 'react';
 
 /**
@@ -550,7 +551,7 @@ export default function CollabPortal({ token }: { token: string | null }) {
               <div className="text-[10px] font-bold uppercase tracking-wide text-gray-400">To {current.email || ''}</div>
               <div className="mt-1 text-sm font-semibold text-navy">{manualPreview.subject}</div>
             </div>
-            <div className="px-6 py-5 text-sm text-navy whitespace-pre-wrap break-words">{manualPreview.body}</div>
+            <div className="bg-[#f1f5f9]" dangerouslySetInnerHTML={{ __html: collabHtml(manualPreview.subject, manualPreview.body) }} />
             <div className="px-5 py-4 border-t border-gray-100 flex justify-end gap-2">
               <button onClick={() => setManualPreview(null)} className="px-3 py-2 rounded-lg border border-gray-200 text-xs font-bold text-gray-600">Cancel</button>
               <button onClick={() => sendManual(current)} disabled={busy === 'manual' || !current.email} className="px-4 py-2 rounded-lg bg-red text-white text-xs font-bold disabled:opacity-50">
