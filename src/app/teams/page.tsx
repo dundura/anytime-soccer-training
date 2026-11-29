@@ -17,6 +17,13 @@ const GENERAL_GUIDES = [
 ];
 
 const TEAM_PAGES = [
+  { title: 'Next Level (all teams)', slug: 'next-level-teams-getting-started', aliases: ['Next Level | Mini Group', 'Next Level | 4:30 Glode', 'Next Level | 4:30 DoCarmo', 'Next Level | 5:30 Glode', 'Next Level | 5:30 DoCarmo', 'Next Level | High School'] },
+  { title: 'Next Level | Mini Group', slug: 'next-level-mini-group-getting-started' },
+  { title: 'Next Level | 4:30 Glode', slug: 'next-level-430-glode-getting-started' },
+  { title: 'Next Level | 4:30 DoCarmo', slug: 'next-level-430-docarmo-getting-started' },
+  { title: 'Next Level | 5:30 Glode', slug: 'next-level-530-glode-getting-started' },
+  { title: 'Next Level | 5:30 DoCarmo', slug: 'next-level-530-docarmo-getting-started' },
+  { title: 'Next Level | High School', slug: 'next-level-high-school-getting-started' },
   { title: 'Elite Soccer Academy 24', slug: 'elite-soccer-academy-24-getting-started' },
   { title: 'Winter Futsal Skills', slug: 'winter-futsal-skills-getting-started' },
   { title: 'Rochester Boys Soccer', slug: 'rochester-boys-soccer-getting-started' },
