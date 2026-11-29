@@ -60,6 +60,19 @@ On the call we talk about the show and what you want to get across. After that I
 Neil`,
   },
   {
+    key: 'thanks-for-being-on',
+    label: 'Thank you for being on the show',
+    subject: 'Thank you for being on The Inside Scoop',
+    body: (n) => `Hi ${first(n)},
+
+Thank you for coming on The Inside Scoop. I really enjoyed our conversation, and I know our listeners will get a lot out of it.
+
+I will send you the link as soon as the episode is live so you can share it with your audience.
+
+Thanks again,
+Neil`,
+  },
+  {
     key: 'closing-out',
     label: 'Closing this out',
     subject: 'Closing this out',
