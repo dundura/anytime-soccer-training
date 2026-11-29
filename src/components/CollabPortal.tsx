@@ -86,6 +86,20 @@ The only rule is that the Soccer Near Me listing is the only link in the post.
 
 Neil`,
   },
+  // The ways to work together: listing, backlinks, podcast swap, affiliate (Neil, 2026-11-29).
+  {
+    key: 'ways',
+    label: 'Many ways to work together',
+    subject: 'Thanks for reaching out',
+    body: (n) => `Hi ${first(n)},
+
+Thanks for reaching out. There are many ways to work together:
+
+1. Free listing on our sister site, Soccer Near Me (www.soccer-near-me.com). Then share it in our Facebook groups.
+2. Backlink exchange, if it's a good fit. We each add an article to the other's site. Example: https://www.soccer-near-me.com/blog/top-7-soccer-training-apps-train-smarter-at-home
+3. Podcast swap. I'm a guest on your show and you're a guest on ours, The Inside Scoop: https://www.soccer-near-me.com/podcasts/the-inside-scoop-podcast
+4. Affiliate program. Earn 50% commission just by sharing your link: https://www.anytime-soccer.com/partner-program`,
+  },
 ];
 
 const ACTIVITY_ICON: Record<string, string> = {
