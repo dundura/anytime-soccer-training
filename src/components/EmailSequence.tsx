@@ -144,7 +144,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
   const [startedStage, setStartedStage] = useState('');
   // The Started list shows grouped under its stages, or as one flat list.
   const [startedView, setStartedView] = useState<'stage' | 'flat'>('stage');
-  // By stage opens one stage at a time: opening one folds the others shut (Neil, 2026-12-01).
+  // By stage opens one stage at a time: opening one hides the others until it is closed (Neil, 2026-12-01).
   const [openTop, setOpenTopState] = useState<string | null>(() => { try { return localStorage.getItem('seqOpenTop') || null; } catch { return null; } });
   const setOpenTop = (k: string | null) => { setOpenTopState(k); try { if (k) localStorage.setItem('seqOpenTop', k); else localStorage.removeItem('seqOpenTop'); } catch { /* storage unavailable */ } };
   // Opening a stage opens everything in it; a section inside can still be closed on its own (Neil, 2026-12-01).
@@ -1410,6 +1410,8 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 .map((name) => ({ name, here: people.filter((l) => topOf(stageOfPerson(l) || '') === name) }))
                 // Stage 3 shows even with nobody in it yet (Neil, 2026-12-01).
                 .filter(({ name, here }) => here.length || name === 'Demo conducted - Waiting on Answer')
+                // With one stage open the others are hidden; Close or Collapse all brings them back (Neil, 2026-12-01).
+                .filter(({ name }, _i, all) => expandAll || !!find.trim() || !openTop || !all.some((x) => (x.name || 'none') === openTop) || (name || 'none') === openTop)
                 .map(({ name, here }, si) => {
                   const open = expandAll || openTop === (name || 'none') || !!find.trim();
                   // A big stage shown as its heading with its stages numbered under it, each with its own people (Neil, 2026-12-01).
