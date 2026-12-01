@@ -52,6 +52,8 @@ const PARENTS: { name: string; subs: string[] }[] = [
   { name: 'FAQs', subs: ['FAQ: Tried calling you', 'FAQ: Players and slots', 'FAQ: Parents', 'FAQ: Teams', 'FAQ: Pricing and questions', 'FAQ'] },
   { name: 'Other', subs: ['Sending information to decision makers', 'Sending information to parents', 'Renewal', 'Special offer', 'Not the coach'] },
 ];
+// The big stages shown as headings in the "Where should they go?" popup, with their stages numbered under them.
+const POPUP_PARENTS = ['No demo booked'];
 // Every FAQ group sits under one FAQ heading (Neil, 2026-11-24).
 const isFaq = (g: string) => g === 'FAQ' || g.startsWith('FAQ:');
 
@@ -666,13 +668,21 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 </span>
               </div>
               <div className="overflow-y-auto">
-                {groups.filter((g) => g.items.length).map((g, gi) => (
+                {groups.filter((g) => g.items.length).map((g, gi, shownList) => {
+                  // The big stage's heading above its stages, numbered 1, 2... (Neil, 2026-12-01; No demo booked first, the rest once he has seen it).
+                  const parent = PARENTS.find((p) => POPUP_PARENTS.includes(p.name) && p.subs.includes(g.name));
+                  const sibs = parent ? shownList.filter((x) => parent.subs.includes(x.name)) : [];
+                  const num = parent ? sibs.indexOf(g) + 1 : 0;
+                  return (
                   <div key={g.name}>
+                    {parent && num === 1 && (
+                      <div className="px-5 pt-3 pb-1.5 bg-[#0f2642] text-[12px] font-black uppercase tracking-wide text-white">{parent.name}</div>
+                    )}
                     <div
                       className={`flex items-center gap-2 pr-3 ${at < 0 && !waitingOf(lead) ? (gi % 2 ? 'py-1.5 bg-white cursor-pointer' : 'py-1.5 bg-blue-100 cursor-pointer') : 'bg-gray-100 cursor-pointer'}`}
                       onClick={at >= 0 || waitingOf(lead) ? () => setPopOpen(openStage === g.name ? null : g.name) : (!busy ? async () => { const ok = await call(`/leads/${lead.id}/mark-sent`, { labels: [stageMark(g.name)] }, 'Placed in ' + shown(g.name)); if (ok) { setStagePop(g.name); close(); } } : undefined)}
                     >
-                      <div className={`flex-1 min-w-0 px-5 ${at < 0 && !waitingOf(lead) ? 'py-1.5 text-[13px] font-bold text-navy' : 'py-1.5 text-[10px] font-extrabold uppercase tracking-wide text-gray-500'}`}>{at >= 0 || waitingOf(lead) ? (openStage === g.name ? '▾ ' : '▸ ') : ''}{shown(g.name)}</div>
+                      <div className={`flex-1 min-w-0 px-5 ${at < 0 && !waitingOf(lead) ? 'py-1.5 text-[13px] font-bold text-navy' : 'py-1.5 text-[10px] font-extrabold uppercase tracking-wide text-gray-500'}`}>{at >= 0 || waitingOf(lead) ? (openStage === g.name ? '▾ ' : '▸ ') : ''}{num ? num + '. ' : ''}{shown(g.name)}</div>
                       <button
                         type="button"
                         disabled={busy}
@@ -708,7 +718,8 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                       </div>
                     ))}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </>
           )}
