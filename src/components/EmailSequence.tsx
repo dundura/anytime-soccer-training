@@ -147,7 +147,8 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
   // By stage opens one stage at a time: opening one folds the others shut (Neil, 2026-12-01).
   const [openTop, setOpenTopState] = useState<string | null>(() => { try { return localStorage.getItem('seqOpenTop') || null; } catch { return null; } });
   const setOpenTop = (k: string | null) => { setOpenTopState(k); try { if (k) localStorage.setItem('seqOpenTop', k); else localStorage.removeItem('seqOpenTop'); } catch { /* storage unavailable */ } };
-  const [openSub, setOpenSub] = useState<string | null>(null);
+  // Opening a stage opens everything in it; a section inside can still be closed on its own (Neil, 2026-12-01).
+  const [closedSubs, setClosedSubs] = useState<string[]>([]);
   // Expand all opens every stage and every stage in it; clicking one heading goes back to one at a time.
   const [expandAll, setExpandAll] = useState(false);
   const topOf = (groupName: string) => { const p = PARENTS.find((x) => x.subs.includes(groupName)); return p ? p.name : groupName; };
@@ -1286,17 +1287,17 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                     return (
                       <div key={name}>
                         {/* Folded shut until opened, like every other stage heading (Neil, 2026-12-01). */}
-                        <button type="button" onClick={() => { setExpandAll(false); setOpenTop(open && !expandAll ? null : name); setOpenSub(null); }} className="flex w-full items-center gap-2 px-4 py-2 bg-blue-100 text-[12px] font-black uppercase tracking-wide text-navy text-left">
+                        <button type="button" onClick={() => { setExpandAll(false); setOpenTop(open && !expandAll ? null : name); setClosedSubs([]); }} className="flex w-full items-center gap-2 px-4 py-2 bg-blue-100 text-[12px] font-black uppercase tracking-wide text-navy text-left">
                           <span className="flex-1">{shown(name)}</span>
                           <span className="font-normal opacity-80">{here.length}</span>
                           <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold normal-case tracking-normal ${open ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{open ? 'Close' : 'Open'}</span>
                         </button>
                         {open && par.subs.map((sub, k) => {
                           const subHere = here.filter((l) => stageOfPerson(l) === sub);
-                          const subOpen = expandAll || openSub === sub || !!find.trim();
+                          const subOpen = expandAll || !closedSubs.includes(sub) || !!find.trim();
                           return (
                             <div key={sub}>
-                              <button type="button" onClick={() => { if (expandAll) { setExpandAll(false); setOpenTop(name); setOpenSub(sub); } else setOpenSub(subOpen ? null : sub); }} className={`flex w-full items-center gap-2 pl-8 pr-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${k % 2 ? 'bg-blue-100 text-navy' : 'bg-white text-navy'}`}>
+                              <button type="button" onClick={() => { if (expandAll) { setExpandAll(false); setOpenTop(name); setClosedSubs(par.subs.filter((x) => x === sub)); } else setClosedSubs(subOpen ? [...closedSubs, sub] : closedSubs.filter((x) => x !== sub)); }} className={`flex w-full items-center gap-2 pl-8 pr-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${k % 2 ? 'bg-blue-100 text-navy' : 'bg-white text-navy'}`}>
                                 <span className="flex-1">{k + 1}. {shown(sub)}</span>
                                 <span className="font-normal opacity-80">{subHere.length}</span>
                                 <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold normal-case tracking-normal ${subOpen ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{subOpen ? 'Close' : 'Open'}</span>
