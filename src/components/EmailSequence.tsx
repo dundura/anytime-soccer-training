@@ -144,15 +144,12 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
   const [startedStage, setStartedStage] = useState('');
   // The Started list shows grouped under its stages, or as one flat list.
   const [startedView, setStartedView] = useState<'stage' | 'flat'>('stage');
-  // Stage headings in the By stage list start folded shut; only a heading opened on purpose (false) is remembered as open.
-  const [foldedStages, setFoldedStagesState] = useState<Record<string, boolean>>(() => {
-    try { return JSON.parse(localStorage.getItem('seqFoldedStages') || '{}') || {}; } catch { return {}; }
-  });
-  const toggleStageFold = (k: string) => setFoldedStagesState((o) => {
-    const n = { ...o, [k]: o[k] === false };
-    try { localStorage.setItem('seqFoldedStages', JSON.stringify(n)); } catch { /* storage unavailable */ }
-    return n;
-  });
+  // By stage opens one stage at a time: opening one folds the others shut (Neil, 2026-12-01).
+  const [openTop, setOpenTopState] = useState<string | null>(() => { try { return localStorage.getItem('seqOpenTop') || null; } catch { return null; } });
+  const setOpenTop = (k: string | null) => { setOpenTopState(k); try { if (k) localStorage.setItem('seqOpenTop', k); else localStorage.removeItem('seqOpenTop'); } catch { /* storage unavailable */ } };
+  const [openSub, setOpenSub] = useState<string | null>(null);
+  // Expand all opens every stage and every stage in it; clicking one heading goes back to one at a time.
+  const [expandAll, setExpandAll] = useState(false);
   const topOf = (groupName: string) => { const p = PARENTS.find((x) => x.subs.includes(groupName)); return p ? p.name : groupName; };
   const stageOfPerson = (l: Lead) => {
     const at = positionOf(l);
@@ -1233,7 +1230,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 ))}
               </span>
               <span className="text-[11px] font-normal text-gray-400">{visible.filter((l) => !startedStage || topOf(stageOfPerson(l) || '') === startedStage).filter(matchFind).length} contacts</span>
-              {!sendTab && <button type="button" onClick={() => setStagePop(null)} className="shrink-0 px-2.5 py-1 rounded-lg bg-red text-white text-[11px] font-bold">Show all</button>}
+              {!sendTab && <button type="button" onClick={() => { setStartedView('stage'); setExpandAll(!expandAll); }} className="shrink-0 px-2.5 py-1 rounded-lg bg-red text-white text-[11px] font-bold">{expandAll ? 'Collapse all' : 'Expand all'}</button>}
             </div>
             {visible.length === 0 && <p className="px-4 py-3 text-xs text-gray-400">No clients yet.</p>}
             <div className={sendTab ? 'max-h-72 overflow-y-auto' : ''}>
@@ -1282,24 +1279,24 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 .map((name) => ({ name, here: people.filter((l) => topOf(stageOfPerson(l) || '') === name) }))
                 .filter(({ here }) => here.length)
                 .map(({ name, here }, si) => {
-                  const open = foldedStages[name || 'none'] === false || !!find.trim();
+                  const open = expandAll || openTop === (name || 'none') || !!find.trim();
                   // A big stage shown as its heading with its stages numbered under it, each with its own people (Neil, 2026-12-01).
                   const par = PARENTS.find((p) => p.name === name && POPUP_PARENTS.includes(p.name));
                   if (par) {
                     return (
                       <div key={name}>
                         {/* Folded shut until opened, like every other stage heading (Neil, 2026-12-01). */}
-                        <button type="button" onClick={() => toggleStageFold(name)} className="flex w-full items-center gap-2 px-4 py-2 bg-blue-100 text-[12px] font-black uppercase tracking-wide text-navy text-left">
+                        <button type="button" onClick={() => { setExpandAll(false); setOpenTop(open && !expandAll ? null : name); setOpenSub(null); }} className="flex w-full items-center gap-2 px-4 py-2 bg-blue-100 text-[12px] font-black uppercase tracking-wide text-navy text-left">
                           <span className="flex-1">{shown(name)}</span>
                           <span className="font-normal opacity-80">{here.length}</span>
                           <span aria-hidden="true">{open ? '▾' : '▸'}</span>
                         </button>
                         {open && par.subs.map((sub, k) => {
                           const subHere = here.filter((l) => stageOfPerson(l) === sub);
-                          const subOpen = foldedStages[sub] === false || !!find.trim();
+                          const subOpen = expandAll || openSub === sub || !!find.trim();
                           return (
                             <div key={sub}>
-                              <button type="button" onClick={() => toggleStageFold(sub)} className={`flex w-full items-center gap-2 pl-8 pr-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${k % 2 ? 'bg-blue-100 text-navy' : 'bg-white text-navy'}`}>
+                              <button type="button" onClick={() => { if (expandAll) { setExpandAll(false); setOpenTop(name); setOpenSub(sub); } else setOpenSub(subOpen ? null : sub); }} className={`flex w-full items-center gap-2 pl-8 pr-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${k % 2 ? 'bg-blue-100 text-navy' : 'bg-white text-navy'}`}>
                                 <span className="flex-1">{k + 1}. {shown(sub)}</span>
                                 <span className="font-normal opacity-80">{subHere.length}</span>
                                 <span aria-hidden="true">{subOpen ? '▾' : '▸'}</span>
@@ -1313,7 +1310,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                   }
                   return (
                     <div key={name || 'none'}>
-                      <button type="button" onClick={() => toggleStageFold(name || 'none')} className={`flex w-full items-center gap-2 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${open ? 'bg-navy text-white' : si % 2 ? 'bg-white text-navy' : 'bg-blue-100 text-navy'}`}>
+                      <button type="button" onClick={() => { setExpandAll(false); setOpenTop(open && !expandAll ? null : (name || 'none')); }} className={`flex w-full items-center gap-2 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${open ? 'bg-navy text-white' : si % 2 ? 'bg-white text-navy' : 'bg-blue-100 text-navy'}`}>
                         <span className="flex-1">{name ? shown(name) : 'Waiting for placement'}</span>
                         <span className="font-normal opacity-80">{here.length}</span>
                         <span aria-hidden="true">{open ? '▾' : '▸'}</span>
