@@ -1278,6 +1278,29 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 );
               };
               if (startedView === 'flat' || startedStage) return people.map(renderPerson);
+              // The emails are the next layer under a stage: each one numbered, with the people sitting at it (Neil, 2026-12-01).
+              const emailLayer = (gName: string, peopleIn: Lead[], pad: string) => {
+                const g = groups.find((x) => x.name === gName);
+                if (!g) return peopleIn.map(renderPerson);
+                const waiting = peopleIn.filter((l) => positionOf(l) < 0);
+                const rows: { key: string; label: string; who: Lead[] }[] = [];
+                if (waiting.length) rows.push({ key: 'w:' + gName, label: 'Waiting (not on an email yet)', who: waiting });
+                g.items.forEach((e, n) => rows.push({ key: 'e:' + e.key, label: (n + 1) + '. ' + e.label, who: peopleIn.filter((l) => positionOf(l) === flat.indexOf(e)) }));
+                if (!rows.length) return <p className={`${pad} pr-4 py-1.5 text-[11px] text-gray-400`}>No emails here yet.</p>;
+                return rows.map((r, k) => {
+                  const eOpen = expandAll || !closedSubs.includes(r.key) || !!find.trim();
+                  return (
+                    <div key={r.key}>
+                      <button type="button" onClick={() => setClosedSubs(eOpen ? [...closedSubs, r.key] : closedSubs.filter((x) => x !== r.key))} className={`flex w-full items-center gap-2 ${pad} pr-4 py-1.5 text-[11px] font-semibold text-left text-navy ${k % 2 ? 'bg-blue-50' : 'bg-white'}`}>
+                        <span className="flex-1 truncate">{r.label}</span>
+                        <span className="font-normal opacity-80">{r.who.length}</span>
+                        <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold ${eOpen ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{eOpen ? 'Close' : 'Open'}</span>
+                      </button>
+                      {eOpen && r.who.map(renderPerson)}
+                    </div>
+                  );
+                });
+              };
               const order = [...stages.map((st) => st.name), ''];
               // Collapsed stage headings stripe light blue / white with navy text; an open one is navy.
               return order
@@ -1307,7 +1330,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                                 <span className="font-normal opacity-80">{subHere.length}</span>
                                 <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold normal-case tracking-normal ${subOpen ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{subOpen ? 'Close' : 'Open'}</span>
                               </button>
-                              {subOpen && subHere.map(renderPerson)}
+                              {subOpen && emailLayer(sub, subHere, 'pl-12')}
                             </div>
                           );
                         })}
@@ -1321,7 +1344,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                         <span className="font-normal opacity-80">{here.length}</span>
                         <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold normal-case tracking-normal ${open ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{open ? 'Close' : 'Open'}</span>
                       </button>
-                      {open && here.map(renderPerson)}
+                      {open && (name && groups.some((x) => x.name === name) ? emailLayer(name, here, 'pl-8') : here.map(renderPerson))}
                     </div>
                   );
                 });
