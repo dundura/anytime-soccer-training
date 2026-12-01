@@ -1286,7 +1286,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                   if (par) {
                     return (
                       <div key={name}>
-                        <div className="flex w-full items-center gap-2 px-4 py-2 bg-[#0f2642] text-[12px] font-black uppercase tracking-wide text-white">
+                        <div className="flex w-full items-center gap-2 px-4 py-2 bg-blue-100 text-[12px] font-black uppercase tracking-wide text-navy">
                           <span className="flex-1">{shown(name)}</span>
                           <span className="font-normal opacity-80">{here.length}</span>
                         </div>
@@ -1295,7 +1295,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                           const subOpen = foldedStages[sub] === false || !!find.trim();
                           return (
                             <div key={sub}>
-                              <button type="button" onClick={() => toggleStageFold(sub)} className={`flex w-full items-center gap-2 pl-8 pr-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${subOpen ? 'bg-navy text-white' : k % 2 ? 'bg-white text-navy' : 'bg-blue-100 text-navy'}`}>
+                              <button type="button" onClick={() => toggleStageFold(sub)} className={`flex w-full items-center gap-2 pl-8 pr-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${k % 2 ? 'bg-blue-100 text-navy' : 'bg-white text-navy'}`}>
                                 <span className="flex-1">{k + 1}. {shown(sub)}</span>
                                 <span className="font-normal opacity-80">{subHere.length}</span>
                                 <span aria-hidden="true">{subOpen ? '▾' : '▸'}</span>
