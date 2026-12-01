@@ -37,7 +37,7 @@ export default function FreeTrainingPlanPage() {
 
           {/* Section header above both columns */}
           <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-black text-navy mb-3">Start Training Today.</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-navy mb-3">Don&apos;t Wait. Start Training<span className="hidden md:inline"> Today</span>.</h2>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-12 items-start">
