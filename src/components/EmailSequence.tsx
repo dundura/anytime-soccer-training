@@ -1231,7 +1231,11 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 ))}
               </span>
               <span className="text-[11px] font-normal text-gray-400">{visible.filter((l) => !startedStage || topOf(stageOfPerson(l) || '') === startedStage).filter(matchFind).length} contacts</span>
-              {!sendTab && <button type="button" onClick={() => { setStartedView('stage'); setExpandAll(!expandAll); }} className="shrink-0 px-2.5 py-1 rounded-lg bg-red text-white text-[11px] font-bold">{expandAll ? 'Collapse all' : 'Expand all'}</button>}
+              {!sendTab && <>
+                <button type="button" onClick={() => { setStartedView('stage'); setExpandAll(true); }} className="shrink-0 px-2.5 py-1 rounded-lg bg-red text-white text-[11px] font-bold">Expand all</button>
+                {/* Collapse all goes back to just the stages, every one shut (Neil, 2026-12-01). */}
+                <button type="button" onClick={() => { setExpandAll(false); setOpenTop(null); setClosedSubs([]); }} className="shrink-0 px-2.5 py-1 rounded-lg bg-navy text-white text-[11px] font-bold">Collapse all</button>
+              </>}
             </div>
             {visible.length === 0 && <p className="px-4 py-3 text-xs text-gray-400">No clients yet.</p>}
             <div className={sendTab ? 'max-h-72 overflow-y-auto' : ''}>
