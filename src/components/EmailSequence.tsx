@@ -1281,6 +1281,32 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 .filter(({ here }) => here.length)
                 .map(({ name, here }, si) => {
                   const open = foldedStages[name || 'none'] === false || !!find.trim();
+                  // A big stage shown as its heading with its stages numbered under it, each with its own people (Neil, 2026-12-01).
+                  const par = PARENTS.find((p) => p.name === name && POPUP_PARENTS.includes(p.name));
+                  if (par) {
+                    return (
+                      <div key={name}>
+                        <div className="flex w-full items-center gap-2 px-4 py-2 bg-[#0f2642] text-[12px] font-black uppercase tracking-wide text-white">
+                          <span className="flex-1">{shown(name)}</span>
+                          <span className="font-normal opacity-80">{here.length}</span>
+                        </div>
+                        {par.subs.map((sub, k) => {
+                          const subHere = here.filter((l) => stageOfPerson(l) === sub);
+                          const subOpen = foldedStages[sub] === false || !!find.trim();
+                          return (
+                            <div key={sub}>
+                              <button type="button" onClick={() => toggleStageFold(sub)} className={`flex w-full items-center gap-2 pl-8 pr-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${subOpen ? 'bg-navy text-white' : k % 2 ? 'bg-white text-navy' : 'bg-blue-100 text-navy'}`}>
+                                <span className="flex-1">{k + 1}. {shown(sub)}</span>
+                                <span className="font-normal opacity-80">{subHere.length}</span>
+                                <span aria-hidden="true">{subOpen ? '▾' : '▸'}</span>
+                              </button>
+                              {subOpen && subHere.map(renderPerson)}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  }
                   return (
                     <div key={name || 'none'}>
                       <button type="button" onClick={() => toggleStageFold(name || 'none')} className={`flex w-full items-center gap-2 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${open ? 'bg-navy text-white' : si % 2 ? 'bg-white text-navy' : 'bg-blue-100 text-navy'}`}>
