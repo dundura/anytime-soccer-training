@@ -37,7 +37,7 @@ const KEY_GROUP: Record<string, string> = { renewal_faq_access: 'FAQ: Players an
 const LABEL: Record<string, string> = { book_a_demo: 'Book a demo - emailed us', rosterReceived: 'Thanks for sending your roster - invoice sent' };
 const groupOf = (g: string, key?: string) => (key && KEY_GROUP[key]) || ALIAS[g] || g;
 const RUN_ORDER = [
-  'Getting the demo booked', 'Chasing a quiet lead', 'Demo booked', 'Reschedule demo', 'Demo conducted - Waiting on Answer', 'After Demo Follow-up', 'Final push',
+  'Getting the demo booked', 'Chasing a quiet lead', 'Demo booked', 'Reschedule demo', 'Thank You After Demo', 'Demo conducted - Waiting on Answer', 'After Demo Follow-up', 'Final push',
   'Sending Roster Template', 'Follow-up - not received roster yet', 'Invoice sent', 'Waiting on invoice payment', 'Invoice', 'After the demo', 'Onboarding', 'Onboarding complete', 'First 3 weeks', 'First Follow-up',
 ];
 const END_ORDER = ['Renewal', 'Special offer', 'Not the coach', 'No - Closing Out'];
@@ -59,8 +59,8 @@ const isFaq = (g: string) => g === 'FAQ' || g.startsWith('FAQ:');
 
 // The sequences, and which one each stage belongs to. The console's left menu is built from this.
 export const SEQUENCES = ['Demo & Invoicing', 'Onboarding', 'First 3 weeks', 'First Follow-up', 'Other', 'No - Closing Out'];
-export const seqOf = (name: string) => (name === 'No demo booked' || name === 'Demo Booked' || name === 'Demo conducted - Waiting on Answer' || name === 'Demo conducted - Yes Waiting on Roster' || name === 'Yes - Send Roster' || name === 'Sent Invoice' ? 'Demo & Invoicing' : name === 'No - Closing Out' ? 'No - Closing Out' : name === 'First 3 weeks' ? 'First 3 weeks' : name === 'First Follow-up' ? 'First Follow-up' : (name === 'Onboarding' || name === 'Onboarding complete') ? 'Onboarding' : 'Other');
-const TOP_STAGES = ['No demo booked', 'Demo Booked', 'Demo conducted - Waiting on Answer', 'Demo conducted - Yes Waiting on Roster', 'Yes - Send Roster', 'Sent Invoice', 'Onboarding', 'Onboarding complete', 'First 3 weeks', 'First Follow-up', 'FAQs', 'Other', 'No - Closing Out'];
+export const seqOf = (name: string) => (name === 'No demo booked' || name === 'Demo Booked' || name === 'Thank You After Demo' || name === 'Demo conducted - Waiting on Answer' || name === 'Demo conducted - Yes Waiting on Roster' || name === 'Yes - Send Roster' || name === 'Sent Invoice' ? 'Demo & Invoicing' : name === 'No - Closing Out' ? 'No - Closing Out' : name === 'First 3 weeks' ? 'First 3 weeks' : name === 'First Follow-up' ? 'First Follow-up' : (name === 'Onboarding' || name === 'Onboarding complete') ? 'Onboarding' : 'Other');
+const TOP_STAGES = ['No demo booked', 'Demo Booked', 'Thank You After Demo', 'Demo conducted - Waiting on Answer', 'Demo conducted - Yes Waiting on Roster', 'Yes - Send Roster', 'Sent Invoice', 'Onboarding', 'Onboarding complete', 'First 3 weeks', 'First Follow-up', 'FAQs', 'Other', 'No - Closing Out'];
 export const SEQ_TREE = SEQUENCES.map((name) => ({
   name,
   stages: TOP_STAGES.filter((st) => seqOf(st) === name).map((st) => {
@@ -318,6 +318,8 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
     if (!byGroup.has('First Follow-up')) byGroup.set('First Follow-up', []);
     // Stage 3, Demo conducted - Waiting on Answer, a stage of its own: no emails yet, but people can be placed in it (Neil, 2026-12-01).
     if (!byGroup.has('Demo conducted - Waiting on Answer')) byGroup.set('Demo conducted - Waiting on Answer', []);
+    // Thank You After Demo sits between Demo booked and Waiting on Answer, and shows even when empty (Neil, 2026-12-01).
+    if (!byGroup.has('Thank You After Demo')) byGroup.set('Thank You After Demo', []);
     const names = Array.from(byGroup.keys());
     const known = RUN_ORDER.filter((n) => names.includes(n));
     const end = END_ORDER.filter((n) => names.includes(n));
@@ -770,7 +772,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 </span>
               </div>
               <div className="overflow-y-auto">
-                {groups.filter((g) => g.items.length || g.name === 'Demo conducted - Waiting on Answer').map((g, gi, shownList) => {
+                {groups.filter((g) => g.items.length || g.name === 'Demo conducted - Waiting on Answer' || g.name === 'Thank You After Demo').map((g, gi, shownList) => {
                   // The big stage's heading above its stages, numbered 1, 2... (Neil, 2026-12-01; No demo booked first, the rest once he has seen it).
                   const parent = PARENTS.find((p) => POPUP_PARENTS.includes(p.name) && p.subs.includes(g.name));
                   const sibs = parent ? shownList.filter((x) => parent.subs.includes(x.name)) : [];
@@ -1409,7 +1411,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
               return order
                 .map((name) => ({ name, here: people.filter((l) => topOf(stageOfPerson(l) || '') === name) }))
                 // Stage 3 shows even with nobody in it yet (Neil, 2026-12-01).
-                .filter(({ name, here }) => here.length || name === 'Demo conducted - Waiting on Answer')
+                .filter(({ name, here }) => here.length || name === 'Demo conducted - Waiting on Answer' || name === 'Thank You After Demo')
                 // With one stage open the others are hidden; Close or Collapse all brings them back (Neil, 2026-12-01).
                 .filter(({ name }, _i, all) => expandAll || !!find.trim() || !openTop || !all.some((x) => (x.name || 'none') === openTop) || (name || 'none') === openTop)
                 .map(({ name, here }, si) => {
