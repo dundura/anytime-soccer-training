@@ -37,7 +37,7 @@ const KEY_GROUP: Record<string, string> = { renewal_faq_access: 'FAQ: Players an
 const LABEL: Record<string, string> = { book_a_demo: 'Book a demo - emailed us', rosterReceived: 'Thanks for sending your roster - invoice sent' };
 const groupOf = (g: string, key?: string) => (key && KEY_GROUP[key]) || ALIAS[g] || g;
 const RUN_ORDER = [
-  'Getting the demo booked', 'Chasing a quiet lead', 'Demo booked', 'Reschedule demo', 'After Demo Follow-up', 'Chasing after demo', 'Final push', 'Demo conducted - waiting on response',
+  'Getting the demo booked', 'Chasing a quiet lead', 'Demo booked', 'Reschedule demo', 'After Demo Follow-up', 'Chasing after demo', 'Final push', 'Demo Conducted - Waiting on Answer',
   'Sending Roster Template', 'Follow-up - not received roster yet', 'Invoice sent', 'Waiting on invoice payment', 'Invoice', 'After the demo', 'Onboarding', 'Onboarding complete', 'First 3 weeks', 'First Follow-up',
 ];
 const END_ORDER = ['Renewal', 'Special offer', 'Not the coach', 'No - Closing Out'];
@@ -48,7 +48,7 @@ const PARENTS: { name: string; subs: string[] }[] = [
   { name: 'Yes - Send Roster', subs: ['Sending Roster Template', 'Follow-up - not received roster yet'] },
   { name: 'No demo booked', subs: ['Getting the demo booked', 'Chasing a quiet lead'] },
   { name: 'Demo Booked', subs: ['Demo booked', 'Reschedule demo'] },
-  { name: 'Demo conducted before the roster', subs: ['After Demo Follow-up', 'Chasing after demo', 'Final push', 'Demo conducted - waiting on response'] },
+  { name: 'Demo conducted before the roster', subs: ['After Demo Follow-up', 'Chasing after demo', 'Final push', 'Demo Conducted - Waiting on Answer'] },
   { name: 'FAQs', subs: ['FAQ: Tried calling you', 'FAQ: Players and slots', 'FAQ: Parents', 'FAQ: Teams', 'FAQ: Pricing and questions', 'FAQ'] },
   { name: 'Other', subs: ['Sending information to decision makers', 'Sending information to parents', 'Renewal', 'Special offer', 'Not the coach'] },
 ];
@@ -316,8 +316,8 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
     });
     // First Follow-up has no emails yet, but it still shows so one can be moved into it.
     if (!byGroup.has('First Follow-up')) byGroup.set('First Follow-up', []);
-    // Demo conducted - waiting on response: no emails yet, but people can be placed in it (Neil, 2026-12-01).
-    if (!byGroup.has('Demo conducted - waiting on response')) byGroup.set('Demo conducted - waiting on response', []);
+    // Demo Conducted - Waiting on Answer: no emails yet, but people can be placed in it (Neil, 2026-12-01).
+    if (!byGroup.has('Demo Conducted - Waiting on Answer')) byGroup.set('Demo Conducted - Waiting on Answer', []);
     const names = Array.from(byGroup.keys());
     const known = RUN_ORDER.filter((n) => names.includes(n));
     const end = END_ORDER.filter((n) => names.includes(n));
@@ -670,7 +670,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 </span>
               </div>
               <div className="overflow-y-auto">
-                {groups.filter((g) => g.items.length || g.name === 'Demo conducted - waiting on response').map((g, gi, shownList) => {
+                {groups.filter((g) => g.items.length || g.name === 'Demo Conducted - Waiting on Answer').map((g, gi, shownList) => {
                   // The big stage's heading above its stages, numbered 1, 2... (Neil, 2026-12-01; No demo booked first, the rest once he has seen it).
                   const parent = PARENTS.find((p) => POPUP_PARENTS.includes(p.name) && p.subs.includes(g.name));
                   const sibs = parent ? shownList.filter((x) => parent.subs.includes(x.name)) : [];
