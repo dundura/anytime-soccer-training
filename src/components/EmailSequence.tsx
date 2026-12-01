@@ -1286,11 +1286,13 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                   if (par) {
                     return (
                       <div key={name}>
-                        <div className="flex w-full items-center gap-2 px-4 py-2 bg-blue-100 text-[12px] font-black uppercase tracking-wide text-navy">
+                        {/* Folded shut until opened, like every other stage heading (Neil, 2026-12-01). */}
+                        <button type="button" onClick={() => toggleStageFold(name)} className="flex w-full items-center gap-2 px-4 py-2 bg-blue-100 text-[12px] font-black uppercase tracking-wide text-navy text-left">
                           <span className="flex-1">{shown(name)}</span>
                           <span className="font-normal opacity-80">{here.length}</span>
-                        </div>
-                        {par.subs.map((sub, k) => {
+                          <span aria-hidden="true">{open ? '▾' : '▸'}</span>
+                        </button>
+                        {open && par.subs.map((sub, k) => {
                           const subHere = here.filter((l) => stageOfPerson(l) === sub);
                           const subOpen = foldedStages[sub] === false || !!find.trim();
                           return (
