@@ -53,7 +53,7 @@ const PARENTS: { name: string; subs: string[] }[] = [
   { name: 'Other', subs: ['Sending information to decision makers', 'Sending information to parents', 'Renewal', 'Special offer', 'Not the coach'] },
 ];
 // The big stages shown as headings in the "Where should they go?" popup, with their stages numbered under them.
-const POPUP_PARENTS = ['No demo booked', 'Demo Booked'];
+const POPUP_PARENTS = ['No demo booked', 'Demo Booked', 'Demo conducted - Yes Waiting on Roster'];
 // Every FAQ group sits under one FAQ heading (Neil, 2026-11-24).
 const isFaq = (g: string) => g === 'FAQ' || g.startsWith('FAQ:');
 
