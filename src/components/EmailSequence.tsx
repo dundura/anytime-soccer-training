@@ -1329,7 +1329,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                                 <span className="font-normal opacity-80">{subHere.length}</span>
                                 <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold normal-case tracking-normal ${subOpen ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{subOpen ? 'Close' : 'Open'}</span>
                               </button>
-                              {subOpen && emailLayer(sub, subHere, 'pl-12')}
+                              {subOpen && <div className="ml-8 border-l-4 border-blue-300">{emailLayer(sub, subHere, 'pl-4')}</div>}
                             </div>
                           );
                         })}
@@ -1343,7 +1343,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                         <span className="font-normal opacity-80">{here.length}</span>
                         <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold normal-case tracking-normal ${open ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{open ? 'Close' : 'Open'}</span>
                       </button>
-                      {open && (name && groups.some((x) => x.name === name) ? emailLayer(name, here, 'pl-8') : here.map(renderPerson))}
+                      {open && (name && groups.some((x) => x.name === name) ? <div className="ml-4 border-l-4 border-blue-300">{emailLayer(name, here, 'pl-4')}</div> : here.map(renderPerson))}
                     </div>
                   );
                 });
