@@ -1465,7 +1465,8 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 .map(({ name, here }, si) => {
                   const open = expandAll || openTop === (name || 'none') || !!find.trim();
                   // A big stage shown as its heading with its stages numbered under it, each with its own people (Neil, 2026-12-01).
-                  const par = PARENTS.find((p) => p.name === name && POPUP_PARENTS.includes(p.name));
+                  // Sent Invoice opens on its steps and their emails too: 1. Invoice sent, with "Thanks for sending your roster" and who is at it (Neil, 2026-12-01).
+                  const par = PARENTS.find((p) => p.name === name && (POPUP_PARENTS.includes(p.name) || p.name === 'Sent Invoice'));
                   if (par) {
                     return (
                       <div key={name}>
