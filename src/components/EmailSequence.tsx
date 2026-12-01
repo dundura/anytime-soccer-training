@@ -1292,7 +1292,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                     return (
                       <div key={name}>
                         {/* Folded shut until opened, like every other stage heading (Neil, 2026-12-01). */}
-                        <button type="button" onClick={() => { setExpandAll(false); setOpenTop(open && !expandAll ? null : name); setClosedSubs([]); }} className="flex w-full items-center gap-2 px-4 py-2 bg-blue-100 text-[12px] font-black uppercase tracking-wide text-navy text-left">
+                        <button type="button" onClick={() => { setExpandAll(false); setOpenTop(open && !expandAll ? null : name); setClosedSubs([]); }} className={`flex w-full items-center gap-2 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-navy text-left ${si % 2 ? 'bg-white' : 'bg-blue-100'}`}>
                           <span className="flex-1">{shown(name)}</span>
                           <span className="font-normal opacity-80">{here.length}</span>
                           <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold normal-case tracking-normal ${open ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{open ? 'Close' : 'Open'}</span>
@@ -1316,7 +1316,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                   }
                   return (
                     <div key={name || 'none'}>
-                      <button type="button" onClick={() => { setExpandAll(false); setOpenTop(open && !expandAll ? null : (name || 'none')); }} className={`flex w-full items-center gap-2 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${open ? 'bg-navy text-white' : si % 2 ? 'bg-white text-navy' : 'bg-blue-100 text-navy'}`}>
+                      <button type="button" onClick={() => { setExpandAll(false); setOpenTop(open && !expandAll ? null : (name || 'none')); }} className={`flex w-full items-center gap-2 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${si % 2 ? 'bg-white text-navy' : 'bg-blue-100 text-navy'}`}>
                         <span className="flex-1">{name ? shown(name) : 'Waiting for placement'}</span>
                         <span className="font-normal opacity-80">{here.length}</span>
                         <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold normal-case tracking-normal ${open ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{open ? 'Close' : 'Open'}</span>
