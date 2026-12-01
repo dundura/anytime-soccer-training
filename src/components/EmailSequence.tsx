@@ -182,6 +182,8 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
   const [emailStage, setEmailStage] = useState('');
   // The Send an email page: the person picked in the list. The email comes from the dropdown above it (pickKey).
   const [sendPerson, setSendPerson] = useState<Lead | null>(null);
+  // Send one email to the people in its stage: picked in a popup, then sent one by one (Neil, 2026-12-01).
+  const [bulk, setBulk] = useState<{ email: Email; gName: string; chosen: number[]; done: number; sending: boolean; all: boolean; q: string; page: number } | null>(null);
   const [sendAsk, setSendAsk] = useState<{ lead: Lead; email: Email; subject: string; html: string; loading: boolean; preview?: boolean } | null>(null);
   // What is open is remembered on this device, so a refresh puts the page back as it was.
   // In the Move popup, which stage is open. undefined = the one the person is in; the rest start collapsed.
@@ -478,6 +480,106 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
     } finally {
       setBusy(false);
     }
+  };
+
+  const sendBulk = async () => {
+    if (!bulk || bulk.sending || !bulk.chosen.length) return;
+    const e = bulk.email;
+    const targets = leads.filter((l) => bulk.chosen.includes(l.id) && l.email);
+    setBulk({ ...bulk, sending: true, done: 0 });
+    let ok = 0;
+    const failed: string[] = [];
+    for (const l of targets) {
+      try {
+        let subject = '';
+        if (!e.onboarding) {
+          const t = await fetch(`${API}/demo-portal/template/${encodeURIComponent(e.key)}?leadId=${l.id}`, { headers: headers() });
+          const td = await t.json().catch(() => ({}));
+          subject = td.subject || e.label;
+        }
+        const url = e.onboarding ? `/leads/${l.id}/onboarding-email` : `/leads/${l.id}/email`;
+        const body = e.onboarding ? { key: e.key } : { template: e.key, subject };
+        const res = await fetch(`${API}/demo-portal${url}`, { method: 'POST', headers: headers(), body: JSON.stringify(body) });
+        if (!res.ok) throw new Error('send failed');
+        if (positionOf(l) !== flat.indexOf(e)) {
+          await fetch(`${API}/demo-portal/leads/${l.id}/mark-sent`, { method: 'POST', headers: headers(), body: JSON.stringify({ labels: [markText(e)] }) });
+        }
+        ok++;
+      } catch {
+        failed.push(contactName(l));
+      }
+      setBulk((b) => (b ? { ...b, done: b.done + 1 } : b));
+    }
+    flash('Sent to ' + ok + (ok === 1 ? ' contact' : ' contacts') + (failed.length ? '. Not sent: ' + failed.join(', ') : ''));
+    setBulk(null);
+    await load();
+  };
+  const bulkPopup = () => {
+    if (!bulk) return null;
+    // This stage, or every contact; searched and ten to a page (Neil, 2026-12-01).
+    const PER = 10;
+    const q = bulk.q.trim().toLowerCase();
+    const pool = (bulk.all ? visible : visible.filter((l) => stageOfPerson(l) === bulk.gName))
+      .filter((l) => !q || (contactName(l) + ' ' + (l.name || '') + ' ' + (l.email || '')).toLowerCase().includes(q));
+    const pages = Math.max(1, Math.ceil(pool.length / PER));
+    const page = Math.min(bulk.page, pages);
+    const inStageNow = pool.slice((page - 1) * PER, page * PER);
+    const shownIds = inStageNow.filter((l) => l.email).map((l) => l.id);
+    const allShownOn = shownIds.length > 0 && shownIds.every((id) => bulk.chosen.includes(id));
+    const toggle = (id: number) => setBulk({ ...bulk, chosen: bulk.chosen.includes(id) ? bulk.chosen.filter((x) => x !== id) : [...bulk.chosen, id] });
+    return (
+      <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => !bulk.sending && setBulk(null)}>
+        <div className="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden" onClick={(ev) => ev.stopPropagation()}>
+          <div className="px-5 py-4 bg-gradient-to-br from-[#0f2642] to-[#1e3a5f] text-white flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-base font-black truncate">Send: {bulk.email.label}</div>
+              <div className="text-[11px] text-blue-100 truncate">{bulk.all ? 'Any contact.' : 'The people in ' + shown(bulk.gName) + '.'} Tick who gets it.</div>
+            </div>
+            <button onClick={() => !bulk.sending && setBulk(null)} className="text-white/70 text-xl leading-none">×</button>
+          </div>
+          <div className="px-4 py-2 border-b border-gray-100 flex items-center gap-2">
+            {([[false, 'This stage'], [true, 'All contacts']] as const).map(([v, label]) => (
+              <button key={label} type="button" onClick={() => setBulk({ ...bulk, all: v, page: 1 })} className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border ${bulk.all === v ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-gray-300'}`}>{label}</button>
+            ))}
+            <input type="search" value={bulk.q} onChange={(ev) => setBulk({ ...bulk, q: ev.target.value, page: 1 })} placeholder="Search name, club, email" aria-label="Search contacts" className="flex-1 min-w-0 px-2.5 py-1 rounded-lg border border-gray-300 text-[12px]" />
+          </div>
+          <div className="px-5 py-1.5 border-b border-gray-100 flex items-center justify-between">
+            <label className="flex items-center gap-2 text-[11px] font-semibold text-navy cursor-pointer">
+              <input type="checkbox" disabled={bulk.sending || !shownIds.length} checked={allShownOn} onChange={() => setBulk({ ...bulk, chosen: allShownOn ? bulk.chosen.filter((x) => !shownIds.includes(x)) : Array.from(new Set([...bulk.chosen, ...shownIds])) })} />
+              Select all on this page
+            </label>
+            <span className="text-[11px] text-gray-400">{pool.length} contacts</span>
+          </div>
+          <div className="overflow-y-auto">
+            {inStageNow.length === 0 && <p className="px-5 py-4 text-sm text-gray-400">{q ? 'No one found.' : bulk.all ? 'No contacts.' : 'No one is in this stage.'}</p>}
+            {inStageNow.map((l, i) => (
+              <label key={l.id} className={`flex items-center gap-3 px-5 py-2.5 ${l.email ? 'cursor-pointer' : 'opacity-50'} ${i % 2 ? 'bg-white' : 'bg-blue-100'}`}>
+                <input type="checkbox" disabled={!l.email || bulk.sending} checked={bulk.chosen.includes(l.id)} onChange={() => toggle(l.id)} />
+                <span className="flex-1 min-w-0">
+                  <span className="block truncate text-[13px] font-semibold text-navy">{contactName(l)}</span>
+                  <span className="block truncate text-[10px] text-gray-500">{l.email || 'no email address'}{positionOf(l) >= 0 ? ' · at: ' + flat[positionOf(l)].label : ' · waiting'}</span>
+                </span>
+                {l.email && <button type="button" disabled={bulk.sending} onClick={(ev) => { ev.preventDefault(); openSend(l, bulk.email, true); }} className="shrink-0 px-2 py-0.5 rounded-lg border border-gray-300 bg-white text-[10px] font-bold text-navy">Preview</button>}
+              </label>
+            ))}
+          </div>
+          {pages > 1 && (
+            <div className="px-5 py-2 border-t border-gray-100 flex items-center justify-center gap-3">
+              <button type="button" disabled={page <= 1} onClick={() => setBulk({ ...bulk, page: page - 1 })} className="px-3 py-1 rounded-lg border border-gray-300 bg-white text-navy text-[11px] font-bold disabled:opacity-40">‹ Back</button>
+              <span className="text-[11px] font-semibold text-gray-500">{page} of {pages}</span>
+              <button type="button" disabled={page >= pages} onClick={() => setBulk({ ...bulk, page: page + 1 })} className="px-3 py-1 rounded-lg bg-red text-white text-[11px] font-bold disabled:opacity-40">Next ›</button>
+            </div>
+          )}
+          <div className="px-5 py-3 border-t border-gray-100 flex items-center justify-between gap-2">
+            <span className="text-[11px] text-gray-500">{bulk.sending ? 'Sending ' + bulk.done + ' of ' + bulk.chosen.length + '…' : bulk.chosen.length + ' selected'}</span>
+            <span className="flex gap-2">
+              <button type="button" disabled={bulk.sending} onClick={() => setBulk(null)} className="px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-navy text-xs font-bold disabled:opacity-50">Cancel</button>
+              <button type="button" disabled={bulk.sending || !bulk.chosen.length} onClick={sendBulk} className="px-3 py-1.5 rounded-lg bg-red text-white text-xs font-bold disabled:opacity-50">Send to {bulk.chosen.length}</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    );
   };
 
   // The one place an email really goes out. It runs only from the confirm box; moving a contact never gets here.
@@ -971,6 +1073,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
         );
       })()}
       {popup()}
+      {bulkPopup()}
       {allEmailsFor && (() => {
         const lead = allEmailsFor;
         return (
@@ -1282,9 +1385,9 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 const g = groups.find((x) => x.name === gName);
                 if (!g) return peopleIn.map(renderPerson);
                 const waiting = peopleIn.filter((l) => positionOf(l) < 0);
-                const rows: { key: string; label: string; who: Lead[] }[] = [];
+                const rows: { key: string; label: string; who: Lead[]; email?: Email }[] = [];
                 if (waiting.length) rows.push({ key: 'w:' + gName, label: 'Waiting (not on an email yet)', who: waiting });
-                g.items.forEach((e, n) => rows.push({ key: 'e:' + e.key, label: (n + 1) + '. ' + e.label, who: peopleIn.filter((l) => positionOf(l) === flat.indexOf(e)) }));
+                g.items.forEach((e, n) => rows.push({ key: 'e:' + e.key, label: (n + 1) + '. ' + e.label, who: peopleIn.filter((l) => positionOf(l) === flat.indexOf(e)), email: e }));
                 if (!rows.length) return <p className={`${pad} pr-4 py-1.5 text-[11px] text-gray-400`}>No emails here yet.</p>;
                 return rows.map((r, k) => {
                   const eOpen = expandAll || !closedSubs.includes(r.key) || !!find.trim();
@@ -1293,6 +1396,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                       <button type="button" onClick={() => setClosedSubs(eOpen ? [...closedSubs, r.key] : closedSubs.filter((x) => x !== r.key))} className={`flex w-full items-center gap-2 ${pad} pr-4 py-1.5 text-[11px] font-semibold text-left text-navy ${k % 2 ? 'bg-blue-50' : 'bg-white'}`}>
                         <span className="flex-1 truncate">{r.label}</span>
                         <span className="font-normal opacity-80">{r.who.length}</span>
+                        {r.email && <span role="button" onClick={(ev) => { ev.stopPropagation(); const ids = peopleIn.filter((l) => l.email).map((l) => l.id); setBulk({ email: r.email as Email, gName, chosen: ids.slice(0, 0), done: 0, sending: false, all: false, q: '', page: 1 }); }} className="shrink-0 px-2.5 py-0.5 rounded-lg bg-red text-white text-[10px] font-bold">Send</span>}
                         <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold ${eOpen ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{eOpen ? 'Close' : 'Open'}</span>
                       </button>
                       {eOpen && r.who.map(renderPerson)}
