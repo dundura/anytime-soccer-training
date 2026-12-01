@@ -1289,7 +1289,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                         <button type="button" onClick={() => { setExpandAll(false); setOpenTop(open && !expandAll ? null : name); setOpenSub(null); }} className="flex w-full items-center gap-2 px-4 py-2 bg-blue-100 text-[12px] font-black uppercase tracking-wide text-navy text-left">
                           <span className="flex-1">{shown(name)}</span>
                           <span className="font-normal opacity-80">{here.length}</span>
-                          <span aria-hidden="true">{open ? '▾' : '▸'}</span>
+                          <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold normal-case tracking-normal ${open ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{open ? 'Close' : 'Open'}</span>
                         </button>
                         {open && par.subs.map((sub, k) => {
                           const subHere = here.filter((l) => stageOfPerson(l) === sub);
@@ -1299,7 +1299,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                               <button type="button" onClick={() => { if (expandAll) { setExpandAll(false); setOpenTop(name); setOpenSub(sub); } else setOpenSub(subOpen ? null : sub); }} className={`flex w-full items-center gap-2 pl-8 pr-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${k % 2 ? 'bg-blue-100 text-navy' : 'bg-white text-navy'}`}>
                                 <span className="flex-1">{k + 1}. {shown(sub)}</span>
                                 <span className="font-normal opacity-80">{subHere.length}</span>
-                                <span aria-hidden="true">{subOpen ? '▾' : '▸'}</span>
+                                <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold normal-case tracking-normal ${subOpen ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{subOpen ? 'Close' : 'Open'}</span>
                               </button>
                               {subOpen && subHere.map(renderPerson)}
                             </div>
@@ -1313,7 +1313,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                       <button type="button" onClick={() => { setExpandAll(false); setOpenTop(open && !expandAll ? null : (name || 'none')); }} className={`flex w-full items-center gap-2 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide text-left ${open ? 'bg-navy text-white' : si % 2 ? 'bg-white text-navy' : 'bg-blue-100 text-navy'}`}>
                         <span className="flex-1">{name ? shown(name) : 'Waiting for placement'}</span>
                         <span className="font-normal opacity-80">{here.length}</span>
-                        <span aria-hidden="true">{open ? '▾' : '▸'}</span>
+                        <span className={`shrink-0 px-2.5 py-0.5 rounded-lg text-[10px] font-bold normal-case tracking-normal ${open ? 'bg-white text-navy border border-gray-300' : 'bg-navy text-white'}`}>{open ? 'Close' : 'Open'}</span>
                       </button>
                       {open && here.map(renderPerson)}
                     </div>
