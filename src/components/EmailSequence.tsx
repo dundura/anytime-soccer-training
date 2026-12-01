@@ -151,6 +151,9 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
   const [closedSubs, setClosedSubs] = useState<string[]>([]);
   // Expand all opens every stage and every stage in it; clicking one heading goes back to one at a time.
   const [expandAll, setExpandAll] = useState(false);
+  // "All emails" opens every email, stage by stage, to read or send (Neil, 2026-12-01).
+  const [allEmails, setAllEmails] = useState(false);
+  const [allEmailsQ, setAllEmailsQ] = useState('');
   const topOf = (groupName: string) => { const p = PARENTS.find((x) => x.subs.includes(groupName)); return p ? p.name : groupName; };
   const stageOfPerson = (l: Lead) => {
     const at = positionOf(l);
@@ -515,6 +518,49 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
     flash('Sent to ' + ok + (ok === 1 ? ' contact' : ' contacts') + (failed.length ? '. Not sent: ' + failed.join(', ') : ''));
     setBulk(null);
     await load();
+  };
+  const allEmailsPopup = () => {
+    if (!allEmails) return null;
+    const q = allEmailsQ.trim().toLowerCase();
+    const sample = leads.find((l) => l.email) || leads[0];
+    let n = 0;
+    const blocks = groups
+      .map((g) => ({ g, items: g.items.filter((e) => !q || (e.label + ' ' + shown(g.name) + ' ' + shown(topOf(g.name))).toLowerCase().includes(q)) }))
+      .filter((b) => b.items.length);
+    return (
+      <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setAllEmails(false)}>
+        <div className="bg-white rounded-2xl w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden" onClick={(ev) => ev.stopPropagation()}>
+          <div className="px-5 py-4 bg-gradient-to-br from-[#0f2642] to-[#1e3a5f] text-white flex items-start justify-between gap-3">
+            <div>
+              <div className="text-base font-black">All emails</div>
+              <div className="text-[11px] text-blue-100">{flat.length} emails, in stage order. Preview one, or send it to people.</div>
+            </div>
+            <button onClick={() => setAllEmails(false)} className="text-white/70 text-xl leading-none">×</button>
+          </div>
+          <div className="px-4 py-2 border-b border-gray-100">
+            <input type="search" value={allEmailsQ} onChange={(ev) => setAllEmailsQ(ev.target.value)} placeholder="Search emails or stages" aria-label="Search emails" className="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-[12px]" />
+          </div>
+          <div className="overflow-y-auto">
+            {blocks.length === 0 && <p className="px-5 py-4 text-sm text-gray-400">No emails found.</p>}
+            {blocks.map(({ g, items }) => {
+              const top = topOf(g.name);
+              return (
+                <div key={g.name}>
+                  <div className="px-4 py-1.5 bg-navy text-white text-[11px] font-bold uppercase tracking-wide">{top !== g.name ? shown(top) + ' › ' : ''}{shown(g.name)}</div>
+                  {items.map((e, i) => { n++; return (
+                    <div key={e.key} className={`flex items-center gap-2 px-4 py-2 ${i % 2 ? 'bg-white' : 'bg-blue-100'}`}>
+                      <span className="flex-1 min-w-0 truncate text-[12px] font-semibold text-navy">{g.items.indexOf(e) + 1}. {e.label}</span>
+                      {sample && <button type="button" onClick={() => openSend(sample, e, true)} className="shrink-0 px-2.5 py-0.5 rounded-lg border border-gray-300 bg-white text-[10px] font-bold text-navy">Preview</button>}
+                      <button type="button" onClick={() => setBulk({ email: e, gName: g.name, chosen: [], done: 0, sending: false, all: false, q: '', page: 1 })} className="shrink-0 px-2.5 py-0.5 rounded-lg bg-red text-white text-[10px] font-bold">Send</button>
+                    </div>
+                  ); })}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
   };
   const bulkPopup = () => {
     if (!bulk) return null;
@@ -1075,6 +1121,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
         );
       })()}
       {popup()}
+      {allEmailsPopup()}
       {bulkPopup()}
       {allEmailsFor && (() => {
         const lead = allEmailsFor;
@@ -1340,6 +1387,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                 <button type="button" onClick={() => { setStartedView('stage'); setExpandAll(true); }} className="shrink-0 px-2.5 py-1 rounded-lg bg-red text-white text-[11px] font-bold">Expand all</button>
                 {/* Collapse all goes back to just the stages, every one shut (Neil, 2026-12-01). */}
                 <button type="button" onClick={() => { setExpandAll(false); setOpenTop(null); setClosedSubs([]); }} className="shrink-0 px-2.5 py-1 rounded-lg bg-navy text-white text-[11px] font-bold">Collapse all</button>
+                <button type="button" onClick={() => { setAllEmailsQ(''); setAllEmails(true); }} className="shrink-0 px-2.5 py-1 rounded-lg border border-navy bg-white text-navy text-[11px] font-bold">All emails</button>
               </>}
             </div>
             {visible.length === 0 && <p className="px-4 py-3 text-xs text-gray-400">No clients yet.</p>}
