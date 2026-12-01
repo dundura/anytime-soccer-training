@@ -697,6 +697,11 @@ export default function DemoPortal({ token, openOnly = null, onClose, extra = nu
       const invoice = groups.splice(inv, 1)[0];
       groups.splice(groups.findIndex((x) => x.name === 'Sending Roster Template') + 1, 0, invoice);
     }
+    // Demo conducted - waiting on response sits just above Yes - Send Roster, and stays even with no emails yet (Neil, 2026-12-01).
+    const wr = groups.findIndex((x) => x.name === 'Demo conducted - waiting on response');
+    const waitingResp = wr > -1 ? groups.splice(wr, 1)[0] : { name: 'Demo conducted - waiting on response', items: [] };
+    const rosterNow = groups.findIndex((x) => x.name === 'Sending Roster Template');
+    groups.splice(rosterNow > -1 ? rosterNow : groups.length, 0, waitingResp);
     // The special offers sit at the very bottom, under the onboarding emails too.
                     const so = groups.findIndex((x) => x.name === 'Special offer');
                     if (so > -1) groups.push(groups.splice(so, 1)[0]);
