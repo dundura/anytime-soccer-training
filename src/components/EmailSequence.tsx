@@ -48,7 +48,7 @@ const PARENTS: { name: string; subs: string[] }[] = [
   { name: 'Yes - Send Roster', subs: ['Sending Roster Template', 'Follow-up - not received roster yet'] },
   { name: 'No demo booked', subs: ['Getting the demo booked', 'Chasing a quiet lead'] },
   { name: 'Demo Booked', subs: ['Demo booked', 'Reschedule demo'] },
-  { name: 'Demo conducted - Yes Waiting on Roster', subs: ['After Demo Follow-up', 'Final push'] },
+  { name: 'Demo conducted - Yes Waiting on Roster', subs: ['Final push'] },
   { name: 'FAQs', subs: ['FAQ: Tried calling you', 'FAQ: Players and slots', 'FAQ: Parents', 'FAQ: Teams', 'FAQ: Pricing and questions', 'FAQ'] },
   { name: 'Other', subs: ['Sending information to decision makers', 'Sending information to parents', 'Renewal', 'Special offer', 'Not the coach'] },
 ];
@@ -59,8 +59,8 @@ const isFaq = (g: string) => g === 'FAQ' || g.startsWith('FAQ:');
 
 // The sequences, and which one each stage belongs to. The console's left menu is built from this.
 export const SEQUENCES = ['Demo & Invoicing', 'Onboarding', 'First 3 weeks', 'First Follow-up', 'Other', 'No - Closing Out'];
-export const seqOf = (name: string) => (name === 'No demo booked' || name === 'Demo Booked' || name === 'Thank You After Demo' || name === 'Demo conducted - Waiting on Answer' || name === 'Demo conducted - Yes Waiting on Roster' || name === 'Yes - Send Roster' || name === 'Sent Invoice' ? 'Demo & Invoicing' : name === 'No - Closing Out' ? 'No - Closing Out' : name === 'First 3 weeks' ? 'First 3 weeks' : name === 'First Follow-up' ? 'First Follow-up' : (name === 'Onboarding' || name === 'Onboarding complete') ? 'Onboarding' : 'Other');
-const TOP_STAGES = ['No demo booked', 'Demo Booked', 'Thank You After Demo', 'Demo conducted - Waiting on Answer', 'Demo conducted - Yes Waiting on Roster', 'Yes - Send Roster', 'Sent Invoice', 'Onboarding', 'Onboarding complete', 'First 3 weeks', 'First Follow-up', 'FAQs', 'Other', 'No - Closing Out'];
+export const seqOf = (name: string) => (name === 'No demo booked' || name === 'Demo Booked' || name === 'Thank You After Demo' || name === 'Demo conducted - Waiting on Answer' || name === 'After Demo Follow-up' || name === 'Demo conducted - Yes Waiting on Roster' || name === 'Yes - Send Roster' || name === 'Sent Invoice' ? 'Demo & Invoicing' : name === 'No - Closing Out' ? 'No - Closing Out' : name === 'First 3 weeks' ? 'First 3 weeks' : name === 'First Follow-up' ? 'First Follow-up' : (name === 'Onboarding' || name === 'Onboarding complete') ? 'Onboarding' : 'Other');
+const TOP_STAGES = ['No demo booked', 'Demo Booked', 'Thank You After Demo', 'Demo conducted - Waiting on Answer', 'After Demo Follow-up', 'Demo conducted - Yes Waiting on Roster', 'Yes - Send Roster', 'Sent Invoice', 'Onboarding', 'Onboarding complete', 'First 3 weeks', 'First Follow-up', 'FAQs', 'Other', 'No - Closing Out'];
 export const SEQ_TREE = SEQUENCES.map((name) => ({
   name,
   stages: TOP_STAGES.filter((st) => seqOf(st) === name).map((st) => {
