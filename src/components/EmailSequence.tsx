@@ -1269,7 +1269,6 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                     ) : (
                       <>
                         <button type="button" onClick={() => setPop({ lead: l, search: '' })} className="px-2.5 py-1 rounded-lg bg-navy text-white text-[11px] font-bold">Move</button>
-                        <button type="button" disabled={busy} onClick={() => hideContact(l, true)} className="px-2.5 py-1 rounded-lg bg-red text-white text-[11px] font-bold disabled:opacity-50">Hide</button>
                         {deleteBtn(l)}
                       </>
                     )}
