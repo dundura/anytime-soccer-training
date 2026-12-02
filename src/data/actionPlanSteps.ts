@@ -14,7 +14,7 @@ const card = (n: number, html: string) => `
         </div>`;
 
 const page = (intro: string, steps: string[], after?: string) => `
-      <p>${intro}</p>
+      ${intro ? `<p>${intro}</p>` : ''}
       <div style="margin:16px 0;">${steps.map((s, i) => card(i + 1, s)).join('')}
       </div>${after ? `\n      <p>${after}</p>` : ''}
     `;
@@ -30,7 +30,7 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
   {
     title: 'Assign your first homework',
     body: page(
-      'Give your players something to train on between practices.',
+      '',
       [
         'Go to your team and click <strong>Add Homework</strong>.',
         'Pick a <strong>Ready-Made Plan</strong> or choose your own videos and folders.',
