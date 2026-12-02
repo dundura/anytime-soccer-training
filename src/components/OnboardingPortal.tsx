@@ -1761,6 +1761,7 @@ export default function OnboardingPortal() {
                         <li>Follow up with a reminder or a shout-out.</li>
                       </ul>
                     </div>
+                    <a href="/coach-action-plan.pdf" download className="mt-5 inline-flex items-center gap-2 rounded-xl bg-red px-6 py-3 font-bold text-white hover:bg-red-dark">&#11015; Download your Action Plan (PDF)</a>
                     <p className="mt-5 text-sm text-gray-600">We appreciate you, and we&rsquo;re here if you have any questions.</p>
                     <button type="button" onClick={() => setShowAllItems(true)} className="mt-3 text-sm font-semibold text-navy underline hover:text-red">Review your answers</button>
                   </div>
