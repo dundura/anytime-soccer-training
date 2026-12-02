@@ -377,6 +377,10 @@ export default function OnboardingPortal() {
       return;
     }
     if (params.get('view') === 'faq') setShowFaq(true);
+    // The Action Plan email carries the coach's email (?email=), so signing in
+    // from it only needs the password (Neil, 2026-12-02).
+    const linkEmail = params.get('email');
+    if (linkEmail) setForm(f => ({ ...f, email: linkEmail }));
     const saved = typeof window !== 'undefined' ? localStorage.getItem(TOKEN_KEY) : null;
     if (typeof window !== 'undefined' && localStorage.getItem('astPortalAdmin') === '1') setIsAdmin(true);
     if (!saved) { setLoading(false); return; }
@@ -488,7 +492,11 @@ export default function OnboardingPortal() {
       setToken(data.token);
       setCoach(data.coach);
       setTeamNameInput(data.coach.teamName || '');
-      setWizardIndex(firstIncomplete(data.coach));
+      // Signed in from an emailed link to a step (?step=ap_onboard_team): land
+      // on that step, not the first one still to do.
+      const linkedAt = typeof window !== 'undefined' ? STEPS.findIndex(st => st.key === new URLSearchParams(window.location.search).get('step')) : -1;
+      setWizardIndex(linkedAt >= 0 ? linkedAt : firstIncomplete(data.coach));
+      if (linkedAt >= 0) setShowIntro(false);
       // No route question. A coach is here to onboard their team; the club
       // route is a separate link sent to a director, and asking every coach
       // which of the two they are was a decision they never needed to make.
