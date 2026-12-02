@@ -2032,6 +2032,9 @@ export default function OnboardingPortal() {
                     // A page with its own to-dos is settled by them; here just a count and Next.
                     <div className="flex w-full flex-wrap items-center justify-end gap-3">
                       <span className="text-sm font-bold text-navy/60">{(ACTION_PLAN_ITEMS[step.key] || []).filter((_, n) => !!coach?.checklist[itemKey(step.key, n)]).length} of {ACTION_PLAN_ITEMS[step.key].length} done</span>
+                      {!(ACTION_PLAN_ITEMS[step.key] || []).every((_, n) => !!coach?.checklist[itemKey(step.key, n)]) && (
+                        <span className="w-full sm:w-auto text-sm font-semibold text-amber-700">Click Done or Skip on each step to continue.</span>
+                      )}
                       {wizardIndex < STEPS.length - 1 && (
                         // Locked until every item is Done or Skipped (Neil, 2026-12-02).
                         <button type="button" disabled={!(ACTION_PLAN_ITEMS[step.key] || []).every((_, n) => !!coach?.checklist[itemKey(step.key, n)])} title="Mark each step Done or Skip first" onClick={() => { setWizardIndex(wizardIndex + 1); setError(''); }} className="w-full sm:w-auto bg-red hover:bg-red-dark text-white font-bold py-2.5 px-8 rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red">Next &rarr;</button>
