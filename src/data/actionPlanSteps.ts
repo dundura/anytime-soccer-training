@@ -90,6 +90,7 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
   ap_homework: [
     { title: 'Assign a folder or a recurring training plan', line: 'Click <strong>Homework Actions</strong> from your coach&rsquo;s board.' },
     { title: 'Talk to your players about the homework', line: 'Mention it at team training. Not meeting this week? Tell them online or send a message.' },
+    { title: 'Questions? Email Neil', line: 'Reach out anytime at <strong>neil@anytime-soccer.com</strong>.' },
   ],
 };
 // Shown this many at a time, with Next between groups (Neil, 2026-12-02).
