@@ -85,7 +85,6 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
   ap_competition: [
     { title: 'I plan to start a personal challenge, a team competition and a recurring coach&rsquo;s challenge', line: 'Personal: each player trains toward their own goal. Team: players compete on the team leaderboard. Recurring: a new challenge that automatically recurs each week.' },
     { title: 'I have a question and would like to speak to someone', line: 'Email <strong>neil@anytime-soccer.com</strong> and we&rsquo;ll call and help.' },
-    { title: 'I plan to start a quick one-time race', line: 'A short race to see who trains the most.' },
   ],
   ap_homework: [
     { title: 'Assign a folder or a recurring training plan', line: 'Click <strong>Homework Actions</strong> from your coach&rsquo;s board.' },
