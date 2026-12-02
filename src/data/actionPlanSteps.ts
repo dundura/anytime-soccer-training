@@ -36,7 +36,7 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
   {
     title: 'Start a competition',
     body: page(
-      '',
+      'We recommend starting at least one of these competitions.',
       [
         'Go to your team and open <strong>Team Competitions</strong>.',
         'Choose a challenge or team contest and set it up.',
