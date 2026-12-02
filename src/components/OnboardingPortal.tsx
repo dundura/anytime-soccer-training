@@ -316,7 +316,9 @@ export default function OnboardingPortal() {
   const [wizardIndex, setWizardIndex] = useState(0);
   // Which group of Action Plan to-dos is on screen; back to the first on every page change.
   const [itemScreen, setItemScreen] = useState(0);
-  useEffect(() => { setItemScreen(0); }, [wizardIndex]);
+  // "See all" lists every to-do on the page at once instead of one at a time (Neil, 2026-12-02).
+  const [showAllItems, setShowAllItems] = useState(false);
+  useEffect(() => { setItemScreen(0); setShowAllItems(false); }, [wizardIndex]);
   // A link or ?step= straight to a later Action Plan page lands on the first one not yet settled instead.
   useEffect(() => {
     const k = STEPS[wizardIndex]?.key;
@@ -752,6 +754,8 @@ export default function OnboardingPortal() {
       });
       if (!res.ok) throw new Error();
       setCoach({ ...coach, checklist });
+      // Wizard: answering moves straight on to the next to-do on the page.
+      if (value && !showAllItems && n < items.length - 1 && n === itemScreen) setItemScreen(n + 1);
     } catch {
       setError('Could not save. Please try again.');
     } finally {
@@ -1735,10 +1739,16 @@ export default function OnboardingPortal() {
                     opens the site's Help Line with the coach's name, email and
                     the page they are on filled in; the answer comes back there
                     and by email. */}
+                {step.section === 'Action Plan' && (ACTION_PLAN_ITEMS[step.key]?.length || 0) > 1 && coach && (
+                  <div className="mb-2 flex items-center justify-between text-xs font-semibold text-navy/60">
+                    <span>{showAllItems ? `All ${ACTION_PLAN_ITEMS[step.key].length}` : `${itemScreen + 1} of ${ACTION_PLAN_ITEMS[step.key].length}`}</span>
+                    <button type="button" onClick={() => setShowAllItems(!showAllItems)} className="text-navy underline hover:text-red">{showAllItems ? 'One at a time' : 'See all'}</button>
+                  </div>
+                )}
                 {step.section === 'Action Plan' && !!ACTION_PLAN_ITEMS[step.key]?.length && coach && (
                   <ol className="mb-6 space-y-3">
                     {ACTION_PLAN_ITEMS[step.key].map((it, n) => {
-                      if (Math.floor(n / perScreen(step.key)) !== itemScreen) return null;
+                      if (Math.floor(n / (showAllItems ? 99 : perScreen(step.key))) !== itemScreen) return null;
                       const v = coach.checklist[itemKey(step.key, n)];
                       return (
                         <li key={n} className={`rounded-xl border-2 px-4 py-3 ${v === true ? 'border-green-500 bg-green-50' : v === 'skipped' ? 'border-amber-300 bg-amber-50' : 'border-blue-200 bg-white'}`}>
@@ -2052,8 +2062,8 @@ export default function OnboardingPortal() {
                     // the ones on screen are Done or Skipped (Neil, 2026-12-02).
                     (() => {
                       const items = ACTION_PLAN_ITEMS[step.key] || [];
-                      const screens = Math.ceil(items.length / perScreen(step.key));
-                      const onScreen = items.map((_, n) => n).filter(n => Math.floor(n / perScreen(step.key)) === itemScreen);
+                      const screens = Math.ceil(items.length / (showAllItems ? 99 : perScreen(step.key)));
+                      const onScreen = items.map((_, n) => n).filter(n => Math.floor(n / (showAllItems ? 99 : perScreen(step.key))) === itemScreen);
                       const ready = onScreen.every(n => !!coach?.checklist[itemKey(step.key, n)]);
                       const lastScreen = itemScreen >= screens - 1;
                       const done = items.filter((_, n) => !!coach?.checklist[itemKey(step.key, n)]).length;

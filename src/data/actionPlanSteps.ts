@@ -98,8 +98,8 @@ export const ACTION_PLAN_LABELS: Record<string, { yes: string; no: string }> = {
   ap_competition: { yes: 'Yes', no: 'No' },
 };
 // Shown this many at a time, with Next between groups (Neil, 2026-12-02).
-export const ITEMS_PER_SCREEN = 3;
+export const ITEMS_PER_SCREEN = 1; // one question at a time, wizard style (Neil, 2026-12-02)
 // A page listed here shows all its items on one screen (Neil, 2026-12-02: the competition options).
-const ALL_ON_ONE_SCREEN = ['ap_competition'];
+const ALL_ON_ONE_SCREEN: string[] = [];
 export const perScreen = (page: string) => (ALL_ON_ONE_SCREEN.includes(page) ? 99 : ITEMS_PER_SCREEN);
 export const itemKey = (page: string, n: number) => `${page}.${n + 1}`;
