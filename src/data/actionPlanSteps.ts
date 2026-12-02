@@ -102,4 +102,7 @@ export const ACTION_PLAN_LABELS: Record<string, { yes: string; no: string }> = {
 };
 // Shown this many at a time, with Next between groups (Neil, 2026-12-02).
 export const ITEMS_PER_SCREEN = 3;
+// A page listed here shows all its items on one screen (Neil, 2026-12-02: the competition options).
+const ALL_ON_ONE_SCREEN = ['ap_competition'];
+export const perScreen = (page: string) => (ALL_ON_ONE_SCREEN.includes(page) ? 99 : ITEMS_PER_SCREEN);
 export const itemKey = (page: string, n: number) => `${page}.${n + 1}`;
