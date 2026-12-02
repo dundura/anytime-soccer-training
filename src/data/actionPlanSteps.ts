@@ -25,7 +25,6 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
     // The to-dos are ACTION_PLAN_ITEMS below, each with its own Done / Skip.
     body: `
       <p><strong>Your first 3 weeks:</strong> get every player on your team and give each one full access.</p>
-      <p>Mark each step <strong>Done</strong> as you go, or <strong>Skip</strong> it if it doesn&rsquo;t apply.</p>
     `,
   },
   {
