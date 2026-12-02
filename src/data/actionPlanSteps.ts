@@ -40,14 +40,8 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
   },
   {
     title: 'Check the weekly team report',
-    body: page(
-      '',
-      [
-        'Go to your team and open <strong>Homework Reports</strong>.',
-        'Look at who finished their homework this week and who hasn&rsquo;t started.',
-        'Pick a day each week to check it, so it becomes part of your routine.',
-      ],
-    ),
+    // The to-dos are ACTION_PLAN_ITEMS.ap_weekly_report.
+    body: ``,
   },
   {
     title: 'Follow up with players and parents',
@@ -84,6 +78,9 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
     { title: 'I plan to start at least one competition or challenge', line: '' },
     { title: 'I have a question and would like to speak to someone', line: 'Click <strong>Ask a question</strong>.' },
   ],
+  ap_weekly_report: [
+    { title: 'Check Homework Reports', line: 'From your coach&rsquo;s board, click <strong>Homework Actions &rarr; Reports</strong>.' },
+  ],
   ap_homework: [
     { title: 'Assign a folder or a recurring training plan', line: 'Click <strong>Homework Actions</strong> from your coach&rsquo;s board.' },
     { title: 'Talk to your players about the homework', line: 'Mention it at team training. Not meeting this week? Tell them online or send a message.' },
@@ -92,8 +89,10 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
 };
 // Pages whose to-dos are a yes/no answer rather than Done / Skip (Neil, 2026-12-02).
 // Saved the same way: Yes is true, No is 'skipped'.
-export const ACTION_PLAN_LABELS: Record<string, { yes: string; no: string }> = {
+export const ACTION_PLAN_LABELS: Record<string, { yes: string; no: string; helpOnNo?: boolean }> = {
   ap_competition: { yes: 'Yes', no: 'No' },
+  // "I need help" also opens the Help Line for that question (Neil, 2026-12-02).
+  ap_weekly_report: { yes: 'I understand', no: 'I need help', helpOnNo: true },
 };
 // Shown this many at a time, with Next between groups (Neil, 2026-12-02).
 export const ITEMS_PER_SCREEN = 1; // one question at a time, wizard style (Neil, 2026-12-02)

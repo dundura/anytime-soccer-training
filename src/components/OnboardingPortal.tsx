@@ -1774,7 +1774,7 @@ export default function OnboardingPortal() {
                                 ) : (
                                   <>
                                     <button type="button" onClick={() => setItem(step.key, n, true)} disabled={saving} className="rounded-lg bg-red px-4 py-1.5 text-sm font-bold text-white hover:bg-red-dark disabled:opacity-40">{ACTION_PLAN_LABELS[step.key]?.yes || '\u2713 Done'}</button>
-                                    <button type="button" onClick={() => setItem(step.key, n, 'skipped')} disabled={saving} className="rounded-lg border-2 border-gray-300 px-4 py-1 text-sm font-bold text-navy hover:bg-gray-50 disabled:opacity-40">{ACTION_PLAN_LABELS[step.key]?.no || 'Skip'}</button>
+                                    <button type="button" onClick={() => { setItem(step.key, n, 'skipped'); if (ACTION_PLAN_LABELS[step.key]?.helpOnNo) window.dispatchEvent(new CustomEvent('ast:helpline', { detail: { name: coach?.name, email: coach?.email, draft: `I need help with "${step.title}: ${it.title.replace(/&rsquo;/g, '\u2019')}": ` } })); }} disabled={saving} className="rounded-lg border-2 border-gray-300 px-4 py-1 text-sm font-bold text-navy hover:bg-gray-50 disabled:opacity-40">{ACTION_PLAN_LABELS[step.key]?.no || 'Skip'}</button>
                                     <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('ast:helpline', { detail: { name: coach?.name, email: coach?.email, draft: `Question about "${step.title}: ${it.title.replace(/&rsquo;/g, '\u2019')}": ` } }))} className="px-2 py-1 text-sm font-semibold text-navy underline hover:text-red">&#128172; Ask a question</button>
                                   </>
                                 )}
@@ -2074,7 +2074,7 @@ export default function OnboardingPortal() {
                       const lastScreen = itemScreen >= screens - 1;
                       return (
                         <div className="flex w-full flex-wrap items-center justify-end gap-3">
-                          {!ready && <span className="w-full sm:w-auto text-sm font-semibold text-amber-700">{ACTION_PLAN_LABELS[step.key] ? 'Answer Yes or No on each one to continue.' : 'Click Done or Skip on each step to continue.'}</span>}
+                          {!ready && <span className="w-full sm:w-auto text-sm font-semibold text-amber-700">{ACTION_PLAN_LABELS[step.key] ? `Answer ${ACTION_PLAN_LABELS[step.key].yes} or ${ACTION_PLAN_LABELS[step.key].no} on each one to continue.` : 'Click Done or Skip on each step to continue.'}</span>}
                           {(!lastScreen || wizardIndex < STEPS.length - 1) && (
                             <button type="button" disabled={!ready} onClick={() => { if (!lastScreen) setItemScreen(itemScreen + 1); else { setWizardIndex(wizardIndex + 1); } setError(''); }} className="w-full sm:w-auto bg-red hover:bg-red-dark text-white font-bold py-2.5 px-8 rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red">Next &rarr;</button>
                           )}
