@@ -1,3 +1,4 @@
+import { ACTION_PLAN_STEPS } from './actionPlanSteps';
 export type CoachOnboardingSubStep = {
   title: string;
   description?: string;
@@ -581,4 +582,6 @@ export const COACH_ONBOARDING_STEPS: CoachOnboardingStep[] = [
       </div>
     `,
   },
+  // The Coach's Action Plan pages (dataIndex 28-32).
+  ...ACTION_PLAN_STEPS,
 ];

@@ -8,6 +8,7 @@ import { DIRECTOR_ONBOARDING_STEPS } from '@/data/directorOnboardingSteps';
 import CoachStepContent from '@/components/CoachStepContent';
 import FaqSearch from '@/components/FaqSearch';
 import { ONBOARDING_FAQ } from '@/data/onboardingFaq';
+import { ACTION_PLAN_KEYS } from '@/data/actionPlanSteps';
 import EngagementPredictor from '@/components/EngagementPredictor';
 
 
@@ -63,6 +64,15 @@ const COACH_PORTAL_STEPS: PortalStep[] = [
   { key: 'faq_invite_players', title: 'How do I invite players to my team?', dataIndex: 27, section: 'FAQs', info: true, ack: { label: 'Got it' } },
   { key: 'faq_team_name', title: 'How do I change my team name?', dataIndex: -1, faqIndex: 34, section: 'Bonus', tip: true, bonus: true },
   { key: 'faq_delete_team', title: 'How do I delete a team?', dataIndex: 26, section: 'FAQs', info: true, ack: { label: 'Got it' } },
+  // The Coach's Action Plan (Neil, 2026-12-02): after the FAQs, one page per
+  // major workflow. Not needed to onboard -- like everything after Confirm &
+  // Finish it is optional -- and "I've done this" saves to the coach's login.
+  // The Action Plan email sent when a coach signs up links to each of these.
+  { key: 'ap_onboard_team', title: 'Onboard your team', dataIndex: 28, section: 'Action Plan', info: true, ack: { label: "I've done this" } },
+  { key: 'ap_homework', title: 'Assign your first homework', dataIndex: 29, section: 'Action Plan', info: true, ack: { label: "I've done this" } },
+  { key: 'ap_competition', title: 'Start a team competition', dataIndex: 30, section: 'Action Plan', info: true, ack: { label: "I've done this" } },
+  { key: 'ap_weekly_report', title: 'Check the weekly team report', dataIndex: 31, section: 'Action Plan', info: true, ack: { label: "I've done this" } },
+  { key: 'ap_follow_up', title: 'Follow up with players and parents', dataIndex: 32, section: 'Action Plan', info: true, ack: { label: "I've done this" } },
 ];
 
 // The club-director path. Short on purpose: a director arriving here is
@@ -107,13 +117,15 @@ const WORKFLOW_GROUPS: { title: string; keys: string[]; reference?: boolean; sub
   { title: 'Tell us you are ready', keys: ['ready_check', 'final_confirm'] },
   // Reading, not steps. Nothing waits on these and nothing is locked behind
   // them, so they sit at the bottom out of the run.
-  { title: 'FAQs', reference: true, keys: REFERENCE_KEYS,
+  { title: 'FAQs', reference: true, keys: REFERENCE_KEYS.filter(k => !ACTION_PLAN_KEYS.includes(k)),
     // A heading inside the group, over pages that belong together. The pages
     // keep their place in the Next order; the heading sits above the first.
     sub: [
       { title: 'How Payment Works', keys: ['roster_intro', 'club_payment', 'renewing'] },
       { title: 'Managing Team & Roster', keys: ['faq_add_remove_players', 'faq_invite_players', 'faq_team_name', 'faq_delete_team'] },
     ] },
+  // After the FAQs: optional, one page per workflow (Neil, 2026-12-02).
+  { title: "Coach's Action Plan", reference: true, keys: ACTION_PLAN_KEYS },
 ];
 
 // Steps whose Go button leaves the wizard.
@@ -375,7 +387,10 @@ export default function OnboardingPortal() {
         setCoach(data.coach);
         setTeamNameInput(data.coach.teamName || '');
         // Stay on the page from the URL after a refresh; otherwise show the welcome page
-        const stepParam = parseInt(params.get('step') || '', 10);
+        // ?step= takes a number or a step key (?step=ap_homework): the Action
+        // Plan email links by key, so adding a step never sends it to the wrong page.
+        const keyAt = STEPS.findIndex(st => st.key === params.get('step'));
+        const stepParam = keyAt >= 0 ? keyAt + 1 : parseInt(params.get('step') || '', 10);
         if (stepParam >= 1 && stepParam <= STEPS.length) {
           setWizardIndex(stepParam - 1);
           setShowIntro(false);
@@ -973,6 +988,10 @@ export default function OnboardingPortal() {
             <span className="text-[10px] text-navy/40">{open ? '▾' : '▸'}</span>
             <span className="flex-1 text-[13px] font-extrabold leading-snug text-navy">{group.title}</span>
             {!group.reference && complete && <span className="flex-shrink-0 text-xs font-bold text-green-600">&#10003;</span>}
+            {/* The Action Plan keeps a count, so a coach sees how far along they are. */}
+            {group.keys === ACTION_PLAN_KEYS && coach && (
+              <span className="flex-shrink-0 text-[11px] font-bold text-navy/60">{ACTION_PLAN_KEYS.filter(k => coach.checklist[k] === true).length}/{ACTION_PLAN_KEYS.length}</span>
+            )}
             {!group.reference && !complete && hasNext && (
               <span className="flex-shrink-0 rounded-full bg-red px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-white">
                 Now
@@ -1021,7 +1040,7 @@ export default function OnboardingPortal() {
                       </button>
                     ) : (
                       <span className="w-4 flex-shrink-0 pt-0.5 text-center text-[11px] font-bold text-gray-300">
-                        {locked ? '🔒' : group.reference ? '💡' : '○'}
+                        {locked ? '🔒' : group.reference && group.keys !== ACTION_PLAN_KEYS ? '💡' : '○'}
                       </span>
                     )}
                     {locked ? (
