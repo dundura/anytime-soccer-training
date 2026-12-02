@@ -1758,6 +1758,14 @@ export default function OnboardingPortal() {
                     >
                       &#128172; Ask a question
                     </button>
+                    {/* The whole plan on paper, with checkboxes (Neil, 2026-12-02). */}
+                    <a
+                      href="/coach-action-plan.pdf"
+                      download
+                      className="ml-3 inline-flex items-center gap-2 rounded-xl border-2 border-navy px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white"
+                    >
+                      &#11015; Download the Action Plan (PDF)
+                    </a>
                   </div>
                 )}
                 {step.checks && (
