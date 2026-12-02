@@ -94,6 +94,11 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
     { title: 'Questions? Email Neil', line: 'Reach out anytime at <strong>neil@anytime-soccer.com</strong>. We&rsquo;ll call and help.' },
   ],
 };
+// Pages whose to-dos are a yes/no answer rather than Done / Skip (Neil, 2026-12-02).
+// Saved the same way: Yes is true, No is 'skipped'.
+export const ACTION_PLAN_LABELS: Record<string, { yes: string; no: string }> = {
+  ap_competition: { yes: 'Yes', no: 'No' },
+};
 // Shown this many at a time, with Next between groups (Neil, 2026-12-02).
 export const ITEMS_PER_SCREEN = 3;
 export const itemKey = (page: string, n: number) => `${page}.${n + 1}`;
