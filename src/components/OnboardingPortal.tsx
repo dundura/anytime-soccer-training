@@ -8,7 +8,7 @@ import { DIRECTOR_ONBOARDING_STEPS } from '@/data/directorOnboardingSteps';
 import CoachStepContent from '@/components/CoachStepContent';
 import FaqSearch from '@/components/FaqSearch';
 import { ONBOARDING_FAQ } from '@/data/onboardingFaq';
-import { ACTION_PLAN_KEYS, ACTION_PLAN_ITEMS, itemKey } from '@/data/actionPlanSteps';
+import { ACTION_PLAN_KEYS, ACTION_PLAN_ITEMS, ITEMS_PER_SCREEN, itemKey } from '@/data/actionPlanSteps';
 import EngagementPredictor from '@/components/EngagementPredictor';
 
 
@@ -314,6 +314,9 @@ export default function OnboardingPortal() {
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false);
   const [wizardIndex, setWizardIndex] = useState(0);
+  // Which group of Action Plan to-dos is on screen; back to the first on every page change.
+  const [itemScreen, setItemScreen] = useState(0);
+  useEffect(() => { setItemScreen(0); }, [wizardIndex]);
   const [rosterSection, setRosterSection] = useState(0);
   // Rail sub-categories the coach has opened. Closed until clicked, even when
   // the page you are on is inside one (Neil, 2026-09-15).
@@ -1721,6 +1724,7 @@ export default function OnboardingPortal() {
                 {step.section === 'Action Plan' && !!ACTION_PLAN_ITEMS[step.key]?.length && coach && (
                   <ol className="mb-6 space-y-3">
                     {ACTION_PLAN_ITEMS[step.key].map((it, n) => {
+                      if (Math.floor(n / ITEMS_PER_SCREEN) !== itemScreen) return null;
                       const v = coach.checklist[itemKey(step.key, n)];
                       return (
                         <li key={n} className={`rounded-xl border-2 px-4 py-3 ${v === true ? 'border-green-500 bg-green-50' : v === 'skipped' ? 'border-amber-300 bg-amber-50' : 'border-blue-200 bg-white'}`}>
@@ -2029,17 +2033,29 @@ export default function OnboardingPortal() {
                       {saving ? 'Saving…' : 'Next →'}
                     </button>
                   ) : step.section === 'Action Plan' && ACTION_PLAN_ITEMS[step.key]?.length ? (
-                    // A page with its own to-dos is settled by them; here just a count and Next.
-                    <div className="flex w-full flex-wrap items-center justify-end gap-3">
-                      <span className="text-sm font-bold text-navy/60">{(ACTION_PLAN_ITEMS[step.key] || []).filter((_, n) => !!coach?.checklist[itemKey(step.key, n)]).length} of {ACTION_PLAN_ITEMS[step.key].length} done</span>
-                      {!(ACTION_PLAN_ITEMS[step.key] || []).every((_, n) => !!coach?.checklist[itemKey(step.key, n)]) && (
-                        <span className="w-full sm:w-auto text-sm font-semibold text-amber-700">Click Done or Skip on each step to continue.</span>
-                      )}
-                      {wizardIndex < STEPS.length - 1 && (
-                        // Locked until every item is Done or Skipped (Neil, 2026-12-02).
-                        <button type="button" disabled={!(ACTION_PLAN_ITEMS[step.key] || []).every((_, n) => !!coach?.checklist[itemKey(step.key, n)])} title="Mark each step Done or Skip first" onClick={() => { setWizardIndex(wizardIndex + 1); setError(''); }} className="w-full sm:w-auto bg-red hover:bg-red-dark text-white font-bold py-2.5 px-8 rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red">Next &rarr;</button>
-                      )}
-                    </div>
+                    // A page with its own to-dos is settled by them, three at a time:
+                    // Next shows the next three, then the next page, each only once
+                    // the ones on screen are Done or Skipped (Neil, 2026-12-02).
+                    (() => {
+                      const items = ACTION_PLAN_ITEMS[step.key] || [];
+                      const screens = Math.ceil(items.length / ITEMS_PER_SCREEN);
+                      const onScreen = items.map((_, n) => n).filter(n => Math.floor(n / ITEMS_PER_SCREEN) === itemScreen);
+                      const ready = onScreen.every(n => !!coach?.checklist[itemKey(step.key, n)]);
+                      const lastScreen = itemScreen >= screens - 1;
+                      const done = items.filter((_, n) => !!coach?.checklist[itemKey(step.key, n)]).length;
+                      return (
+                        <div className="flex w-full flex-wrap items-center justify-end gap-3">
+                          {itemScreen > 0 && (
+                            <button type="button" onClick={() => setItemScreen(itemScreen - 1)} className="mr-auto text-sm font-semibold text-navy underline">&larr; Previous steps</button>
+                          )}
+                          <span className="text-sm font-bold text-navy/60">{done} of {items.length} done</span>
+                          {!ready && <span className="w-full sm:w-auto text-sm font-semibold text-amber-700">Click Done or Skip on each step to continue.</span>}
+                          {(!lastScreen || wizardIndex < STEPS.length - 1) && (
+                            <button type="button" disabled={!ready} onClick={() => { if (!lastScreen) setItemScreen(itemScreen + 1); else { setWizardIndex(wizardIndex + 1); } setError(''); }} className="w-full sm:w-auto bg-red hover:bg-red-dark text-white font-bold py-2.5 px-8 rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red">Next &rarr;</button>
+                          )}
+                        </div>
+                      );
+                    })()
                   ) : step.section === 'Action Plan' ? (
                     // Action Plan pages: Done or Skip (Neil, 2026-12-02). Either
                     // one saves to the coach's login and moves on; a settled page

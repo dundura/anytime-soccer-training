@@ -84,13 +84,15 @@ export const ACTION_PLAN_KEYS = ['ap_onboard_team', 'ap_homework', 'ap_competiti
 export type ActionPlanItem = { title: string; line: string };
 export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
   ap_onboard_team: [
-    { title: 'Remind families to join', line: 'Send any family who hasn&rsquo;t joined yet a friendly nudge with the link to join the team.' },
-    { title: 'Talk about the app at a team meeting', line: 'Take two minutes at practice or a team meeting to tell players how you&rsquo;ll use it this season.' },
-    { title: 'Share our help email with families', line: 'If a family is having trouble joining, point them to <strong>megan@anytime-soccer.com</strong> and we&rsquo;ll sort it out.' },
-    { title: 'Set a deadline for joining', line: 'Pick a date for every family to join by, so the whole team starts together.' },
-    { title: 'Apply your free team slots', line: 'As players join, open <strong>Coach Tools &rarr; Onboard &amp; Upgrade &rarr; Upgrade Players</strong> and tap <strong>Upgrade</strong> next to each player.' },
-    { title: 'Get every player on the app', line: 'Check your roster: once every player has joined, your team is ready to train.' },
-    { title: 'Confirm everyone who wants to join has joined', line: 'Not every family will sign up, and that{ title: 'Confirm all your players have joined', line: 'Once every player is on the app, mark this Done to confirm your team is ready to train.' }rsquo;s okay. Once every player who wants to be on the app has joined, mark this Done.' },
+    { title: 'Remind families to join', line: 'Send a quick nudge with the team link.' },
+    { title: 'Talk about the app at practice', line: 'Take two minutes to tell players how you&rsquo;ll use it.' },
+    { title: 'Share our help email', line: 'Families stuck joining can email <strong>megan@anytime-soccer.com</strong>.' },
+    { title: 'Set a deadline for joining', line: 'Pick a date so the whole team starts together.' },
+    { title: 'Apply your free team slots', line: '<strong>Coach Tools &rarr; Onboard &amp; Upgrade &rarr; Upgrade Players</strong>, then tap <strong>Upgrade</strong>.' },
+    { title: 'Get every player on the app', line: 'Check your roster for anyone missing.' },
+    { title: 'Confirm everyone who wants to join has joined', line: 'Not every family will sign up, and that&rsquo;s okay.' },
   ],
 };
+// Shown this many at a time, with Next between groups (Neil, 2026-12-02).
+export const ITEMS_PER_SCREEN = 3;
 export const itemKey = (page: string, n: number) => `${page}.${n + 1}`;
