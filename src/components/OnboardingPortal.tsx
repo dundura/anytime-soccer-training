@@ -372,6 +372,7 @@ export default function OnboardingPortal() {
   // Skip still goes straight through — an acknowledgement nobody can decline
   // is not an acknowledgement.
   const [extraEmail, setExtraEmail] = useState('');
+  const [showAdminEmail, setShowAdminEmail] = useState(false);
   const [pageSent, setPageSent] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const [sendingQuestion, setSendingQuestion] = useState(false);
@@ -1581,6 +1582,13 @@ export default function OnboardingPortal() {
               </div>
             ) : (
               <div>
+                {isAdmin && (
+                  <div className="-mt-2 mb-2 text-right">
+                    <button type="button" onClick={() => setShowAdminEmail(!showAdminEmail)} className="text-xs font-semibold text-amber-700 underline hover:text-amber-900">
+                      {showAdminEmail ? 'Hide email to coach' : 'Admin: email this page to coach'}
+                    </button>
+                  </div>
+                )}
                 {step.key !== 'roster' && <h2 className="text-navy text-xl font-extrabold mb-4">{step.title}</h2>}
 
                 {stepDone && (
@@ -1789,14 +1797,6 @@ export default function OnboardingPortal() {
                       &#128172; Ask a question
                     </button>
                     )}
-                    {/* The whole plan on paper, with checkboxes (Neil, 2026-12-02). */}
-                    <a
-                      href="/coach-action-plan.pdf"
-                      download
-                      className="inline-flex items-center gap-2 rounded-xl border-2 border-navy px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white"
-                    >
-                      &#11015; Download the Action Plan (PDF)
-                    </a>
                   </div>
                 )}
                 {step.checks && (
@@ -1934,9 +1934,8 @@ export default function OnboardingPortal() {
 
                 {error && <p className="text-red text-sm font-semibold mb-4">{error}</p>}
 
-                {isAdmin && (
+                {isAdmin && showAdminEmail && (
                   <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-4 mb-4">
-                    <p className="text-xs font-bold uppercase tracking-wide text-amber-700 mb-2 text-center">Admin</p>
                     <input
                       type="email"
                       value={extraEmail}
