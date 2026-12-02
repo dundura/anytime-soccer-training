@@ -45,14 +45,8 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
   },
   {
     title: 'Follow up with players and parents',
-    body: page(
-      '',
-      [
-        'From the report, use <strong>Remind all</strong> to nudge players who haven&rsquo;t trained.',
-        'Give a shout-out at practice to the players who did the most.',
-        'Send parents a short update on how the team is doing.',
-      ],
-    ),
+    // The to-dos are ACTION_PLAN_ITEMS.ap_follow_up, each with its own Done / Skip.
+    body: ``,
   },
 ];
 
@@ -80,6 +74,11 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
   ],
   ap_weekly_report: [
     { title: 'Check Homework Reports', line: 'From your coach&rsquo;s board, click <strong>Homework Actions &rarr; Reports</strong>.' },
+  ],
+  ap_follow_up: [
+    { title: 'Remind players who haven&rsquo;t trained', line: 'From the report, use <strong>Remind all</strong> to nudge them.' },
+    { title: 'Give a shout-out at practice', line: 'Call out the players who did the most.' },
+    { title: 'Send parents a short update', line: 'Let them know how the team is doing.' },
   ],
   ap_homework: [
     { title: 'Assign a folder or a recurring training plan', line: 'Click <strong>Homework Actions</strong> from your coach&rsquo;s board.' },
