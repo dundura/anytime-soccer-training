@@ -46,7 +46,7 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
   {
     title: 'Follow up with players and parents',
     body: page(
-      'A quick word from the coach makes a big difference.',
+      '',
       [
         'From the report, use <strong>Remind all</strong> to nudge players who haven&rsquo;t trained.',
         'Give a shout-out at practice to the players who did the most.',
