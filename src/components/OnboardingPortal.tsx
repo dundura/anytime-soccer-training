@@ -2069,10 +2069,8 @@ export default function OnboardingPortal() {
                       const onScreen = items.map((_, n) => n).filter(n => Math.floor(n / (showAllItems ? 99 : perScreen(step.key))) === itemScreen);
                       const ready = onScreen.every(n => !!coach?.checklist[itemKey(step.key, n)]);
                       const lastScreen = itemScreen >= screens - 1;
-                      const done = items.filter((_, n) => !!coach?.checklist[itemKey(step.key, n)]).length;
                       return (
                         <div className="flex w-full flex-wrap items-center justify-end gap-3">
-                          <span className="text-sm font-bold text-navy/60">{done} of {items.length} done</span>
                           {!ready && <span className="w-full sm:w-auto text-sm font-semibold text-amber-700">{ACTION_PLAN_LABELS[step.key] ? 'Answer Yes or No on each one to continue.' : 'Click Done or Skip on each step to continue.'}</span>}
                           {(!lastScreen || wizardIndex < STEPS.length - 1) && (
                             <button type="button" disabled={!ready} onClick={() => { if (!lastScreen) setItemScreen(itemScreen + 1); else { setWizardIndex(wizardIndex + 1); } setError(''); }} className="w-full sm:w-auto bg-red hover:bg-red-dark text-white font-bold py-2.5 px-8 rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red">Next &rarr;</button>
