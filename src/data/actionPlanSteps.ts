@@ -29,15 +29,10 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
   },
   {
     title: 'Assign your first homework',
-    body: page(
-      '',
-      [
-        'Go to your team and click <strong>Add Homework</strong>.',
-        'Pick a <strong>Ready-Made Plan</strong> or choose your own videos and folders.',
-        'Set the due date and assign it to your players.',
-      ],
-      'Start small. A few short videos a week builds the habit faster than a long list.',
-    ),
+    // The to-dos are ACTION_PLAN_ITEMS.ap_homework, each with its own Done / Skip.
+    body: `
+      <p>Start small. A few short videos a week builds the habit faster than a long list.</p>
+    `,
   },
   {
     title: 'Start a team competition',
@@ -91,6 +86,9 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
     { title: 'Apply your free team slots', line: '<strong>Coach Tools &rarr; Onboard &amp; Upgrade &rarr; Upgrade Players</strong>, then tap <strong>Upgrade</strong>.' },
     { title: 'Get every player on the app', line: 'Check your roster for anyone missing.' },
     { title: 'Confirm everyone who wants to join has joined', line: 'Not every family will sign up, and that&rsquo;s okay.' },
+  ],
+  ap_homework: [
+    { title: 'Assign a folder or a recurring training plan', line: 'Click <strong>Homework Actions</strong> from your coach&rsquo;s board.' },
   ],
 };
 // Shown this many at a time, with Next between groups (Neil, 2026-12-02).
