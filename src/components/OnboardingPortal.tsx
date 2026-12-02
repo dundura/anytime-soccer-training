@@ -8,7 +8,7 @@ import { DIRECTOR_ONBOARDING_STEPS } from '@/data/directorOnboardingSteps';
 import CoachStepContent from '@/components/CoachStepContent';
 import FaqSearch from '@/components/FaqSearch';
 import { ONBOARDING_FAQ } from '@/data/onboardingFaq';
-import { ACTION_PLAN_KEYS } from '@/data/actionPlanSteps';
+import { ACTION_PLAN_KEYS, ACTION_PLAN_ITEMS, itemKey } from '@/data/actionPlanSteps';
 import EngagementPredictor from '@/components/EngagementPredictor';
 
 
@@ -68,11 +68,11 @@ const COACH_PORTAL_STEPS: PortalStep[] = [
   // major workflow. Not needed to onboard -- like everything after Confirm &
   // Finish it is optional -- and "I've done this" saves to the coach's login.
   // The Action Plan email sent when a coach signs up links to each of these.
-  { key: 'ap_onboard_team', title: 'Onboard your team', dataIndex: 28, section: 'Action Plan', info: true, ack: { label: "I've done this" } },
-  { key: 'ap_homework', title: 'Assign your first homework', dataIndex: 29, section: 'Action Plan', info: true, ack: { label: "I've done this" } },
-  { key: 'ap_competition', title: 'Start a team competition', dataIndex: 30, section: 'Action Plan', info: true, ack: { label: "I've done this" } },
-  { key: 'ap_weekly_report', title: 'Check the weekly team report', dataIndex: 31, section: 'Action Plan', info: true, ack: { label: "I've done this" } },
-  { key: 'ap_follow_up', title: 'Follow up with players and parents', dataIndex: 32, section: 'Action Plan', info: true, ack: { label: "I've done this" } },
+  { key: 'ap_onboard_team', title: 'Onboard your team', dataIndex: 28, section: 'Action Plan', info: true },
+  { key: 'ap_homework', title: 'Assign your first homework', dataIndex: 29, section: 'Action Plan', info: true },
+  { key: 'ap_competition', title: 'Start a team competition', dataIndex: 30, section: 'Action Plan', info: true },
+  { key: 'ap_weekly_report', title: 'Check the weekly team report', dataIndex: 31, section: 'Action Plan', info: true },
+  { key: 'ap_follow_up', title: 'Follow up with players and parents', dataIndex: 32, section: 'Action Plan', info: true },
 ];
 
 // The club-director path. Short on purpose: a director arriving here is
@@ -706,6 +706,38 @@ export default function OnboardingPortal() {
       if (!res.ok) throw new Error();
       setCoach({ ...coach, checklist });
       if (advance && wizardIndex < STEPS.length - 1) setWizardIndex(wizardIndex + 1);
+    } catch {
+      setError('Could not save. Please try again.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  /* One Action Plan to-do: Done, Skip, or back to open (false). Saves the item
+   * and, in the same write, the page: done once every item is Done or Skipped,
+   * open again if one is undone. One write, so the two never disagree. */
+  const setItem = async (page: string, n: number, value: boolean | 'skipped') => {
+    if (!coach || !token) return;
+    const items = ACTION_PLAN_ITEMS[page] || [];
+    setError('');
+    setSaving(true);
+    const checklist: Record<string, boolean | 'skipped'> = { ...coach.checklist, [itemKey(page, n)]: value };
+    const settled = items.every((_, k) => !!checklist[itemKey(page, k)]);
+    checklist[page] = settled;
+    try {
+      const res = await fetch(`${API}/portal-onboarding/checklist`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: token },
+        body: JSON.stringify({
+          checklist,
+          completedStep: settled && !coach.checklist[page] ? page : null,
+          stepAction: value === true ? 'completed' : value === 'skipped' ? 'skipped' : null,
+          stepTitle: value ? `${(STEPS.find(st => st.key === page) || { title: page }).title}: ${items[n]?.title || ''}` : null,
+          stepAnswer: null,
+        }),
+      });
+      if (!res.ok) throw new Error();
+      setCoach({ ...coach, checklist });
     } catch {
       setError('Could not save. Please try again.');
     } finally {
@@ -1686,6 +1718,37 @@ export default function OnboardingPortal() {
                     opens the site's Help Line with the coach's name, email and
                     the page they are on filled in; the answer comes back there
                     and by email. */}
+                {step.section === 'Action Plan' && !!ACTION_PLAN_ITEMS[step.key]?.length && coach && (
+                  <ol className="mb-6 space-y-3">
+                    {ACTION_PLAN_ITEMS[step.key].map((it, n) => {
+                      const v = coach.checklist[itemKey(step.key, n)];
+                      return (
+                        <li key={n} className={`rounded-xl border-2 px-4 py-3 ${v === true ? 'border-green-500 bg-green-50' : v === 'skipped' ? 'border-amber-300 bg-amber-50' : 'border-blue-200 bg-white'}`}>
+                          <div className="flex items-start gap-3">
+                            <span className="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 text-navy font-extrabold text-sm">{n + 1}</span>
+                            <div className="flex-1 min-w-0">
+                              <p className="font-bold text-navy leading-snug">{it.title}</p>
+                              <p className="text-sm text-gray-600 leading-relaxed mt-0.5 [&_strong]:text-navy" dangerouslySetInnerHTML={{ __html: it.line }} />
+                              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                                {v ? (
+                                  <>
+                                    <span className={`text-sm font-bold ${v === true ? 'text-green-700' : 'text-amber-700'}`}>{v === true ? '\u2713 Done' : 'Skipped'}</span>
+                                    <button type="button" onClick={() => setItem(step.key, n, false)} disabled={saving} className="text-xs font-semibold text-gray-500 underline hover:text-red disabled:opacity-40">Undo</button>
+                                  </>
+                                ) : (
+                                  <>
+                                    <button type="button" onClick={() => setItem(step.key, n, true)} disabled={saving} className="rounded-lg bg-red px-4 py-1.5 text-sm font-bold text-white hover:bg-red-dark disabled:opacity-40">{'\u2713'} Done</button>
+                                    <button type="button" onClick={() => setItem(step.key, n, 'skipped')} disabled={saving} className="rounded-lg border-2 border-gray-300 px-4 py-1 text-sm font-bold text-navy hover:bg-gray-50 disabled:opacity-40">Skip</button>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
                 {step.section === 'Action Plan' && (
                   <div className="mb-6">
                     <button
@@ -1957,6 +2020,32 @@ export default function OnboardingPortal() {
                     >
                       {saving ? 'Saving…' : 'Next →'}
                     </button>
+                  ) : step.section === 'Action Plan' && ACTION_PLAN_ITEMS[step.key]?.length ? (
+                    // A page with its own to-dos is settled by them; here just a count and Next.
+                    <div className="flex w-full flex-wrap items-center justify-end gap-3">
+                      <span className="text-sm font-bold text-navy/60">{(ACTION_PLAN_ITEMS[step.key] || []).filter((_, n) => !!coach?.checklist[itemKey(step.key, n)]).length} of {ACTION_PLAN_ITEMS[step.key].length} done</span>
+                      {wizardIndex < STEPS.length - 1 && (
+                        <button type="button" onClick={() => { setWizardIndex(wizardIndex + 1); setError(''); }} className="w-full sm:w-auto bg-red hover:bg-red-dark text-white font-bold py-2.5 px-8 rounded-xl transition-colors">Next &rarr;</button>
+                      )}
+                    </div>
+                  ) : step.section === 'Action Plan' ? (
+                    // Action Plan pages: Done or Skip (Neil, 2026-12-02). Either
+                    // one saves to the coach's login and moves on; a settled page
+                    // says which it was and can be undone.
+                    stepState ? (
+                      <div className="flex w-full flex-wrap items-center justify-end gap-3">
+                        <span className={`text-sm font-bold ${stepSkipped ? 'text-amber-600' : 'text-green-700'}`}>{stepSkipped ? 'Skipped' : '✓ Done'}</span>
+                        <button type="button" onClick={() => setStep(step.key, false)} disabled={saving} className="text-sm font-semibold text-gray-500 underline hover:text-red disabled:opacity-40">Undo</button>
+                        {wizardIndex < STEPS.length - 1 && (
+                          <button type="button" onClick={() => { setWizardIndex(wizardIndex + 1); setError(''); }} className="w-full sm:w-auto bg-red hover:bg-red-dark text-white font-bold py-2.5 px-8 rounded-xl transition-colors">Next →</button>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="flex w-full flex-wrap items-center justify-end gap-3">
+                        <button type="button" onClick={() => setStep(step.key, 'skipped', true, undefined, true)} disabled={saving} className="w-full sm:w-auto border-2 border-gray-300 text-navy font-bold py-2.5 px-8 rounded-xl hover:bg-gray-50 transition-colors disabled:opacity-40">Skip</button>
+                        <button type="button" onClick={() => setStep(step.key, true, true, undefined, true)} disabled={saving} className="w-full sm:w-auto bg-red hover:bg-red-dark text-white font-bold py-2.5 px-8 rounded-xl transition-colors disabled:opacity-40">{saving ? 'Saving…' : '✓ Done'}</button>
+                      </div>
+                    )
                   ) : step.bonus ? (
                     // Bonus reference pages: plain Next to browse, no completion popup.
                     wizardIndex < STEPS.length - 1 ? (

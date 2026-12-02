@@ -22,16 +22,11 @@ const page = (intro: string, steps: string[], after?: string) => `
 export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
   {
     title: 'Onboard your team',
-    body: page(
-      'Get every player on your team and give each one full access.',
-      [
-        'Go to your team.',
-        'Open the <strong>&#9660; Onboard &amp; Upgrade</strong> dropdown and click <strong>&#10133; New Player Onboard</strong>. Add each family&rsquo;s email and invite them.',
-        'As players join, open <strong>Coach Tools</strong>, then <strong>Onboard &amp; Upgrade</strong>, and choose <strong>Upgrade Players</strong>.',
-        'Tap <strong>Upgrade</strong> next to each player. It uses one of your free access slots.',
-      ],
-      'If a family hasn&rsquo;t joined after a few days, invite them again from the same place.',
-    ),
+    // The to-dos are ACTION_PLAN_ITEMS below, each with its own Done / Skip.
+    body: `
+      <p><strong>Your first 3 weeks:</strong> get every player on your team and give each one full access.</p>
+      <p>Mark each step <strong>Done</strong> as you go, or <strong>Skip</strong> it if it doesn&rsquo;t apply.</p>
+    `,
   },
   {
     title: 'Assign your first homework',
@@ -82,3 +77,20 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
 
 // Portal step keys, in order. The email links to each one.
 export const ACTION_PLAN_KEYS = ['ap_onboard_team', 'ap_homework', 'ap_competition', 'ap_weekly_report', 'ap_follow_up'];
+
+// A page's to-dos, each with its own Done / Skip (Neil, 2026-12-02). Saved to
+// the coach's login as '<page key>.<n>'; the page counts as done once every
+// item on it is Done or Skipped. A page with no items here has one Done / Skip
+// for the whole page.
+export type ActionPlanItem = { title: string; line: string };
+export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
+  ap_onboard_team: [
+    { title: 'Remind families to join', line: 'Send any family who hasn&rsquo;t joined yet a friendly nudge with the link to join the team.' },
+    { title: 'Talk about the app at a team meeting', line: 'Take two minutes at practice or a team meeting to tell players how you&rsquo;ll use it this season.' },
+    { title: 'Share our help email with families', line: 'If a family is having trouble joining, point them to <strong>megan@anytime-soccer.com</strong> and we&rsquo;ll sort it out.' },
+    { title: 'Set a deadline for joining', line: 'Pick a date for every family to join by, so the whole team starts together.' },
+    { title: 'Apply your free team slots', line: 'As players join, open <strong>Coach Tools &rarr; Onboard &amp; Upgrade &rarr; Upgrade Players</strong> and tap <strong>Upgrade</strong> next to each player.' },
+    { title: 'Get every player on the app', line: 'Check your roster: once every player has joined, your team is ready to train.' },
+  ],
+};
+export const itemKey = (page: string, n: number) => `${page}.${n + 1}`;
