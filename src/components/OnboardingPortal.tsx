@@ -1591,7 +1591,7 @@ export default function OnboardingPortal() {
                 )}
                 {step.key !== 'roster' && <h2 className="text-navy text-xl font-extrabold mb-4">{step.title}</h2>}
 
-                {stepDone && step.section !== 'Action Plan' && (
+                {false && stepDone && ( // banner removed everywhere (Neil, 2026-12-02)
                   <div className={`${stepSkipped ? 'bg-amber-50 border-amber-200' : 'bg-green-50 border-green-200'} border rounded-lg px-4 py-3 mb-6 flex items-center justify-between gap-3 flex-wrap`}>
                     <p className={`${stepSkipped ? 'text-amber-800' : 'text-green-800'} text-sm font-bold`}>
                       {stepSkipped ? '→ You skipped this step' : '✓ You’ve completed this step'}
