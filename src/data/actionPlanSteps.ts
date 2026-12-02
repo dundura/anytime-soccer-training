@@ -41,7 +41,7 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
   {
     title: 'Check the weekly team report',
     body: page(
-      'See who is training and who needs a nudge.',
+      '',
       [
         'Go to your team and open <strong>Homework Reports</strong>.',
         'Look at who finished their homework this week and who hasn&rsquo;t started.',
