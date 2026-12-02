@@ -45,6 +45,21 @@ export default function HelpLineWidget() {
     } catch { setNudge(true); }
   }, []);
 
+  // Other pages can open the Help Line with a question started for them: the
+  // Action Plan's "Ask a question" button sends who they are and which page
+  // they are on, so the coach only has to type the question itself.
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      const d = (e as CustomEvent<{ name?: string; email?: string; draft?: string }>).detail || {};
+      if (d.email) { setEmail((cur) => cur || d.email || ''); setName((cur) => cur || d.name || ''); }
+      if (d.draft) setDraft(d.draft);
+      setSent(false);
+      setOpen(true);
+    };
+    window.addEventListener('ast:helpline', onAsk);
+    return () => window.removeEventListener('ast:helpline', onAsk);
+  }, []);
+
   const loadThread = useCallback(async (addr: string) => {
     try {
       const res = await fetch(`${API}?email=${encodeURIComponent(addr)}`);

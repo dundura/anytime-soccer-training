@@ -1674,6 +1674,21 @@ export default function OnboardingPortal() {
                   />
                 ) : null}
 
+                {/* Every Action Plan page has a way to ask (Neil, 2026-12-02). It
+                    opens the site's Help Line with the coach's name, email and
+                    the page they are on filled in; the answer comes back there
+                    and by email. */}
+                {step.section === 'Action Plan' && (
+                  <div className="mb-6">
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new CustomEvent('ast:helpline', { detail: { name: coach?.name, email: coach?.email, draft: `Question about "${step.title}": ` } }))}
+                      className="inline-flex items-center gap-2 rounded-xl border-2 border-navy px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white"
+                    >
+                      &#128172; Ask a question
+                    </button>
+                  </div>
+                )}
                 {step.checks && (
                   <div className="mb-6">
                     <p className="text-navy font-semibold text-base leading-relaxed mb-4">{step.checks.prompt}</p>
