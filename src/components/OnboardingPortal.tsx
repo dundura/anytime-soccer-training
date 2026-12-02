@@ -2004,6 +2004,7 @@ export default function OnboardingPortal() {
                     onClick={() => {
                       if (isSectionStepper && rosterSection > 0) { setRosterSection(rosterSection - 1); }
                       else if (step.section === 'Action Plan' && !showAllItems && itemScreen > 0) { setItemScreen(itemScreen - 1); }
+                      else if (step.section === 'Action Plan' && STEPS[wizardIndex - 1]?.section !== 'Action Plan') { setShowIndexInfo(true); }
                       else if (wizardIndex === 0) { setShowIndexInfo(true); }
                       else { setWizardIndex(wizardIndex - 1); }
                       setError('');
