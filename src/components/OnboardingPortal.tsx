@@ -317,6 +317,17 @@ export default function OnboardingPortal() {
   // Which group of Action Plan to-dos is on screen; back to the first on every page change.
   const [itemScreen, setItemScreen] = useState(0);
   useEffect(() => { setItemScreen(0); }, [wizardIndex]);
+  // A link or ?step= straight to a later Action Plan page lands on the first one not yet settled instead.
+  useEffect(() => {
+    const k = STEPS[wizardIndex]?.key;
+    const at = k ? ACTION_PLAN_KEYS.indexOf(k) : -1;
+    if (at <= 0 || !coach) return;
+    const first = ACTION_PLAN_KEYS.findIndex(x => !coach.checklist[x]);
+    if (first !== -1 && first < at) {
+      const idx = STEPS.findIndex(st => st.key === ACTION_PLAN_KEYS[first]);
+      if (idx !== -1) setWizardIndex(idx);
+    }
+  }, [wizardIndex, coach]);
   const [rosterSection, setRosterSection] = useState(0);
   // Rail sub-categories the coach has opened. Closed until clicked, even when
   // the page you are on is inside one (Neil, 2026-09-15).
@@ -1051,7 +1062,10 @@ export default function OnboardingPortal() {
                 const rowDone = coach.checklist[st.key] === true;
                 const skipped = coach.checklist[st.key] === 'skipped';
                 const isNext = st.key === nextKey;
-                const locked = !group.reference && isLocked(st.key);
+                // Action Plan pages open in order: each waits until the one before is Done or Skipped (Neil, 2026-12-02).
+                const apAt = ACTION_PLAN_KEYS.indexOf(st.key);
+                const apLocked = apAt > 0 && !ACTION_PLAN_KEYS.slice(0, apAt).every(k => !!coach.checklist[k]);
+                const locked = (!group.reference && isLocked(st.key)) || apLocked;
                 const here = !locked && wizardIndex === i && !showIntro && !showAdmin && !showFaq && !showIndexInfo;
                 return (
                   <Fragment key={st.key}>
