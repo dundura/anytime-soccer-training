@@ -2001,10 +2001,12 @@ export default function OnboardingPortal() {
                 )}
                 <div className={`${step.key === 'roster' || (step.key === 'survey' && !stepDone) ? 'hidden' : 'flex'} flex-col sm:flex-row justify-center items-center gap-3 mt-6`}>
                   <button
+                    // Inside the Coach's Action Plan, Back stops at its first question (Neil, 2026-12-02).
+                    disabled={step.section === 'Action Plan' && STEPS[wizardIndex - 1]?.section !== 'Action Plan' && (showAllItems || itemScreen === 0)}
                     onClick={() => {
                       if (isSectionStepper && rosterSection > 0) { setRosterSection(rosterSection - 1); }
                       else if (step.section === 'Action Plan' && !showAllItems && itemScreen > 0) { setItemScreen(itemScreen - 1); }
-                      else if (step.section === 'Action Plan' && STEPS[wizardIndex - 1]?.section !== 'Action Plan') { setShowIndexInfo(true); }
+                      else if (step.section === 'Action Plan' && STEPS[wizardIndex - 1]?.section !== 'Action Plan') { /* first step of the plan: nowhere further back */ }
                       else if (wizardIndex === 0) { setShowIndexInfo(true); }
                       else { setWizardIndex(wizardIndex - 1); }
                       setError('');
