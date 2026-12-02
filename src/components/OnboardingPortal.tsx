@@ -2003,6 +2003,7 @@ export default function OnboardingPortal() {
                   <button
                     onClick={() => {
                       if (isSectionStepper && rosterSection > 0) { setRosterSection(rosterSection - 1); }
+                      else if (step.section === 'Action Plan' && !showAllItems && itemScreen > 0) { setItemScreen(itemScreen - 1); }
                       else if (wizardIndex === 0) { setShowIndexInfo(true); }
                       else { setWizardIndex(wizardIndex - 1); }
                       setError('');
@@ -2071,9 +2072,6 @@ export default function OnboardingPortal() {
                       const done = items.filter((_, n) => !!coach?.checklist[itemKey(step.key, n)]).length;
                       return (
                         <div className="flex w-full flex-wrap items-center justify-end gap-3">
-                          {itemScreen > 0 && (
-                            <button type="button" onClick={() => setItemScreen(itemScreen - 1)} className="mr-auto text-sm font-semibold text-navy underline">&larr; Previous steps</button>
-                          )}
                           <span className="text-sm font-bold text-navy/60">{done} of {items.length} done</span>
                           {!ready && <span className="w-full sm:w-auto text-sm font-semibold text-amber-700">{ACTION_PLAN_LABELS[step.key] ? 'Answer Yes or No on each one to continue.' : 'Click Done or Skip on each step to continue.'}</span>}
                           {(!lastScreen || wizardIndex < STEPS.length - 1) && (
