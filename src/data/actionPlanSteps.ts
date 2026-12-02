@@ -34,7 +34,7 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
     `,
   },
   {
-    title: 'Start a team competition',
+    title: 'Start a competition',
     body: page(
       '',
       [

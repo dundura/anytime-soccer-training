@@ -70,7 +70,7 @@ const COACH_PORTAL_STEPS: PortalStep[] = [
   // The Action Plan email sent when a coach signs up links to each of these.
   { key: 'ap_onboard_team', title: 'Onboard your team', dataIndex: 28, section: 'Action Plan', info: true },
   { key: 'ap_homework', title: 'Assign your first homework', dataIndex: 29, section: 'Action Plan', info: true },
-  { key: 'ap_competition', title: 'Start a team competition', dataIndex: 30, section: 'Action Plan', info: true },
+  { key: 'ap_competition', title: 'Start a competition', dataIndex: 30, section: 'Action Plan', info: true },
   { key: 'ap_weekly_report', title: 'Check the weekly team report', dataIndex: 31, section: 'Action Plan', info: true },
   { key: 'ap_follow_up', title: 'Follow up with players and parents', dataIndex: 32, section: 'Action Plan', info: true },
 ];
