@@ -1740,8 +1740,8 @@ export default function OnboardingPortal() {
                     the page they are on filled in; the answer comes back there
                     and by email. */}
                 {step.section === 'Action Plan' && (ACTION_PLAN_ITEMS[step.key]?.length || 0) > 1 && coach && (
-                  <div className="mb-2 flex items-center justify-between text-xs font-semibold text-navy/60">
-                    <span>{showAllItems ? `All ${ACTION_PLAN_ITEMS[step.key].length}` : `${itemScreen + 1} of ${ACTION_PLAN_ITEMS[step.key].length}`}</span>
+                  <div className="mb-2 flex items-center justify-between text-sm font-bold text-navy/70">
+                    <span>{showAllItems ? `All ${ACTION_PLAN_ITEMS[step.key].length} questions` : `Question ${itemScreen + 1} of ${ACTION_PLAN_ITEMS[step.key].length}`}</span>
                     <button type="button" onClick={() => setShowAllItems(!showAllItems)} className="text-navy underline hover:text-red">{showAllItems ? 'One at a time' : 'See all'}</button>
                   </div>
                 )}
