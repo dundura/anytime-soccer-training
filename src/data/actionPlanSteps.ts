@@ -31,7 +31,6 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
     title: 'Assign your first homework',
     // The to-dos are ACTION_PLAN_ITEMS.ap_homework, each with its own Done / Skip.
     body: `
-      <p>Start small. A few short videos a week builds the habit faster than a long list.</p>
     `,
   },
   {
