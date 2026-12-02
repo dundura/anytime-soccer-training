@@ -1755,7 +1755,7 @@ export default function OnboardingPortal() {
                     <div className="mx-auto max-w-md rounded-xl bg-white px-5 py-4 text-left">
                       <p className="text-sm font-bold uppercase tracking-wide text-navy/60 mb-2">Your weekly routine</p>
                       <ul className="list-disc pl-5 space-y-1 text-navy font-semibold">
-                        <li>Keep homework going every week.</li>
+                        <li>Assign homework (recurs automatically).</li>
                         <li>Always have a competition or challenge running.</li>
                         <li>Check Homework Reports once a week.</li>
                         <li>Follow up with a reminder or a shout-out.</li>
