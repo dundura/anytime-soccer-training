@@ -1745,8 +1745,8 @@ export default function OnboardingPortal() {
                           <div className="flex items-start gap-3">
                             <span className="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 text-navy font-extrabold text-sm">{n + 1}</span>
                             <div className="flex-1 min-w-0">
-                              <p className="font-bold text-navy leading-snug">{it.title}</p>
-                              <p className="text-sm text-gray-600 leading-relaxed mt-0.5 [&_strong]:text-navy" dangerouslySetInnerHTML={{ __html: it.line }} />
+                              <p className="font-bold text-navy leading-snug" dangerouslySetInnerHTML={{ __html: it.title }} />
+                              {it.line && <p className="text-sm text-gray-600 leading-relaxed mt-0.5 [&_strong]:text-navy" dangerouslySetInnerHTML={{ __html: it.line }} />}
                               <div className="mt-2.5 flex flex-wrap items-center gap-2">
                                 {v ? (
                                   <>

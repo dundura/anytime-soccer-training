@@ -35,14 +35,10 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
   },
   {
     title: 'Start a competition',
-    body: page(
-      'We recommend starting at least one of these competitions.',
-      [
-        'Go to your team and open <strong>Team Competitions</strong>.',
-        'Choose a challenge or team contest and set it up.',
-        'Tell your players about it at practice and point them to the <strong>Team Leaderboard</strong>.',
-      ],
-    ),
+    // The options are ACTION_PLAN_ITEMS.ap_competition, each with its own Done / Skip.
+    body: `
+      <p>We recommend starting at least one of these competitions.</p>
+    `,
   },
   {
     title: 'Check the weekly team report',
@@ -85,6 +81,12 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
     { title: 'Apply your free team slots', line: '<strong>Coach Tools &rarr; Onboard &amp; Upgrade &rarr; Upgrade Players</strong>, then tap <strong>Upgrade</strong>.' },
     { title: 'Get every player on the app', line: 'Check your roster for anyone missing.' },
     { title: 'Confirm everyone who wants to join has joined', line: 'Not every family will sign up, and that&rsquo;s okay.' },
+  ],
+  ap_competition: [
+    { title: 'I plan to start a personal challenge', line: '' },
+    { title: 'I plan to start a team competition', line: '' },
+    { title: 'I plan to start a recurring coach&rsquo;s challenge', line: '' },
+    { title: 'I plan to start a quick one-time race', line: '' },
   ],
   ap_homework: [
     { title: 'Assign a folder or a recurring training plan', line: 'Click <strong>Homework Actions</strong> from your coach&rsquo;s board.' },
