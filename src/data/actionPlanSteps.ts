@@ -81,7 +81,7 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
     { title: 'Confirm everyone who wants to join has joined', line: 'Not every family will sign up, and that&rsquo;s okay.' },
   ],
   ap_competition: [
-    { title: 'I plan to start a personal challenge, a team competition and a recurring coach&rsquo;s challenge', line: 'Personal: each player trains toward their own goal. Team: players compete on the team leaderboard. Recurring: a new challenge that automatically recurs each week.' },
+    { title: 'I plan to start at least one competition or challenge', line: 'Personal: each player trains toward their own goal. Team: players compete on the team leaderboard. Recurring: a new challenge that automatically recurs each week.' },
     { title: 'I have a question and would like to speak to someone', line: 'Email <strong>neil@anytime-soccer.com</strong> and we&rsquo;ll call and help.' },
   ],
   ap_homework: [
