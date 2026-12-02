@@ -1767,6 +1767,7 @@ export default function OnboardingPortal() {
                                   <>
                                     <button type="button" onClick={() => setItem(step.key, n, true)} disabled={saving} className="rounded-lg bg-red px-4 py-1.5 text-sm font-bold text-white hover:bg-red-dark disabled:opacity-40">{ACTION_PLAN_LABELS[step.key]?.yes || '\u2713 Done'}</button>
                                     <button type="button" onClick={() => setItem(step.key, n, 'skipped')} disabled={saving} className="rounded-lg border-2 border-gray-300 px-4 py-1 text-sm font-bold text-navy hover:bg-gray-50 disabled:opacity-40">{ACTION_PLAN_LABELS[step.key]?.no || 'Skip'}</button>
+                                    <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('ast:helpline', { detail: { name: coach?.name, email: coach?.email, draft: `Question about "${step.title}: ${it.title.replace(/&rsquo;/g, '\u2019')}": ` } }))} className="px-2 py-1 text-sm font-semibold text-navy underline hover:text-red">&#128172; Ask a question</button>
                                   </>
                                 )}
                               </div>
@@ -1779,18 +1780,20 @@ export default function OnboardingPortal() {
                 )}
                 {step.section === 'Action Plan' && (
                   <div className="mb-6">
+                    {!ACTION_PLAN_ITEMS[step.key]?.length && (
                     <button
                       type="button"
                       onClick={() => window.dispatchEvent(new CustomEvent('ast:helpline', { detail: { name: coach?.name, email: coach?.email, draft: `Question about "${step.title}": ` } }))}
-                      className="inline-flex items-center gap-2 rounded-xl border-2 border-navy px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white"
+                      className="mr-3 inline-flex items-center gap-2 rounded-xl border-2 border-navy px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white"
                     >
                       &#128172; Ask a question
                     </button>
+                    )}
                     {/* The whole plan on paper, with checkboxes (Neil, 2026-12-02). */}
                     <a
                       href="/coach-action-plan.pdf"
                       download
-                      className="ml-3 inline-flex items-center gap-2 rounded-xl border-2 border-navy px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white"
+                      className="inline-flex items-center gap-2 rounded-xl border-2 border-navy px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white"
                     >
                       &#11015; Download the Action Plan (PDF)
                     </a>
