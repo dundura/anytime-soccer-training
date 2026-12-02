@@ -82,7 +82,7 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
   ],
   ap_competition: [
     { title: 'I plan to start at least one competition or challenge', line: '' },
-    { title: 'I have a question and would like to speak to someone', line: 'Email <strong>neil@anytime-soccer.com</strong> and we&rsquo;ll call and help.' },
+    { title: 'I have a question and would like to speak to someone', line: 'Click <strong>Ask a question</strong>.' },
   ],
   ap_homework: [
     { title: 'Assign a folder or a recurring training plan', line: 'Click <strong>Homework Actions</strong> from your coach&rsquo;s board.' },
