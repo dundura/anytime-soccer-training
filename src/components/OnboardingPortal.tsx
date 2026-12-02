@@ -8,7 +8,7 @@ import { DIRECTOR_ONBOARDING_STEPS } from '@/data/directorOnboardingSteps';
 import CoachStepContent from '@/components/CoachStepContent';
 import FaqSearch from '@/components/FaqSearch';
 import { ONBOARDING_FAQ } from '@/data/onboardingFaq';
-import { ACTION_PLAN_KEYS, ACTION_PLAN_ITEMS, ITEMS_PER_SCREEN, itemKey } from '@/data/actionPlanSteps';
+import { ACTION_PLAN_KEYS, ACTION_PLAN_ITEMS, ACTION_PLAN_LABELS, ITEMS_PER_SCREEN, itemKey } from '@/data/actionPlanSteps';
 import EngagementPredictor from '@/components/EngagementPredictor';
 
 
@@ -1750,13 +1750,13 @@ export default function OnboardingPortal() {
                               <div className="mt-2.5 flex flex-wrap items-center gap-2">
                                 {v ? (
                                   <>
-                                    <span className={`text-sm font-bold ${v === true ? 'text-green-700' : 'text-amber-700'}`}>{v === true ? '\u2713 Done' : 'Skipped'}</span>
+                                    <span className={`text-sm font-bold ${v === true ? 'text-green-700' : 'text-amber-700'}`}>{ACTION_PLAN_LABELS[step.key] ? (v === true ? ACTION_PLAN_LABELS[step.key].yes : ACTION_PLAN_LABELS[step.key].no) : v === true ? '\u2713 Done' : 'Skipped'}</span>
                                     <button type="button" onClick={() => setItem(step.key, n, false)} disabled={saving} className="text-xs font-semibold text-gray-500 underline hover:text-red disabled:opacity-40">Undo</button>
                                   </>
                                 ) : (
                                   <>
-                                    <button type="button" onClick={() => setItem(step.key, n, true)} disabled={saving} className="rounded-lg bg-red px-4 py-1.5 text-sm font-bold text-white hover:bg-red-dark disabled:opacity-40">{'\u2713'} Done</button>
-                                    <button type="button" onClick={() => setItem(step.key, n, 'skipped')} disabled={saving} className="rounded-lg border-2 border-gray-300 px-4 py-1 text-sm font-bold text-navy hover:bg-gray-50 disabled:opacity-40">Skip</button>
+                                    <button type="button" onClick={() => setItem(step.key, n, true)} disabled={saving} className="rounded-lg bg-red px-4 py-1.5 text-sm font-bold text-white hover:bg-red-dark disabled:opacity-40">{ACTION_PLAN_LABELS[step.key]?.yes || '\u2713 Done'}</button>
+                                    <button type="button" onClick={() => setItem(step.key, n, 'skipped')} disabled={saving} className="rounded-lg border-2 border-gray-300 px-4 py-1 text-sm font-bold text-navy hover:bg-gray-50 disabled:opacity-40">{ACTION_PLAN_LABELS[step.key]?.no || 'Skip'}</button>
                                   </>
                                 )}
                               </div>
@@ -2063,7 +2063,7 @@ export default function OnboardingPortal() {
                             <button type="button" onClick={() => setItemScreen(itemScreen - 1)} className="mr-auto text-sm font-semibold text-navy underline">&larr; Previous steps</button>
                           )}
                           <span className="text-sm font-bold text-navy/60">{done} of {items.length} done</span>
-                          {!ready && <span className="w-full sm:w-auto text-sm font-semibold text-amber-700">Click Done or Skip on each step to continue.</span>}
+                          {!ready && <span className="w-full sm:w-auto text-sm font-semibold text-amber-700">{ACTION_PLAN_LABELS[step.key] ? 'Answer Yes or No on each one to continue.' : 'Click Done or Skip on each step to continue.'}</span>}
                           {(!lastScreen || wizardIndex < STEPS.length - 1) && (
                             <button type="button" disabled={!ready} onClick={() => { if (!lastScreen) setItemScreen(itemScreen + 1); else { setWizardIndex(wizardIndex + 1); } setError(''); }} className="w-full sm:w-auto bg-red hover:bg-red-dark text-white font-bold py-2.5 px-8 rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-red">Next &rarr;</button>
                           )}
