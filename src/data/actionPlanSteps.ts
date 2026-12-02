@@ -37,7 +37,7 @@ export const ACTION_PLAN_STEPS: CoachOnboardingStep[] = [
     title: 'Start a competition',
     // The options are ACTION_PLAN_ITEMS.ap_competition, each with its own Done / Skip.
     body: `
-      <p>We recommend starting at least one of these competitions.</p>
+      <p>We recommend setting personal challenges, short-term recurring challenges and a long-term team challenge.</p>
     `,
   },
   {
