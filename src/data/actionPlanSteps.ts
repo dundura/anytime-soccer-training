@@ -90,6 +90,7 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
     { title: 'Set a deadline for joining', line: 'Pick a date for every family to join by, so the whole team starts together.' },
     { title: 'Apply your free team slots', line: 'As players join, open <strong>Coach Tools &rarr; Onboard &amp; Upgrade &rarr; Upgrade Players</strong> and tap <strong>Upgrade</strong> next to each player.' },
     { title: 'Get every player on the app', line: 'Check your roster: once every player has joined, your team is ready to train.' },
+    { title: 'Confirm all your players have joined', line: 'Once every player is on the app, mark this Done to confirm your team is ready to train.' },
   ],
 };
 export const itemKey = (page: string, n: number) => `${page}.${n + 1}`;
