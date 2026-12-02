@@ -1747,13 +1747,31 @@ export default function OnboardingPortal() {
                     opens the site's Help Line with the coach's name, email and
                     the page they are on filled in; the answer comes back there
                     and by email. */}
-                {step.section === 'Action Plan' && (ACTION_PLAN_ITEMS[step.key]?.length || 0) > 1 && coach && (
+                {step.section === 'Action Plan' && coach && step.key === ACTION_PLAN_KEYS[ACTION_PLAN_KEYS.length - 1] && ACTION_PLAN_KEYS.every(k => !!coach.checklist[k]) && !showAllItems && (
+                  <div className="mb-6 rounded-2xl border-2 border-green-500 bg-green-50 px-6 py-8 text-center">
+                    <div className="text-5xl mb-3">&#127881;</div>
+                    <h3 className="text-2xl font-extrabold text-navy mb-2">Congratulations!</h3>
+                    <p className="text-navy/80 font-semibold mb-5">You&rsquo;ve completed your Coach&rsquo;s Action Plan.</p>
+                    <div className="mx-auto max-w-md rounded-xl bg-white px-5 py-4 text-left">
+                      <p className="text-sm font-bold uppercase tracking-wide text-navy/60 mb-2">Your weekly routine</p>
+                      <ul className="list-disc pl-5 space-y-1 text-navy font-semibold">
+                        <li>Keep homework going every week.</li>
+                        <li>Always have a competition or challenge running.</li>
+                        <li>Check Homework Reports once a week.</li>
+                        <li>Follow up with a reminder or a shout-out.</li>
+                      </ul>
+                    </div>
+                    <p className="mt-5 text-sm text-gray-600">We appreciate you, and we&rsquo;re here if you have any questions.</p>
+                    <button type="button" onClick={() => setShowAllItems(true)} className="mt-3 text-sm font-semibold text-navy underline hover:text-red">Review your answers</button>
+                  </div>
+                )}
+                {step.section === 'Action Plan' && coach && step.key === ACTION_PLAN_KEYS[ACTION_PLAN_KEYS.length - 1] && ACTION_PLAN_KEYS.every(k => !!coach.checklist[k]) && !showAllItems ? null : step.section === 'Action Plan' && (ACTION_PLAN_ITEMS[step.key]?.length || 0) > 1 && coach && (
                   <div className="mb-2 flex items-center justify-between text-sm font-bold text-navy/70">
                     <span>{showAllItems ? `All ${ACTION_PLAN_ITEMS[step.key].length} questions` : `Question ${itemScreen + 1} of ${ACTION_PLAN_ITEMS[step.key].length}`}</span>
                     <button type="button" onClick={() => setShowAllItems(!showAllItems)} className="text-navy underline hover:text-red">{showAllItems ? 'One at a time' : 'See all'}</button>
                   </div>
                 )}
-                {step.section === 'Action Plan' && !!ACTION_PLAN_ITEMS[step.key]?.length && coach && (
+                {step.section === 'Action Plan' && coach && step.key === ACTION_PLAN_KEYS[ACTION_PLAN_KEYS.length - 1] && ACTION_PLAN_KEYS.every(k => !!coach.checklist[k]) && !showAllItems ? null : step.section === 'Action Plan' && !!ACTION_PLAN_ITEMS[step.key]?.length && coach && (
                   <ol className="mb-6 space-y-3">
                     {ACTION_PLAN_ITEMS[step.key].map((it, n) => {
                       if (Math.floor(n / (showAllItems ? 99 : perScreen(step.key))) !== itemScreen) return null;
