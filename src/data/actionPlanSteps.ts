@@ -86,6 +86,7 @@ export const ACTION_PLAN_ITEMS: Record<string, ActionPlanItem[]> = {
     { title: 'I plan to start a personal challenge', line: 'Each player trains toward their own goal.' },
     { title: 'I plan to start a team competition', line: 'Players compete on the team leaderboard.' },
     { title: 'I plan to start a recurring coach&rsquo;s challenge', line: 'A new challenge from you every week.' },
+    { title: 'I have a question and would like to speak to someone', line: 'Email <strong>neil@anytime-soccer.com</strong> and we&rsquo;ll call and help.' },
     { title: 'I plan to start a quick one-time race', line: 'A short race to see who trains the most.' },
   ],
   ap_homework: [
