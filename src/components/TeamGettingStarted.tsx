@@ -130,8 +130,11 @@ const SECTIONS: { id: string; heading: string; accent: 'red' | 'navy'; steps: St
   },
 ];
 
-export default function TeamGettingStarted({ label, teams }: { label: string; teams: string[] }) {
+// skipPlayer: just two steps, account and team, with no Add Profile step (Neil, 2026-12-03, MAFC 14U Boys).
+export default function TeamGettingStarted({ label, teams, skipPlayer = false }: { label: string; teams: string[]; skipPlayer?: boolean }) {
   const TEAMS = teams;
+  const sections = skipPlayer ? SECTIONS.filter((s) => s.id !== 'add-player') : SECTIONS;
+  const joinStep = skipPlayer ? 2 : 3;
   const one = teams.length === 1;
   return (
     <>
@@ -145,7 +148,7 @@ export default function TeamGettingStarted({ label, teams }: { label: string; te
                 Getting Started
               </h1>
               <p className="text-lg text-white/80 max-w-2xl mx-auto">
-                Three steps, about five minutes. Account, player, team.
+                {skipPlayer ? 'Two steps, about five minutes. Account, then team.' : 'Three steps, about five minutes. Account, player, team.'}
               </p>
             </div>
           </div>
@@ -169,8 +172,8 @@ export default function TeamGettingStarted({ label, teams }: { label: string; te
             </div>
             <p className="text-[#3d4f61] text-xs mt-3">
               {one
-                ? 'When you get to Step 3 (join your team), search for this team name.'
-                : 'When you get to Step 3 (join your team), search for whichever of these names matches your player.'}
+                ? `When you get to Step ${joinStep} (join your team), search for this team name.`
+                : `When you get to Step ${joinStep} (join your team), search for whichever of these names matches your player.`}
             </p>
           </div>
         </div>
@@ -179,7 +182,7 @@ export default function TeamGettingStarted({ label, teams }: { label: string; te
       {/* STEPS */}
       <section className="pb-12 bg-background">
         <div className="max-w-[700px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          {SECTIONS.map((section, sectionIndex) => (
+          {sections.map((section, sectionIndex) => (
             <details
               key={section.id}
               id={section.id}
