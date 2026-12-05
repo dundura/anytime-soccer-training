@@ -37,7 +37,7 @@ const KEY_GROUP: Record<string, string> = { thank_you_demo: 'Thank You After Dem
 const LABEL: Record<string, string> = { welcome: 'Yes - Your sending your roster is the first step', book_a_demo: 'Book a demo - emailed us', rosterReceived: 'Thanks for sending your roster - invoice sent' };
 const groupOf = (g: string, key?: string) => (key && KEY_GROUP[key]) || ALIAS[g] || g;
 const RUN_ORDER = [
-  'Getting the demo booked', 'Chasing a quiet lead', 'Demo booked', 'Reschedule demo', 'Thank You After Demo', 'Demo conducted - Waiting on Answer', 'After Demo Follow-up', 'Final push',
+  'Manual Add', 'Getting the demo booked', 'Chasing a quiet lead', 'Demo booked', 'Reschedule demo', 'Thank You After Demo', 'Demo conducted - Waiting on Answer', 'After Demo Follow-up', 'Final push',
   'Sending Roster Template', 'Follow-up - not received roster yet', 'Invoice sent', 'Waiting on invoice payment', 'Invoice', 'After the demo', 'Onboarding', 'Onboarding complete', 'First 3 weeks', 'First Follow-up',
 ];
 const END_ORDER = ['Renewal', 'Special offer', 'Not the coach', 'No - Closing Out'];
@@ -59,8 +59,8 @@ const isFaq = (g: string) => g === 'FAQ' || g.startsWith('FAQ:');
 
 // The sequences, and which one each stage belongs to. The console's left menu is built from this.
 export const SEQUENCES = ['Demo & Invoicing', 'Onboarding', 'First 3 weeks', 'First Follow-up', 'Other', 'No - Closing Out'];
-export const seqOf = (name: string) => (name === 'No demo booked' || name === 'Demo Booked' || name === 'Thank You After Demo' || name === 'Demo conducted - Waiting on Answer' || name === 'After Demo Follow-up' || name === 'Demo conducted - Yes Waiting on Roster' || name === 'Yes - Send Roster' || name === 'Sent Invoice' ? 'Demo & Invoicing' : name === 'No - Closing Out' ? 'No - Closing Out' : name === 'First 3 weeks' ? 'First 3 weeks' : name === 'First Follow-up' ? 'First Follow-up' : (name === 'Onboarding' || name === 'Onboarding complete') ? 'Onboarding' : 'Other');
-const TOP_STAGES = ['No demo booked', 'Demo Booked', 'Thank You After Demo', 'Demo conducted - Waiting on Answer', 'After Demo Follow-up', 'Demo conducted - Yes Waiting on Roster', 'Yes - Send Roster', 'Sent Invoice', 'Onboarding', 'Onboarding complete', 'First 3 weeks', 'First Follow-up', 'FAQs', 'Other', 'No - Closing Out'];
+export const seqOf = (name: string) => (name === 'Manual Add' || name === 'No demo booked' || name === 'Demo Booked' || name === 'Thank You After Demo' || name === 'Demo conducted - Waiting on Answer' || name === 'After Demo Follow-up' || name === 'Demo conducted - Yes Waiting on Roster' || name === 'Yes - Send Roster' || name === 'Sent Invoice' ? 'Demo & Invoicing' : name === 'No - Closing Out' ? 'No - Closing Out' : name === 'First 3 weeks' ? 'First 3 weeks' : name === 'First Follow-up' ? 'First Follow-up' : (name === 'Onboarding' || name === 'Onboarding complete') ? 'Onboarding' : 'Other');
+const TOP_STAGES = ['Manual Add', 'No demo booked', 'Demo Booked', 'Thank You After Demo', 'Demo conducted - Waiting on Answer', 'After Demo Follow-up', 'Demo conducted - Yes Waiting on Roster', 'Yes - Send Roster', 'Sent Invoice', 'Onboarding', 'Onboarding complete', 'First 3 weeks', 'First Follow-up', 'FAQs', 'Other', 'No - Closing Out'];
 export const SEQ_TREE = SEQUENCES.map((name) => ({
   name,
   stages: TOP_STAGES.filter((st) => seqOf(st) === name).map((st) => {
@@ -317,6 +317,8 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
       if (g === 'Getting the demo booked' && !saved.has('quick_demo_today')) list.sort((x, y) => Number(x.key === 'quick_demo_today') - Number(y.key === 'quick_demo_today'));
       if (g === 'Sending Roster Template') list.sort((x, y) => Number(y.key === 'afterDemo') - Number(x.key === 'afterDemo'));
     });
+    // Manual Add sits above No demo booked: contacts Neil adds by hand. No emails, but it always shows (Neil, 2026-12-05).
+    if (!byGroup.has('Manual Add')) byGroup.set('Manual Add', []);
     // First Follow-up has no emails yet, but it still shows so one can be moved into it.
     if (!byGroup.has('First Follow-up')) byGroup.set('First Follow-up', []);
     // Stage 3, Demo conducted - Waiting on Answer, a stage of its own: no emails yet, but people can be placed in it (Neil, 2026-12-01).
