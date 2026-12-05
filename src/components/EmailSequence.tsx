@@ -239,6 +239,11 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
     <span role="button" tabIndex={0} title="Notes" aria-label="Notes" onClick={(ev) => { ev.stopPropagation(); setNotesFor(l); }} onKeyDown={(ev) => { if (ev.key === 'Enter') { ev.stopPropagation(); setNotesFor(l); } }} className="ml-1.5 cursor-pointer text-[12px] align-middle">{'📝'}</span>
   ) : null);
   const [pop, setPop] = useState<{ lead: Lead | null; search: string; only?: boolean } | null>(null);
+  // An envelope next to the name opens every email, stage by stage, for this contact. Picking one opens the preview;
+  // sending it moves them to that email's stage (Neil, 2026-12-05).
+  const mailIcon = (l: Lead) => (l.email ? (
+    <span role="button" tabIndex={0} title="Send an email" aria-label="Send an email" onClick={(ev) => { ev.stopPropagation(); setEmailFind(''); setAllEmailsFor(l); }} onKeyDown={(ev) => { if (ev.key === 'Enter') { ev.stopPropagation(); setEmailFind(''); setAllEmailsFor(l); } }} className="ml-1.5 cursor-pointer text-[12px] align-middle">{'✉️'}</span>
+  ) : null);
 
   const headers = useCallback(
     () => ({
@@ -750,7 +755,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
             return (
               <div key={l.id} className={`flex items-center gap-2 px-4 py-2 ${i % 2 ? 'bg-white' : 'bg-blue-100'}`}>
                 <button type="button" onClick={() => setDetailId(l.id)} className="flex-1 min-w-0 text-left">
-                  <span className="block truncate text-[13px] font-semibold text-navy">{contactName(l)}{noteIcon(l)}</span>
+                  <span className="block truncate text-[13px] font-semibold text-navy">{contactName(l)}{noteIcon(l)}{mailIcon(l)}</span>
                   <span className="block truncate text-[10px] text-gray-500">{l.name}</span>
                 </button>
                 <span className="shrink-0 max-w-[45%] truncate text-right text-[11px] font-semibold text-red">{shown(g)}{at >= 0 ? ' · ' + flat[at].label : ' · waiting'}</span>
@@ -944,7 +949,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
             {visible.filter((l) => waitingOf(l) === g.name).map((l) => (
               <div key={l.id} className="flex items-center gap-2 px-4 py-2 bg-red/10">
                 <span className="flex-1 min-w-0 text-[13px] font-semibold text-navy">
-                  <span className="block truncate">{contactName(l)}{noteIcon(l)}</span>
+                  <span className="block truncate">{contactName(l)}{noteIcon(l)}{mailIcon(l)}</span>
                   <span className="block truncate text-[10px] font-normal text-gray-500">{[l.name, l.email].filter(Boolean).join(' · ')}</span>
                 </span>
                 <span className="shrink-0 text-[10px] font-bold uppercase tracking-wide text-red">Waiting for placement</span>
@@ -1407,7 +1412,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                     className="flex flex-1 min-w-0 items-center gap-3 text-left px-4 py-2.5 text-[13px] font-normal text-navy"
                   >
                     <span className="flex-1 min-w-0">
-                      <span className="block truncate">{contactName(l)}{noteIcon(l)}</span>
+                      <span className="block truncate">{contactName(l)}{noteIcon(l)}{mailIcon(l)}</span>
                       <span className="block truncate text-[10px] text-gray-500">{l.name}</span>
                     </span>
                     <span
@@ -1542,7 +1547,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                   onClick={() => setDetailId(l.id)}
                   className="flex-1 min-w-0 block text-left px-4 py-2.5 text-[13px] font-normal text-navy"
                 >
-                  {contactName(l)}{noteIcon(l)}
+                  {contactName(l)}{noteIcon(l)}{mailIcon(l)}
                   <span className="block truncate text-[10px] text-gray-500">{l.name}</span>
                 </button>
                 <span className="shrink-0 mr-3 flex gap-1.5">
