@@ -1361,15 +1361,6 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
 
       {/* The whole sequence at a glance, in order. Tap one to see just that stage. Red means someone is in it. */}
       <div className="flex flex-wrap gap-1 mb-3">
-        {mode === 'leads' && !sendTab && (
-        <button
-          type="button"
-          onClick={() => setStagePop(PEOPLE)}
-          className={`px-2 py-0.5 rounded-full text-[10px] leading-4 font-semibold text-navy bg-white border border-gray-300 ${focus === NOT_STARTED || focus === PEOPLE ? 'ring-2 ring-navy ring-offset-1' : ''}`}
-        >
-          Clients ({visible.length})
-        </button>
-        )}
       </div>
 
       {mode === 'sequence' && focus && leadsSection()}
@@ -1396,7 +1387,6 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                   <button key={k} type="button" onClick={() => setStartedView(k)} className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${startedView === k ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-gray-300'}`}>{label}</button>
                 ))}
               </span>
-              <span className="text-[11px] font-normal text-gray-400">{visible.filter((l) => !startedStage || topOf(stageOfPerson(l) || '') === startedStage).filter(matchFind).length} contacts</span>
               {!sendTab && <>
                 <button type="button" onClick={() => { setStartedView('stage'); setExpandAll(true); }} className="shrink-0 px-2.5 py-1 rounded-lg bg-red text-white text-[11px] font-bold">Expand all</button>
                 {/* Collapse all goes back to just the stages, every one shut (Neil, 2026-12-01). */}
