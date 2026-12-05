@@ -303,6 +303,22 @@ export default function Console() {
             <div className="bg-white rounded-2xl shadow-[0_4px_20px_rgba(15,49,84,0.08)] overflow-hidden">
               {GROUPS.map((g, i) => {
                 const open = openGroups.includes(g.group);
+                // Leads is one page, so it is a plain link, not a heading to unfold (Neil, 2026-12-05).
+                if (g.group === 'Leads') {
+                  return (
+                    <div key={g.group} className={i === 0 ? '' : 'border-t border-gray-100'}>
+                      <button
+                        onClick={() => go('leads')}
+                        className={`w-full text-left px-4 py-2.5 text-sm font-semibold flex items-center gap-3 transition-colors ${
+                          view === 'leads' ? 'bg-navy text-white' : 'text-navy hover:bg-gray-50'
+                        }`}
+                      >
+                        <span className="w-5 text-center">👥</span>
+                        Leads
+                      </button>
+                    </div>
+                  );
+                }
                 return (
                   <div key={g.group} className={i === 0 ? '' : 'border-t border-gray-100'}>
                     <button
