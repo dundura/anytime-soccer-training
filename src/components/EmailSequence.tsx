@@ -239,10 +239,11 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
     <span role="button" tabIndex={0} title="Notes" aria-label="Notes" onClick={(ev) => { ev.stopPropagation(); setNotesFor(l); }} onKeyDown={(ev) => { if (ev.key === 'Enter') { ev.stopPropagation(); setNotesFor(l); } }} className="ml-1.5 cursor-pointer text-[12px] align-middle">{'📝'}</span>
   ) : null);
   const [pop, setPop] = useState<{ lead: Lead | null; search: string; only?: boolean } | null>(null);
-  // An envelope next to the name opens every email, stage by stage, for this contact. Picking one opens the preview;
-  // sending it moves them to that email's stage (Neil, 2026-12-05).
+  // An envelope next to the name opens the Send an email page with this contact already picked. Picking an email opens
+  // the preview; sending it moves them to that email's stage (Neil, 2026-12-05).
+  const openSendPage = (l: Lead) => { window.location.assign(`/console?view=send-email&lead=${l.id}`); };
   const mailIcon = (l: Lead) => (l.email ? (
-    <span role="button" tabIndex={0} title="Send an email" aria-label="Send an email" onClick={(ev) => { ev.stopPropagation(); setEmailFind(''); setAllEmailsFor(l); }} onKeyDown={(ev) => { if (ev.key === 'Enter') { ev.stopPropagation(); setEmailFind(''); setAllEmailsFor(l); } }} className="ml-1.5 cursor-pointer text-[12px] align-middle">{'✉️'}</span>
+    <span role="button" tabIndex={0} title="Send an email" aria-label="Send an email" onClick={(ev) => { ev.stopPropagation(); openSendPage(l); }} onKeyDown={(ev) => { if (ev.key === 'Enter') { ev.stopPropagation(); openSendPage(l); } }} className="ml-1.5 cursor-pointer text-[12px] align-middle">{'✉️'}</span>
   ) : null);
 
   const headers = useCallback(
@@ -263,13 +264,19 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
       if (!res.ok) throw new Error(d.error || 'Could not load the sequence.');
       setEmails(((d.emails || []) as Email[]).map((e) => (LABEL[e.key] ? { ...e, label: LABEL[e.key] } : e)));
       setLeads(d.leads || []);
+      // Opened from a lead's envelope: that lead comes already picked.
+      if (sendTab) {
+        const want = Number(new URLSearchParams(window.location.search).get('lead'));
+        const hit = want ? ((d.leads || []) as Lead[]).find((x) => x.id === want) : null;
+        if (hit) setSendPerson(hit);
+      }
       setLayout(d.layout || []);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not load the sequence.');
     } finally {
       setLoading(false);
     }
-  }, [headers]);
+  }, [headers, sendTab]);
   useEffect(() => { load(); }, [load]);
 
   // Groups in order, each with its emails in order, with Neil's saved layout laid over the default.
