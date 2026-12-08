@@ -14,6 +14,10 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.anytime-soccer.com"),
+  // Self-referencing canonical: Next resolves './' against each page's own
+  // pathname, so every route gets its own URL. Pages that set their own
+  // `alternates` (e.g. blog posts) override this.
+  alternates: { canonical: "./" },
   title: {
     default: "Anytime Soccer Training | #1 Soccer Training App",
     template: "%s | Anytime Soccer Training",

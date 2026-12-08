@@ -7,9 +7,98 @@ import CoachBar from '@/components/CoachBar';
 import HomeBlogSection from '@/components/HomeBlogSection';
 import SaleBannerStrip from '@/components/SaleBannerStrip';
 
+const SITE_URL = 'https://www.anytime-soccer.com';
+
+// Structured data for the homepage. Every value comes from the site's own code:
+// logo from Header, social profiles from Footer, app store links from Header,
+// prices from /pricing (PricingContent.tsx). No ratings or counts on purpose.
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Anytime Soccer Training',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://media.anytime-soccer.com/wp-content/uploads/2026/02/ast_logo_shield_only_blue.png',
+      },
+      founder: {
+        '@type': 'Person',
+        name: 'Neil Crawford',
+      },
+      sameAs: [
+        'https://www.instagram.com/anytimesoccertraining',
+        'https://www.youtube.com/@anytimesoccertraining',
+        'https://www.tiktok.com/@anytimesoccertraining',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'Anytime Soccer Training',
+      url: SITE_URL,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#app`,
+      name: 'Anytime Soccer Training',
+      url: SITE_URL,
+      applicationCategory: 'SportsApplication',
+      operatingSystem: 'iOS, Android, Web',
+      installUrl: [
+        'https://apps.apple.com/us/app/anytime-soccer-training/id6755527349',
+        'https://play.google.com/store/apps/details?id=com.anytimesoccer',
+      ],
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      offers: [
+        {
+          '@type': 'Offer',
+          name: 'Free',
+          price: '0',
+          priceCurrency: 'USD',
+          url: `${SITE_URL}/pricing`,
+        },
+        {
+          '@type': 'Offer',
+          name: 'All Access (Monthly)',
+          price: '9.89',
+          priceCurrency: 'USD',
+          url: `${SITE_URL}/pricing`,
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: '9.89',
+            priceCurrency: 'USD',
+            billingDuration: 'P1M',
+          },
+        },
+        {
+          '@type': 'Offer',
+          name: 'All Access (Annual)',
+          price: '59.98',
+          priceCurrency: 'USD',
+          url: `${SITE_URL}/pricing`,
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: '59.98',
+            priceCurrency: 'USD',
+            billingDuration: 'P1Y',
+          },
+        },
+      ],
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, '\\u003c') }}
+      />
       <PopupManager />
       <SaleBannerStrip />
       {/* ===== HERO ===== */}
