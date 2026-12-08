@@ -21,7 +21,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'What is the best free soccer training app?',
-    a: 'Anytime Soccer Training has a Free Forever plan with dozens of free videos and a free 7-day training plan. MOJO and Coerver Coaching also offer free options.',
+    a: 'Anytime Soccer Training has a Free Forever plan with dozens of free videos and a free 7-day training plan. MOJO also offers free drills and practice plans, and the Coerver Coaching app is free to download with a 7-day free trial of its subscription content.',
   },
   {
     q: 'Can kids train soccer by themselves?',
@@ -69,8 +69,8 @@ const apps: { name: string; tag: string; body: string }[] = [
   },
   {
     name: 'MOJO and Coerver Coaching',
-    tag: 'Free options',
-    body: 'MOJO offers free drills and practice plans, aimed mainly at coaches. Coerver Coaching has a free skills app for ages 5 to 18.',
+    tag: 'Free and free-trial options',
+    body: 'MOJO offers free drills and practice plans, aimed mainly at coaches. The Coerver Coaching app is free to download, and its player and coaching subscription content comes with a 7-day free trial.',
   },
 ];
 
