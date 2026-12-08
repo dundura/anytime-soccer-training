@@ -7,7 +7,7 @@ const IMG = '/images/best-soccer-training-app-anytime-soccer-training-6-17.jpg';
 const HERO = '/images/best-soccer-training-app-for-kids-2026.jpg';
 const HERO_ALT = 'The Best Soccer Training App for Kids (2026): follow-along videos, training plans, track progress, for ages 6 to 17';
 const IMG_ALT = 'Anytime Soccer Training app: follow-along training at home, 5,000+ training videos, coach homework tracking, free plan, best for ages 6 to 17';
-const TITLE = 'Best Soccer Training App for Kids (2026)';
+const TITLE = 'Best Soccer Training App for Kids (2027)';
 const DESCRIPTION =
   'How to pick a soccer training app your child will actually use, an honest look at the top options, and answers to the questions parents ask most.';
 
@@ -233,8 +233,8 @@ export default function BestSoccerTrainingAppForKidsPage() {
       <article className="ast-bsta">
         <header className="ast-bsta-hero">
           <div className="ast-bsta-wrap">
-            <span className="ast-bsta-kicker">2026 Parent&apos;s Guide</span>
-            <h1>The Best Soccer Training App for Kids (2026)</h1>
+            <span className="ast-bsta-kicker">2027 Parent&apos;s Guide</span>
+            <h1>The Best Soccer Training App for Kids (2027)</h1>
             <div className="ast-bsta-author">
               <Image src="/images/sam-maxwell.jpg" alt="Sam Maxwell" width={56} height={56} className="ast-bsta-author-img" />
               <p className="ast-bsta-byline">
