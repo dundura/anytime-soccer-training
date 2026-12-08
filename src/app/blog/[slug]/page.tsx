@@ -217,7 +217,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               name: 'Anytime Soccer Training',
               logo: {
                 '@type': 'ImageObject',
-                url: 'https://www.anytime-soccer.com/logo.png',
+                url: 'https://media.anytime-soccer.com/wp-content/uploads/2026/02/ast_logo_shield_only_blue.png',
               },
             },
             mainEntityOfPage: {
