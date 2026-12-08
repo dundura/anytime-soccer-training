@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 const URL = 'https://www.anytime-soccer.com/best-soccer-training-app-for-kids';
 const IMG = '/images/best-soccer-training-app-anytime-soccer-training.jpg';
-const IMG_ALT = 'Anytime Soccer Training app: follow-along training at home, 5,000+ training videos, coach homework tracking, free plan, best for ages 6 to 14';
+const IMG_ALT = 'Anytime Soccer Training app: follow-along training at home, 5,000+ training videos, coach homework tracking, free plan';
 const TITLE = 'Best Soccer Training App for Kids (2026)';
 const DESCRIPTION =
   'How to pick a soccer training app your child will actually use, an honest look at the top options, and answers to the questions parents ask most.';
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const faqs: { q: string; a: string }[] = [
   {
     q: 'What is the best soccer training app for kids?',
-    a: 'For kids roughly 6 to 14 training at home, look for short follow-along video sessions they can do alone with one ball. Anytime Soccer Training is built for exactly that, with 5,000+ follow-along videos and a free plan. Older, more advanced players may also like Techne Futbol, Beast Mode Soccer Plus or Train Effective.',
+    a: 'For kids roughly 6 to 17 training at home, look for short follow-along video sessions they can do alone with one ball. Anytime Soccer Training is built for exactly that, with 5,000+ follow-along videos and a free plan. Older, more advanced players may also like Techne Futbol, Beast Mode Soccer Plus or Train Effective.',
   },
   {
     q: 'What is the best free soccer training app?',
@@ -87,7 +87,7 @@ const jsonLd = [
     mainEntityOfPage: URL,
     datePublished: '2026-12-08',
     dateModified: '2026-12-08',
-    author: { '@type': 'Person', name: 'Neil Crawford', url: 'https://www.anytime-soccer.com' },
+    author: { '@type': 'Person', name: 'Sam Maxwell' },
     publisher: { '@type': 'Organization', name: 'Anytime Soccer Training', url: 'https://www.anytime-soccer.com' },
   },
   {
@@ -190,7 +190,7 @@ export default function BestSoccerTrainingAppForKidsPage() {
           <div className="ast-bsta-wrap">
             <span className="ast-bsta-kicker">2026 Parent&apos;s Guide</span>
             <h1>The Best Soccer Training App for Kids (2026)</h1>
-            <p className="ast-bsta-byline">By Neil Crawford, founder of Anytime Soccer Training. Updated December 2026.</p>
+            <p className="ast-bsta-byline">By Sam Maxwell. Updated December 2026.</p>
           </div>
         </header>
 
@@ -199,26 +199,22 @@ export default function BestSoccerTrainingAppForKidsPage() {
             <div className="ast-bsta-answer-label">The short answer</div>
             <p>
               The best soccer training app for kids is one your child can follow on their own, at home, with just a ball, and
-              wants to open again tomorrow. For most kids ages 6 to 14 that means <strong>short follow-along video sessions</strong>{' '}
+              wants to open again tomorrow. For most kids ages 6 to 17 that means <strong>short follow-along video sessions</strong>{' '}
               instead of drill libraries they have to figure out themselves.
             </p>
           </div>
-          <p className="ast-bsta-note">
-            <strong>Full disclosure:</strong> we make Anytime Soccer Training, so read our pick with that in mind. Every other
-            app is described using what its own website and app store page say.
-          </p>
         </div>
 
         <section className="ast-bsta-section">
           <div className="ast-bsta-wrap">
-            <h2>Why I built a follow-along app</h2>
+            <h2>Why Anytime Soccer Training is built around follow-along videos</h2>
             <div className="ast-bsta-quote">
               <p>
-                I had no soccer background when my two sons started in rec soccer. I trained them at home, and they went on to
-                play at elite academies.
+                Founder Neil Crawford had no soccer background when his two sons started in rec soccer. He trained them at home,
+                and they went on to play at elite academies.
               </p>
               <p>
-                The biggest lesson was that kids don&apos;t need more drill ideas. They need someone to follow, step by step, for
+                His biggest lesson was that kids don&apos;t need more drill ideas. They need someone to follow, step by step, for
                 10 minutes a day. That is what every Anytime Soccer Training video does.
               </p>
             </div>
@@ -250,7 +246,7 @@ export default function BestSoccerTrainingAppForKidsPage() {
             <div className="ast-bsta-pick">
               <span className="ast-bsta-badge">Our pick</span>
               <h3>1. Anytime Soccer Training</h3>
-              <span className="ast-bsta-pill">Best for follow-along training at home (ages 6 to 14)</span>
+              <span className="ast-bsta-pill">Best for follow-along training at home (ages 6 to 17)</span>
               <Image className="ast-bsta-pick-img" src={IMG} alt={IMG_ALT} width={1672} height={941} sizes="(max-width: 860px) 100vw, 800px" priority />
               <ul>
                 <li>5,000+ follow-along training videos with step-by-step demos and timers</li>
