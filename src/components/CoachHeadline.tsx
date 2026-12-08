@@ -9,7 +9,7 @@ const phrases = [
 
 export default function CoachHeadline() {
   return (
-    <h1 className="text-[clamp(32px,5vw,48px)] font-extrabold leading-[1.1] mb-5">
+    <h2 className="text-[clamp(32px,5vw,48px)] font-extrabold leading-[1.1] mb-5">
       {phrases.map((phrase, i) => (
         <motion.span
           key={i}
@@ -21,6 +21,6 @@ export default function CoachHeadline() {
           {phrase.text}
         </motion.span>
       ))}
-    </h1>
+    </h2>
   );
 }

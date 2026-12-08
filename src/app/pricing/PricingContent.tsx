@@ -12,7 +12,7 @@ export default function PricingContent() {
 
         {/* Header */}
         <div className="ast-header">
-          <h2>Better Players Start Here</h2>
+          <h1>Better Players Start Here</h1>
           <p>5,000+ drills. Press play. Improve.</p>
         </div>
 

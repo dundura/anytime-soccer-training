@@ -52,7 +52,7 @@ export default function PodcastEpisodes({ token }: { token: string }) {
 
   return (
     <div className="p-5 sm:p-6">
-      <h1 className="text-xl font-black text-navy">🎧 Podcast episodes</h1>
+      <h2 className="text-xl font-black text-navy">🎧 Podcast episodes</h2>
       <p className="text-xs text-gray-500 mt-1">{loading ? 'Loading…' : `${shown.length} of ${episodes.length} episodes`}. Tap a title to open it on Spotify.</p>
 
       <div className="flex flex-wrap gap-2 mt-4">
