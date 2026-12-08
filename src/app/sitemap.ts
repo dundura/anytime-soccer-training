@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { getAllSlugs } from "@/lib/posts";
-import { getCatchAllSlugs } from "@/lib/pages";
+import { getIndexableCatchAllSlugs } from "@/lib/pages";
+import { getTotalPages } from "@/lib/blogArchive";
 
 const BASE = "https://www.anytime-soccer.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogSlugs = getAllSlugs();
-  const catchAllSlugs = getCatchAllSlugs();
+  // Team "getting started" pages are noindex and left out (see isTeamGettingStartedPage)
+  const catchAllSlugs = getIndexableCatchAllSlugs();
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
@@ -59,6 +61,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  // Paginated blog archive (/blog/page/2..N) so every post is reachable
+  const blogArchivePages: MetadataRoute.Sitemap = Array.from({ length: Math.max(0, getTotalPages() - 1) }, (_, i) => ({
+    url: `${BASE}/blog/page/${i + 2}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.4,
+  }));
+
   const catchAllPages: MetadataRoute.Sitemap = catchAllSlugs.map((slug) => ({
     url: `${BASE}/${slug}`,
     lastModified: new Date(),
@@ -66,5 +76,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...staticPages, ...blogPages, ...catchAllPages];
+  return [...staticPages, ...blogPages, ...blogArchivePages, ...catchAllPages];
 }

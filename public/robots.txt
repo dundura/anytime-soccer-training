@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /console
+Disallow: /api/
 
 User-agent: facebookexternalhit
 Allow: /

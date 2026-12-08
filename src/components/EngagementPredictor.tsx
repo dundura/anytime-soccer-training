@@ -172,6 +172,9 @@ export default function EngagementPredictor({ embedded = false, prefill, onCompl
     fontFamily: 'inherit',
   };
 
+  // On its own page the step name is the page's one H1; embedded, the host page has its own.
+  const HeroTitle = embedded ? 'div' : 'h1';
+
   return (
     <div style={{
       minHeight: embedded ? undefined : '100vh',
@@ -184,9 +187,9 @@ export default function EngagementPredictor({ embedded = false, prefill, onCompl
           the page-width gutters it would otherwise indent itself by. */}
       <div style={{ maxWidth: embedded ? 'none' : 680, margin: '0 auto', padding: embedded ? '0' : '32px 16px 0' }}>
         <div style={{ background: navyBlue, borderRadius: 12, padding: '16px 24px' }}>
-          <div style={{ fontSize: 18, fontWeight: 800, color: '#fff' }}>
+          <HeroTitle style={{ fontSize: 18, fontWeight: 800, color: '#fff' }}>
             {step === 1 ? 'Step 1: Confirm Contact Info' : step === 2 ? 'Step 2: Expected Engagement Level' : 'Your Coaching Plan'}
-          </div>
+          </HeroTitle>
         </div>
       </div>
 

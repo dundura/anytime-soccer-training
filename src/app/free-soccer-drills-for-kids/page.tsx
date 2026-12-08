@@ -211,6 +211,7 @@ export default function FreeSoccerDrillsPage() {
   box-shadow: 0 8px 24px rgba(15, 49, 84, 0.08);
 }
 
+.ast-7day-landing-content h1,
 .ast-7day-landing-content h2 {
   font-family: 'DM Sans', sans-serif;
   font-size: 1.75rem;
@@ -221,6 +222,7 @@ export default function FreeSoccerDrillsPage() {
   margin-top: 0;
 }
 
+.ast-7day-landing-content h1 span,
 .ast-7day-landing-content h2 span {
   color: var(--ast-red);
   font-family: inherit;
@@ -435,7 +437,7 @@ export default function FreeSoccerDrillsPage() {
       </div>
 
       <div class="ast-7day-landing-content">
-        <h2>Get Your Free <span>7-Day Training Plan</span></h2>
+        <h1>Get Your Free <span>7-Day Training Plan</span></h1>
         <p class="ast-subtitle">7 daily emails with follow-along video training. Just 10 minutes a day. No credit card required.</p>
 
         <ul class="ast-benefits">

@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import TeamGettingStarted from '@/components/TeamGettingStarted';
 
 export const metadata: Metadata = {
+  // Team-only setup page: keep it reachable for the team, out of search results.
+  robots: { index: false, follow: true },
   title: 'Getting Started — Next Level | 4:30 Glode',
   description: 'Create your account, add a player profile, and join your team — the whole setup on one page.',
   openGraph: {

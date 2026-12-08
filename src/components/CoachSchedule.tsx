@@ -97,7 +97,7 @@ export default function CoachSchedule() {
       </a>
 
       {/* Header */}
-      <h1 style={{ fontSize: '22px', fontWeight: '700', color: '#111', marginBottom: '4px' }}>Coach Salary Schedule</h1>
+      <h2 style={{ fontSize: '22px', fontWeight: '700', color: '#111', marginBottom: '4px' }}>Coach Salary Schedule</h2>
       <p style={{ fontSize: '13px', color: '#6b7280', marginBottom: '24px', lineHeight: '1.5' }}>
         Add each coach role with its own rate and contract length. The total syncs automatically to the club budget calculator.
       </p>

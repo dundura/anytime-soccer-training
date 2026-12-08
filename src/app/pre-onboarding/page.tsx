@@ -5,6 +5,7 @@ import CollapsibleChecklist from '@/components/CollapsibleChecklist';
 const OG_IMAGE = 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1784474398158-pbjc26.png';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: 'Pre Onboarding | Anytime Soccer Training',
   description: "Before you start onboarding: send us your roster and pay your invoice.",
   openGraph: {

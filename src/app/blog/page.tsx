@@ -2,22 +2,9 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import postsData from '@/data/posts.json';
 import categoriesData from '@/data/categories.json';
-
-interface Post {
-  id: string;
-  title: string;
-  slug: string;
-  date: string;
-  content: string;
-  excerpt: string;
-  categories: string[];
-  tags: string[];
-  featuredImage: string;
-}
-
-const PER_PAGE = 10;
+import { getListedPosts, PER_PAGE } from '@/lib/blogArchive';
+import { BlogPostRow, BlogPageLinks } from '@/components/blog/BlogListing';
 
 const CARD_COLORS = [
   '#0F3154', '#DC373E', '#1a4a7a', '#2d6a4f', '#7b2d8e', '#b85c1f', '#1b7a8a', '#8b1a2b',
@@ -61,7 +48,7 @@ export default function BlogPage() {
   const [page, setPage] = useState(1);
   const [viewAll, setViewAll] = useState(false);
 
-  const posts = postsData as Post[];
+  const posts = useMemo(() => getListedPosts(), []);
   const categories = (categoriesData as string[]).sort();
 
   const filtered = useMemo(() => {
@@ -196,49 +183,16 @@ export default function BlogPage() {
             {/* ====== NON-FEATURED ROWS ====== */}
             <div className="space-y-3">
               {visibleRemaining.map((post, i) => (
-                <Link
-                  key={post.id}
-                  href={`/blog/${post.slug}`}
-                  className="group flex bg-white rounded-xl border border-gray-200 hover:border-red/30 hover:shadow-lg transition-all overflow-hidden"
-                >
-                  <div className="w-1.5 bg-red self-stretch flex-shrink-0 rounded-l-xl" />
-                  <div className="flex items-center justify-center flex-shrink-0 p-2 sm:p-4">
-                    <div
-                      className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-lg overflow-hidden flex items-center justify-center bg-cover bg-center"
-                      style={{
-                        backgroundImage: post.featuredImage ? `url(${post.featuredImage})` : undefined,
-                        backgroundColor: post.featuredImage ? undefined : getCardColor(i),
-                      }}
-                    >
-                      {!post.featuredImage && (
-                        <svg className="w-8 h-8 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-5 sm:gap-6 flex-1 min-w-0 p-5 sm:p-6">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                        <span className="px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-semibold">{post.categories[0]}</span>
-                        <span className="px-3 py-1 rounded-full bg-gray-100 text-gray text-xs font-medium">{getReadTime(post.content)} read</span>
-                      </div>
-                      <h3 className="text-xl sm:text-2xl md:text-[1.75rem] font-extrabold text-navy uppercase tracking-tight leading-tight group-hover:text-red transition-colors">
-                        {post.title}
-                      </h3>
-                      <p className="text-xs text-gray mt-1">{formatDate(post.date)}</p>
-                      <p className="text-sm text-navy mt-2.5 line-clamp-2 hidden sm:block leading-relaxed">
-                        {getExcerpt(post.excerpt || post.content, 200)}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="hidden sm:flex items-center justify-center w-14 md:w-16 flex-shrink-0 bg-navy group-hover:bg-red transition-colors self-stretch rounded-r-xl">
-                    <span className="text-white text-2xl font-light">&#8250;</span>
-                  </div>
-                </Link>
+                <BlogPostRow key={post.id} post={post} index={i} />
               ))}
             </div>
 
             {/* ====== PAGINATION ====== */}
-            {!viewAll && totalPages > 1 && (
+            {/* Unfiltered: plain crawlable links to /blog/page/n. Filtered: in-page paging. */}
+            {!viewAll && !search && !category && (
+              <BlogPageLinks current={1} total={totalPages} />
+            )}
+            {!viewAll && (search || category) && totalPages > 1 && (
               <div className="flex items-center justify-center gap-2 mt-8 bg-white rounded-2xl p-4 shadow-sm">
                 <button
                   onClick={() => { setPage(Math.max(1, page - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}

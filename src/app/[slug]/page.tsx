@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getPageBySlug, getCatchAllSlugs } from '@/lib/pages';
+import { getPageBySlug, getCatchAllSlugs, isHiddenFromSearch } from '@/lib/pages';
+import { PAGE_DESCRIPTIONS } from '@/data/pageDescriptions';
 import { InlineScriptRunner } from '@/components/InlineScriptRunner';
 import LeadMagnetForms from '@/components/LeadMagnetForms';
 import AgeCalculator from '@/components/AgeCalculator';
@@ -15,8 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const page = getPageBySlug(slug);
   if (!page) return { title: 'Page Not Found' };
+  const description = PAGE_DESCRIPTIONS[slug];
   return {
     title: page.title,
+    ...(description && { description }),
+    // Team-only setup pages and junk/empty WordPress pages stay live but out of search results.
+    ...(isHiddenFromSearch(page) && { robots: { index: false, follow: true } }),
     ...(page.featuredImage && {
       openGraph: {
         images: [{ url: page.featuredImage }],
