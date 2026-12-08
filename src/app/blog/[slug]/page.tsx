@@ -22,6 +22,9 @@ function buildTOC(html: string): { toc: { id: string; text: string }[]; content:
   const content = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (match, attrs, inner) => {
     const rawText = inner.replace(/<[^>]+>/g, '').trim();
     if (!rawText) return match;
+    // In-body headings that restate the post title (once <h1>, demoted so the
+    // page has a single H1) carry data-toc-skip and stay out of the TOC.
+    if (/\bdata-toc-skip\b/.test(attrs)) return match;
     // Strip a leading list number (e.g. "1. ") so numbered listicle headings
     // don't get double-numbered by the auto-numbered "In this article" box.
     const text = rawText.replace(/^\d+\.\s*/, '');

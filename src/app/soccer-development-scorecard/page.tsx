@@ -55,9 +55,9 @@ export default function SoccerDevelopmentScorecardPage() {
 
             {/* Right — Form Content */}
             <div className="bg-white rounded-2xl p-10 shadow-[0_8px_24px_rgba(15,49,84,0.08)]">
-              <h2 className="text-[1.75rem] font-bold text-navy leading-tight mb-3">
+              <h1 className="text-[1.75rem] font-bold text-navy leading-tight mb-3">
                 The Soccer Development <span className="text-red">Scorecard</span>
-              </h2>
+              </h1>
               <p className="text-gray mb-4 text-base leading-relaxed">
                 How many times has your player&rsquo;s team won, and you still had a feeling that nothing was really
                 getting better? Or lost, and you saw real progress?
