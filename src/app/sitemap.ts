@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { getAllSlugs } from "@/lib/posts";
-import { getCatchAllSlugs } from "@/lib/pages";
+import { getIndexableCatchAllSlugs } from "@/lib/pages";
 
 const BASE = "https://www.anytime-soccer.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogSlugs = getAllSlugs();
-  const catchAllSlugs = getCatchAllSlugs();
+  // Team "getting started" pages are noindex and left out (see isTeamGettingStartedPage)
+  const catchAllSlugs = getIndexableCatchAllSlugs();
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },

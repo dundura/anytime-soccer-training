@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getPageBySlug, getCatchAllSlugs } from '@/lib/pages';
+import { getPageBySlug, getCatchAllSlugs, isTeamGettingStartedPage } from '@/lib/pages';
 import { InlineScriptRunner } from '@/components/InlineScriptRunner';
 import LeadMagnetForms from '@/components/LeadMagnetForms';
 import AgeCalculator from '@/components/AgeCalculator';
@@ -17,6 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!page) return { title: 'Page Not Found' };
   return {
     title: page.title,
+    // Team-only setup pages stay live for the team but out of search results.
+    ...(isTeamGettingStartedPage(page) && { robots: { index: false, follow: true } }),
     ...(page.featuredImage && {
       openGraph: {
         images: [{ url: page.featuredImage }],

@@ -48,3 +48,29 @@ export function getPageBySlug(slug: string): WPPage | undefined {
 export function getCatchAllSlugs(): string[] {
   return getCatchAllPages().map((p) => p.slug);
 }
+
+/**
+ * Team "getting started" pages: one-team setup sheets (team name + team code)
+ * that teams use but searchers never should land on. They stay live, but are
+ * kept out of the sitemap and marked noindex.
+ *
+ * Rule: the slug or title says "getting started", AND the page is tied to one
+ * team — either it carries the team checklist's "Team Name" / "Team Code"
+ * label, or its whole content is a single team snippet shortcode
+ * (e.g. [xyz-ihs snippet="ULETE-FC"]). The generic guides (coaches guide,
+ * getting-started-with-anytime-soccer-training) have neither, so they stay
+ * indexable.
+ */
+const TEAM_LABEL = />\s*Team (Name|Code)\s*:?\s*</i;
+const TEAM_SNIPPET_ONLY = /^\s*\[xyz-ihs snippet="[^"]+"\]\s*$/;
+
+export function isTeamGettingStartedPage(page: WPPage): boolean {
+  if (!/getting[- ]started/i.test(`${page.slug} ${page.title ?? ''}`)) return false;
+  return TEAM_LABEL.test(page.content) || TEAM_SNIPPET_ONLY.test(page.content);
+}
+
+export function getIndexableCatchAllSlugs(): string[] {
+  return getCatchAllPages()
+    .filter((p) => !isTeamGettingStartedPage(p))
+    .map((p) => p.slug);
+}
