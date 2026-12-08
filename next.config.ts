@@ -59,6 +59,13 @@ const nextConfig: NextConfig = {
         destination: '/blog/soccer-training-starts-at-home-best-practice-happens-before-practice',
         permanent: true,
       },
+      // SEO Phase 3 (2026-12-08): consolidate app listicles
+      { source: '/blog/9-best-soccer-training-apps-for-players-and-coaches-2024', destination: '/best-soccer-training-app-for-kids', permanent: true },
+      { source: '/9-best-soccer-training-apps-for-players-and-coaches-2024', destination: '/best-soccer-training-app-for-kids', permanent: true },
+      { source: '/blog/9473-2', destination: '/blog/best-soccer-coaching-apps-2025', permanent: true },
+      { source: '/9473-2', destination: '/blog/best-soccer-coaching-apps-2025', permanent: true },
+      { source: '/blog/7-best-soccer-coaching-apps', destination: '/blog/best-soccer-coaching-apps-2025', permanent: true },
+      { source: '/7-best-soccer-coaching-apps', destination: '/blog/best-soccer-coaching-apps-2025', permanent: true },
       // Old URLs found broken in the 2026-12-08 crawl
       { source: '/when-should-my-child-leave-rec-for-competitive-soccer', destination: '/blog/the-difference-between-recreational-and-competitive-soccer-explained', permanent: true },
       { source: '/five-reasons-soccer-players-must-practice-ball-mastery', destination: '/blog/five-pillars-of-ball-mastery', permanent: true },
@@ -78,7 +85,7 @@ const nextConfig: NextConfig = {
       { source: '/soccer-development-milestones-by-age', destination: '/blog/soccer-development-milestones-by-age-what-your-child-should-know-at-every-stage', permanent: true },
       { source: '/1000-touch-ball-mastery', destination: '/blog/anytime-soccer-training-1000-touch-ball-mastery-program', permanent: true },
       { source: '/learn-how-anytime-soccer-trainings-video-format-improves-player-development', destination: '/blog/anytime-soccer-trainings-video-format', permanent: true },
-      { source: '/7-best-soccer-training-apps-for-players-and-coaches-2024', destination: '/blog/9-best-soccer-training-apps-for-players-and-coaches-2024', permanent: true },
+      { source: '/7-best-soccer-training-apps-for-players-and-coaches-2024', destination: '/best-soccer-training-app-for-kids', permanent: true },
       { source: '/barefoot-soccer-training-complete-guide', destination: '/blog/back-to-basics-how-barefoot-soccer-training-is-changing-the-game', permanent: true },
       { source: '/college-soccer-showcases-guide', destination: '/blog/the-complete-college-soccer-showcase-guide-top-10-for-boys-top-10-for-girls-by-region-2026', permanent: true },
       { source: '/complete-mls-academy-rankings-2026', destination: '/blog/complete-mls-academy-rankings-mls-next-vs-ecnl-2026', permanent: true },

@@ -54,6 +54,7 @@ export default function Footer() {
               {[
                 { href: '/join-mailing-list', label: 'Join Mailing List', external: false },
                 { href: '/for-coaches', label: 'Team Discounts' },
+                { href: '/best-soccer-training-app-for-kids', label: 'Best Soccer Training App for Kids' },
               ].map(({ href, label, external }) => (
                 <li key={label}>
                   {external ? (

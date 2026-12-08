@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
     ...[
-      "pricing", "how-it-works", "for-coaches", "compare",
+      "pricing", "how-it-works", "for-coaches", "compare", "best-soccer-training-app-for-kids",
     ].map((p) => ({
       url: `${BASE}/${p}`,
       lastModified: new Date(),
@@ -46,7 +46,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  const blogPages: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
+  // Posts that now 301 elsewhere (SEO Phase 3, 2026-12-08)
+  const redirected = new Set([
+    "9-best-soccer-training-apps-for-players-and-coaches-2024",
+    "9473-2",
+    "7-best-soccer-coaching-apps",
+  ]);
+  const blogPages: MetadataRoute.Sitemap = blogSlugs.filter((slug) => !redirected.has(slug)).map((slug) => ({
     url: `${BASE}/blog/${slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
