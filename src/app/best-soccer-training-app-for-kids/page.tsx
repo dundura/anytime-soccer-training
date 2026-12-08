@@ -4,8 +4,8 @@ import Image from 'next/image';
 
 const URL = 'https://www.anytime-soccer.com/best-soccer-training-app-for-kids';
 const IMG = '/images/best-soccer-training-app-anytime-soccer-training-6-17.jpg';
-const HERO = '/images/best-soccer-training-app-for-kids-2026.jpg';
-const HERO_ALT = 'The Best Soccer Training App for Kids (2026): follow-along videos, training plans, track progress, for ages 6 to 17';
+const HERO = '/images/best-soccer-training-app-for-kids-2027.jpg';
+const HERO_ALT = 'The Best Soccer Training App for Kids (2027): follow-along video training, structured training plans, track progress and skills, for ages 6 to 17';
 const IMG_ALT = 'Anytime Soccer Training app: follow-along training at home, 5,000+ training videos, coach homework tracking, free plan, best for ages 6 to 17';
 const TITLE = 'Best Soccer Training App for Kids (2027)';
 const DESCRIPTION =
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: `${TITLE} | Anytime Soccer Training`, description: DESCRIPTION, url: URL, type: 'article', images: [{ url: HERO, width: 1672, height: 941, alt: HERO_ALT }] },
+  openGraph: { title: `${TITLE} | Anytime Soccer Training`, description: DESCRIPTION, url: URL, type: 'article', images: [{ url: HERO, width: 1670, height: 941, alt: HERO_ALT }] },
   twitter: { card: 'summary_large_image', title: `${TITLE} | Anytime Soccer Training`, description: DESCRIPTION, images: [HERO] },
 };
 
@@ -243,7 +243,7 @@ export default function BestSoccerTrainingAppForKidsPage() {
                 Updated December 2026
               </p>
             </div>
-            <Image className="ast-bsta-hero-img" src={HERO} alt={HERO_ALT} width={1672} height={941} sizes="(max-width: 860px) 100vw, 820px" priority />
+            <Image className="ast-bsta-hero-img" src={HERO} alt={HERO_ALT} width={1670} height={941} sizes="(max-width: 860px) 100vw, 820px" priority />
           </div>
         </header>
 
