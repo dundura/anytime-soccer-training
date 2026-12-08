@@ -3,8 +3,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 const URL = 'https://www.anytime-soccer.com/best-soccer-training-app-for-kids';
-const IMG = '/images/best-soccer-training-app-anytime-soccer-training.jpg';
-const IMG_ALT = 'Anytime Soccer Training app: follow-along training at home, 5,000+ training videos, coach homework tracking, free plan';
+const IMG = '/images/best-soccer-training-app-anytime-soccer-training-6-17.jpg';
+const IMG_ALT = 'Anytime Soccer Training app: follow-along training at home, 5,000+ training videos, coach homework tracking, free plan, best for ages 6 to 17';
 const TITLE = 'Best Soccer Training App for Kids (2026)';
 const DESCRIPTION =
   'How to pick a soccer training app your child will actually use, an honest look at the top options, and answers to the questions parents ask most.';
@@ -44,21 +44,30 @@ const faqs: { q: string; a: string }[] = [
   },
 ];
 
-const apps: { name: string; tag: string; body: string }[] = [
+const apps: { name: string; tag: string; body: string; img?: string }[] = [
   {
     name: 'Techne Futbol',
     tag: 'Guided sessions designed by pros',
     body: 'Guided sessions players do on their own with just a ball. Techne says it has been used by 1,500+ clubs and programs since 2017.',
+    img: '/images/apps/techne-futbol-app.jpg',
   },
   {
     name: 'Beast Mode Soccer Plus',
     tag: 'Individual sessions for older players',
     body: '100+ sessions covering footwork, passing, finishing, first touch and dribbling, plus 10 full programs. Listed at $19.99/month on its website.',
+    img: '/images/apps/beast-mode-soccer-plus-app.jpg',
   },
   {
     name: 'Train Effective',
     tag: 'Pro-led academy for older players',
     body: 'Calls itself a digital soccer academy, with step-by-step drills by position, fitness and recovery content, and an AI coach.',
+    img: '/images/apps/train-effective-app.jpg',
+  },
+  {
+    name: 'DribbleUp',
+    tag: 'Works with its own smart ball',
+    body: "DribbleUp's training sessions use a special DribbleUp soccer ball that your phone or tablet camera recognizes, so you need the ball to use the app.",
+    img: '/images/apps/dribbleup-soccer-app.jpg',
   },
   {
     name: 'box-to-box',
@@ -87,7 +96,7 @@ const jsonLd = [
     mainEntityOfPage: URL,
     datePublished: '2026-12-08',
     dateModified: '2026-12-08',
-    author: { '@type': 'Person', name: 'Sam Maxwell' },
+    author: { '@type': 'Person', name: 'Sam Maxwell', jobTitle: 'Editor-in-Chief, Soccer Tech Magazine', image: 'https://www.anytime-soccer.com/images/sam-maxwell.jpg' },
     publisher: { '@type': 'Organization', name: 'Anytime Soccer Training', url: 'https://www.anytime-soccer.com' },
   },
   {
@@ -109,6 +118,23 @@ const checklist: { title: string; body: string }[] = [
   { title: 'What does it cost?', body: 'Look for a free way to try it first.' },
 ];
 
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+const toc: { id: string; label: string; sub?: { id: string; label: string }[] }[] = [
+  { id: 'why-follow-along', label: 'Why follow-along videos work' },
+  { id: 'what-to-look-for', label: 'What to look for in a soccer training app' },
+  {
+    id: 'top-apps',
+    label: 'The top soccer training apps for kids',
+    sub: [
+      { id: 'anytime-soccer-training', label: '1. Anytime Soccer Training' },
+      ...apps.map((a, i) => ({ id: slug(a.name), label: `${i + 2}. ${a.name}` })),
+    ],
+  },
+  { id: 'faq', label: 'Frequently asked questions' },
+  { id: 'free-7-day-plan', label: 'Try it free for 7 days' },
+];
+
 export default function BestSoccerTrainingAppForKidsPage() {
   return (
     <>
@@ -123,7 +149,10 @@ export default function BestSoccerTrainingAppForKidsPage() {
         .ast-bsta-hero { background:var(--navy); color:#fff; padding:64px 0 96px; }
         .ast-bsta-kicker { display:inline-block; background:var(--red); color:#fff; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:6px 14px; border-radius:999px; margin-bottom:18px; }
         .ast-bsta-hero h1 { font-size:2.6rem; line-height:1.15; font-weight:800; margin:0 0 14px; color:#fff; }
-        .ast-bsta-byline { color:rgba(255,255,255,.75); margin:0; }
+        .ast-bsta-byline { color:rgba(255,255,255,.8); margin:0; line-height:1.5; }
+        .ast-bsta-byline strong { color:#fff; }
+        .ast-bsta-author { display:flex; align-items:center; gap:14px; }
+        .ast-bsta-author-img { width:56px; height:56px; border-radius:50%; border:2px solid #fff; object-fit:cover; }
 
         .ast-bsta-answer { background:#fff; border-radius:16px; box-shadow:0 12px 40px rgba(15,49,84,.15); padding:28px 30px; margin-top:-64px; position:relative; border-top:6px solid var(--red); }
         .ast-bsta-answer-label { color:var(--red); font-weight:800; text-transform:uppercase; letter-spacing:.06em; font-size:.85rem; margin-bottom:8px; }
@@ -132,6 +161,16 @@ export default function BestSoccerTrainingAppForKidsPage() {
         .ast-bsta-note { background:#FFF8E6; border:1px solid #F3D88B; border-radius:12px; padding:14px 18px; margin:22px 0 0; font-size:.98rem; }
 
         .ast-bsta-section { padding:56px 0; }
+        .ast-bsta [id] { scroll-margin-top:96px; }
+        html { scroll-behavior:smooth; }
+        .ast-bsta-toc { background:#fff; border:1px solid #DCE3EA; border-radius:14px; padding:22px 26px; margin-top:22px; }
+        .ast-bsta-toc-title { font-weight:800; text-transform:uppercase; letter-spacing:.06em; font-size:.85rem; color:var(--red); margin-bottom:10px; }
+        .ast-bsta-toc ol { margin:0; padding-left:22px; list-style:decimal; }
+        .ast-bsta-toc ol > li { margin:6px 0; font-weight:700; }
+        .ast-bsta-toc ul { list-style:none; padding-left:4px; margin:6px 0 4px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:2px 18px; }
+        .ast-bsta-toc ul li { font-weight:500; font-size:.97rem; margin:3px 0; }
+        .ast-bsta-toc a { color:var(--navy); text-decoration:none; border-bottom:1px solid transparent; }
+        .ast-bsta-toc a:hover { color:var(--red); border-bottom-color:var(--red); }
         .ast-bsta-section.soft { background:var(--soft); }
         .ast-bsta-section.ice { background:var(--ice); }
         .ast-bsta h2 { font-size:1.75rem; font-weight:800; margin:0 0 22px; line-height:1.25; }
@@ -158,8 +197,11 @@ export default function BestSoccerTrainingAppForKidsPage() {
         .ast-bsta-pick-img { width:100%; height:auto; border-radius:12px; margin:6px 0 16px; border:1px solid #e3e9f1; }
         .ast-bsta-pick-cta { display:inline-block; margin-top:14px; background:var(--red); color:#fff !important; font-weight:700; padding:12px 24px; border-radius:999px; text-decoration:none; }
 
-        .ast-bsta-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
-        .ast-bsta-card { background:#fff; border-radius:14px; padding:22px 24px; box-shadow:0 4px 18px rgba(15,49,84,.07); border-top:4px solid var(--navy); }
+        .ast-bsta-cards { display:grid; grid-template-columns:1fr; gap:22px; }
+        .ast-bsta-card-fig { margin:4px 0 14px; background:#fff; border:1px solid #e3e9f1; border-radius:12px; overflow:hidden; }
+        .ast-bsta-card-fig img { width:100%; height:auto; display:block; }
+        .ast-bsta-card-fig figcaption { font-size:.8rem; color:#6b7a8c; padding:6px 12px; border-top:1px solid #eef2f6; }
+        .ast-bsta-card { background:#fff; border-radius:14px; padding:26px 28px; box-shadow:0 4px 18px rgba(15,49,84,.07); border-top:4px solid var(--navy); }
         .ast-bsta-card p { margin:0; font-size:.98rem; color:#3c5068; }
         .ast-bsta-num { color:var(--red); font-weight:800; margin-right:6px; }
 
@@ -190,7 +232,14 @@ export default function BestSoccerTrainingAppForKidsPage() {
           <div className="ast-bsta-wrap">
             <span className="ast-bsta-kicker">2026 Parent&apos;s Guide</span>
             <h1>The Best Soccer Training App for Kids (2026)</h1>
-            <p className="ast-bsta-byline">By Sam Maxwell. Updated December 2026.</p>
+            <div className="ast-bsta-author">
+              <Image src="/images/sam-maxwell.jpg" alt="Sam Maxwell" width={56} height={56} className="ast-bsta-author-img" />
+              <p className="ast-bsta-byline">
+                By <strong>Sam Maxwell</strong>, Editor-in-Chief, Soccer Tech Magazine
+                <br />
+                Updated December 2026
+              </p>
+            </div>
           </div>
         </header>
 
@@ -203,9 +252,26 @@ export default function BestSoccerTrainingAppForKidsPage() {
               instead of drill libraries they have to figure out themselves.
             </p>
           </div>
+          <nav className="ast-bsta-toc" aria-label="Table of contents">
+            <div className="ast-bsta-toc-title">In this guide</div>
+            <ol>
+              {toc.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`}>{t.label}</a>
+                  {t.sub && (
+                    <ul>
+                      {t.sub.map((s2) => (
+                        <li key={s2.id}><a href={`#${s2.id}`}>{s2.label}</a></li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
 
-        <section className="ast-bsta-section">
+        <section className="ast-bsta-section" id="why-follow-along">
           <div className="ast-bsta-wrap">
             <h2>Why Anytime Soccer Training is built around follow-along videos</h2>
             <div className="ast-bsta-quote">
@@ -222,7 +288,7 @@ export default function BestSoccerTrainingAppForKidsPage() {
           </div>
         </section>
 
-        <section className="ast-bsta-section soft">
+        <section className="ast-bsta-section soft" id="what-to-look-for">
           <div className="ast-bsta-wrap">
             <h2>What to look for in a soccer training app for kids</h2>
             <div className="ast-bsta-grid">
@@ -239,11 +305,11 @@ export default function BestSoccerTrainingAppForKidsPage() {
           </div>
         </section>
 
-        <section className="ast-bsta-section">
+        <section className="ast-bsta-section" id="top-apps">
           <div className="ast-bsta-wrap">
             <h2>The top soccer training apps for kids</h2>
 
-            <div className="ast-bsta-pick">
+            <div className="ast-bsta-pick" id="anytime-soccer-training">
               <span className="ast-bsta-badge">Our pick</span>
               <h3>1. Anytime Soccer Training</h3>
               <span className="ast-bsta-pill">Best for follow-along training at home (ages 6 to 17)</span>
@@ -262,9 +328,15 @@ export default function BestSoccerTrainingAppForKidsPage() {
 
             <div className="ast-bsta-cards">
               {apps.map((app, i) => (
-                <div className="ast-bsta-card" key={app.name}>
+                <div className="ast-bsta-card" key={app.name} id={slug(app.name)}>
                   <h3><span className="ast-bsta-num">{i + 2}.</span>{app.name}</h3>
                   <span className="ast-bsta-pill">{app.tag}</span>
+                  {app.img && (
+                    <figure className="ast-bsta-card-fig">
+                      <Image src={app.img} alt={`${app.name} app screens`} width={1200} height={675} sizes="(max-width: 860px) 100vw, 800px" />
+                      <figcaption>Image: {app.name}</figcaption>
+                    </figure>
+                  )}
                   <p>{app.body}</p>
                 </div>
               ))}
@@ -278,7 +350,7 @@ export default function BestSoccerTrainingAppForKidsPage() {
           </div>
         </section>
 
-        <section className="ast-bsta-section ice">
+        <section className="ast-bsta-section ice" id="faq">
           <div className="ast-bsta-wrap">
             <h2>Frequently asked questions</h2>
             <div className="ast-bsta-faq">
@@ -292,10 +364,10 @@ export default function BestSoccerTrainingAppForKidsPage() {
           </div>
         </section>
 
-        <section className="ast-bsta-final">
+        <section className="ast-bsta-final" id="free-7-day-plan">
           <div className="ast-bsta-wrap">
             <h2>Try it free for 7 days</h2>
-            <p>Get a free 7-day training plan with follow-along videos, about 10 minutes a day.</p>
+            <p>Get a free 7-day training plan with follow-along videos.</p>
             <Link className="ast-bsta-cta" href="/free-soccer-drills-for-kids">Start the Free 7-Day Training Plan &rarr;</Link>
           </div>
         </section>
