@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getPageBySlug, getCatchAllSlugs, isTeamGettingStartedPage } from '@/lib/pages';
+import { PAGE_DESCRIPTIONS } from '@/data/pageDescriptions';
 import { InlineScriptRunner } from '@/components/InlineScriptRunner';
 import LeadMagnetForms from '@/components/LeadMagnetForms';
 import AgeCalculator from '@/components/AgeCalculator';
@@ -15,8 +16,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const page = getPageBySlug(slug);
   if (!page) return { title: 'Page Not Found' };
+  const description = PAGE_DESCRIPTIONS[slug];
   return {
     title: page.title,
+    ...(description && { description }),
     // Team-only setup pages stay live for the team but out of search results.
     ...(isTeamGettingStartedPage(page) && { robots: { index: false, follow: true } }),
     ...(page.featuredImage && {
