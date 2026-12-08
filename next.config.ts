@@ -50,6 +50,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/coming',
+        destination: '/pricing',
+        permanent: true,
+      },
+      {
         source: '/podcast/soccer-training-starts-at-home',
         destination: '/blog/soccer-training-starts-at-home-best-practice-happens-before-practice',
         permanent: true,
