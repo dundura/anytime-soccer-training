@@ -45,6 +45,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/start-training-with-anytime-soccer-training',
+        destination: '/pricing',
+        permanent: true,
+      },
+      {
         source: '/wp-login.php',
         destination: 'https://media.anytime-soccer.com/wp-login.php',
         permanent: false,
