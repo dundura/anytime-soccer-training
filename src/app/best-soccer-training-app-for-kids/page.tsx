@@ -4,6 +4,8 @@ import Image from 'next/image';
 
 const URL = 'https://www.anytime-soccer.com/best-soccer-training-app-for-kids';
 const IMG = '/images/best-soccer-training-app-anytime-soccer-training-6-17.jpg';
+const HERO = '/images/best-soccer-training-app-for-kids-2026.jpg';
+const HERO_ALT = 'The Best Soccer Training App for Kids (2026): follow-along videos, training plans, track progress, for ages 6 to 17';
 const IMG_ALT = 'Anytime Soccer Training app: follow-along training at home, 5,000+ training videos, coach homework tracking, free plan, best for ages 6 to 17';
 const TITLE = 'Best Soccer Training App for Kids (2026)';
 const DESCRIPTION =
@@ -13,8 +15,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: `${TITLE} | Anytime Soccer Training`, description: DESCRIPTION, url: URL, type: 'article', images: [{ url: IMG, width: 1672, height: 941, alt: IMG_ALT }] },
-  twitter: { card: 'summary_large_image', title: `${TITLE} | Anytime Soccer Training`, description: DESCRIPTION, images: [IMG] },
+  openGraph: { title: `${TITLE} | Anytime Soccer Training`, description: DESCRIPTION, url: URL, type: 'article', images: [{ url: HERO, width: 1672, height: 941, alt: HERO_ALT }] },
+  twitter: { card: 'summary_large_image', title: `${TITLE} | Anytime Soccer Training`, description: DESCRIPTION, images: [HERO] },
 };
 
 const faqs: { q: string; a: string }[] = [
@@ -91,7 +93,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: TITLE,
-    image: `https://www.anytime-soccer.com${IMG}`,
+    image: `https://www.anytime-soccer.com${HERO}`,
     description: DESCRIPTION,
     mainEntityOfPage: URL,
     datePublished: '2026-12-08',
@@ -146,7 +148,8 @@ export default function BestSoccerTrainingAppForKidsPage() {
         .ast-bsta p { margin:0 0 14px; }
         .ast-bsta a.inline { color:var(--red); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
 
-        .ast-bsta-hero { background:var(--navy); color:#fff; padding:64px 0 96px; }
+        .ast-bsta-hero { background:var(--navy); color:#fff; padding:56px 0 96px; }
+        .ast-bsta-hero-img { width:100%; height:auto; border-radius:14px; margin-top:26px; box-shadow:0 12px 40px rgba(0,0,0,.35); }
         .ast-bsta-kicker { display:inline-block; background:var(--red); color:#fff; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:6px 14px; border-radius:999px; margin-bottom:18px; }
         .ast-bsta-hero h1 { font-size:2.6rem; line-height:1.15; font-weight:800; margin:0 0 14px; color:#fff; }
         .ast-bsta-byline { color:rgba(255,255,255,.8); margin:0; line-height:1.5; }
@@ -240,6 +243,7 @@ export default function BestSoccerTrainingAppForKidsPage() {
                 Updated December 2026
               </p>
             </div>
+            <Image className="ast-bsta-hero-img" src={HERO} alt={HERO_ALT} width={1672} height={941} sizes="(max-width: 860px) 100vw, 820px" priority />
           </div>
         </header>
 
@@ -313,7 +317,7 @@ export default function BestSoccerTrainingAppForKidsPage() {
               <span className="ast-bsta-badge">Our pick</span>
               <h3>1. Anytime Soccer Training</h3>
               <span className="ast-bsta-pill">Best for follow-along training at home (ages 6 to 17)</span>
-              <Image className="ast-bsta-pick-img" src={IMG} alt={IMG_ALT} width={1672} height={941} sizes="(max-width: 860px) 100vw, 800px" priority />
+              <Image className="ast-bsta-pick-img" src={IMG} alt={IMG_ALT} width={1672} height={941} sizes="(max-width: 860px) 100vw, 800px" />
               <ul>
                 <li>5,000+ follow-along training videos with step-by-step demos and timers</li>
                 <li>Structured programs, so kids always know what to do next</li>
