@@ -50,6 +50,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/podcast/soccer-training-starts-at-home',
+        destination: '/blog/soccer-training-starts-at-home-best-practice-happens-before-practice',
+        permanent: true,
+      },
+      {
         source: '/wp-login.php',
         destination: 'https://media.anytime-soccer.com/wp-login.php',
         permanent: false,
