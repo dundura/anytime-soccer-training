@@ -69,8 +69,25 @@ export function isTeamGettingStartedPage(page: WPPage): boolean {
   return TEAM_LABEL.test(page.content) || TEAM_SNIPPET_ONLY.test(page.content);
 }
 
+// Leftover WordPress pages that are junk, placeholders or empty (just a form
+// embed or dead code). They stay reachable but are kept out of Google.
+// SEO cleanup approved by Neil 2026-12-08.
+const HIDDEN_FROM_SEARCH = new Set([
+  'sample-page', '404-error-page', 'wpms-html-sitemap', 'we-are-so-sorry',
+  'lesson-plans', 'test-search', 'funderaiser', 'freegames', '1000touch',
+  'become-a-super-rec-coach', 'anytime-soccer-training-demo-request',
+  '20-or-more-questions-every-parent-should-ask-every-soccer-club-should-answer',
+  'anytime-soccer-training-demo-survey',
+  'free-7-day-soccer-training-plan-anytime-soccer-training',
+  'anytime-soccer-training-home-page', 'anytime-soccer-training-vs-youtube',
+]);
+
+export function isHiddenFromSearch(page: WPPage): boolean {
+  return HIDDEN_FROM_SEARCH.has(page.slug) || isTeamGettingStartedPage(page);
+}
+
 export function getIndexableCatchAllSlugs(): string[] {
   return getCatchAllPages()
-    .filter((p) => !isTeamGettingStartedPage(p))
+    .filter((p) => !isHiddenFromSearch(p))
     .map((p) => p.slug);
 }

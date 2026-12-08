@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getPageBySlug, getCatchAllSlugs, isTeamGettingStartedPage } from '@/lib/pages';
+import { getPageBySlug, getCatchAllSlugs, isHiddenFromSearch } from '@/lib/pages';
 import { PAGE_DESCRIPTIONS } from '@/data/pageDescriptions';
 import { InlineScriptRunner } from '@/components/InlineScriptRunner';
 import LeadMagnetForms from '@/components/LeadMagnetForms';
@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: page.title,
     ...(description && { description }),
-    // Team-only setup pages stay live for the team but out of search results.
-    ...(isTeamGettingStartedPage(page) && { robots: { index: false, follow: true } }),
+    // Team-only setup pages and junk/empty WordPress pages stay live but out of search results.
+    ...(isHiddenFromSearch(page) && { robots: { index: false, follow: true } }),
     ...(page.featuredImage && {
       openGraph: {
         images: [{ url: page.featuredImage }],
