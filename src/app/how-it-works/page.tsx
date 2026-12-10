@@ -43,7 +43,7 @@ export default function HowItWorksPage() {
           "description": "See how players use Anytime Soccer Training to follow structured programs at home. Set a goal, pin a plan, press play.",
           "thumbnailUrl": "https://img.youtube.com/vi/fkHIe88Cwqo/maxresdefault.jpg",
           "embedUrl": "https://www.youtube.com/embed/fkHIe88Cwqo",
-          "uploadDate": "2024-01-01",
+          "uploadDate": "2024-01-01T09:00:00-05:00",
         }) }}
       />
       {/* HERO SECTION */}

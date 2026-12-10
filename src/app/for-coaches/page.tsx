@@ -26,7 +26,7 @@ export default function ForCoachesPage() {
           "description": "A real coach's review of Anytime Soccer Training — how it helps teams assign homework, track progress, and develop players between practices.",
           "thumbnailUrl": "https://img.youtube.com/vi/LOv6Jbk8Bac/maxresdefault.jpg",
           "embedUrl": "https://www.youtube.com/embed/LOv6Jbk8Bac",
-          "uploadDate": "2024-01-01",
+          "uploadDate": "2024-01-01T09:00:00-05:00",
         }) }}
       />
       {/* HERO: Copy Left, Video Right */}

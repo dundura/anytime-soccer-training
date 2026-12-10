@@ -18,7 +18,7 @@ export default function ComparePage() {
           "description": "Watch a full follow-along Anytime Soccer Training session. Unlike YouTube, every session includes timers, demos, and structured progression.",
           "thumbnailUrl": "https://img.youtube.com/vi/0hjcAaHnUic/maxresdefault.jpg",
           "embedUrl": "https://www.youtube.com/embed/0hjcAaHnUic",
-          "uploadDate": "2024-01-01",
+          "uploadDate": "2024-01-01T09:00:00-05:00",
         }) }}
       />
     <div className="ast-comparison">
