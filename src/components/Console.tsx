@@ -80,6 +80,8 @@ const GROUPS = [
   {
     group: 'Outreach',
     rows: [
+      // Clubs we have not spoken to: add them, then put them on the podcast invite (Neil, 2026-12-13).
+      { key: 'cold', label: 'Cold', icon: '🧊' },
       { key: 'referrals', label: 'Referrals', icon: '🎁' },
       { key: 'podcast', label: 'Podcast guests', icon: '🎙️' },
       { key: 'podcast-episodes', label: 'Podcast episodes', icon: '🎧' },
@@ -464,6 +466,7 @@ export default function Console() {
                         {view === 'sequence' && <EmailSequence key="seq" token={token} />}
             {view === 'leads' && <EmailSequence key="leads" token={token} mode="leads" />}
             {view === 'send-email' && <EmailSequence key="send-email" token={token} mode="leads" sendTab />}
+            {view === 'cold' && <ColdWorkflow token={token} group="Cold" title="Cold" />}
             {view === 'referrals' && <Referrals token={token} />}
             {view === 'partners' && <PartnerAdmin token={token} />}
             {view === 'ad-signups' && <AdSignups token={token} />}
