@@ -114,7 +114,8 @@ const OPEN_BY_DEFAULT = 'Coach Onboarding';
 
 // Their pages still open, but the nested menu under the Coach Onboarding heading replaces the rows.
 // Send an email is opened from the envelope next to a lead's name, not from the menu (Neil, 2026-12-05).
-const HIDDEN_ROWS = ['sequence', 'crm', 'send-email'];
+// People (newsletter subscribers list) hidden from the menu: Neil doesn't use it (2026-12-13).
+const HIDDEN_ROWS = ['sequence', 'crm', 'send-email', 'people'];
 
 // The headings carry no key, so the view type is only the rows you can open.
 type ViewKey = (typeof GROUPS)[number]['rows'][number]['key'];
