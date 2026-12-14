@@ -122,7 +122,7 @@ const video = meta.youtube ? `<div style="position:relative;padding-bottom:56.25
 const firstQuote = out.findIndex((h) => h.includes('linear-gradient(135deg,#FFF1F2'));
 // The blog page draws its own "In this article" list from the H2s, so no in-post list here (Neil, 2026-11-24).
 // The Spotify episode player, under the video (Neil, 2026-11-27).
-const spotify = meta.spotify ? `<iframe data-testid="embed-iframe" style="border-radius:12px;margin:0 0 28px;" src="https://open.spotify.com/embed/episode/${meta.spotify}?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="The Inside Scoop Episode ${meta.episode} on Spotify"></iframe>` : '';
+const spotify = meta.spotify ? `<iframe data-testid="embed-iframe" style="border-radius:12px;margin:0 0 28px;" src="https://open.spotify.com/embed/episode/${meta.spotify}?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${meta.episode ? `The Inside Scoop Episode ${meta.episode}` : meta.title} on Spotify"></iframe>` : '';
 const media = [video, spotify].filter(Boolean).join(String.fromCharCode(10, 10));
 const body = firstQuote === 0 ? [out[0], media, ...out.slice(1)] : [media, ...out];
 const content = `<div class="post-content">\n\n${[...head, ...body].filter(Boolean).join('\n\n')}${usedGear ? '\n\n' + DISCLOSURE : ''}\n\n</div>`;
