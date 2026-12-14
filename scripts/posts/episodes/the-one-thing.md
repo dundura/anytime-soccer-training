@@ -45,6 +45,7 @@ You are not going to small-sided-game your way to a sublime first touch, or stre
 Being consistent beats doing a lot inconsistently, and keeping it low stress beats any intensity you squeeze out of one session.
 I recently shared that my two sons trained about 9 to 13 hours a week at ages 13 and 14. That is way above the call of duty, and it was so they could compete at academy level. You do not need that.
 Said plainly: give me a consistent 10 minutes, without me screaming and with my kids putting in effort, over an inconsistent hour and a half where parent and child are both stressed out.
+**Need a 10-minute session to start with?** Try our [10-Minute Ball Mastery Workout](/blog/10-minute-ball-mastery-workout): a follow-along routine your child can do at home, start to finish, in 10 minutes.
 ### Minimum extra effort
 I call it **minimum extra effort with a degree of enthusiasm**. When you are just starting, ask your child for the least extra they will give you on top of team training. Can you give me five minutes? Start there.
 
