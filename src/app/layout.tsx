@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import HelpLineWidget from "@/components/HelpLineWidget";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import MetaPixel from "@/components/MetaPixel";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -69,6 +70,7 @@ export default function RootLayout({
         {/* Site-wide, so a visitor can ask from whatever page raised the question. */}
         <HelpLineWidget />
         <MetaPixel />
+        <GoogleAnalytics />
       </body>
     </html>
   );
