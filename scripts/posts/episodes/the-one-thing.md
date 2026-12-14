@@ -20,7 +20,7 @@ Why does that build a love of the game? Because as parent trainers we see a stro
 ## What is a parent trainer?
 A parent trainer believes deliberate practice works and is not willing to outsource 100% of a child's development to someone else.
 Want a better first touch? Go outside and pass the ball against a wall thousands of times. Want a better weak foot? Dribble, pass and juggle with it. Deliberate practice is not the only thing that matters, but it plays an important role.
-It is the same as school. Teachers and tutors are wonderful, but a child will not reach their potential in academics if the only time they study is in class. Parents set up a routine and a space for studying at home. Parent trainers do the same for soccer, while staying sensitive to the difference between pushing and pulling a young child. I like to say we are acting as the child's agent until they are old enough to decide for themselves whether they want the competitive route.
+It is the same as school. Teachers and tutors are wonderful, but a child will not reach their potential in academics if the only time they study is in class. Parents set up a routine and a space for studying at home. Parent trainers do the same for soccer, while staying sensitive to the difference between pushing and pulling a young child. I like to say we are standing in for the child until they are old enough to decide for themselves whether they want the competitive route.
 
 ## Light the fire first
 Before routines, create the environment, add some kindling and light the fire.
