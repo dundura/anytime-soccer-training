@@ -9,7 +9,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Getting Started — SoCal Elite HD Boys',
     description: 'Create your free account, join your team, and start training today.',
-    images: [{ url: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1774959685241-1scke0.png', width: 1200, height: 630 }],
+    images: [{ url: 'https://www.anytime-soccer.com/images/og/socal-elite-hd-boys.jpg', width: 1200, height: 630, alt: 'SoCal Elite FC x Anytime Soccer Training partnership' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['https://www.anytime-soccer.com/images/og/socal-elite-hd-boys.jpg'],
   },
 };
 
