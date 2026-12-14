@@ -9,6 +9,8 @@ categories: Blog, Podcast, Parent Guide, At-Home Training
 tags: the inside scoop, podcast, parent trainer, deliberate practice, routine, at-home training, touches, consistency
 youtube: h09hsW3e7nQ
 spotify: 3bOAAAOjyjulT0ji1Y5FBK
+spotify2: 1zwOEH6fHrD3a2ctcnyJAv
+spotify2_title: The Quick Recap: 5 Takeaways Every Soccer Parent Should Try This Week
 ---
 > If, in addition to team training, the only thing you did was help your child set up a routine of 10 to 20 minutes a day, three to four days a week, of deliberate practice touches, you would see their skill, their confidence and their love of the game skyrocket.
 A parent who is new to Anytime Soccer Training replied to one of our onboarding emails last week, and my answer to him turned into this episode. It is a topic we have covered many times, but it is fundamental and it cannot be said enough.
