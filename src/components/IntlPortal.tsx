@@ -50,11 +50,11 @@ const MANUAL_EMAILS: { key: string; label: string; subject: string; body: (name:
     subject: 'Your next post',
     body: (n) => `Hi ${first(n)},
 
-Thanks for requesting another post. New posts are only $25.
+Thanks for requesting another post. New posts are only $25, and each post is featured in the group for 3 weeks.
 
 Reply back to confirm you are ready and we will charge the card on file.
 
-Once it is paid, post it to the group and let me know. I will approve it and tag everyone.
+Once it is paid, post it to the group and let me know. I will approve it, feature it for 3 weeks and tag everyone in the group.
 
 Questions? Just reply.
 
