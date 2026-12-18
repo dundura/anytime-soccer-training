@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     ...[
-      "blog", "camps", "contact", "faq", "podcast", "merch",
+      "blog", "camps", "contact", "podcast", "merch",
       "free-training-plan", "free-resource-hub", "free-soccer-drills-for-kids",
       "for-coaches-learn", "club-partnership", "getting-started",
       "getting-started-guide-for-parents-anytime-soccer-training",

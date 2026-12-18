@@ -6,7 +6,6 @@ import { useState, useRef, useEffect } from 'react';
 const howItWorksDropdown = [
   { href: '/how-it-works', label: 'For Players' },
   { href: '/for-coaches', label: 'For Coaches & Clubs' },
-  { href: '/faq', label: 'FAQ' },
 ];
 
 const resourcesDropdown: { href: string; label: string; external?: boolean }[] = [
