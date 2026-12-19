@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HideOnAdPages from "@/components/HideOnAdPages";
 import HelpLineWidget from "@/components/HelpLineWidget";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import MetaPixel from "@/components/MetaPixel";
@@ -63,12 +64,12 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className={`${geistSans.variable} antialiased`}>
-        <AnnouncementBanner />
-<Header />
+        <HideOnAdPages><AnnouncementBanner /></HideOnAdPages>
+<HideOnAdPages><Header /></HideOnAdPages>
         <main className="min-h-screen">{children}</main>
-        <Footer />
+        <HideOnAdPages><Footer /></HideOnAdPages>
         {/* Site-wide, so a visitor can ask from whatever page raised the question. */}
-        <HelpLineWidget />
+        <HideOnAdPages><HelpLineWidget /></HideOnAdPages>
         <MetaPixel />
         <GoogleAnalytics />
       </body>
