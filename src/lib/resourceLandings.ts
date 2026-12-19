@@ -180,7 +180,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     ogImage: 'https://media.anytime-soccer.com/wp-content/uploads/2024/11/pro-tips-for-college-showcases-1.png',
     imageAlt: 'Everything You Need to Know About Player Cards',
     bullets: [
-      'Can a player be on multiple teams at once?',
+      'Can a player be on multiple teams?',
       'What happens if you leave a team mid-season?',
       'How to get a player card without a current team',
     ],
