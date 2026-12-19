@@ -15,7 +15,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     bullets: [
       'Save hours of searching YouTube',
       'Drills for U6, U8, U10, U12+',
-      'Every video picked to match your player’s age',
+      'Picked to match your player’s age',
     ],
     formRed: '100+ Drills Library',
     formSub: 'Save hours with individual and team drills, sorted by age.',
