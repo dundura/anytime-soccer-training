@@ -34,7 +34,7 @@ export default function AnnouncementBanner() {
         href="/free-10-minute-ball-mastery-session"
         className="text-white! no-underline font-bold text-base md:text-lg hover:underline"
       >
-        ▶ Get Your FREE 10-Min Ball Mastery Session
+        ▶ Get Your FREE 10-Minute Soccer Ball Mastery Session
       </Link>
       <button
         onClick={() => setDismissed(true)}
