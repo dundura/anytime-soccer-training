@@ -47,7 +47,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     summary: 'A follow-along video your player can do at home in 10 minutes.',
     story: 'Ball mastery is where my sons started at home, a few minutes a day. This free session gets your player started too.',
     formRed: '10-Min Session',
-    formSub: 'Quicker feet and better control, starting with your first session.',
+    formSub: 'Quicker feet and control, starting with your first session.',
     metaTitle: 'Free 10-Minute Soccer Ball Mastery Session | Anytime Soccer Training',
     pill: '',
     title: 'Free 10-minute soccer ball mastery session',
@@ -57,7 +57,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     ogImage: 'https://img.youtube.com/vi/HFYfpqb1eM8/maxresdefault.jpg',
     imageAlt: 'Free 10-minute ball mastery session',
     bullets: [
-      'Sharper touches and better control',
+      'Sharper touches and control',
       'Follow along, start to finish',
       'Works in a driveway, hallway or backyard',
     ],
