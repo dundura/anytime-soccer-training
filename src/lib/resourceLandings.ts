@@ -127,14 +127,14 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
   },
   'monopoly-addressing-issues-facing-youth-soccer-ebook': {
     summary: 'A soccer dad’s take on what’s holding back US youth soccer.',
-    story: true,
+    story: 'Watching the U.S. Men’s National Team crash out of the 2024 Copa America inspired me to share my views on the issues facing US youth soccer.',
     formRed: 'Ebook',
     formSub: 'An honest look at what’s holding back US soccer.',
     metaTitle: 'Monopoly: Addressing Issues Facing Youth Soccer Ebook',
     pill: '',
     title: 'Monopoly: the issues facing US youth soccer',
     red: 'Monopoly:',
-    sub: 'A candid look at what’s holding back American soccer, and ideas for real change, from one soccer parent.',
+    sub: 'A candid look at what’s holding back American soccer, and ideas for real change.',
     image: '/images/resources/thumbs/10-us-youth-soccer-monopoly.jpg',
     ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1783391752900-7wswp9.png',
     imageAlt: 'Monopoly: Discussing Issues Facing US Youth Soccer',
@@ -144,10 +144,6 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
       'Ideas for meaningful reform',
       'A parent’s perspective on the system',
     ],
-    note: {
-      text: 'Watching the U.S. Men’s National Team crash out of the 2024 Copa America inspired me to share my views on the issues facing US youth soccer.',
-      by: 'Neil Crawford, soccer dad and founder',
-    },
     sequence: 'monopoly-ebook', button: 'Send Me The Ebook', thing: 'ebook',
   },
   'the-parent-trainers-playbook': {
