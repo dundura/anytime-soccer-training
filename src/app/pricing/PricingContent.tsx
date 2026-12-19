@@ -3,151 +3,137 @@
 import { useState } from 'react';
 import './pricing.css';
 
+// Approved pricing redesign (2026-12-19). Prices are the same production amounts as before,
+// kept in integer cents. The Monthly/Annual switch only changes what is shown; both player
+// buttons open free registration, as before, so checkout and payments are unchanged.
+const RATES = {
+  annual: { player: 5998, extra: 1998, unit: 'year', label: 'Annual', hint: 'About $5 a month · Cancel anytime' },
+  monthly: { player: 989, extra: 399, unit: 'month', label: 'Monthly', hint: 'Billed monthly · Cancel anytime' },
+} as const;
+type Billing = keyof typeof RATES;
+
+const money = (cents: number) => '$' + (cents / 100).toFixed(2);
+const REGISTER = 'https://app.anytime-soccer.com/auth/registerFree';
+const DEMO = '/team-demo-request-anytime-soccer-training';
+
+function Chevron({ className = '' }: { className?: string }) {
+  return (
+    <svg className={`ic ${className}`} viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  );
+}
+
 export default function PricingContent() {
-  const [billing, setBilling] = useState<'monthly' | 'annual'>('annual');
+  const [billing, setBilling] = useState<Billing>('annual');
+  const rate = RATES[billing];
 
   return (
-    <div className="ast-pricing">
-      <div className="ast-container">
+    <div className="prc">
+      <div className="wrap">
+        <section className="intro" aria-labelledby="page-name">
+          <h1 id="page-name">Choose your training plan</h1>
+          <p>Coach-led soccer training for players and teams.</p>
+          <fieldset className="billing">
+            <legend className="sr">All Access billing frequency</legend>
+            <label>
+              <input type="radio" name="billing" value="monthly" checked={billing === 'monthly'} onChange={() => setBilling('monthly')} />
+              <span>Monthly</span>
+            </label>
+            <label>
+              <input type="radio" name="billing" value="annual" checked={billing === 'annual'} onChange={() => setBilling('annual')} />
+              <span>Annual <b>Save 49%</b></span>
+            </label>
+          </fieldset>
+        </section>
 
-        {/* Header */}
-        <div className="ast-header">
-          <h1>Better Players Start Here</h1>
-          <p>5,000+ drills. Press play. Improve.</p>
-        </div>
+        <section className="plans" aria-label="Training plans">
+          <article aria-labelledby="free-h" className="plan free">
+            <div className="photo">
+              <img alt="" src="/pricing/free.webp" width={1050} height={348} />
+              <h2 id="free-h">Free</h2>
+            </div>
+            <div className="body">
+              <div className="price"><strong>$0</strong><span>forever</span></div>
+              <p className="term">No credit card required</p>
+              <a className="button light" href={REGISTER}>Start for free</a>
+              <ul>
+                <li>Free 7-day training plan</li>
+                <li>Dozens of follow-along videos</li>
+                <li>Ball mastery and dribbling drills</li>
+                <li>Games and 1v1 challenges</li>
+              </ul>
+            </div>
+          </article>
 
-        {/* Billing Toggle */}
-        <div className="ast-toggle-wrap">
-          <div className="ast-toggle">
-            <button
-              className={`ast-toggle-btn ${billing === 'monthly' ? 'active' : ''}`}
-              onClick={() => setBilling('monthly')}
-            >
-              Monthly
-            </button>
-            <button
-              className={`ast-toggle-btn ${billing === 'annual' ? 'active' : ''}`}
-              onClick={() => setBilling('annual')}
-            >
-              Annual
-            </button>
-            <span
-              className="ast-savings-badge"
-              style={{ opacity: billing === 'annual' ? 1 : 0.5 }}
-            >
-              Save 49%
+          <article aria-labelledby="access-h" className="plan access">
+            <div className="photo">
+              <img alt="" src="/pricing/access.webp" width={1050} height={347} fetchPriority="high" />
+              <span className="badge">Most popular</span>
+              <h2 id="access-h">All Access</h2>
+            </div>
+            <div className="body">
+              <div aria-live="polite" aria-atomic="true">
+                <div className="price"><strong>{money(rate.player)}</strong><span>/ {rate.unit}</span></div>
+                <p className="term">{rate.hint}</p>
+              </div>
+              <a className="button primary" href={REGISTER} aria-describedby="enroll-note">Get All Access</a>
+              <span id="enroll-note" className="sr">Start by creating a free account.</span>
+              <ul>
+                <li>5,000+ guided training videos</li>
+                <li>100+ skill challenges</li>
+                <li>Set goals and track progress</li>
+                <li>Complete coach assignments</li>
+              </ul>
+            </div>
+          </article>
+
+          <article aria-labelledby="team-h" className="plan teams">
+            <div className="photo">
+              <img alt="" src="/pricing/teams.webp" width={1050} height={350} />
+              <h2 id="team-h">Teams</h2>
+            </div>
+            <div className="body">
+              <div className="price"><strong>$10</strong><span>/ player / year</span></div>
+              <p className="term">10-player minimum · $100 total</p>
+              <a className="button light" href={DEMO}>Request a coach demo</a>
+              <ul>
+                <li>All Access for every player</li>
+                <li>Assign team homework</li>
+                <li>Track progress and send reminders</li>
+                <li>Save 20% with 5 or more teams</li>
+              </ul>
+            </div>
+          </article>
+        </section>
+
+        <details className="family" id="family-pricing">
+          <summary>
+            <svg className="ic people" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.5" />
+              <path d="M2 20v-1a5.5 5.5 0 0 1 5.5-5.5h3A5.5 5.5 0 0 1 16 19v1m0-15a3.5 3.5 0 0 1 0 6.5m2 2.5c2.6.7 4 2.3 4 5v1" />
+            </svg>
+            <span className="family-copy">
+              <strong>More than one player?</strong>{' '}
+              <span aria-live="polite">Add players for {money(rate.extra)} each per {rate.unit}.</span>
             </span>
-          </div>
-        </div>
-
-        {/* Pricing Cards */}
-        <div className="ast-cards">
-
-          {/* Free */}
-          <div className="ast-card">
-            <span className="ast-badge">Free Forever</span>
-            <div className="ast-plan-name">Free</div>
-            <div className="ast-price">
-              <span className="ast-price-amount">$0</span>
-              <span className="ast-price-period">/forever</span>
+            <span className="explain"><span>Family pricing</span><Chevron className="chev" /></span>
+          </summary>
+          <div className="family-body" aria-live="polite" aria-atomic="true">
+            <div>
+              <h2>{rate.label} All Access</h2>
+              <p>The first player is {money(rate.player)}. Add up to three more players on the same account.</p>
             </div>
-            <p className="ast-price-note">&nbsp;</p>
-            <ul className="ast-features">
-              <li><span className="ast-check">&#10003;</span> Dozens of free videos forever</li>
-              <li><span className="ast-check">&#10003;</span> Ball mastery, dribbling &amp; more</li>
-              <li><span className="ast-check">&#10003;</span> Games &amp; 1v1 challenges</li>
-              <li><span className="ast-check">&#10003;</span> Free 7-day training plan</li>
-              <li><span className="ast-check">&#10003;</span> No credit card required</li>
-            </ul>
-            <a href="https://app.anytime-soccer.com/auth/registerFree" className="ast-btn ast-btn-outline">
-              Get Started
-            </a>
-          </div>
-
-          {/* All Access */}
-          <div className="ast-card featured">
-            <span className="ast-badge">Most Popular</span>
-            <div className="ast-plan-name">All Access</div>
-
-            {billing === 'monthly' ? (
-              <>
-                <div className="ast-price">
-                  <span className="ast-price-amount">$9.89</span>
-                  <span className="ast-price-period">/month</span>
+            <dl>
+              {[2, 3, 4].map((n) => (
+                <div key={n}>
+                  <dt>{n} players</dt>
+                  <dd>{money(rate.player + (n - 1) * rate.extra)} <small>/ {rate.unit}</small></dd>
                 </div>
-                <p className="ast-price-note">Billed monthly. Cancel anytime.</p>
-              </>
-            ) : (
-              <>
-                <div className="ast-price">
-                  <span className="ast-price-amount">$59.98</span>
-                  <span className="ast-price-period">/year</span>
-                </div>
-                <p className="ast-price-note">
-                  Just $5.00/month. <span className="ast-highlight">Save 49%!</span>
-                </p>
-              </>
-            )}
-
-            <ul className="ast-features">
-              <li><span className="ast-check">&#10003;</span> 5,000+ training videos</li>
-              <li><span className="ast-check">&#10003;</span> 100+ challenges</li>
-              <li><span className="ast-check">&#10003;</span> Goals &amp; progress tracking</li>
-              <li><span className="ast-check">&#10003;</span> Coach assignments</li>
-              <li><span className="ast-check">&#10003;</span> Cancel anytime</li>
-            </ul>
-            <a href="https://app.anytime-soccer.com/auth/registerFree" className="ast-btn ast-btn-primary">
-              Join for Free
-            </a>
+              ))}
+            </dl>
           </div>
+        </details>
 
-          {/* Teams */}
-          <div className="ast-card">
-            <span className="ast-badge">For Coaches</span>
-            <div className="ast-plan-name">Teams</div>
-            <div className="ast-price">
-              <span className="ast-price-amount">$10</span>
-              <span className="ast-price-period">/player/year</span>
-            </div>
-            <p className="ast-price-note">Minimum 10 slots &middot; 20% off with 5+ teams</p>
-            <ul className="ast-features">
-              <li><span className="ast-check">&#10003;</span> All Access for every player</li>
-              <li><span className="ast-check">&#10003;</span> Team goals &amp; reports</li>
-              <li><span className="ast-check">&#10003;</span> Progress tracking</li>
-              <li><span className="ast-check">&#10003;</span> Auto homework reminders</li>
-            </ul>
-            <a href="https://anytime-soccer.com/team-demo-request-anytime-soccer-training/" className="ast-btn ast-btn-outline">
-              Request Demo
-            </a>
-          </div>
-
-        </div>
-
-        {/* Additional Players Note */}
-        <div className="ast-addon-note">
-          <p>
-            🎉 <strong>Multiple players?</strong> Add extra players for just{' '}
-            <strong>{billing === 'monthly' ? '$3.99/month' : '$19.98/year'}</strong> each
-            {billing === 'annual'
-              ? ' — save 58%!'
-              : ' — switch to annual and save 58%!'}
-          </p>
-        </div>
-
-        {/* Video */}
-        <div className="ast-video-section">
-          <h3>See It in Action</h3>
-          <div className="ast-video-wrap">
-            <iframe
-              loading="lazy"
-              src="https://www.youtube.com/embed/HsoTlfJn-RA?si=9Cynjmkm-KvaoD8B"
-              title="How Anytime Soccer Works"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </div>
-
+        <p className="support">Have a question? <a href="/contact">Contact us</a></p>
       </div>
     </div>
   );

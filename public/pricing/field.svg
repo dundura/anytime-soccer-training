@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMin slice">
+ <defs>
+  <linearGradient id="edge"><stop stop-color="#e4eef8"/><stop offset="1" stop-color="#f9fbfd"/></linearGradient>
+  <linearGradient id="chalk"><stop stop-color="#d0dfef"/><stop offset=".87" stop-color="#f5f9fd"/></linearGradient>
+  <g id="half">
+   <path fill="url(#edge)" opacity=".76" d="M0 0H410L0 342Z"/>
+   <g fill="none" stroke="url(#chalk)" stroke-width="2.5" transform="translate(-95 0) rotate(-28 260 120)">
+    <path d="M0 15H482V505H0ZM0 97H220V393H0M0 148H119V342H0"/>
+    <path d="M220 156a110 110 0 0 1 0 178M468 15a14 14 0 0 0 14 14"/>
+    <circle cx="482" cy="245" r="113"/>
+   </g>
+  </g>
+ </defs>
+ <use href="#half"/><use href="#half" transform="translate(1600 0) scale(-1 1)"/>
+</svg>
