@@ -54,13 +54,6 @@ export default function BeginnerParentsAdPage() {
 
           {/* Proof */}
           <div className="order-2 lg:order-1 flex flex-col gap-4">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center gap-4 flex-wrap">
-              <Stars />
-              <span className="font-bold text-navy">4.9 (9,651)</span>
-              <span className="w-px h-6 bg-gray-200 hidden sm:block" />
-              <span className="text-gray-600"><strong className="text-navy">50,000+ players</strong> in 80+ countries</span>
-            </div>
-
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex gap-4 items-center">
               <img src={FAMILY} alt="Neil Crawford and his two sons" className="w-28 h-28 md:w-32 md:h-32 object-cover rounded-xl flex-shrink-0" />
               <div>
@@ -83,6 +76,13 @@ export default function BeginnerParentsAdPage() {
                 <p className="text-sm text-gray-500">Real families using Anytime Soccer Training at home.</p>
               </div>
             </a>
+
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center gap-4 flex-wrap">
+              <Stars />
+              <span className="font-bold text-navy">4.9 (9,651)</span>
+              <span className="w-px h-6 bg-gray-200 hidden sm:block" />
+              <span className="text-gray-600"><strong className="text-navy">50,000+ players</strong> in 80+ countries</span>
+            </div>
           </div>
         </div>
       </div>
