@@ -6,104 +6,86 @@ export const metadata: Metadata = {
   description: 'See how top coaches use Anytime Soccer Training to develop players faster. Request a free 15-minute demo.',
 };
 
+const BENEFITS = [
+  { title: 'Assign team & individual homework', desc: 'Send training to your whole team or a plan for one player.' },
+  { title: 'Track training volume', desc: 'See who is putting in the work at home.' },
+  { title: 'Set contests & challenges', desc: 'Leaderboards and challenges keep players coming back.' },
+  { title: '5,000+ training videos', desc: 'Every skill level, from beginner fundamentals to advanced moves.' },
+];
+
+// Same one-screen layout as the 7-Day Plan page (/free-soccer-drills-for-kids):
+// light background, centered headline, white form card on the right (first on
+// phones), white info cards on the left. Copy is the page's existing copy.
 export default function TeamDemoPage() {
   return (
-    <>
-      <div className="bg-gradient-to-br from-[#0f2642] via-[#1a3a5c] to-[#0f2642] py-16 px-5 text-[#333]" style={{ fontFamily: "'Source Sans Pro', sans-serif" }}>
-        <div className="max-w-[1200px] mx-auto">
-          {/* Header */}
-          <div className="text-center mb-10">
-            <h1 className="text-white text-[clamp(2.2rem,5vw,3rem)] tracking-[2px] mb-2.5" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              GIVE YOUR TEAM <span className="text-[#c80b3d]">THE EDGE</span>
-            </h1>
-            <p className="text-white/80 text-xl max-w-[500px] mx-auto">
-              See how top coaches use Anytime Soccer Training to develop players faster
-            </p>
+    <div className="bg-gray-50">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 lg:py-8">
+        <div className="text-center mb-6 lg:mb-8">
+          <h1 className="text-3xl md:text-5xl font-black text-navy leading-tight">
+            Give your team <span className="text-red">the edge</span>
+          </h1>
+          <p className="text-gray-600 text-lg md:text-xl mt-3 max-w-3xl mx-auto">
+            See how top coaches use Anytime Soccer Training to develop players faster.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
+          {/* Form: first on phones, right on desktop */}
+          <div className="order-1 lg:order-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+            <h2 className="text-3xl md:text-4xl font-black text-navy mb-2">
+              Request A Free <span className="text-red">Demo</span>
+            </h2>
+            <p className="text-gray-500 mb-6">See how it works for your team in 15 minutes.</p>
+            <DemoRequestForm />
+            <p className="text-center text-gray-400 text-sm mt-5">We respect your privacy. No spam, ever.</p>
           </div>
 
-          {/* Content Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-            {/* Benefits - Left Side */}
-            <div className="py-5 order-2 lg:order-1">
-              <h2 className="text-white text-[clamp(2rem,4vw,2.5rem)] mb-8 tracking-[1px]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                WHAT YOU <span className="text-[#c80b3d]">GET</span>
-              </h2>
+          <div className="order-2 lg:order-1 flex flex-col gap-4">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6">
+              <h2 className="text-xl font-black text-navy mb-4">What you get</h2>
+              <ul className="space-y-4">
+                {BENEFITS.map((b) => (
+                  <li key={b.title} className="flex gap-3">
+                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-red text-white text-sm font-bold flex items-center justify-center mt-0.5" aria-hidden>&#10003;</span>
+                    <div>
+                      <p className="font-bold text-navy">{b.title}</p>
+                      <p className="text-gray-600 text-sm">{b.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-              {[
-                { icon: '📋', title: 'Assign Team & Individual Homework', desc: 'Send specific training to your entire team or customize plans for individual players based on their needs.' },
-                { icon: '📊', title: 'Track Training Volume', desc: "See exactly who's putting in the work at home. Real data, real accountability, real results." },
-                { icon: '🏆', title: 'Set Contests & Challenges', desc: 'Motivate players with friendly competition. Leaderboards and challenges keep them coming back for more.' },
-                { icon: '🎬', title: '5,000+ Training Videos', desc: 'From beginner fundamentals to advanced techniques — every skill level covered with pro-quality instruction.' },
-              ].map((benefit) => (
-                <div
-                  key={benefit.title}
-                  className="bg-white/10 backdrop-blur-sm rounded-xl p-6 mb-5 border border-white/10 transition-all hover:translate-x-2.5 hover:bg-white/15"
-                >
-                  <h3 className="text-white text-lg font-bold mb-2 flex items-center gap-3">
-                    <span className="w-10 h-10 bg-[#c80b3d] rounded-full flex items-center justify-center text-xl flex-shrink-0">
-                      {benefit.icon}
-                    </span>
-                    {benefit.title}
-                  </h3>
-                  <p className="text-white/70 pl-[52px]">{benefit.desc}</p>
-                </div>
-              ))}
-
-              {/* Price Badge */}
-              <div className="bg-gradient-to-br from-[#c80b3d] to-[#e91e63] rounded-2xl p-8 text-center mt-8 relative overflow-hidden">
-                <div className="text-white text-[3.5rem] leading-none" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                  ONLY $10
-                </div>
-                <div className="text-white/90 text-lg mt-1">per player, per year</div>
-                <div className="mt-4 pt-4 border-t border-white/30 text-white font-bold text-xl">
-                  &#10003; Unlimited Access to All Features
-                </div>
-              </div>
-
-              {/* Testimonial */}
-              <div className="mt-8 p-5 bg-white/5 rounded-xl border-l-4 border-[#c80b3d]">
-                <p className="text-white/90 italic leading-relaxed">
-                  &ldquo;Finally, a way to know my players are actually training between practices. The tracking feature alone is worth it.&rdquo;
-                </p>
-                <div className="text-white/70 text-sm mt-2.5 not-italic">
-                  &mdash; Club Director, Texas
-                </div>
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center gap-4 flex-wrap">
+              <span className="text-4xl font-black text-red leading-none">$10</span>
+              <div>
+                <p className="font-bold text-navy">per player, per year</p>
+                <p className="text-sm text-gray-600">Unlimited access to all features</p>
               </div>
             </div>
 
-            {/* Form - Right Side */}
-            <div className="bg-white rounded-2xl p-8 sm:p-10 shadow-[0_25px_50px_rgba(0,0,0,0.3)] order-1 lg:order-2">
-              <h2 className="text-[#0f2642] text-3xl text-center mb-2.5 tracking-[1px]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                REQUEST A FREE DEMO
-              </h2>
-              <p className="text-center text-gray-500 mb-8">
-                See how it works for your team in 15 minutes
-              </p>
+            <a
+              href="https://www.youtube.com/watch?v=LOv6Jbk8Bac"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex gap-4 items-center hover:shadow-md transition-shadow"
+            >
+              <img src="https://img.youtube.com/vi/LOv6Jbk8Bac/mqdefault.jpg" alt="Coach review video" className="w-32 aspect-video object-cover rounded-lg flex-shrink-0" />
+              <div>
+                <p className="font-bold text-navy">&#9654; Watch a coach review</p>
+                <p className="text-sm text-gray-500">A coach on using Anytime Soccer Training with his team.</p>
+              </div>
+            </a>
 
-              <DemoRequestForm />
-
-              <p className="text-center text-gray-400 text-sm mt-5">
-                &#128274; We respect your privacy. No spam, ever.
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 border-l-4 border-l-red">
+              <p className="text-gray-700 italic leading-snug">
+                &ldquo;Finally, a way to know my players are actually training between practices. The tracking feature alone is worth it.&rdquo;
               </p>
+              <p className="text-sm font-bold text-navy mt-2">Club Director, Texas</p>
             </div>
-          </div>
-
-          {/* Footer */}
-          <div className="text-center pt-10 mt-16 border-t border-white/10 text-white/60 text-sm">
-            <p>
-              &copy; 2025 Anytime Soccer Training &middot;{' '}
-              <a href="https://app.anytime-soccer.com/privacyPolicy" className="text-white/80 hover:text-white hover:underline transition-colors">
-                Privacy Policy
-              </a>{' '}
-              &middot;{' '}
-              <a href="https://app.anytime-soccer.com/termsNconditions" className="text-white/80 hover:text-white hover:underline transition-colors">
-                Terms &amp; Conditions
-              </a>
-            </p>
           </div>
         </div>
       </div>
-
-    </>
+    </div>
   );
 }
