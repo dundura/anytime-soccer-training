@@ -76,11 +76,11 @@ export default function ResourceLanding(p: ResourceLandingProps) {
             </div>
           )}
           {/* Flyer + points, laid out like the story card */}
-          <div className="flex-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col justify-center">
+          <div className="flex-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col justify-start">
 {p.pill && (            <span className="self-start inline-block bg-red text-white text-xs font-bold uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full mb-4">
               {p.pill}
             </span>)}
-            <div className="flex gap-4 items-center">
+            <div className="flex gap-4 items-start">
               <img src={p.image} alt={p.imageAlt} className="w-40 md:w-48 aspect-square object-cover rounded-xl flex-shrink-0" />
               <div>
               {p.summary && <p className="text-gray-700 leading-snug mb-2">{p.summary}</p>}
