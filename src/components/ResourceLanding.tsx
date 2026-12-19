@@ -77,8 +77,8 @@ export default function ResourceLanding(p: ResourceLandingProps) {
 
           <div className="order-2 lg:order-1 flex flex-col gap-4">
           {p.story && (
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex gap-4 items-center">
-              <img src={FAMILY} alt="Neil Crawford and his two sons" className="w-40 md:w-48 aspect-[1.6] object-cover rounded-xl flex-shrink-0" />
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
+              <img src={FAMILY} alt="Neil Crawford and his two sons" className="w-full sm:w-40 md:w-48 aspect-[1.6] object-cover rounded-xl flex-shrink-0" />
               <div>
                 <p className="text-gray-700 leading-snug">
                   &ldquo;{storyWithLinks(typeof p.story === 'string' ? p.story : 'When my sons moved from rec to club, they were behind. We trained at home, a few minutes a day. Adam made the Charlotte FC Academy.')}&rdquo;
@@ -92,8 +92,8 @@ export default function ResourceLanding(p: ResourceLandingProps) {
 {p.pill && (            <span className="self-start inline-block bg-red text-white text-xs font-bold uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full mb-4">
               {p.pill}
             </span>)}
-            <div className="flex gap-4 items-start">
-              <img src={p.image} alt={p.imageAlt} className="w-40 md:w-48 aspect-square object-cover rounded-xl flex-shrink-0" />
+            <div className="flex flex-col sm:flex-row gap-4 items-start">
+              <img src={p.image} alt={p.imageAlt} className="w-full sm:w-40 md:w-48 aspect-square object-cover rounded-xl flex-shrink-0" />
               <div>
               {p.summary && <p className="text-gray-700 leading-snug mb-2">{p.summary}</p>}
               <ul className="list-none p-0 m-0">
