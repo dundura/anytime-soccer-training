@@ -10,7 +10,7 @@ const MARK = '<svg class="icon mark" aria-hidden="true" width="20" height="20" v
 const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function cardHtml(a: BlogCard) {
-  return `<article class="post compact"><a href="${esc(a.href)}" class="article-link"><img width="330" height="330" src="${esc(a.image)}" alt="" loading="lazy" decoding="async"><div class="copy">${a.topic ? `<span class="tag">${esc(a.topic)}</span>` : ''}<h3>${esc(a.short)}</h3><div class="meta">${a.iso ? `<time datetime="${a.iso}">${esc(a.date)}</time>` : ''}<span>${a.minutes} min read</span></div></div></a><button type="button" class="save" data-id="${esc(a.id)}" aria-label="Save ${esc(a.short)}" aria-pressed="false">${MARK}</button></article>`;
+  return `<article class="post compact"><a href="${esc(a.href)}" class="article-link"><img width="330" height="330" src="${esc(a.image)}" alt="" loading="lazy" decoding="async"><div class="copy">${a.topic ? `<span class="tag">${esc(a.topic)}</span>` : ''}<h3>${esc(a.title)}</h3><div class="meta">${a.iso ? `<time datetime="${a.iso}">${esc(a.date)}</time>` : ''}<span>${a.minutes} min read</span></div></div></a><button type="button" class="save" data-id="${esc(a.id)}" aria-label="Save ${esc(a.title)}" aria-pressed="false">${MARK}</button></article>`;
 }
 
 function normalize(value: string) {

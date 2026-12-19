@@ -15,11 +15,11 @@ function Card({ a, featured }: { a: BlogCard; featured: boolean }) {
         <img width={featured ? 840 : 330} height={featured ? 472 : 330} src={a.image} alt="" loading={featured ? undefined : 'lazy'} decoding="async" />
         <div className="copy">
           {a.topic && <span className="tag">{a.topic}</span>}
-          <h3>{a.short}</h3>
+          <h3>{a.title}</h3>
           <div className="meta">{a.iso && <time dateTime={a.iso}>{a.date}</time>}<span>{a.minutes} min read</span></div>
         </div>
       </a>
-      <button hidden type="button" className="save" data-id={a.id} aria-label={`Save ${a.short}`} aria-pressed="false"><IconMark /></button>
+      <button hidden type="button" className="save" data-id={a.id} aria-label={`Save ${a.title}`} aria-pressed="false"><IconMark /></button>
     </article>
   );
 }
