@@ -40,6 +40,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "creating-an-account", "soccer-training-survey",
       "competitions-worksheet", "tournament-budget-worksheet",
       "soccer-club-cost-calculator", "coach-salary-schedule",
+      // Free resource landing pages (dedicated routes since 2026-12-18)
+      "free-soccer-training-videos-100-youtube-drills-by-age-group",
+      "the-most-important-skill-in-youth-soccer", "20-questions-every-parent-should-ask",
+      "become-a-rec-coach-superhero", "everything-you-need-to-know-about-guest-playing",
+      "monopoly-addressing-issues-facing-youth-soccer-ebook", "the-parent-trainers-playbook",
+      "everything-you-need-to-know-about-player-cards",
     ].map((p) => ({
       url: `${BASE}/${p}`,
       lastModified: new Date(),

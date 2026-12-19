@@ -30,6 +30,14 @@ const DEDICATED_ROUTES = new Set([
   'for-coaches',
   'homework',
   'compare',
+  'free-soccer-training-videos-100-youtube-drills-by-age-group',
+  'the-most-important-skill-in-youth-soccer',
+  '20-questions-every-parent-should-ask',
+  'become-a-rec-coach-superhero',
+  'everything-you-need-to-know-about-guest-playing',
+  'monopoly-addressing-issues-facing-youth-soccer-ebook',
+  'the-parent-trainers-playbook',
+  'everything-you-need-to-know-about-player-cards',
 ]);
 
 export function getAllPages(): WPPage[] {
