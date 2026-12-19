@@ -41,7 +41,7 @@ export default function BeginnerAdPage({ menu = false }: { menu?: boolean } = {}
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
           {/* Form: first on phones, right on desktop */}
           <div className="order-1 lg:order-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
-            <SevenDayFormCard subtitle="7 days of follow-along training that builds sharper touches, quicker feet and real confidence on the ball." />
+            <SevenDayFormCard subtitle="Sharper touches, quicker feet and real confidence in 7 days." />
           </div>
 
           {/* Proof */}
