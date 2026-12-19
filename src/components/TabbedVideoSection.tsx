@@ -38,9 +38,7 @@ export default function TabbedVideoSection({ title, subtitle, hideCta, compact }
                 </h2>
                 {subtitle !== undefined ? (
                   subtitle && <p className="text-gray text-lg max-w-xl mx-auto">{subtitle}</p>
-                ) : (
-                  <p className="text-gray text-lg max-w-xl mx-auto">Follow along and watch your player improve.</p>
-                )}
+                ) : null /* mobile: no supporting line (Neil 2026-12-19) */}
               </div>
             )}
             <div className="grid grid-cols-2 gap-2">
