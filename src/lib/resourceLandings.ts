@@ -45,7 +45,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
   },
   '20-questions-every-parent-should-ask': {
     summary: 'A checklist of the questions to ask before you join a club.',
-    story: true,
+    story: 'My sons went from rec to club to academy. These are the questions I wish I’d asked before we picked a club.',
     formRed: '20 Questions',
     formSub: 'Know what to ask before you sign up with a club.',
     metaTitle: '20 Questions Every Parent Should Ask',
