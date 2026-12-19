@@ -30,13 +30,26 @@ function Title({ title, red }: { title: string; red?: string }) {
 export default function ResourceLanding(p: ResourceLandingProps) {
   const formId = Object.keys(LEAD_MAGNETS).find((k) => LEAD_MAGNETS[k].sequence === p.sequence) ?? '';
   return (
-    <div className="bg-[#ECF1F7] px-6 py-10 md:py-14">
-      <div className="max-w-[1100px] mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
-        {/* Left - what it is */}
-        <div className="flex flex-col gap-6 order-2 md:order-1">
-          <div className="flex-1 bg-white rounded-2xl p-8 shadow-[0_24px_48px_rgba(15,49,84,0.15)] flex flex-col justify-center">
-            <span className="inline-block bg-red text-white text-xs font-bold uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full mb-4">
-              🎁 100% Free {p.pill.replace(/^Free\s*/i, '')}
+    <div className="bg-gray-50">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 lg:py-8">
+        {/* Headline, centered - same one-screen layout as /free-soccer-drills-for-kids */}
+        <div className="text-center mb-6 lg:mb-8">
+          <h1 className="text-3xl md:text-5xl font-black text-navy leading-tight">
+            <Title title={p.title} red={p.red} />
+          </h1>
+          <p className="text-gray-600 text-lg md:text-xl mt-3 max-w-3xl mx-auto">{p.sub}</p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-stretch">
+          {/* Form: first on phones, right on desktop */}
+          <div className="order-1 lg:order-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+            <LeadMagnetForm formId={formId} />
+          </div>
+
+          {/* Flyer on top, points under it */}
+          <div className="order-2 lg:order-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col justify-center">
+            <span className="self-start inline-block bg-red text-white text-xs font-bold uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full mb-4">
+              {p.pill}
             </span>
             <img src={p.image} alt={p.imageAlt} className="w-full max-h-64 object-contain rounded-xl mb-5" />
             <ul className="list-none p-0 m-0">
@@ -47,22 +60,13 @@ export default function ResourceLanding(p: ResourceLandingProps) {
                 </li>
               ))}
             </ul>
+            {p.note && (
+              <div className="mt-4 pt-4 border-t border-gray-100">
+                <p className="text-[15px] text-gray-700 leading-snug">&ldquo;{p.note.text}&rdquo;</p>
+                <p className="text-sm font-bold text-navy mt-2">{p.note.by}</p>
+              </div>
+            )}
           </div>
-          {p.note && (
-            <div className="bg-white rounded-xl p-5 shadow-[0_4px_12px_rgba(15,49,84,0.06)]">
-              <p className="text-[15px] text-navy leading-normal italic mb-2">&ldquo;{p.note.text}&rdquo;</p>
-              <span className="text-[13px] text-gray-500 font-medium">&mdash; {p.note.by}</span>
-            </div>
-          )}
-        </div>
-
-        {/* Right - form */}
-        <div className="bg-white rounded-2xl p-8 md:p-10 shadow-[0_8px_24px_rgba(15,49,84,0.08)] order-1 md:order-2">
-          <h1 className="text-[1.75rem] font-bold text-navy leading-tight mb-2">
-            <Title title={p.title} red={p.red} />
-          </h1>
-          <p className="text-gray-500 mb-6 text-base leading-normal">{p.sub}</p>
-          <LeadMagnetForm formId={formId} />
         </div>
       </div>
     </div>
