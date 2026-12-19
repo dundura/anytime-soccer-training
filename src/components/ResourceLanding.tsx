@@ -31,15 +31,22 @@ export default function ResourceLanding(p: ResourceLandingProps) {
   const formId = Object.keys(LEAD_MAGNETS).find((k) => LEAD_MAGNETS[k].sequence === p.sequence) ?? '';
   return (
     <div className="bg-[#ECF1F7] px-6 py-10 md:py-14">
-      <div className="max-w-[1100px] mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-start">
+      <div className="max-w-[1100px] mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
         {/* Left - what it is */}
         <div className="flex flex-col gap-6 order-2 md:order-1">
           <div className="bg-white rounded-2xl p-8 shadow-[0_24px_48px_rgba(15,49,84,0.15)]">
             <span className="inline-block bg-red text-white text-xs font-bold uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full mb-4">
               🎁 100% Free {p.pill.replace(/^Free\s*/i, '')}
             </span>
-            <img src={p.image} alt={p.imageAlt} className="w-full max-h-72 object-contain rounded-xl mb-5" />
-            <p className="text-[15px] text-gray-500 leading-relaxed">{p.sub}</p>
+            <img src={p.image} alt={p.imageAlt} className="w-full max-h-64 object-contain rounded-xl mb-5" />
+            <ul className="list-none p-0 m-0">
+              {p.bullets.slice(0, 3).map((b) => (
+                <li key={b} className="flex items-center gap-2.5 py-1.5 text-[15px] text-navy font-bold">
+                  <span className="text-red font-bold">&#10003;</span>
+                  {b}
+                </li>
+              ))}
+            </ul>
           </div>
           {p.note && (
             <div className="bg-white rounded-xl p-5 shadow-[0_4px_12px_rgba(15,49,84,0.06)]">
@@ -55,14 +62,6 @@ export default function ResourceLanding(p: ResourceLandingProps) {
             <Title title={p.title} red={p.red} />
           </h1>
           <p className="text-gray-500 mb-6 text-base leading-normal">{p.sub}</p>
-          <ul className="list-none p-0 mb-6">
-            {p.bullets.map((b) => (
-              <li key={b} className="flex items-center gap-2.5 py-2 text-[15px] text-navy font-bold">
-                <span className="text-red font-bold">&#10003;</span>
-                {b}
-              </li>
-            ))}
-          </ul>
           <LeadMagnetForm formId={formId} />
         </div>
       </div>
