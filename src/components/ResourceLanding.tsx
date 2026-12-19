@@ -18,6 +18,8 @@ export type ResourceLandingProps = {
   sequence: string;
   button: string;
   thing: string;
+  /** Leave out the stars / 50,000+ players row. */
+  hideRating?: boolean;
 };
 
 function Stars() {
@@ -81,12 +83,12 @@ export default function ResourceLanding(p: ResourceLandingProps) {
               </div>
             )}
 
-            <div className="flex items-center gap-3 flex-wrap px-1">
+            {!p.hideRating && <div className="flex items-center gap-3 flex-wrap px-1">
               <Stars />
               <span className="font-bold text-white">4.9 (9,651)</span>
               <span className="text-white/40">·</span>
               <span className="text-white/70"><strong className="text-white">50,000+ players</strong> in 80+ countries</span>
-            </div>
+            </div>}
           </div>
         </div>
       </div>

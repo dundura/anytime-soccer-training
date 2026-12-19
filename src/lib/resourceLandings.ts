@@ -181,6 +181,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
       'Spot a problem early and talk to the coach',
       'No soccer expertise needed',
     ],
+    hideRating: true,
     sequence: 'development-scorecard', button: 'Send Me The Scorecard', thing: 'scorecard',
   },
 };
