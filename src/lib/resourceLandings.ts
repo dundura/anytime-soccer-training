@@ -183,7 +183,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
   },
   'must-have-guide-for-serious-soccer-parents': {
     summary: 'A free ebook on helping your player train at home.',
-    story: true,
+    story: 'When my sons moved from rec to club, they were behind. We trained at home, a few minutes a day. This guide shares everything I learned.',
     formRed: 'In-Home Training Guide',
     formSub: 'Help your player improve at home.',
     metaTitle: 'The Must-Have Guide to In-Home Soccer Training — Anytime Soccer Training',
