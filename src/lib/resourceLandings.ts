@@ -14,7 +14,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     imageAlt: '100+ free soccer drills: videos by age group',
     bullets: [
       'Save hours of searching YouTube',
-      'Drills for U6, U8, U10, U12 and advanced players',
+      'Drills for U6, U8, U10, U12+',
       'Every video picked to match your player’s age',
     ],
     formRed: '100+ Drills Library',
