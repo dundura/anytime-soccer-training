@@ -64,9 +64,9 @@ export default function ResourceLanding(p: ResourceLandingProps) {
           )}
           {/* Flyer on top, points under it */}
           <div className="flex-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col justify-center">
-            <span className="self-start inline-block bg-red text-white text-xs font-bold uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full mb-4">
+{p.pill && (            <span className="self-start inline-block bg-red text-white text-xs font-bold uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full mb-4">
               {p.pill}
-            </span>
+            </span>)}
             <img src={p.image} alt={p.imageAlt} className="w-full max-h-64 object-contain rounded-xl mb-5" />
             <ul className="list-none p-0 m-0">
               {p.bullets.slice(0, 3).map((b) => (

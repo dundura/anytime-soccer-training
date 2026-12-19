@@ -5,7 +5,7 @@ import type { ResourceLandingProps } from '@/components/ResourceLanding';
 export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitle: string; ogImage: string }> = {
   'free-soccer-training-videos-100-youtube-drills-by-age-group': {
     metaTitle: 'Free Soccer Training Videos | 100+ YouTube Drills by Age Group',
-    pill: 'Free Video Library',
+    pill: '',
     title: '100+ free soccer drills, sorted by age',
     red: '100+',
     sub: 'The best YouTube drills for U6 to advanced players, in one list.',
