@@ -39,6 +39,30 @@ export default function TeamDemoPage() {
           </div>
 
           <div className="order-2 lg:order-1 flex flex-col gap-4">
+            {/* Neil's story card, same as the free resource pages */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
+              <img src="/images/resources/neil-and-sons.jpg" alt="Neil Crawford and his two sons" className="w-full sm:w-40 md:w-48 aspect-[1.6] object-cover rounded-xl flex-shrink-0" />
+              <div>
+                <p className="text-gray-700 leading-snug">
+                  &ldquo;I built Anytime Soccer Training to train my sons at home. Now you can give your whole team the same training and see who did the work.&rdquo;
+                </p>
+                <p className="text-sm font-bold text-navy mt-2">Neil Crawford, soccer dad and founder</p>
+              </div>
+            </div>
+
+            <a
+              href="https://www.youtube.com/watch?v=LOv6Jbk8Bac"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex gap-4 items-center hover:shadow-md transition-shadow"
+            >
+              <img src="https://img.youtube.com/vi/LOv6Jbk8Bac/mqdefault.jpg" alt="Coach review video" className="w-32 aspect-video object-cover rounded-lg flex-shrink-0" />
+              <div>
+                <p className="font-bold text-navy">&#9654; Watch a coach review</p>
+                <p className="text-sm text-gray-500">A coach on using Anytime Soccer Training with his team.</p>
+              </div>
+            </a>
+
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6">
               <h2 className="text-xl font-black text-navy mb-4">What you get</h2>
               <ul className="space-y-4">
@@ -59,18 +83,6 @@ export default function TeamDemoPage() {
               </div>
             </div>
 
-            <a
-              href="https://www.youtube.com/watch?v=LOv6Jbk8Bac"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex gap-4 items-center hover:shadow-md transition-shadow"
-            >
-              <img src="https://img.youtube.com/vi/LOv6Jbk8Bac/mqdefault.jpg" alt="Coach review video" className="w-32 aspect-video object-cover rounded-lg flex-shrink-0" />
-              <div>
-                <p className="font-bold text-navy">&#9654; Watch a coach review</p>
-                <p className="text-sm text-gray-500">A coach on using Anytime Soccer Training with his team.</p>
-              </div>
-            </a>
           </div>
         </div>
       </div>
