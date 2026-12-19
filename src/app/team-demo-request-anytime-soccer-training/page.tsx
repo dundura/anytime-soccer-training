@@ -3,7 +3,7 @@ import DemoRequestForm from '@/components/DemoRequestForm';
 
 export const metadata: Metadata = {
   title: 'Request a Team Demo',
-  description: 'Assign follow-along training homework to your team, see who did the work and track every player\u2019s training. Request a free demo.',
+  description: 'Assign training homework to your team, see who did the work and track every player\u2019s training. Request a free demo.',
 };
 
 const BENEFITS = [
@@ -22,7 +22,7 @@ export default function TeamDemoPage() {
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 lg:py-8">
         <div className="text-center mb-6 lg:mb-8">
           <h1 className="text-3xl md:text-5xl font-black text-navy leading-tight">
-            Assign follow-along training homework <span className="text-red">to your team</span>
+            Assign training homework <span className="text-red">to your team</span>
           </h1>
           <p className="text-gray-600 text-lg md:text-xl mt-3 max-w-3xl mx-auto">
             Give the whole team the same plan or give each player their own homework, then see who did the work.
