@@ -114,9 +114,12 @@ export default function SurveyForm() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'sent' | 'error'>('idle');
 
-  const [playOpen, setPlayOpen] = useState(false);
-  const [questionsOpen, setQuestionsOpen] = useState(false);
-  const [reportOpen, setReportOpen] = useState(false);
+  const [playOpen, setPlayOpen] = useState(true);
+  const [questionsOpen, setQuestionsOpen] = useState(true);
+  const [reportOpen, setReportOpen] = useState(true);
+  // One question per screen by default; "See all questions" shows the full form.
+  const [showAll, setShowAll] = useState(false);
+  const [step, setStep] = useState(0);
 
   const canSubmit = email.includes('@') && !!name && !!playerName;
 
@@ -150,8 +153,95 @@ export default function SurveyForm() {
     );
   }
 
+  const steps: { title: string; body: React.ReactNode }[] = [
+    { title: 'Team training', body: <DaysHrsRow label="How many days a week, and how long?" sub="Any organized team sessions" days={outdoorDays} hrs={outdoorHrs} onDaysChange={setOutdoorDays} onHrsChange={setOutdoorHrs} /> },
+    { title: 'Futsal', body: <HrsRow label="Hours a week of futsal" sub="Futsal sessions or league" value={futsal} onChange={setFutsal} /> },
+    { title: 'Private 1-on-1 training', body: <HrsRow label="Hours a week with a trainer, 1-on-1" value={priv} onChange={setPriv} /> },
+    { title: 'Private group training', body: <HrsRow label="Hours a week in small groups with a trainer" value={privateGroup} onChange={setPrivateGroup} /> },
+    { title: 'In-home training', body: <HrsRow label="Hours a week of solo work at home" sub="Ball work, wall passing, juggling" value={self} onChange={setSelf} /> },
+    { title: 'Gym, fitness, speed & agility', body: <HrsRow label="Hours a week" sub="Weights, conditioning, speed & agility" value={indoor} onChange={setIndoor} /> },
+    { title: 'Games', body: <HrsRow label="Hours a week of matches" sub="League, tournament, friendly" value={games} onChange={setGames} /> },
+    { title: 'Free play', body: <HrsRow label="Hours a week of free play" sub="Pick-up, backyard, street soccer" value={freePlay} onChange={setFreePlay} /> },
+    { title: 'Before school', body: <YesNoRow label="Does your child ever train before school?" value={beforeSchool} onChange={setBeforeSchool} /> },
+    { title: 'Before practice', body: <YesNoRow label="Does your child ever train before team practice?" value={beforePractice} onChange={setBeforePractice} /> },
+    { title: 'Homeschool', body: <YesNoRow label="Is your child homeschooled?" value={homeschooled} onChange={setHomeschooled} /> },
+    { title: 'Age', body: (
+      <div style={rowStyle}>
+        <div style={labelStyle}>How old is your child?</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <input type="number" inputMode="numeric" value={age === 0 ? '' : age} placeholder="10" min="4" max="18"
+            onChange={e => setAge(parseInt(e.target.value) || 10)}
+            style={{ width: '64px', textAlign: 'right', fontSize: '14px', border: '1px solid #d1d5db', borderRadius: '8px', padding: '6px 8px', background: '#fff', color: '#111', outline: 'none' }} />
+          <span style={{ fontSize: '12px', color: '#9ca3af' }}>yrs old</span>
+        </div>
+      </div>
+    ) },
+    { title: 'Level', body: (
+      <div style={rowStyle}>
+        <div style={labelStyle}>What level do they play?</div>
+        <select value={level} onChange={e => setLevel(e.target.value)} style={{ ...inputStyle, width: '220px', cursor: 'pointer' }}>
+          <option value="">Select level...</option>
+          {LEVELS.map(g => (
+            <optgroup key={g.group} label={g.group}>
+              {g.options.map(o => <option key={o} value={o}>{o}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+    ) },
+    { title: 'Get your free report', body: (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '6px' }}>
+        <p style={{ fontSize: '13px', color: '#6b7280', margin: 0 }}>We&apos;ll email you a free PDF showing how your child compares to other players their age.</p>
+        <input type="text" placeholder="Your name (parent)" value={name} onChange={e => setName(e.target.value)} style={inputStyle} />
+        <input type="text" placeholder="Player's name" value={playerName} onChange={e => setPlayerName(e.target.value)} style={inputStyle} />
+        <input type="email" placeholder="your@email.com" value={email} onChange={e => { setEmail(e.target.value); if (status === 'error') setStatus('idle'); }} style={inputStyle} />
+        <button onClick={submit} disabled={!canSubmit || status === 'loading'}
+          style={{ fontSize: '15px', fontWeight: '700', background: canSubmit ? '#DC373E' : '#d1d5db', color: '#fff', border: 'none', borderRadius: '10px', padding: '12px', cursor: canSubmit ? 'pointer' : 'not-allowed' }}>
+          {status === 'loading' ? 'Sending…' : 'Send My Report →'}
+        </button>
+        {status === 'error' && <p style={{ fontSize: '12px', color: '#DC373E' }}>Something went wrong — please try again.</p>}
+      </div>
+    ) },
+  ];
+  const last = steps.length - 1;
+  const linkBtn = { background: 'none', border: 'none', color: '#6b7280', fontSize: '13px', fontWeight: '600' as const, textDecoration: 'underline', cursor: 'pointer', padding: 0 };
+
+  if (!showAll) {
+    const cur = steps[step];
+    return (
+      <div style={{ maxWidth: '560px', margin: '0 auto', padding: '1.5rem 1rem 4rem', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+        <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: '14px', padding: '1.25rem 1.25rem 1rem', boxShadow: '0 8px 24px rgba(15,49,84,0.08)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
+            <div style={{ flex: 1, height: '6px', background: '#e5e7eb', borderRadius: '99px', overflow: 'hidden' }}>
+              <div style={{ width: `${((step + 1) / steps.length) * 100}%`, height: '100%', background: '#DC373E', transition: 'width 0.25s' }} />
+            </div>
+            <span style={{ fontSize: '12px', color: '#9ca3af', fontWeight: '600', whiteSpace: 'nowrap' }}>{step + 1} of {steps.length}</span>
+          </div>
+          <p style={{ fontSize: '11px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#6b7280', margin: '0 0 4px' }}>{cur.title}</p>
+          <div key={step}>{cur.body}</div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '16px' }}>
+            {step > 0 ? <button onClick={() => setStep(step - 1)} style={linkBtn}>← Back</button> : <span />}
+            {step < last && (
+              <button onClick={() => setStep(step + 1)}
+                style={{ fontSize: '15px', fontWeight: '700', background: '#DC373E', color: '#fff', border: 'none', borderRadius: '10px', padding: '10px 26px', cursor: 'pointer' }}>
+                Next →
+              </button>
+            )}
+          </div>
+        </div>
+        <p style={{ textAlign: 'center', marginTop: '14px' }}>
+          <button onClick={() => setShowAll(true)} style={linkBtn}>See all questions</button>
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div style={{ maxWidth: '680px', margin: '0 auto', padding: '1.5rem 1rem 4rem', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+
+      <p style={{ textAlign: 'right', margin: '0 0 10px' }}>
+        <button onClick={() => setShowAll(false)} style={linkBtn}>Answer one at a time</button>
+      </p>
 
       {/* Train */}
       <SectionHeader label="Training — hours per week" />
