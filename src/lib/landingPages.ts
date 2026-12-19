@@ -1,7 +1,6 @@
 // Pages built as one-screen landing pages (survey look + slider form).
 // They show no site menu, banner, footer or help widget (HideOnAdPages).
 export const RESOURCE_LANDING_SLUGS = [
-  'free-soccer-drills-for-kids',
   'free-soccer-training-videos-100-youtube-drills-by-age-group',
   'the-most-important-skill-in-youth-soccer',
   'must-have-guide-for-serious-soccer-parents',
