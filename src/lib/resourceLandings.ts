@@ -222,7 +222,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     bullets: [
       'Know what development looks like',
       'What to watch that most parents never notice',
-      'Spot a problem early',
+      'Spot problems early',
     ],
     hideRating: true,
     sequence: 'development-scorecard', button: 'Send Me The Scorecard', thing: 'scorecard',
