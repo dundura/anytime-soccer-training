@@ -140,7 +140,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     imageAlt: 'Monopoly: Discussing Issues Facing US Youth Soccer',
     bullets: [
       'Honest takes on pay-to-play',
-      'Insights from international comparisons',
+      'International comparisons',
       'Ideas for meaningful reform',
       'A parent’s perspective on the system',
     ],
