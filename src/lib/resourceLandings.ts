@@ -13,10 +13,9 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     ogImage: 'https://www.anytime-soccer.com/images/resources/100-free-soccer-drills-v2.jpg',
     imageAlt: '100+ free soccer drills: videos by age group',
     bullets: [
+      'Save hours of searching YouTube for drills',
       'Drills for U6, U8, U10, U12 and advanced players',
-      'Dribbling, ball control, striking, footwork and juggling',
       'Every video picked to match your player’s age',
-      'No guessing what to work on next',
     ],
     formRed: '100+ Drills Library',
     formSub: 'The right drills for your player’s age, ready to press play.',

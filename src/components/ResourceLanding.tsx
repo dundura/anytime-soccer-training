@@ -73,20 +73,22 @@ export default function ResourceLanding(p: ResourceLandingProps) {
               </div>
             </div>
           )}
-          {/* Flyer on top, points under it */}
-          <div className="flex-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col justify-center">
+          {/* Flyer + points, laid out like the story card */}
+          <div className="flex-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col justify-center">
 {p.pill && (            <span className="self-start inline-block bg-red text-white text-xs font-bold uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full mb-4">
               {p.pill}
             </span>)}
-            <img src={p.image} alt={p.imageAlt} className="w-full max-h-64 object-contain rounded-xl mb-5" />
-            <ul className="list-none p-0 m-0">
-              {p.bullets.slice(0, 3).map((b) => (
-                <li key={b} className="flex items-center gap-2.5 py-1.5 text-[15px] text-navy font-bold">
-                  <span className="text-red font-bold">&#10003;</span>
-                  {b}
-                </li>
-              ))}
-            </ul>
+            <div className="flex gap-4 items-center">
+              <img src={p.image} alt={p.imageAlt} className="w-40 md:w-48 aspect-square object-cover rounded-xl flex-shrink-0" />
+              <ul className="list-none p-0 m-0">
+                {p.bullets.slice(0, 3).map((b) => (
+                  <li key={b} className="flex items-start gap-2 py-1 text-gray-700 leading-snug">
+                    <span className="text-red font-bold">&#10003;</span>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
             {p.note && (
               <div className="mt-4 pt-4 border-t border-gray-100">
                 <p className="text-[15px] text-gray-700 leading-snug">&ldquo;{p.note.text}&rdquo;</p>
