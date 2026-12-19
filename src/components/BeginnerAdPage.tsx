@@ -2,7 +2,7 @@
 import { SevenDayFormCard } from '@/components/SevenDayForm';
 
 const SHIELD = 'https://media.anytime-soccer.com/wp-content/uploads/2026/02/ast_logo_shield_only_blue.png';
-const FAMILY = 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1788401631615-tv6zjt.png';
+const FAMILY = '/images/resources/neil-and-sons.jpg';
 const PARENT_REACTIONS = 'https://media.anytime-soccer.com/wp-content/themes/anytime/images/home/review-1.png';
 
 function Stars() {
@@ -47,7 +47,7 @@ export default function BeginnerAdPage({ menu = false }: { menu?: boolean } = {}
           {/* Proof */}
           <div className="order-2 lg:order-1 flex flex-col gap-4">
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex gap-4 items-center">
-              <img src={FAMILY} alt="Neil Crawford and his two sons" className="w-28 h-28 md:w-32 md:h-32 object-cover rounded-xl flex-shrink-0" />
+              <img src={FAMILY} alt="Neil Crawford and his two sons" className="w-40 md:w-48 aspect-[1.6] object-cover rounded-xl flex-shrink-0" />
               <div>
                 <p className="text-gray-700 leading-snug">
                   &ldquo;When my sons moved from rec to club, they were behind. We trained at home, a few minutes a day. Adam made the Charlotte FC Academy.&rdquo;
