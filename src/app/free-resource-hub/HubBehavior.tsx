@@ -34,7 +34,7 @@ export default function HubBehavior() {
         if (!el.hidden) count++;
       }
       for (const s of all('.collection')) s.hidden = !s.querySelector('.resource:not([hidden])');
-      for (const b of all('.tfilter')) b.setAttribute('aria-pressed', String(b.dataset.type === type));
+      const ts = $('#typeSelect') as HTMLSelectElement | null; if (ts) { ts.value = type; ts.classList.toggle('on', type !== 'all'); }
       for (const b of all('.filter')) b.setAttribute('aria-pressed', String(b.dataset.filter === audience));
       saved.setAttribute('aria-pressed', String(savedOnly));
       $('#num').textContent = String(bookmarks.size);
@@ -66,7 +66,7 @@ export default function HubBehavior() {
     $('#clear').onclick = () => { query.value = ''; render(); query.focus(); };
     $('#reset').onclick = () => { reset(); $('.filter').focus(); };
     for (const b of all('.filter')) b.onclick = () => { audience = b.dataset.filter || 'all'; if (audience === 'all') savedOnly = false; render(); };
-    for (const b of all('.tfilter')) b.onclick = () => { type = b.dataset.type || 'all'; render(); };
+    { const ts = $('#typeSelect') as HTMLSelectElement | null; if (ts) ts.onchange = () => { type = ts.value || 'all'; render(); }; }
     saved.onclick = () => { savedOnly = !savedOnly; render(); };
     all('.save, #search, .toolbar').forEach(el => { el.hidden = false; });
     root.classList.add('js');
