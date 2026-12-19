@@ -195,7 +195,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     ogImage: 'https://img.mailinblue.com/4496497/images/rnb/original/6491dbaae73a6110193556a9.png',
     imageAlt: 'The Must-Have Guide to In-Home Soccer Training',
     bullets: [
-      'Help your child practice at home effectively',
+      'Help your child practice at home',
       'Know what to look for in a club',
       'Support your player’s development',
     ],
