@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
+import { SkillMoveSearchDesktop, SkillMoveSearchMobile } from './SkillMoveSearch';
 
 const resourcesDropdown: { href: string; label: string; external?: boolean }[] = [
   { href: '/free-resource-hub', label: 'Free Resources' },
@@ -89,6 +90,7 @@ export default function Header() {
               </svg>
               Install App
             </button>
+            <SkillMoveSearchDesktop />
             <Link
               href="https://app.anytime-soccer.com/auth/login"
               className="text-white/90 hover:text-white text-sm font-medium"
@@ -125,6 +127,7 @@ export default function Header() {
         {mobileOpen && (
           <div className="md:hidden pb-4 border-t border-white/10">
             <nav className="flex flex-col gap-2 pt-4">
+              <SkillMoveSearchMobile onDone={() => setMobileOpen(false)} />
               <Link
                 href="/for-coaches"
                 className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium"
