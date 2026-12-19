@@ -9,7 +9,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     title: '100+ free soccer drills, sorted by age',
     red: '100+',
     sub: 'The best YouTube drills for U6 to advanced players, in one list.',
-    image: '/images/resources/100-free-soccer-drills-v2.jpg',
+    image: '/images/resources/thumbs/03-100-free-soccer-drills.jpg',
     ogImage: 'https://www.anytime-soccer.com/images/resources/100-free-soccer-drills-v2.jpg',
     imageAlt: '100+ free soccer drills: videos by age group',
     bullets: [
@@ -23,6 +23,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'youtube-drills', button: 'Send Me The Library', thing: 'library',
   },
   'the-most-important-skill-in-youth-soccer': {
+    story: true,
     formRed: 'Skill Guide',
     formSub: 'One simple tip that changes how your child plays.',
     metaTitle: 'The Most Important Skill In Youth Soccer',
@@ -30,7 +31,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     title: 'The most important skill never taught',
     red: 'never taught',
     sub: 'A simple tip that changes how your child plays the game, from a soccer dad, coach and founder.',
-    image: 'https://media.anytime-soccer.com/wp-content/uploads/2021/01/ast_facebook_image_3.jpg',
+    image: '/images/resources/thumbs/05-most-important-soccer-skill.jpg',
     ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1780778827422-9fekul.png',
     imageAlt: 'The Most Important Skill Never Taught',
     bullets: [
@@ -41,6 +42,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'most-important-skill', button: 'Send It To Me', thing: 'guide',
   },
   '20-questions-every-parent-should-ask': {
+    story: true,
     formRed: '20 Questions',
     formSub: 'Know what to ask before you sign up with a club.',
     metaTitle: '20 Questions Every Parent Should Ask',
@@ -48,7 +50,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     title: '20 questions every parent should ask (and every club should answer)',
     red: '20 questions',
     sub: 'A common-sense guide to finding the right club for your player. Don’t sign up until you’ve asked these.',
-    image: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1780261633647-yj2u35.png',
+    image: '/images/resources/thumbs/07-20-soccer-club-questions.jpg',
     ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1780261633647-yj2u35.png',
     imageAlt: '20 Questions Every Parent Should Ask',
     bullets: [
@@ -60,6 +62,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: '20-questions', button: 'Send Me The Questions', thing: 'questions',
   },
   'become-a-rec-coach-superhero': {
+    story: true,
     formRed: 'Coaching Guide',
     formSub: 'Run great practices, even with zero experience.',
     metaTitle: 'Become a Rec Coach Superhero',
@@ -67,7 +70,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     title: 'Become a rec coach superhero',
     red: 'superhero',
     sub: 'Run great practices, even if you’ve never coached before.',
-    image: 'https://media.anytime-soccer.com/wp-content/uploads/2026/01/rec_coach_super_hero.png',
+    image: '/images/resources/thumbs/08-rec-soccer-coaching-guide.jpg',
     ogImage: 'https://media.anytime-soccer.com/wp-content/uploads/2026/01/rec_coach_super_hero.png',
     imageAlt: 'Become a Rec Coach Superhero',
     bullets: [
@@ -79,6 +82,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'rec-coach-superhero', button: 'Send Me The Guide', thing: 'guide',
   },
   'everything-you-need-to-know-about-guest-playing': {
+    story: true,
     formRed: 'Guest Playing Guide',
     formSub: 'Get your player more games and more exposure.',
     metaTitle: 'The Ultimate Guest Player Guide',
@@ -86,7 +90,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     title: 'Everything you need to know about guest playing',
     red: 'guest playing',
     sub: 'Player cards, carding bodies, costs and paperwork, so your child gets more games and more exposure.',
-    image: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1781996818435-nyac0z.png',
+    image: '/images/resources/thumbs/09-guest-player-guide.jpg',
     ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1781996818435-nyac0z.png',
     imageAlt: 'The Ultimate Guest Player Guide',
     bullets: [
@@ -98,6 +102,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'guest-playing', button: 'Send Me The Guide', thing: 'guide',
   },
   'monopoly-addressing-issues-facing-youth-soccer-ebook': {
+    story: true,
     formRed: 'Ebook',
     formSub: 'An honest look at what’s holding back US soccer.',
     metaTitle: 'Monopoly: Addressing Issues Facing Youth Soccer Ebook',
@@ -105,7 +110,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     title: 'Monopoly: the issues facing US youth soccer',
     red: 'Monopoly:',
     sub: 'A candid look at what’s holding back American soccer, and ideas for real change, from one soccer parent.',
-    image: 'https://media.anytime-soccer.com/wp-content/uploads/2024/07/us_soccer-768x596.png',
+    image: '/images/resources/thumbs/10-us-youth-soccer-monopoly.jpg',
     ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1783391752900-7wswp9.png',
     imageAlt: 'Monopoly: Discussing Issues Facing US Youth Soccer',
     bullets: [
@@ -121,6 +126,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'monopoly-ebook', button: 'Send Me The Ebook', thing: 'ebook',
   },
   'the-parent-trainers-playbook': {
+    story: true,
     formRed: 'Playbook',
     formSub: '20 tips for raising a competitive player.',
     metaTitle: "The Parent Trainer's Playbook",
@@ -128,7 +134,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     title: 'The Parent Trainer’s Playbook',
     red: 'Playbook',
     sub: '20 unconventional tips for raising a competitive soccer player, from one soccer dad’s journey with his sons.',
-    image: 'https://media.anytime-soccer.com/wp-content/uploads/2024/08/the-playbook-20-unconventional-tips-for-raising-a-compeitive-soccer-player-thus-far-1024x789.png',
+    image: '/images/resources/thumbs/11-parent-trainers-playbook.jpg',
     ogImage: 'https://media.anytime-soccer.com/wp-content/uploads/2024/08/the-playbook-20-unconventional-tips-for-raising-a-compeitive-soccer-player-thus-far-1024x789.png',
     imageAlt: "The Parent Trainer's Playbook",
     bullets: [
@@ -144,6 +150,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'parent-trainers-playbook', button: 'Send Me The Playbook', thing: 'playbook',
   },
   'everything-you-need-to-know-about-player-cards': {
+    story: true,
     formRed: 'Player Cards Guide',
     formSub: 'Never miss a tournament over paperwork.',
     metaTitle: 'Everything You Need to Know About Player Cards',
@@ -151,7 +158,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     title: 'Everything you need to know about player cards',
     red: 'player cards',
     sub: 'Avoid missed tournaments and make sure your player is eligible for every league and event.',
-    image: 'https://media.anytime-soccer.com/wp-content/uploads/2024/11/pro-tips-for-college-showcases-1.png',
+    image: '/images/resources/thumbs/12-soccer-player-card-guide.jpg',
     ogImage: 'https://media.anytime-soccer.com/wp-content/uploads/2024/11/pro-tips-for-college-showcases-1.png',
     imageAlt: 'Everything You Need to Know About Player Cards',
     bullets: [
@@ -167,6 +174,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'player-cards', button: 'Send Me The Guide', thing: 'guide',
   },
   'must-have-guide-for-serious-soccer-parents': {
+    story: true,
     formRed: 'In-Home Training Guide',
     formSub: 'Help your player improve at home.',
     metaTitle: 'The Must-Have Guide to In-Home Soccer Training — Anytime Soccer Training',
@@ -174,7 +182,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     title: 'The must-have guide to in-home soccer training',
     red: 'in-home soccer training',
     sub: 'Practical tips from a soccer parent and coach to help your player improve at home.',
-    image: 'https://img.mailinblue.com/4496497/images/rnb/original/6491dbaae73a6110193556a9.png',
+    image: '/images/resources/thumbs/06-soccer-training-at-home.jpg',
     ogImage: 'https://img.mailinblue.com/4496497/images/rnb/original/6491dbaae73a6110193556a9.png',
     imageAlt: 'The Must-Have Guide to In-Home Soccer Training',
     bullets: [
@@ -185,6 +193,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'must-have-guide', button: 'Send Me The Guide', thing: 'guide',
   },
   'soccer-development-scorecard': {
+    story: true,
     formRed: 'Scorecard',
     formSub: 'See if your player is really developing.',
     metaTitle: 'Soccer Development Scorecard — Anytime Soccer Training',
@@ -192,7 +201,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     title: 'The Soccer Development Scorecard',
     red: 'Scorecard',
     sub: 'See if your player is really developing, not just winning.',
-    image: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1789481178445-93x8p1.png',
+    image: '/images/resources/thumbs/04-soccer-development-scorecard.jpg',
     ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1789481178445-93x8p1.png',
     imageAlt: 'Soccer Development Scorecard',
     bullets: [
