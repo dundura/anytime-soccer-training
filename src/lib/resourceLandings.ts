@@ -53,7 +53,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     title: 'Free 10-minute ball mastery session',
     red: '10-minute',
     sub: 'Sharper touches and more confidence', subDesktop: ' on the ball in just 10 minutes.',
-    image: '/images/resources/thumbs/16-ten-minute-ball-mastery.jpg',
+    image: '/images/resources/thumbs/16-ten-minute-ball-mastery-v2.jpg',
     ogImage: 'https://img.youtube.com/vi/HFYfpqb1eM8/maxresdefault.jpg',
     imageAlt: 'Free 10-minute ball mastery session',
     bullets: [
