@@ -87,7 +87,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
   },
   'everything-you-need-to-know-about-guest-playing': {
     summary: 'A plain guide to how guest playing works and what it costs.',
-    story: true,
+    story: 'My sons guest played for other teams, and I built My Guest Players to help teams find players. This guide covers the cards, costs and paperwork.',
     formRed: 'Ebook',
     formSub: 'Get your player more games and more exposure.',
     metaTitle: 'The Ultimate Guest Player Guide',
