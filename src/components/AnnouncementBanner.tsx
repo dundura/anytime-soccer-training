@@ -31,10 +31,10 @@ export default function AnnouncementBanner() {
   return (
     <div className="bg-red text-white text-center py-2.5 px-12 relative">
       <Link
-        href="/the-most-important-skill-in-youth-soccer"
+        href="/blog/10-minute-ball-mastery-workout"
         className="text-white! no-underline font-bold text-base md:text-lg hover:underline"
       >
-        ⬇ Download the FREE E-BOOK &ldquo;The Most Important Skill In Youth Soccer&rdquo;
+        ▶ Try the FREE 10-Min Ball Mastery Session
       </Link>
       <button
         onClick={() => setDismissed(true)}
