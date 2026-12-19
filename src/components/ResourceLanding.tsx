@@ -11,6 +11,8 @@ export type ResourceLandingProps = {
   /** Words of the title shown in red (must appear in title). */
   red?: string;
   sub: string;
+  /** End of the subtitle shown on desktop only (sub then ends with a period on phones). */
+  subDesktop?: string;
   image: string;
   imageAlt: string;
   bullets: string[];
@@ -56,7 +58,7 @@ export default function ResourceLanding(p: ResourceLandingProps) {
           <h1 className="text-3xl md:text-5xl font-black text-navy leading-tight">
             <Title title={p.title} red={p.red} />
           </h1>
-          <p className="text-gray-600 text-lg md:text-xl mt-3 max-w-3xl mx-auto">{p.sub}</p>
+          <p className="text-gray-600 text-lg md:text-xl mt-3 max-w-3xl mx-auto">{p.sub}{p.subDesktop ? <><span className="hidden md:inline">{p.subDesktop}</span><span className="md:hidden">.</span></> : null}</p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-stretch">
