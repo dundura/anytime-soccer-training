@@ -190,7 +190,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     pill: '',
     title: 'The must-have guide to in-home training',
     red: 'in-home training',
-    sub: 'Practical tips from a soccer parent to help your player improve at home.',
+    sub: 'Practical tips to help your player improve at home.',
     image: '/images/resources/thumbs/06-soccer-training-at-home.jpg',
     ogImage: 'https://img.mailinblue.com/4496497/images/rnb/original/6491dbaae73a6110193556a9.png',
     imageAlt: 'The Must-Have Guide to In-Home Soccer Training',
