@@ -76,6 +76,7 @@ export default function LeadMagnetForm({ formId }: { formId: string }) {
     <form className="ast-lead-form" onSubmit={submit} noValidate>
       <Honeypot inputRef={hp.ref} />
       <p className="ast-lead-heading">{magnet.heading}</p>
+      {magnet.sub && <p className="text-gray-500 text-sm text-center -mt-1 mb-1">{magnet.sub}</p>}
       <label className="ast-lead-field">
         <span>First name</span>
         <input

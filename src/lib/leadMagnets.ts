@@ -17,6 +17,8 @@ export type LeadMagnet = {
   sequence: string;
   label: string;
   heading: string;
+  /** Optional line under the heading. */
+  sub?: string;
   button: string;
   /** Off until this magnet's sequence actually has emails to send. */
   live: boolean;
@@ -34,6 +36,7 @@ export const LEAD_MAGNETS: Record<string, LeadMagnet> = {
     sequence: 'youtube-drills',
     label: '100 YouTube Drills by Age Group',
     heading: 'Get the 100 Drills Library',
+    sub: 'Enter your email and we’ll send it right over.',
     button: 'Send It To Me',
     live: true,
   },
