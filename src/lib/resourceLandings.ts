@@ -4,6 +4,7 @@ import type { ResourceLandingProps } from '@/components/ResourceLanding';
 // the pages they replaced (2026-12-18); no invented testimonials.
 export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitle: string; ogImage: string }> = {
   'free-soccer-training-videos-100-youtube-drills-by-age-group': {
+    summary: 'A free library of the best YouTube soccer drills, sorted by age.',
     metaTitle: 'Free Soccer Training Videos | 100+ YouTube Drills by Age Group',
     pill: '',
     title: '100+ free soccer drills, sorted by age',
@@ -23,6 +24,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'youtube-drills', button: 'Send Me The Library', thing: 'library',
   },
   'the-most-important-skill-in-youth-soccer': {
+    summary: 'A short guide to the one skill most players are never taught.',
     story: true,
     formRed: 'Skill Guide',
     formSub: 'One simple tip that changes how your child plays.',
@@ -42,6 +44,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'most-important-skill', button: 'Send It To Me', thing: 'guide',
   },
   '20-questions-every-parent-should-ask': {
+    summary: 'A checklist of the questions to ask before you join a club.',
     story: true,
     formRed: '20 Questions',
     formSub: 'Know what to ask before you sign up with a club.',
@@ -62,6 +65,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: '20-questions', button: 'Send Me The Questions', thing: 'questions',
   },
   'become-a-rec-coach-superhero': {
+    summary: 'A simple guide for volunteer coaches running their first practices.',
     story: true,
     formRed: 'Coaching Guide',
     formSub: 'Run great practices, even with zero experience.',
@@ -82,6 +86,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'rec-coach-superhero', button: 'Send Me The Guide', thing: 'guide',
   },
   'everything-you-need-to-know-about-guest-playing': {
+    summary: 'A plain guide to how guest playing works and what it costs.',
     story: true,
     formRed: 'Guest Playing Guide',
     formSub: 'Get your player more games and more exposure.',
@@ -102,6 +107,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'guest-playing', button: 'Send Me The Guide', thing: 'guide',
   },
   'monopoly-addressing-issues-facing-youth-soccer-ebook': {
+    summary: 'A soccer dad’s take on what’s holding back US youth soccer.',
     story: true,
     formRed: 'Ebook',
     formSub: 'An honest look at what’s holding back US soccer.',
@@ -126,6 +132,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'monopoly-ebook', button: 'Send Me The Ebook', thing: 'ebook',
   },
   'the-parent-trainers-playbook': {
+    summary: '20 lessons from one soccer dad on raising a competitive player.',
     story: true,
     formRed: 'Playbook',
     formSub: '20 tips for raising a competitive player.',
@@ -150,6 +157,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'parent-trainers-playbook', button: 'Send Me The Playbook', thing: 'playbook',
   },
   'everything-you-need-to-know-about-player-cards': {
+    summary: 'A guide to player cards, so your child never misses an event.',
     story: true,
     formRed: 'Player Cards Guide',
     formSub: 'Never miss a tournament over paperwork.',
@@ -174,6 +182,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'player-cards', button: 'Send Me The Guide', thing: 'guide',
   },
   'must-have-guide-for-serious-soccer-parents': {
+    summary: 'A free ebook on helping your player train at home.',
     story: true,
     formRed: 'In-Home Training Guide',
     formSub: 'Help your player improve at home.',
@@ -193,6 +202,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     sequence: 'must-have-guide', button: 'Send Me The Guide', thing: 'guide',
   },
   'soccer-development-scorecard': {
+    summary: 'A simple scorecard to track your player’s progress from the sideline.',
     story: true,
     formRed: 'Scorecard',
     formSub: 'See if your player is really developing.',

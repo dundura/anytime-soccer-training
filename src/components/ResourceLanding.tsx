@@ -22,6 +22,8 @@ export type ResourceLandingProps = {
   /** Show Neil's rec-to-club story card as the first box on the left. */
   story?: boolean | string;
   /** 7-Day card style form title: "Get Your Free <formRed>" + formSub. */
+  /** One-sentence summary shown above the points. */
+  summary?: string;
   formRed?: string;
   formSub?: string;
 };
@@ -80,6 +82,8 @@ export default function ResourceLanding(p: ResourceLandingProps) {
             </span>)}
             <div className="flex gap-4 items-center">
               <img src={p.image} alt={p.imageAlt} className="w-40 md:w-48 aspect-square object-cover rounded-xl flex-shrink-0" />
+              <div>
+              {p.summary && <p className="text-gray-700 leading-snug mb-2">{p.summary}</p>}
               <ul className="list-none p-0 m-0">
                 {p.bullets.slice(0, 3).map((b) => (
                   <li key={b} className="flex items-start gap-2 py-1 text-navy font-bold leading-snug">
@@ -88,6 +92,7 @@ export default function ResourceLanding(p: ResourceLandingProps) {
                   </li>
                 ))}
               </ul>
+              </div>
             </div>
             {p.note && (
               <div className="mt-4 pt-4 border-t border-gray-100">
