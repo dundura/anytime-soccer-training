@@ -32,7 +32,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     pill: '',
     title: 'The most important skill never taught',
     red: 'never taught',
-    sub: 'A simple tip that changes how your child plays the game, from a soccer dad, coach and founder.',
+    sub: 'A simple tip that changes how your child plays the game.',
     image: '/images/resources/thumbs/05-most-important-soccer-skill.jpg',
     ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1780778827422-9fekul.png',
     imageAlt: 'The Most Important Skill Never Taught',
