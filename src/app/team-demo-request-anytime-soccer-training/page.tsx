@@ -7,10 +7,10 @@ export const metadata: Metadata = {
 };
 
 const BENEFITS = [
-  { title: 'Assign team & individual homework', desc: 'Send training to your whole team or a plan for one player.' },
-  { title: 'Track training volume', desc: 'See who is putting in the work at home.' },
-  { title: 'Set contests & challenges', desc: 'Leaderboards and challenges keep players coming back.' },
-  { title: '5,000+ training videos', desc: 'Every skill level, from beginner fundamentals to advanced moves.' },
+  { title: 'Assign team & individual homework' },
+  { title: 'Track training volume' },
+  { title: 'Set contests & challenges' },
+  { title: '5,000+ training videos' },
 ];
 
 // Same one-screen layout as the 7-Day Plan page (/free-soccer-drills-for-kids):
@@ -45,12 +45,9 @@ export default function TeamDemoPage() {
               <h2 className="text-xl font-black text-navy mb-4">What you get</h2>
               <ul className="space-y-4">
                 {BENEFITS.map((b) => (
-                  <li key={b.title} className="flex gap-3">
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-red text-white text-sm font-bold flex items-center justify-center mt-0.5" aria-hidden>&#10003;</span>
-                    <div>
-                      <p className="font-bold text-navy">{b.title}</p>
-                      <p className="text-gray-600 text-sm">{b.desc}</p>
-                    </div>
+                  <li key={b.title} className="flex gap-3 items-center">
+                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-red text-white text-sm font-bold flex items-center justify-center " aria-hidden>&#10003;</span>
+                    <p className="font-bold text-navy">{b.title}</p>
                   </li>
                 ))}
               </ul>
