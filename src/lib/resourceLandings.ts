@@ -220,7 +220,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1789481178445-93x8p1.png',
     imageAlt: 'Soccer Development Scorecard',
     bullets: [
-      'Know what development looks like in a game',
+      'Know what development looks like',
       'What to watch that most parents never notice',
       'Spot a problem early and talk to the coach',
     ],
