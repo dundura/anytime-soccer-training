@@ -7,7 +7,7 @@ import { SkillMoveSearchDesktop, SkillMoveSearchMobile } from './SkillMoveSearch
 const resourcesDropdown: { href: string; label: string; external?: boolean }[] = [
   { href: '/free-resource-hub', label: 'Free Resources' },
   { href: '/blog', label: 'Blog' },
-  { href: 'https://www.soccer-near-me.com/podcasts/the-inside-scoop-podcast', label: 'Podcast', external: true },
+  { href: '/podcast', label: 'Podcast' },
   { href: '/our-picks', label: 'Our Picks' },
 ];
 
