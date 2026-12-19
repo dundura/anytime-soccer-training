@@ -25,7 +25,7 @@ export default function TeamDemoPage() {
             Training homework for <span className="text-red">the entire season</span>
           </h1>
           <p className="text-gray-600 text-lg md:text-xl mt-3 max-w-3xl mx-auto">
-            Give the whole team the same plan or give each player their own homework, then see who did the work.
+            Give the whole team the same plan or give each player their own homework.
           </p>
         </div>
 
