@@ -66,8 +66,8 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
   },
   'become-a-rec-coach-superhero': {
     summary: 'A simple guide for volunteer coaches running their first practices.',
-    story: true,
-    formRed: 'Coaching Guide',
+    story: 'I’ve coached my sons’ teams. This guide shares what makes a practice fun and useful.',
+    formRed: 'Ebook',
     formSub: 'Run great practices, even with zero experience.',
     metaTitle: 'Become a Rec Coach Superhero',
     pill: '',
@@ -88,7 +88,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
   'everything-you-need-to-know-about-guest-playing': {
     summary: 'A plain guide to how guest playing works and what it costs.',
     story: true,
-    formRed: 'Guest Playing Guide',
+    formRed: 'Ebook',
     formSub: 'Get your player more games and more exposure.',
     metaTitle: 'The Ultimate Guest Player Guide',
     pill: '',
@@ -134,7 +134,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
   'the-parent-trainers-playbook': {
     summary: '20 lessons from one soccer dad on raising a competitive player.',
     story: true,
-    formRed: 'Playbook',
+    formRed: 'Ebook',
     formSub: '20 tips for raising a competitive player.',
     metaTitle: "The Parent Trainer's Playbook",
     pill: '',
@@ -159,7 +159,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
   'everything-you-need-to-know-about-player-cards': {
     summary: 'A guide to player cards, so your child never misses an event.',
     story: true,
-    formRed: 'Player Cards Guide',
+    formRed: 'Ebook',
     formSub: 'Never miss a tournament over paperwork.',
     metaTitle: 'Everything You Need to Know About Player Cards',
     pill: '',
