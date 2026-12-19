@@ -25,7 +25,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
   },
   'the-most-important-skill-in-youth-soccer': {
     summary: 'A short guide to the one skill most players are never taught.',
-    story: true,
+    story: 'I noticed something that wasn’t being taught. It changed my son’s game forever.',
     formRed: 'Skill Guide',
     formSub: 'One simple tip that changes how your child plays.',
     metaTitle: 'The Most Important Skill In Youth Soccer',
