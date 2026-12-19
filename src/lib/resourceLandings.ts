@@ -171,7 +171,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     pill: 'Free Scorecard',
     title: 'The Soccer Development Scorecard',
     red: 'Scorecard',
-    sub: 'The scoreboard tells you who won. This scorecard shows what to watch from the sideline, so you can see if your player is really developing.',
+    sub: 'See if your player is really developing, not just winning.',
     image: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1789481178445-93x8p1.png',
     ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1789481178445-93x8p1.png',
     imageAlt: 'Soccer Development Scorecard',
