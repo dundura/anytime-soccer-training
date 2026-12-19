@@ -13,7 +13,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     ogImage: 'https://www.anytime-soccer.com/images/resources/100-free-soccer-drills-v2.jpg',
     imageAlt: '100+ free soccer drills: videos by age group',
     bullets: [
-      'Save hours of searching YouTube for drills',
+      'Save hours of searching YouTube',
       'Drills for U6, U8, U10, U12 and advanced players',
       'Every video picked to match your player’s age',
     ],
