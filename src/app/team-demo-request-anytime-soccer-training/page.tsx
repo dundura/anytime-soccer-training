@@ -32,12 +32,10 @@ export default function TeamDemoPage() {
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
           {/* Form: first on phones, right on desktop */}
           <div className="order-1 lg:order-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
-            <h2 className="text-3xl md:text-4xl font-black text-navy mb-2">
+            <h2 className="text-3xl md:text-4xl font-black text-navy mb-6">
               Request A Free <span className="text-red">Demo</span>
             </h2>
-            <p className="text-gray-500 mb-6">See how it works for your team in 15 minutes.</p>
             <DemoRequestForm />
-            <p className="text-center text-gray-400 text-sm mt-5">We respect your privacy. No spam, ever.</p>
           </div>
 
           <div className="order-2 lg:order-1 flex flex-col gap-4">
@@ -73,13 +71,6 @@ export default function TeamDemoPage() {
                 <p className="text-sm text-gray-500">A coach on using Anytime Soccer Training with his team.</p>
               </div>
             </a>
-
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 border-l-4 border-l-red">
-              <p className="text-gray-700 italic leading-snug">
-                &ldquo;Finally, a way to know my players are actually training between practices. The tracking feature alone is worth it.&rdquo;
-              </p>
-              <p className="text-sm font-bold text-navy mt-2">Club Director, Texas</p>
-            </div>
           </div>
         </div>
       </div>
