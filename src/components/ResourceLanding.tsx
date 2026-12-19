@@ -82,7 +82,7 @@ export default function ResourceLanding(p: ResourceLandingProps) {
               <img src={p.image} alt={p.imageAlt} className="w-40 md:w-48 aspect-square object-cover rounded-xl flex-shrink-0" />
               <ul className="list-none p-0 m-0">
                 {p.bullets.slice(0, 3).map((b) => (
-                  <li key={b} className="flex items-start gap-2 py-1 text-gray-700 leading-snug">
+                  <li key={b} className="flex items-start gap-2 py-1 text-navy font-bold leading-snug">
                     <span className="text-red font-bold">&#10003;</span>
                     {b}
                   </li>
