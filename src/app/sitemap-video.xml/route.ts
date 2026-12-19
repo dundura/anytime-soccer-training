@@ -10,13 +10,6 @@ interface VideoEntry {
 
 const VIDEOS: VideoEntry[] = [
   {
-    path: "/how-it-works",
-    videoId: "fkHIe88Cwqo",
-    title: "How Anytime Soccer Training Works",
-    description: "See how players use Anytime Soccer Training to follow structured programs at home. Set a goal, pin a plan, press play.",
-    uploadDate: "2024-01-01T09:00:00-05:00",
-  },
-  {
     path: "/for-coaches",
     videoId: "LOv6Jbk8Bac",
     title: "Coach Review of Anytime Soccer Training",

@@ -19,6 +19,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // How It Works retired 2026-12-19: the three steps now live on the homepage at #tonight.
+      { source: '/how-it-works', destination: '/#tonight', permanent: true },
+      { source: '/how-it-works/index.html', destination: '/#tonight', permanent: true },
       // Merch page removed 2026-12-18 (Neil).
       { source: '/merch', destination: '/free-resource-hub', permanent: true },
       {
@@ -147,7 +150,7 @@ const nextConfig: NextConfig = {
       { source: '/insider-tips-for-soccer-parents-helping-your-child-reach-their-full-potential', destination: '/blog/five-ways-soccer-parents-can-help-their-child-that-coaches-will-never-tell-you', permanent: true },
       { source: '/how-to-improve-your-soccer-skills-in-just-9.6-minutes-a-day-the-power-of-micro-habits', destination: '/blog/improve-your-youth-soccer-game-with-9-6-minutes-of-work-each-day-the-power-of-micro-habits', permanent: true },
       { source: '/big-news-usa-moves-up-in-latest-fifa-rankings', destination: '/blog', permanent: true },
-      { source: '/how-it-', destination: '/how-it-works', permanent: true },
+      { source: '/how-it-', destination: '/#tonight', permanent: true },
       { source: '/the-playbook-20', destination: '/blog/the-playbook-20-unconventional-tips-for-raising-a-competitive-soccer-player-thus-far', permanent: true },
       { source: '/debunking', destination: '/blog/10-misconceptions-about-early-sports-specialization', permanent: true },
       { source: '/summer-sale-50', destination: '/pricing', permanent: true },

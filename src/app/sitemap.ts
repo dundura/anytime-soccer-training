@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
     ...[
-      "pricing", "how-it-works", "for-coaches", "compare", "best-soccer-training-app-for-kids",
+      "pricing", "for-coaches", "compare", "best-soccer-training-app-for-kids",
     ].map((p) => ({
       url: `${BASE}/${p}`,
       lastModified: new Date(),
