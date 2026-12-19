@@ -31,7 +31,7 @@ export default function AnnouncementBanner() {
   return (
     <div className="bg-red text-white text-center py-2.5 px-12 relative">
       <Link
-        href="/blog/10-minute-ball-mastery-workout"
+        href="/free-10-minute-ball-mastery-session"
         className="text-white! no-underline font-bold text-base md:text-lg hover:underline"
       >
         ▶ Try the FREE 10-Min Ball Mastery Session

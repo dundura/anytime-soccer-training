@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...[
       "blog", "camps", "contact", "podcast",
-      "free-training-plan", "free-resource-hub", "free-soccer-drills-for-kids",
+      "free-training-plan", "free-resource-hub", "free-soccer-drills-for-kids", "free-10-minute-ball-mastery-session",
       "for-coaches-learn", "club-partnership", "getting-started",
       "getting-started-guide-for-parents-anytime-soccer-training",
       "coach-onboarding", "homework", "install", "our-picks",

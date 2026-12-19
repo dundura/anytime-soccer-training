@@ -94,6 +94,14 @@ export const LEAD_MAGNETS: Record<string, LeadMagnet> = {
     button: 'Send Me The Scorecard',
     live: true,
   },
+  // Not a GHL form: the top-banner giveaway built on our own signup (2026-12-18).
+  'ball-mastery-session': {
+    sequence: 'ball-mastery-session',
+    label: 'Free 10-Minute Ball Mastery Session',
+    heading: 'Get the free session',
+    button: 'Send Me The Session',
+    live: true,
+  },
   HC9dzAikGTQ7mAXjDCZ3: {
     sequence: 'most-important-skill',
     label: 'The Most Important Skill in Youth Soccer',
