@@ -425,6 +425,13 @@ body:has(#phone-zoom[open]){overflow:hidden}
 :where(.ast-home) dialog:not([open]){display:none}
 /* Visible label under the phone mockups (owner rule: illustration must be labeled). */
 .ast-home .phone-stage .app-caption{display:block}
+/* Game day: click-to-play coach review card. */
+.ast-home .story-video{position:relative;display:block;border-radius:15px;overflow:hidden;cursor:pointer}
+.ast-home .story-video img{display:block;width:100%;height:auto}
+.ast-home .story-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(56px,6vw,76px);aspect-ratio:1;border-radius:50%;background:#dc373e;color:#fff;box-shadow:0 4px 20px rgba(220,55,62,.45);transition:transform .15s}
+.ast-home .story-play svg{width:46%;height:auto;margin-left:6%}
+.ast-home .story-video:hover .story-play{transform:translate(-50%,-50%) scale(1.08)}
+@media(max-width:740px){.ast-home .match .story-video{grid-row:1}}
 /* The site's existing 5-video selector, sitting between the hero and The ride home. */
 .ast-weekly{background:#fff;padding-top:clamp(18px,2.4vw,36px);scroll-margin-top:10px}
 .ast-weekly>section{background:#fff;padding-bottom:0}

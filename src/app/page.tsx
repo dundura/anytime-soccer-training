@@ -5,6 +5,9 @@ import SaleBannerStrip from '@/components/SaleBannerStrip';
 import '@/components/home-redesign/redesign.css';
 import RedesignBehavior from '@/components/home-redesign/RedesignBehavior';
 import { HOME_HERO_HTML, HOME_BODY_HTML } from '@/components/home-redesign/content';
+import { COACH_STORY_VIDEO_ID } from '@/components/home-redesign/videos';
+
+const HOME_BODY = HOME_BODY_HTML.replaceAll('__COACH_STORY_ID__', COACH_STORY_VIDEO_ID);
 
 const SITE_URL = 'https://www.anytime-soccer.com';
 
@@ -121,7 +124,7 @@ export default function HomePage() {
       <div id="weekly" className="ast-weekly">
         <TabbedVideoSection />
       </div>
-      <div className="ast-home" dangerouslySetInnerHTML={{ __html: HOME_BODY_HTML }} />
+      <div className="ast-home" dangerouslySetInnerHTML={{ __html: HOME_BODY }} />
     </>
   );
 }
