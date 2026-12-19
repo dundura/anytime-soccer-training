@@ -119,7 +119,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1781996818435-nyac0z.png',
     imageAlt: 'The Ultimate Guest Player Guide',
     bullets: [
-      'Understand USYS and US Club Soccer',
+      'Understand USYS & US Club Soccer',
       'Navigate cross-border opportunities',
       'Get the paperwork right every time',
     ],
