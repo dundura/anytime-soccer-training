@@ -63,6 +63,14 @@ export default function TeamDemoPage() {
               </div>
             </a>
 
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center gap-4 flex-wrap">
+              <span className="text-4xl font-black text-red leading-none">$10</span>
+              <div>
+                <p className="font-bold text-navy">per player, per year</p>
+                <p className="text-sm text-gray-600">Unlimited access to all features</p>
+              </div>
+            </div>
+
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6">
               <h2 className="text-xl font-black text-navy mb-4">What you get</h2>
               <ul className="space-y-4">
@@ -75,13 +83,6 @@ export default function TeamDemoPage() {
               </ul>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center gap-4 flex-wrap">
-              <span className="text-4xl font-black text-red leading-none">$10</span>
-              <div>
-                <p className="font-bold text-navy">per player, per year</p>
-                <p className="text-sm text-gray-600">Unlimited access to all features</p>
-              </div>
-            </div>
 
           </div>
         </div>
