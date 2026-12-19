@@ -3,11 +3,6 @@
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 
-const howItWorksDropdown = [
-  { href: '/how-it-works', label: 'For Players' },
-  { href: '/for-coaches', label: 'For Coaches & Clubs' },
-];
-
 const resourcesDropdown: { href: string; label: string; external?: boolean }[] = [
   { href: '/free-resource-hub', label: 'Free Resources' },
   { href: '/blog', label: 'Blog' },
@@ -17,19 +12,13 @@ const resourcesDropdown: { href: string; label: string; external?: boolean }[] =
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
-  const [mobileHowOpen, setMobileHowOpen] = useState(false);
   const [mobileResOpen, setMobileResOpen] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
-      }
       if (resourcesRef.current && !resourcesRef.current.contains(e.target as Node)) {
         setResourcesOpen(false);
       }
@@ -49,32 +38,9 @@ export default function Header() {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6">
-            {/* How it Works dropdown */}
-            <div className="relative" ref={dropdownRef}>
-              <button
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="text-white/90 hover:text-white text-sm font-medium transition-colors flex items-center gap-1"
-              >
-                How it Works
-                <svg className={`w-3.5 h-3.5 transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              {dropdownOpen && (
-                <div className="absolute top-full left-0 mt-2 w-52 bg-white rounded-lg shadow-xl py-2 z-50">
-                  {howItWorksDropdown.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block px-4 py-2.5 text-sm text-navy hover:bg-background hover:text-red transition-colors font-medium"
-                      onClick={() => setDropdownOpen(false)}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+            <Link href="/for-coaches" className="text-white/90 hover:text-white text-sm font-medium transition-colors">
+              For Coaches
+            </Link>
 
             {/* Resources dropdown */}
             <div className="relative" ref={resourcesRef}>
@@ -159,25 +125,13 @@ export default function Header() {
         {mobileOpen && (
           <div className="md:hidden pb-4 border-t border-white/10">
             <nav className="flex flex-col gap-2 pt-4">
-              <button
-                onClick={() => setMobileHowOpen(!mobileHowOpen)}
-                className="px-3 py-1 text-xs text-white/50 uppercase tracking-wider flex items-center justify-between"
+              <Link
+                href="/for-coaches"
+                className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium"
+                onClick={() => setMobileOpen(false)}
               >
-                How it Works
-                <svg className={`w-3.5 h-3.5 transition-transform ${mobileHowOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              {mobileHowOpen && howItWorksDropdown.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-white/90 hover:text-white px-6 py-2 text-sm font-medium"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              ))}
+                For Coaches
+              </Link>
               <div className="border-t border-white/10 my-1" />
               <button
                 onClick={() => setMobileResOpen(!mobileResOpen)}
