@@ -97,3 +97,100 @@ export async function getRecentEpisodes(limit = 9): Promise<Episode[]> {
 
   return episodes;
 }
+
+// ── Full episode records for the redesigned /podcast page ──────────────────
+//
+// The page ships a snapshot of every episode (src/data/podcast.json, built by
+// the design package's refresh-podcast.py). On each hourly revalidation we read
+// the same feed and put any newer episodes on top. If the feed can't be read,
+// or an item looks wrong, the last good data (the snapshot) is used as is.
+
+export interface FullEpisode {
+  id: string;
+  title: string;
+  date: string; // YYYY-MM-DD (UTC)
+  duration: number; // seconds
+  url: string;
+  audio: string;
+  image: string;
+  summary: string;
+}
+
+function attr(block: string, name: string, attribute: string): string {
+  const m = block.match(new RegExp(`<${name}\\s[^>]*?${attribute}="([^"]*)"`));
+  return m ? decode(m[1]) : '';
+}
+
+function httpsOn(value: string, hosts: string[]): string {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== 'https:' || !hosts.includes(u.hostname.toLowerCase()) || /[\s<>"\\]/.test(value)) return '';
+    return value;
+  } catch {
+    return '';
+  }
+}
+
+function cleanText(value: string): string {
+  return decode(value)
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]*>|[<>\u200b\ufeff]/g, ' ')
+    .replace(/\b(?:https?:\/\/|www\.)\S+|\S+@\S+|#\w+/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function seconds(runtime: string): number {
+  const parts = runtime.trim().split(':').map(Number);
+  if (!parts.length || parts.length > 3 || parts.some((p) => !Number.isFinite(p) || p < 0)) return 0;
+  return parts.reduce((total, p) => total * 60 + p, 0);
+}
+
+function parseItem(block: string): FullEpisode | null {
+  const id = tag(block, 'guid');
+  const title = cleanText(tag(block, 'title'));
+  const when = new Date(tag(block, 'pubDate'));
+  const duration = seconds(tag(block, 'itunes:duration'));
+  const audio = httpsOn(attr(block, 'enclosure', 'url'), ['anchor.fm', 'traffic.megaphone.fm']);
+  const image = httpsOn(attr(block, 'itunes:image', 'href'), ['d3t3ozftmdmh3i.cloudfront.net']);
+  let url = httpsOn(tag(block, 'link'), ['podcasters.spotify.com', 'open.spotify.com']);
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !title || Number.isNaN(when.getTime()) || !duration || !audio || !url) return null;
+  const transcript = attr(block, 'podcast:transcript', 'url').match(
+    /^https:\/\/transcript-files\.spotifycdn\.com\/1NADYi7Hd7kIJQD08Z9Mx6\/([A-Za-z0-9]{22})\/transcript\.srt$/,
+  );
+  if (transcript) url = 'https://open.spotify.com/episode/' + transcript[1];
+  let summary = cleanText(tag(block, 'description'));
+  if (summary.length > 175) summary = summary.slice(0, 173).replace(/\s+\S*$/, '').replace(/[.,: -]+$/, '') + '…';
+  return {
+    id,
+    title,
+    date: when.toISOString().slice(0, 10),
+    duration,
+    url,
+    audio,
+    image: image || '/ast-pod/podcast/show.webp',
+    summary: summary !== title ? summary : '',
+  };
+}
+
+/** Snapshot plus any newer feed episodes, newest first. Never throws. */
+export async function getPodcastEpisodes(snapshot: FullEpisode[]): Promise<FullEpisode[]> {
+  try {
+    const res = await fetch(FEED_URL, { next: { revalidate: REVALIDATE_SECONDS } });
+    if (!res.ok) throw new Error(`feed responded ${res.status}`);
+    const xml = await res.text();
+    const known = new Set(snapshot.map((e) => e.id));
+    const fresh: FullEpisode[] = [];
+    for (const block of xml.match(/<item>[\s\S]*?<\/item>/g) || []) {
+      const id = tag(block, 'guid');
+      if (known.has(id)) break; // feed is newest first; everything after this is in the snapshot
+      const e = parseItem(block);
+      if (e && !fresh.some((f) => f.id === e.id)) fresh.push(e);
+      if (fresh.length >= 50) break;
+    }
+    return fresh.length ? [...fresh, ...snapshot] : snapshot;
+  } catch (err) {
+    console.error('[podcast] could not read feed, using snapshot:', err instanceof Error ? err.message : err);
+    return snapshot;
+  }
+}

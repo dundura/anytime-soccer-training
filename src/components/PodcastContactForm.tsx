@@ -27,7 +27,7 @@ export default function PodcastContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form id="be-a-guest" onSubmit={handleSubmit} className="space-y-4">
       <div>
         <label className="block text-sm font-medium text-navy mb-1">Your Name <span className="text-red">*</span></label>
         <input type="text" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputClass} placeholder="John Smith" />
