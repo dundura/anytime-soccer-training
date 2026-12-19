@@ -14,7 +14,6 @@ const resourcesDropdown: { href: string; label: string; external?: boolean }[] =
   { href: 'https://www.soccer-near-me.com/podcasts/the-inside-scoop-podcast', label: 'Podcast', external: true },
   { href: '/social-media-assets', label: 'Social Media' },
   { href: '/our-picks', label: 'Our Picks' },
-  { href: '/merch', label: 'Merch' },
 ];
 
 export default function Header() {

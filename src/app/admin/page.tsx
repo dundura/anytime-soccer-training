@@ -24,7 +24,6 @@ const STATIC_ROUTES = [
   { title: 'Free Soccer Drills for Kids', slug: '/free-soccer-drills-for-kids' },
   { title: 'Guest Playing Guide', slug: '/guest-playing-guide' },
   { title: 'Homework', slug: '/homework' },
-  { title: 'Merch', slug: '/merch' },
   { title: 'Must-Have Guide for Soccer Parents', slug: '/must-have-guide-for-serious-soccer-parents' },
   { title: 'Our Picks', slug: '/our-picks' },
   { title: 'Podcast', slug: '/podcast' },

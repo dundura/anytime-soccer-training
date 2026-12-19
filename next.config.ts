@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Merch page removed 2026-12-18 (Neil).
+      { source: '/merch', destination: '/free-resource-hub', permanent: true },
       {
         source: '/best-youth-soccer-tournaments',
         destination: '/blog/4-best-european-youth-soccer-tournaments',
