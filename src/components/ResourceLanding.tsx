@@ -36,6 +36,16 @@ function Title({ title, red }: { title: string; red?: string }) {
   return <>{a}<span className="text-red">{red}</span>{b}</>;
 }
 
+/** Story text may hold [label](https://url) links; they render as red links. */
+function storyWithLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\))/g).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+    return m
+      ? <a key={i} href={m[2]} target="_blank" rel="noopener" className="text-red font-semibold underline">{m[1]}</a>
+      : part;
+  });
+}
+
 export default function ResourceLanding(p: ResourceLandingProps) {
   const formId = Object.keys(LEAD_MAGNETS).find((k) => LEAD_MAGNETS[k].sequence === p.sequence) ?? '';
   return (
@@ -69,7 +79,7 @@ export default function ResourceLanding(p: ResourceLandingProps) {
               <img src={FAMILY} alt="Neil Crawford and his two sons" className="w-40 md:w-48 aspect-[1.6] object-cover rounded-xl flex-shrink-0" />
               <div>
                 <p className="text-gray-700 leading-snug">
-                  &ldquo;{typeof p.story === 'string' ? p.story : 'When my sons moved from rec to club, they were behind. We trained at home, a few minutes a day. Adam made the Charlotte FC Academy.'}&rdquo;
+                  &ldquo;{storyWithLinks(typeof p.story === 'string' ? p.story : 'When my sons moved from rec to club, they were behind. We trained at home, a few minutes a day. Adam made the Charlotte FC Academy.')}&rdquo;
                 </p>
                 <p className="text-sm font-bold text-navy mt-2">Neil Crawford, soccer dad and founder</p>
               </div>
