@@ -47,7 +47,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     summary: 'A follow-along video your player can do at home in 10 minutes.',
     story: 'Ball mastery is where my sons started at home, a few minutes a day. This free session gets your player started too.',
     formRed: '10-Min Session',
-    formSub: 'We’ll email you the video link right away.',
+    formSub: 'Quicker feet and better control, starting with your first session.',
     metaTitle: 'Free 10-Minute Soccer Ball Mastery Session | Anytime Soccer Training',
     pill: '',
     title: 'Free 10-minute soccer ball mastery session',
