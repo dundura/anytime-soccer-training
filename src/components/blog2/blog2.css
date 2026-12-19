@@ -8,7 +8,7 @@
 }@media(max-width:390px){.ast-blog .how .intro p{margin-top:29px}.ast-blog .blog .intro p{margin-top:33px}}@media(min-width:741px) and (max-width:920px){.ast-blog .coach .banner,.ast-blog .how .banner{object-position:63% 30%}}@media(max-width:530px){.ast-blog .actions .join{white-space:nowrap}.ast-blog .how .actions .video-link svg{width:20px;height:20px}.ast-blog .coach .actions{flex-wrap:wrap}
 }
 /* Post titles: same look as the old blog cards (Geist, extra bold, uppercase, navy). */
-.ast-blog .post h3{font-family:var(--font-sans),Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.025em;color:#0f3154;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ast-blog .post h3{font-family:var(--font-geist-sans),system-ui,-apple-system,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.025em;color:#0f3154;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ast-blog .lead h3{font-size:1.35rem;line-height:1.2}
 .ast-blog .compact h3{font-size:1.05rem;line-height:1.25}
 .ast-blog .article-link:hover .post h3,.ast-blog .post .article-link:hover h3{color:#dc373e}
