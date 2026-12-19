@@ -34,7 +34,7 @@ export default function BeginnerAdPage({ menu = false }: { menu?: boolean } = {}
             Your player lacks <span className="text-red">confidence</span> on the ball?
           </h1>
           <p className="text-gray-600 text-lg md:text-xl mt-3">
-            This program fixes that with short, easy follow-along sessions at home. No experience needed.
+            This program fixes that with short, easy follow-along sessions at home.
           </p>
         </div>
 
