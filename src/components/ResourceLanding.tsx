@@ -19,7 +19,11 @@ export type ResourceLandingProps = {
   button: string;
   thing: string;
   hideRating?: boolean;
+  /** Show Neil's rec-to-club story card as the first box on the left. */
+  story?: boolean;
 };
+
+const FAMILY = 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1788401631615-tv6zjt.png';
 
 function Title({ title, red }: { title: string; red?: string }) {
   if (!red || !title.includes(red)) return <>{title}</>;
@@ -46,8 +50,20 @@ export default function ResourceLanding(p: ResourceLandingProps) {
             <LeadMagnetForm formId={formId} />
           </div>
 
+          <div className="order-2 lg:order-1 flex flex-col gap-4">
+          {p.story && (
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex gap-4 items-center">
+              <img src={FAMILY} alt="Neil Crawford and his two sons" className="w-28 h-28 md:w-32 md:h-32 object-cover rounded-xl flex-shrink-0" />
+              <div>
+                <p className="text-gray-700 leading-snug">
+                  &ldquo;When my sons moved from rec to club, they were behind. We trained at home, a few minutes a day. Adam made the Charlotte FC Academy.&rdquo;
+                </p>
+                <p className="text-sm font-bold text-navy mt-2">Neil Crawford, soccer dad and founder</p>
+              </div>
+            </div>
+          )}
           {/* Flyer on top, points under it */}
-          <div className="order-2 lg:order-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col justify-center">
+          <div className="flex-1 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col justify-center">
             <span className="self-start inline-block bg-red text-white text-xs font-bold uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-full mb-4">
               {p.pill}
             </span>
@@ -66,6 +82,7 @@ export default function ResourceLanding(p: ResourceLandingProps) {
                 <p className="text-sm font-bold text-navy mt-2">{p.note.by}</p>
               </div>
             )}
+          </div>
           </div>
         </div>
       </div>
