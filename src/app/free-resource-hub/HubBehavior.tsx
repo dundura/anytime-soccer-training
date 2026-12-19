@@ -14,10 +14,10 @@ export default function HubBehavior() {
     const normalize = (v: string) => v.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
     const cards = all('.resource').map(el => ({
       el, id: el.dataset.id || '', audience: (el.dataset.audience || '').split(' '),
-      button: el.querySelector('.save') as HTMLButtonElement, name: el.querySelector('h3')?.textContent || '',
+      button: el.querySelector('.save') as HTMLButtonElement, section: el.closest('section')?.id || '', name: el.querySelector('h3')?.textContent || '',
       text: normalize([el.textContent, el.dataset.tags, el.dataset.audience, (el.dataset.id || '').slice(3), 'free soccer'].join(' ')),
     }));
-    let audience = 'all', savedOnly = false, bookmarks = new Set<string>();
+    let audience = 'all', type = 'all', savedOnly = false, bookmarks = new Set<string>();
     try {
       const ids = JSON.parse(localStorage.getItem(storageKey) || '[]');
       if (Array.isArray(ids)) bookmarks = new Set(ids.filter((id: string) => cards.some(c => c.id === id)));
@@ -26,19 +26,20 @@ export default function HubBehavior() {
     function render(message?: string) {
       const words = normalize(query.value).split(' ').filter(Boolean);
       let count = 0;
-      for (const { el, id, text, button, audience: roles } of cards) {
+      for (const { el, id, text, button, section, audience: roles } of cards) {
         const marked = bookmarks.has(id);
         button.setAttribute('aria-pressed', String(marked));
         button.title = marked ? 'Remove from saved' : 'Save on this device';
-        el.hidden = (savedOnly && !marked) || (audience !== 'all' && !roles.includes(audience)) || !words.every(w => text.includes(w));
+        el.hidden = (savedOnly && !marked) || (audience !== 'all' && !roles.includes(audience)) || (type !== 'all' && section !== type) || !words.every(w => text.includes(w));
         if (!el.hidden) count++;
       }
       for (const s of all('.collection')) s.hidden = !s.querySelector('.resource:not([hidden])');
+      for (const b of all('.tfilter')) b.setAttribute('aria-pressed', String(b.dataset.type === type));
       for (const b of all('.filter')) b.setAttribute('aria-pressed', String(b.dataset.filter === audience));
       saved.setAttribute('aria-pressed', String(savedOnly));
       $('#num').textContent = String(bookmarks.size);
       $('#clear').hidden = !query.value;
-      $('.result').hidden = !query.value && !savedOnly && audience === 'all';
+      $('.result').hidden = !query.value && !savedOnly && audience === 'all' && type === 'all';
       const label = count + (savedOnly ? ' saved' : '') + (count === 1 ? ' resource' : ' resources');
       $('#count').textContent = label;
       $('#announce').textContent = message || label;
@@ -47,7 +48,7 @@ export default function HubBehavior() {
       $('#empty h2').textContent = noSaves ? 'No saved resources yet' : 'No matching resources';
       $('#empty p').textContent = noSaves ? 'Select the bookmark on any resource to save it on this device.' : 'Try “drills” or “guest player”, or clear your filters.';
     }
-    function reset() { query.value = ''; audience = 'all'; savedOnly = false; render(); }
+    function reset() { query.value = ''; audience = 'all'; type = 'all'; savedOnly = false; render(); }
 
     for (const { button, id, name, el } of cards) {
       button.onclick = () => {
@@ -65,6 +66,7 @@ export default function HubBehavior() {
     $('#clear').onclick = () => { query.value = ''; render(); query.focus(); };
     $('#reset').onclick = () => { reset(); $('.filter').focus(); };
     for (const b of all('.filter')) b.onclick = () => { audience = b.dataset.filter || 'all'; if (audience === 'all') savedOnly = false; render(); };
+    for (const b of all('.tfilter')) b.onclick = () => { type = b.dataset.type || 'all'; render(); };
     saved.onclick = () => { savedOnly = !savedOnly; render(); };
     all('.save, #search, .toolbar').forEach(el => { el.hidden = false; });
     root.classList.add('js');
