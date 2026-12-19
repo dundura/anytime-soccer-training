@@ -18,7 +18,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
       'Every video picked to match your player’s age',
       'No guessing what to work on next',
     ],
-    story: true,
+    story: 'I spent years searching YouTube for the best drills for my sons. Here they are, sorted by age. This is my free gift to you.',
     sequence: 'youtube-drills', button: 'Send Me The Library', thing: 'library',
   },
   'the-most-important-skill-in-youth-soccer': {

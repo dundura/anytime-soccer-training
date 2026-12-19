@@ -20,7 +20,7 @@ export type ResourceLandingProps = {
   thing: string;
   hideRating?: boolean;
   /** Show Neil's rec-to-club story card as the first box on the left. */
-  story?: boolean;
+  story?: boolean | string;
 };
 
 const FAMILY = 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1788401631615-tv6zjt.png';
@@ -56,7 +56,7 @@ export default function ResourceLanding(p: ResourceLandingProps) {
               <img src={FAMILY} alt="Neil Crawford and his two sons" className="w-28 h-28 md:w-32 md:h-32 object-cover rounded-xl flex-shrink-0" />
               <div>
                 <p className="text-gray-700 leading-snug">
-                  &ldquo;When my sons moved from rec to club, they were behind. We trained at home, a few minutes a day. Adam made the Charlotte FC Academy.&rdquo;
+                  &ldquo;{typeof p.story === 'string' ? p.story : 'When my sons moved from rec to club, they were behind. We trained at home, a few minutes a day. Adam made the Charlotte FC Academy.'}&rdquo;
                 </p>
                 <p className="text-sm font-bold text-navy mt-2">Neil Crawford, soccer dad and founder</p>
               </div>
