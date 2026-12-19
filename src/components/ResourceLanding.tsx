@@ -21,6 +21,9 @@ export type ResourceLandingProps = {
   hideRating?: boolean;
   /** Show Neil's rec-to-club story card as the first box on the left. */
   story?: boolean | string;
+  /** 7-Day card style form title: "Get Your Free <formRed>" + formSub. */
+  formRed?: string;
+  formSub?: string;
 };
 
 const FAMILY = '/images/resources/neil-and-sons.jpg';
@@ -47,7 +50,15 @@ export default function ResourceLanding(p: ResourceLandingProps) {
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-stretch">
           {/* Form: first on phones, right on desktop */}
           <div className="order-1 lg:order-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
-            <LeadMagnetForm formId={formId} />
+            {p.formRed ? (
+              <>
+                <h2 className="text-3xl md:text-4xl font-black text-navy mb-2">Get Your Free <span className="text-red">{p.formRed}</span></h2>
+                {p.formSub && <p className="text-gray-500 mb-6">{p.formSub}</p>}
+                <LeadMagnetForm formId={formId} bare />
+              </>
+            ) : (
+              <LeadMagnetForm formId={formId} />
+            )}
           </div>
 
           <div className="order-2 lg:order-1 flex flex-col gap-4">

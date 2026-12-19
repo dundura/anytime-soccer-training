@@ -15,7 +15,8 @@ import { landingPageWithCampaign, trackLead } from '@/lib/metaPixel';
 
 const API = 'https://api.anytime-soccer.com';
 
-export default function LeadMagnetForm({ formId }: { formId: string }) {
+/** bare: no heading and no box of its own, for a card that supplies its own title (7-Day card style). */
+export default function LeadMagnetForm({ formId, bare = false }: { formId: string; bare?: boolean }) {
   const hp = useHoneypot();
   const magnet = LEAD_MAGNETS[formId];
 
@@ -73,10 +74,9 @@ export default function LeadMagnetForm({ formId }: { formId: string }) {
   }
 
   return (
-    <form className="ast-lead-form" onSubmit={submit} noValidate>
+    <form className={bare ? 'ast-lead-form ast-lead-form-bare' : 'ast-lead-form'} onSubmit={submit} noValidate>
       <Honeypot inputRef={hp.ref} />
-      <p className="ast-lead-heading">{magnet.heading}</p>
-      {magnet.sub && <p className="text-gray-500 text-sm text-center -mt-1 mb-1">{magnet.sub}</p>}
+      {!bare && <p className="ast-lead-heading">{magnet.heading}</p>}
       <label className="ast-lead-field">
         <span>First name</span>
         <input
