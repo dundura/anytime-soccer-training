@@ -33,7 +33,7 @@ export const LEAD_MAGNETS: Record<string, LeadMagnet> = {
   lo6FcFawUsELKVA34oTo: {
     sequence: 'youtube-drills',
     label: '100 YouTube Drills by Age Group',
-    heading: 'Get the 100 drills library',
+    heading: 'Get the 100 Drills Library',
     button: 'Send It To Me',
     live: true,
   },
