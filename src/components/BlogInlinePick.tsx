@@ -6,9 +6,17 @@ import { type Pick, pickHref, pickIcon, isAmazon } from '@/lib/amazon-picks';
  * "higher", most readers never reach the gear box at the foot of the post).
  * Shows the post's best-matching pick; BlogGear at the bottom shows the next three.
  */
-export default function BlogInlinePick({ pick }: { pick: Pick }) {
+export default function BlogInlinePick({ pick, divider = false }: { pick: Pick; divider?: boolean }) {
   return (
     <aside className="my-8 not-prose">
+      {/* After the first paragraph it doubles as a divider (Neil, 2026-12-20). */}
+      {divider && (
+        <div className="flex items-center gap-3 mb-3" >
+          <span className="h-px flex-1 bg-gray-200" />
+          <span className="text-sm font-semibold text-navy text-center">Before we dive in, here&rsquo;s a product we recommend</span>
+          <span className="h-px flex-1 bg-gray-200" />
+        </div>
+      )}
       <a
         href={pickHref(pick)}
         target="_blank"
@@ -34,6 +42,7 @@ export default function BlogInlinePick({ pick }: { pick: Pick }) {
       {isAmazon(pick) && (
         <p className="text-[11px] text-gray-500 mt-1 mb-0">Affiliate link: we may earn from qualifying purchases.</p>
       )}
+      {divider && <div className="h-px bg-gray-200 mt-6" />}
     </aside>
   );
 }

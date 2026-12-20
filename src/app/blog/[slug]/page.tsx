@@ -94,14 +94,9 @@ const BLOCK = 'div|section|table|ul|ol|blockquote|figure';
 
 function midSplit(html: string): [string, string] | null {
   const at = (re: RegExp, end = false) => [...html.matchAll(re)].map((m) => m.index! + (end ? m[0].length : 0));
-  const candidates = [
-    ...at(/<h2[\s>]/gi),
-    ...at(/<section[\s>]/gi),
-    ...at(/<\/p>/gi, true),
-    ...at(/<\/section>/gi, true),
-  ]
-    .filter((i) => i > html.length * 0.2 && i < html.length * 0.7)
-    .sort((x, y) => x - y);
+  // Neil's rule (2026-12-20): the card goes right after the first real paragraph,
+  // so the candidates are paragraph ends, earliest first.
+  const candidates = at(/<\/p>/gi, true).sort((x, y) => x - y);
   if (!candidates.length) return null;
 
   // Walk the block tags once, recording the stack of open tags at each candidate.
@@ -121,14 +116,11 @@ function midSplit(html: string): [string, string] | null {
     stacks.push(stack.map((x) => x.open));
   }
 
-  const floor = Math.min(...stacks.map((st) => st.length));
-  // Only split inside plain wrappers, never inside a list, table or quote.
-  const ok = (st: string[]) => st.length === floor && floor <= 4 && st.every((o) => /^<(div|section)/i.test(o));
-  const target = html.length / 3;
-  let best = -1;
-  candidates.forEach((i, k) => {
-    if (ok(stacks[k]) && (best < 0 || Math.abs(i - target) < Math.abs(candidates[best] - target))) best = k;
-  });
+  // Only split inside plain wrappers, never inside a list, table or quote, and only
+  // once there is a real paragraph of text above (skips empty or one-word <p>s).
+  const ok = (st: string[]) => st.length <= 4 && st.every((o) => /^<(div|section)/i.test(o));
+  const textBefore = (i: number) => html.slice(0, i).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
+  const best = candidates.findIndex((i, k) => ok(stacks[k]) && textBefore(i) >= 80);
   if (best < 0) return null;
 
   const i = candidates[best];
@@ -215,7 +207,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           {halves ? (
             <>
               <div className="wp-content" dangerouslySetInnerHTML={{ __html: halves[0] }} />
-              <BlogInlinePick pick={gear[0]} />
+              <BlogInlinePick pick={gear[0]} divider />
               <div className="wp-content" dangerouslySetInnerHTML={{ __html: halves[1] }} />
             </>
           ) : (
