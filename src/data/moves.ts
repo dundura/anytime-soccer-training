@@ -17,6 +17,10 @@ export type Move = {
   space: string;
   equipment: string;
   alsoCalled: string[];
+  /** Step-by-step cue (draft from the Skill-Moves-v2 design, 2026-12-20). */
+  howTo: string;
+  /** Coach's tip (only Toe Taps has its own so far). */
+  tip: string;
   /** Extra search words (not shown). */
   keywords: string[];
 };
@@ -33,7 +37,7 @@ export const MOVES: Move[] = [
     "mistakes": "Stomping on the ball or standing flat-footed.",
     "agesLine": "Great first move for ages 5 and up.",
     "ages": "5 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [
       "toe touches",
@@ -44,7 +48,9 @@ export const MOVES: Move[] = [
       "toe touches",
       "ball taps",
       "sole taps"
-    ]
+    ],
+    "howTo": "Lightly tap the top of the ball with the sole of one foot, then switch feet. Keep alternating while the ball stays in place.",
+    "tip": "Stay on the balls of your feet. If you hear a thump, soften your touch."
   },
   {
     "slug": "tick-tocks",
@@ -57,7 +63,7 @@ export const MOVES: Move[] = [
     "mistakes": "Pushing the ball too far, or looking down the whole time.",
     "agesLine": "Good for all ages.",
     "ages": "All ages",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [
       "inside touches",
@@ -68,7 +74,9 @@ export const MOVES: Move[] = [
       "inside touches",
       "bell touches",
       "inside-inside"
-    ]
+    ],
+    "howTo": "Pass the ball back and forth between the insides of your feet. Keep your knees soft and the ball under your hips.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "toe-tap-and-tick-tock-combo",
@@ -81,7 +89,7 @@ export const MOVES: Move[] = [
     "mistakes": "Pausing between the moves or letting the ball roll away on the switch.",
     "agesLine": "Good once toe taps and tick tocks feel easy.",
     "ages": "6 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -91,7 +99,9 @@ export const MOVES: Move[] = [
       "inside touches",
       "bell touches",
       "inside-inside"
-    ]
+    ],
+    "howTo": "Make two toe taps, then two inside touches. Repeat without stopping.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "toe-tap-pull-back-inside-foot-combination",
@@ -104,7 +114,7 @@ export const MOVES: Move[] = [
     "mistakes": "Pulling the ball too far back or using only the strong foot.",
     "agesLine": "Good for ages 6 and up.",
     "ages": "6 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -113,7 +123,9 @@ export const MOVES: Move[] = [
       "sole taps",
       "drag back",
       "pull and push"
-    ]
+    ],
+    "howTo": "Tap the top of the ball, pull it toward you with your sole and push it across with the inside of your foot.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "tick-tock-and-pull-back-inside-foot",
@@ -126,7 +138,7 @@ export const MOVES: Move[] = [
     "mistakes": "Rushing the pull back or leaning back on the heels.",
     "agesLine": "Good for ages 6 and up.",
     "ages": "6 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -135,7 +147,9 @@ export const MOVES: Move[] = [
       "inside-inside",
       "drag back",
       "pull and push"
-    ]
+    ],
+    "howTo": "Take two inside touches. Pull the ball back with your sole and pass it across to the other foot.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "pull-back-to-inside-foot-and-u-pattern",
@@ -148,7 +162,7 @@ export const MOVES: Move[] = [
     "mistakes": "Big heavy touches and stopping between steps.",
     "agesLine": "Good for ages 7 and up.",
     "ages": "7 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -156,7 +170,9 @@ export const MOVES: Move[] = [
       "pull and push",
       "U-turn",
       "U drill"
-    ]
+    ],
+    "howTo": "Pull the ball back, move it across with the inside of your foot and push it forward to trace a U.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "pull-push-alternating-feet-laces",
@@ -169,7 +185,7 @@ export const MOVES: Move[] = [
     "mistakes": "Pushing the ball too far ahead or only using one foot.",
     "agesLine": "Good for ages 6 and up.",
     "ages": "6 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [
       "pull push",
@@ -178,7 +194,9 @@ export const MOVES: Move[] = [
     "keywords": [
       "pull push",
       "pull and push forward"
-    ]
+    ],
+    "howTo": "Pull the ball back with your sole and nudge it forward with your laces. Alternate feet.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "toe-tap-pull-back-to-laces-combination",
@@ -191,7 +209,7 @@ export const MOVES: Move[] = [
     "mistakes": "Losing the rhythm or letting the laces touch go too far.",
     "agesLine": "Good once toe taps and pull backs feel easy.",
     "ages": "6 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -202,7 +220,9 @@ export const MOVES: Move[] = [
       "pull and push",
       "pull push",
       "pull and push forward"
-    ]
+    ],
+    "howTo": "Start with a toe tap. Pull the ball back and push it forward with your laces.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "tick-tock-and-pull-back-to-laces",
@@ -215,7 +235,7 @@ export const MOVES: Move[] = [
     "mistakes": "Heavy touches and looking down the whole time.",
     "agesLine": "Good for ages 7 and up.",
     "ages": "7 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -226,7 +246,9 @@ export const MOVES: Move[] = [
       "pull and push",
       "pull push",
       "pull and push forward"
-    ]
+    ],
+    "howTo": "Take two inside touches, pull the ball back and push it forward with your laces.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "pull-back-and-u-pattern-with-sole-roll",
@@ -239,7 +261,7 @@ export const MOVES: Move[] = [
     "mistakes": "Rolling the ball too far or standing flat-footed.",
     "agesLine": "Good for ages 7 and up.",
     "ages": "7 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -250,7 +272,9 @@ export const MOVES: Move[] = [
       "side roll",
       "U-turn",
       "U drill"
-    ]
+    ],
+    "howTo": "Pull the ball back and across, then push it forward. Roll it sideways with your sole to restart.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "pull-back-sole-roll-and-u-pattern",
@@ -263,7 +287,7 @@ export const MOVES: Move[] = [
     "mistakes": "Stopping between touches and using only the strong foot.",
     "agesLine": "Good for ages 7 and up.",
     "ages": "7 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -274,7 +298,9 @@ export const MOVES: Move[] = [
       "side roll",
       "U-turn",
       "U drill"
-    ]
+    ],
+    "howTo": "Pull the ball toward you, roll it across with your sole and push it forward to complete the U.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "right-foot-pull-back-and-sole-roll",
@@ -287,7 +313,7 @@ export const MOVES: Move[] = [
     "mistakes": "Letting the ball get too far from the standing foot or switching feet without meaning to.",
     "agesLine": "Good for ages 6 and up.",
     "ages": "6 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -296,7 +322,9 @@ export const MOVES: Move[] = [
       "sole drag",
       "roll across",
       "side roll"
-    ]
+    ],
+    "howTo": "Use your right sole to pull the ball back and roll it across your body.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "left-foot-pull-back-and-sole-roll",
@@ -309,7 +337,7 @@ export const MOVES: Move[] = [
     "mistakes": "Going too fast before the touch is clean, or giving up on the weaker side.",
     "agesLine": "Good for ages 6 and up.",
     "ages": "6 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -318,7 +346,9 @@ export const MOVES: Move[] = [
       "sole drag",
       "roll across",
       "side roll"
-    ]
+    ],
+    "howTo": "Use your left sole to pull the ball back and roll it across your body.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "toe-taps-sole-roll",
@@ -331,7 +361,7 @@ export const MOVES: Move[] = [
     "mistakes": "Rolling the ball too far or stomping on it.",
     "agesLine": "Good for ages 6 and up.",
     "ages": "6 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -341,7 +371,9 @@ export const MOVES: Move[] = [
       "sole drag",
       "roll across",
       "side roll"
-    ]
+    ],
+    "howTo": "Alternate two light toe taps, then roll the ball sideways with your sole.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "tick-tock-sole-roll",
@@ -354,7 +386,7 @@ export const MOVES: Move[] = [
     "mistakes": "Big heavy touches and losing rhythm on the roll.",
     "agesLine": "Good for ages 6 and up.",
     "ages": "6 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -364,7 +396,9 @@ export const MOVES: Move[] = [
       "sole drag",
       "roll across",
       "side roll"
-    ]
+    ],
+    "howTo": "Pass the ball between your feet twice, then roll it sideways with your sole.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "toe-taps-with-two-to-three-rolls",
@@ -377,7 +411,7 @@ export const MOVES: Move[] = [
     "mistakes": "Rolling too far on each touch, or rushing the rolls.",
     "agesLine": "Good for ages 7 and up.",
     "ages": "7 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -387,7 +421,9 @@ export const MOVES: Move[] = [
       "sole drag",
       "roll across",
       "side roll"
-    ]
+    ],
+    "howTo": "Make two toe taps, then two or three short sole rolls. Change direction and repeat.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "tick-tocks-with-two-to-three-rolls",
@@ -400,7 +436,7 @@ export const MOVES: Move[] = [
     "mistakes": "Losing the ball on the last roll or looking down the whole time.",
     "agesLine": "Good for ages 7 and up.",
     "ages": "7 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -410,7 +446,9 @@ export const MOVES: Move[] = [
       "sole drag",
       "roll across",
       "side roll"
-    ]
+    ],
+    "howTo": "Make two inside touches, then roll the ball sideways two or three times.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "toe-taps-and-tick-tocks-combo",
@@ -423,7 +461,7 @@ export const MOVES: Move[] = [
     "mistakes": "Pausing on the switch or letting the ball drift away.",
     "agesLine": "Good for all ages.",
     "ages": "All ages",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -433,7 +471,9 @@ export const MOVES: Move[] = [
       "inside touches",
       "bell touches",
       "inside-inside"
-    ]
+    ],
+    "howTo": "Alternate a pair of toe taps with a pair of inside touches.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "toe-taps-and-tick-tocks-combo-with-rolls",
@@ -446,7 +486,7 @@ export const MOVES: Move[] = [
     "mistakes": "Rushing and losing the ball on the rolls.",
     "agesLine": "Good once the simple combo feels easy.",
     "ages": "6 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -459,7 +499,9 @@ export const MOVES: Move[] = [
       "sole drag",
       "roll across",
       "side roll"
-    ]
+    ],
+    "howTo": "Combine two toe taps and two inside touches, then add a sole roll.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "side-to-side-sole-roll-hop-right-foot",
@@ -472,7 +514,7 @@ export const MOVES: Move[] = [
     "mistakes": "Rolling too far ahead of the hop or landing heavy.",
     "agesLine": "Good for ages 7 and up.",
     "ages": "7 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -481,7 +523,9 @@ export const MOVES: Move[] = [
       "side roll",
       "hop and roll",
       "skip roll"
-    ]
+    ],
+    "howTo": "Roll the ball from side to side with your right sole. Hop lightly on your left foot.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "side-to-side-sole-roll-hop-left-foot",
@@ -494,7 +538,7 @@ export const MOVES: Move[] = [
     "mistakes": "Rolling too far or giving up on the weaker side.",
     "agesLine": "Good for ages 7 and up.",
     "ages": "7 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -503,7 +547,9 @@ export const MOVES: Move[] = [
       "side roll",
       "hop and roll",
       "skip roll"
-    ]
+    ],
+    "howTo": "Roll the ball from side to side with your left sole. Hop lightly on your right foot.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "side-to-side-sole-roll-hop-and-sole-roll",
@@ -516,7 +562,7 @@ export const MOVES: Move[] = [
     "mistakes": "Losing rhythm between the two rolls and landing heavy.",
     "agesLine": "Good for ages 8 and up.",
     "ages": "8 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -525,7 +571,9 @@ export const MOVES: Move[] = [
       "side roll",
       "hop and roll",
       "skip roll"
-    ]
+    ],
+    "howTo": "Use a small hop as you roll the ball sideways. Roll it across to switch feet.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "toe-tap-side-to-side-roll-combo",
@@ -538,7 +586,7 @@ export const MOVES: Move[] = [
     "mistakes": "Rolling the ball too far and stopping between moves.",
     "agesLine": "Good for ages 7 and up.",
     "ages": "7 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -548,7 +596,9 @@ export const MOVES: Move[] = [
       "sole drag",
       "roll across",
       "side roll"
-    ]
+    ],
+    "howTo": "Make two toe taps, then roll the ball from side to side with your sole.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "tick-tock-side-to-side-roll-combo",
@@ -561,7 +611,7 @@ export const MOVES: Move[] = [
     "mistakes": "Heavy touches and losing rhythm on the roll.",
     "agesLine": "Good for ages 7 and up.",
     "ages": "7 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -571,7 +621,9 @@ export const MOVES: Move[] = [
       "sole drag",
       "roll across",
       "side roll"
-    ]
+    ],
+    "howTo": "Use two inside touches, then roll the ball from side to side with your sole.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "back-to-front-sole-roll-hop-right-foot",
@@ -584,7 +636,7 @@ export const MOVES: Move[] = [
     "mistakes": "Rolling the ball too far ahead or landing flat-footed.",
     "agesLine": "Good for ages 8 and up.",
     "ages": "8 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -593,7 +645,9 @@ export const MOVES: Move[] = [
       "side roll",
       "hop and roll",
       "skip roll"
-    ]
+    ],
+    "howTo": "Roll the ball backward and forward with your right sole. Hop lightly on your left foot.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   },
   {
     "slug": "back-to-front-sole-roll-hop-left-foot",
@@ -606,7 +660,7 @@ export const MOVES: Move[] = [
     "mistakes": "Rolling too far ahead or giving up on the weaker side.",
     "agesLine": "Good for ages 8 and up.",
     "ages": "8 and up",
-    "space": "Living room",
+    "space": "Small space",
     "equipment": "1 ball",
     "alsoCalled": [],
     "keywords": [
@@ -615,13 +669,28 @@ export const MOVES: Move[] = [
       "side roll",
       "hop and roll",
       "skip roll"
-    ]
+    ],
+    "howTo": "Roll the ball backward and forward with your left sole. Hop lightly on your right foot.",
+    "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
   }
 ];
 
 export function getMove(slug: string): Move | undefined {
   return MOVES.find((m) => m.slug === slug);
 }
+
+/** Library menu groups (a move can be in several). */
+export const MOVE_GROUPS: { id: string; label: string; test: (m: Move) => boolean }[] = [
+  { id: 'all', label: 'All moves', test: () => true },
+  { id: 'toe-taps', label: 'Toe Taps', test: (m) => /toe tap/i.test(m.name) },
+  { id: 'tick-tocks', label: 'Tick Tocks', test: (m) => /tick tock/i.test(m.name) },
+  { id: 'pull-backs', label: 'Pull Backs', test: (m) => /pull/i.test(m.name) },
+  { id: 'sole-rolls', label: 'Sole Rolls', test: (m) => /roll/i.test(m.name) },
+  { id: 'combinations', label: 'Combinations', test: (m) => /combo|combination| & | and | with |\+|, /i.test(m.name) },
+];
+
+/** How many moves anyone can open from the library; the rest need a free account. */
+export const FREE_MOVES = 8;
 
 /** The next moves in the library order (wraps around). */
 export function nextMoves(slug: string, count = 4): Move[] {

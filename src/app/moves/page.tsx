@@ -1,17 +1,26 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import MovesLibrary from '@/components/MovesLibrary';
 import { MOVES } from '@/data/moves';
+import './moves.css';
 
 const URL = 'https://www.anytime-soccer.com/moves';
 const TITLE = 'Soccer Skill Moves for Kids: Free Video Library';
 const DESCRIPTION =
-  'Search free soccer skill moves for kids, from toe taps to sole rolls. Each move has a short follow-along video, coaching tips, common mistakes and the right age to start.';
+  'Free soccer skill moves for kids, from toe taps to sole rolls. Each move has a short follow-along video, coaching tips, common mistakes and the right age to start.';
+const PLAN_URL = '/free-soccer-drills-for-kids';
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: `${TITLE} | Anytime Soccer Training`, description: DESCRIPTION, url: URL, type: 'website' },
+  openGraph: {
+    title: `${TITLE} | Anytime Soccer Training`,
+    description: DESCRIPTION,
+    url: URL,
+    type: 'website',
+    images: [{ url: '/moves/skill-moves-hero.webp', width: 2172, height: 358, alt: 'Soccer Skill Moves' }],
+  },
 };
 
 export default function MovesPage() {
@@ -23,24 +32,24 @@ export default function MovesPage() {
     url: URL,
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: MOVES.map((m, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: m.name,
-        url: `${URL}/${m.slug}`,
-      })),
+      itemListElement: MOVES.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.name, url: `${URL}/${m.slug}` })),
     },
   };
 
   return (
-    <div className="bg-background">
+    <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="bg-navy text-white px-4 pt-12 text-center">
-        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">Soccer Skill Moves</h1>
-        <p className="mt-3 text-lg text-white/85 max-w-2xl mx-auto">
-          Short follow-along videos your player can copy at home with one ball, plus what each move builds, common
-          mistakes and the right age to start.
-        </p>
+      <section className="mv-hero text-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-10 sm:py-16 min-h-[300px] sm:min-h-[280px] flex flex-col justify-center">
+          <h1 className="mv-display mv-italic text-[56px] sm:text-7xl leading-[0.9] max-w-[9ch] sm:max-w-none drop-shadow">Soccer Skill Moves</h1>
+          <p className="mt-4 text-lg sm:text-xl text-white/95 max-w-[22ch] sm:max-w-none drop-shadow">Pick a move. Grab a ball. Follow along at home.</p>
+          <Link
+            href={PLAN_URL}
+            className="mt-7 self-stretch sm:self-start text-center bg-red hover:bg-red-dark text-white font-bold text-lg px-6 py-4 rounded-lg shadow-lg transition-colors"
+          >
+            Get Your Free 7-Day Training Plan &nbsp;→
+          </Link>
+        </div>
       </section>
       <MovesLibrary moves={MOVES} />
     </div>

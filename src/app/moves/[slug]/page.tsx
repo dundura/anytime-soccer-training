@@ -2,12 +2,23 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MOVES, getMove, nextMoves } from '@/data/moves';
+import { PICKS, pickHref } from '@/lib/amazon-picks';
+import MoveTimer from '@/components/MoveTimer';
+import '../moves.css';
 
-// One public page per skill move (approved layout, Neil 2026-12-18): text on the
-// left, the move's existing YouTube Short on the right (muted, looping; on
-// phones the video shows first), facts, mistakes, sign-up box, next moves.
+// One public page per skill move (v2 design, 2026-12-20): video + 20 s timer on
+// the left (first on phones), coaching text, gear and next moves on the right.
 const BASE = 'https://www.anytime-soccer.com/moves';
 const PLAN = '/free-soccer-drills-for-kids';
+
+// Gear for this move, from the Our Picks catalog (real amzn.to links + images).
+const GEAR: { name: string; use: 'Essential' | 'Optional' }[] = [
+  { name: 'Adidas MLS Training Soccer Ball', use: 'Essential' },
+  { name: 'Disc Training Cones (Set of 40)', use: 'Optional' },
+];
+const gear = GEAR.map((g) => ({ ...g, pick: PICKS.find((p) => p.name === g.name) })).filter((g) => g.pick);
+
+const num = (n: number) => String(n).padStart(2, '0');
 
 export const dynamicParams = false;
 
@@ -22,12 +33,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = `${m.name}: Soccer ${m.category} Move for Kids`;
   const description = `How to do ${m.name.toLowerCase()} in soccer: a free follow-along video, what the move builds, common mistakes and the right age to start.`;
   const url = `${BASE}/${m.slug}`;
-  const img = `https://i.ytimg.com/vi/${m.youtubeId}/hqdefault.jpg`;
+  const img = `/moves/${m.slug}.jpg`;
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title: `${title} | Anytime Soccer Training`, description, url, type: 'article', images: [{ url: img, width: 480, height: 360, alt: m.name }] },
+    openGraph: { title: `${title} | Anytime Soccer Training`, description, url, type: 'article', images: [{ url: img, width: 401, height: 540, alt: m.name }] },
     twitter: { card: 'summary_large_image', title: `${title} | Anytime Soccer Training`, description, images: [img] },
   };
 }
@@ -36,116 +47,128 @@ export default async function MovePage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const m = getMove(slug);
   if (!m) notFound();
+  const n = MOVES.indexOf(m) + 1;
   const next = nextMoves(m.slug);
-  const embed = `https://www.youtube.com/embed/${m.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${m.youtubeId}&rel=0&playsinline=1&modestbranding=1`;
+  const embed = `https://www.youtube.com/embed/${m.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${m.youtubeId}&rel=0&playsinline=1&modestbranding=1&cc_load_policy=1`;
+  const ages = m.ages === 'All ages' ? 'All ages' : `Ages ${m.ages.replace(' and up', '+')}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Skill Moves', item: BASE },
-      { '@type': 'ListItem', position: 2, name: m.category, item: `${BASE}#ball-mastery` },
-      { '@type': 'ListItem', position: 3, name: m.name, item: `${BASE}/${m.slug}` },
+      { '@type': 'ListItem', position: 2, name: m.name, item: `${BASE}/${m.slug}` },
     ],
   };
 
   return (
-    <div className="bg-white">
+    <div className="bg-white text-navy">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Search bar under the site menu */}
-      <div className="bg-navy">
-        <form action="/moves" method="get" role="search" className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex">
-          <label htmlFor="move-q" className="sr-only">Search soccer skill moves</label>
-          <input
-            id="move-q"
-            name="q"
-            type="search"
-            placeholder="Search moves, e.g. sole roll, pull back"
-            autoComplete="off"
-            maxLength={100}
-            className="flex-1 min-w-0 max-w-md text-base text-navy px-4 py-2.5 rounded-l-lg border-0 outline-none bg-white"
-          />
-          <button type="submit" className="bg-red hover:bg-red-dark text-white font-bold px-5 rounded-r-lg transition-colors">
-            Search
-          </button>
-        </form>
-      </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-12">
+        <Link href="/moves" className="inline-block font-bold text-[15px] hover:text-red mb-6">←&nbsp;&nbsp; Back to skill moves</Link>
 
-      <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 text-sm text-navy/60">
-        <Link href="/moves" className="text-navy hover:text-red">Skill Moves</Link>
-        {' › '}
-        <Link href="/moves#ball-mastery" className="text-navy hover:text-red">{m.category}</Link>
-        {' › '}
-        <span>{m.name}</span>
-      </nav>
+        <article className="mv-lesson">
+          <header className="mv-intro">
+            <p className="text-xs font-bold tracking-[0.18em] uppercase text-red">
+              {m.category} &nbsp;/&nbsp; Move {num(n)}
+            </p>
+            <h1 className="mv-display mv-italic text-5xl sm:text-6xl leading-[0.95] mt-2">{m.name}</h1>
+            <ul className="flex flex-wrap items-center gap-y-1 mt-4 text-[15px] font-bold">
+              {[m.level, ages, m.equipment, m.space].map((f, i) => (
+                <li key={f} className={i ? 'border-l border-[#DCE3EA] pl-3 ml-3' : ''}>{f}</li>
+              ))}
+            </ul>
+          </header>
 
-      <article className="max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-10 grid md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] gap-8 md:gap-11 items-start">
-        <div className="md:order-2 w-full max-w-[340px] md:max-w-none mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-xl">
-          <iframe
-            src={embed}
-            title={`${m.name} soccer move video`}
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-            className="w-full h-full border-0"
-          />
+          <div className="mv-demo w-full max-w-[420px] mx-auto md:mx-0 rounded-2xl overflow-hidden shadow-xl">
+            <div className="aspect-[9/16] bg-black">
+              <iframe
+                src={embed}
+                title={`${m.name} soccer move video`}
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full border-0"
+              />
+            </div>
+            <MoveTimer />
+          </div>
+
+          <div className="mv-info text-[17px] leading-relaxed text-[#243447]">
+            <p>{m.summary}</p>
+
+            <h2 className="mv-display text-2xl text-navy mt-6 mb-1">How to do it</h2>
+            <p>{m.howTo}</p>
+
+            <div className="bg-background border-l-4 border-red rounded-r-lg px-5 py-4 mt-5 text-[16px]">
+              <b className="text-navy">Coach&rsquo;s tip</b>&nbsp;&nbsp; {m.tip}
+            </div>
+
+            <h2 className="mv-display text-2xl text-navy mt-6 mb-1">Common mistakes</h2>
+            <p>{m.mistakes}</p>
+
+            {m.alsoCalled.length > 0 && (
+              <>
+                <h2 className="mv-display text-2xl text-navy mt-6 mb-1">Also called</h2>
+                <p>{m.alsoCalled.map((a, i) => (i === 0 ? a[0].toUpperCase() + a.slice(1) : a)).join(', ')}.</p>
+              </>
+            )}
+
+            {gear.length > 0 && (
+              <section className="border-t border-[#DCE3EA] mt-7 pt-6">
+                <h2 className="mv-display text-3xl text-navy">Gear for this move</h2>
+                <p className="text-[15px] mt-1">One ball is enough. Use cones to mark your practice area.</p>
+                <div className="grid grid-cols-2 gap-3 mt-4">
+                  {gear.map(({ use, pick }) => (
+                    <a
+                      key={pick!.name}
+                      href={pickHref(pick!)}
+                      target="_blank"
+                      rel="sponsored noopener"
+                      className="flex flex-col sm:flex-row items-center sm:items-center gap-3 border border-[#DCE3EA] hover:border-red rounded-xl p-3 sm:p-4 transition-colors"
+                    >
+                      {pick!.image && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={pick!.image} alt="" width={80} height={80} loading="lazy" className="w-20 h-20 object-contain flex-shrink-0" />
+                      )}
+                      <span className="text-left w-full">
+                        <span className="block text-xs text-navy/60">{use}</span>
+                        <span className="block font-bold text-navy leading-snug text-[15px]">{pick!.name}</span>
+                        <span className="block text-red font-bold text-sm mt-1">View on Amazon →</span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+                <p className="text-xs text-navy/60 mt-3">As an Amazon Associate we earn from qualifying purchases.</p>
+              </section>
+            )}
+          </div>
+        </article>
+
+        <div className="bg-background rounded-2xl px-6 sm:px-8 py-6 mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div>
+            <h2 className="mv-display text-3xl leading-tight">Practice with a plan</h2>
+            <p className="text-[#243447]">One ball. One new move each day.</p>
+          </div>
+          <Link href={PLAN} className="text-center bg-red hover:bg-red-dark text-white font-bold px-6 py-3.5 rounded-lg transition-colors">
+            Get Your Free 7-Day Training Plan →
+          </Link>
         </div>
 
-        <div className="md:order-1 text-navy">
-          <div className="flex flex-wrap gap-2">
-            <span className="bg-background text-navy text-xs font-bold px-3 py-1 rounded-full">{m.category}</span>
-            <span className="bg-background text-navy text-xs font-bold px-3 py-1 rounded-full">{m.level}</span>
-            <span className="bg-background text-navy text-xs font-bold px-3 py-1 rounded-full">Skill of the Day #{m.day}</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight mt-3 mb-3">{m.name}</h1>
-          <p className="text-lg leading-relaxed text-[#243447]">{m.summary}</p>
-
-          <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-6">
-            {[['Ages', m.ages], ['Space', m.space], ['Equipment', m.equipment]].map(([k, v]) => (
-              <div key={k} className="bg-background rounded-xl px-4 py-3">
-                <dt className="text-xs font-bold text-navy/60">{k}</dt>
-                <dd className="text-lg font-bold">{v}</dd>
-              </div>
+        <section className="mt-10">
+          <h2 className="mv-display text-4xl mb-4">Next moves to learn</h2>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {next.map((x) => (
+              <li key={x.slug}>
+                <Link href={`/moves/${x.slug}`} className="block h-full border border-[#DCE3EA] hover:border-red rounded-xl p-4 transition-colors">
+                  <span className="block text-red font-bold text-sm">{num(MOVES.indexOf(x) + 1)} →</span>
+                  <span className="block font-bold leading-snug mt-1">{x.name}</span>
+                </Link>
+              </li>
             ))}
-          </dl>
-
-          <h2 className="text-xl font-bold mt-7 mb-1">Common mistakes</h2>
-          <p className="text-lg leading-relaxed text-[#243447]">{m.mistakes}</p>
-
-          {m.alsoCalled.length > 0 && (
-            <>
-              <h2 className="text-xl font-bold mt-7 mb-1">Also called</h2>
-              <p className="text-lg leading-relaxed text-[#243447]">
-                {m.alsoCalled.map((a, i) => (i === 0 ? a[0].toUpperCase() + a.slice(1) : a)).join(', ')}.
-              </p>
-            </>
-          )}
-
-          <div className="bg-navy text-white rounded-2xl px-6 py-6 mt-8">
-            <h2 className="text-2xl font-extrabold mb-1">Get a free training plan with this move</h2>
-            <p className="text-white/85">{m.name} plus 7 days of follow-along sessions your player can do at home.</p>
-            <Link href={PLAN} className="inline-block mt-4 bg-red hover:bg-red-dark text-white font-bold px-6 py-3 rounded-full transition-colors">
-              Get the free 7-day plan
-            </Link>
-          </div>
-        </div>
-      </article>
-
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
-        <h2 className="text-2xl font-bold text-navy mb-4">Next moves to learn</h2>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {next.map((n) => (
-            <li key={n.slug}>
-              <Link href={`/moves/${n.slug}`} className="block h-full border-2 border-background hover:border-red rounded-xl p-4 text-navy font-semibold transition-colors">
-                {n.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6">
-          <Link href="/moves" className="text-navy font-semibold underline hover:text-red">See all skill moves</Link>
-        </p>
-      </section>
+          </ul>
+        </section>
+      </div>
     </div>
   );
 }
