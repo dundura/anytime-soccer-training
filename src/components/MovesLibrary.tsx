@@ -219,7 +219,7 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
                   {peek.length > 0 && (
                     <>
                       <ul className={gridCls}>{peek.slice(0, 4).map(card)}</ul>
-                      {peek.length > 4 && <p className="text-center text-navy/70 font-semibold mt-6">+ {peek.length - 4} more moves with a free account</p>}
+                      {peek.length > 4 && <p className="text-center text-navy/70 font-semibold mt-6">More moves with a free account, and new ones added every day</p>}
                     </>
                   )}
                 </>

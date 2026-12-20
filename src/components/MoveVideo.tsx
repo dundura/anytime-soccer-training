@@ -31,7 +31,7 @@ export default function MoveVideo({ youtubeId, slug, name, free, total }: { yout
       <img src={`/moves/${slug}.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-60" />
       <div className="absolute inset-0 flex flex-col justify-center p-5 text-white">
         <p className="font-extrabold text-xl leading-snug">Create a free account to watch {name}</p>
-        <p className="text-white/85 text-sm mt-1 mb-4">Confirm your email and all {total} skill moves open.</p>
+        <p className="text-white/85 text-sm mt-1 mb-4">Confirm your email and every skill move opens. New ones are added every day.</p>
         <div className="bg-white rounded-xl p-4 text-navy">
           <MovesUnlockForm compact total={total} onUnlocked={() => setOpen(true)} />
         </div>

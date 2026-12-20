@@ -26,7 +26,7 @@ export function isUnlocked(): boolean {
 
 // onUnlocked is kept for callers; the unlock itself now happens on /moves/confirm,
 // and open pages pick it up from the 'storage' event (useUnlockSync).
-export default function MovesUnlockForm({ total, compact = false }: { total: number; onUnlocked?: () => void; compact?: boolean }) {
+export default function MovesUnlockForm({ compact = false }: { total?: number; onUnlocked?: () => void; compact?: boolean }) {
   const hp = useHoneypot();
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
@@ -82,8 +82,8 @@ export default function MovesUnlockForm({ total, compact = false }: { total: num
       <Honeypot inputRef={hp.ref} />
       {!compact && (
         <>
-          <h2 className="mv-display text-3xl sm:text-4xl text-navy leading-tight">See all {total} moves free</h2>
-          <p className="text-navy/80 mt-1">Create your free account. Confirm your email and every move opens.</p>
+          <h2 className="mv-display text-3xl sm:text-4xl text-navy leading-tight">Unlock every skill move, free</h2>
+          <p className="text-navy/80 mt-1">New moves are added every day. Create your free account and confirm your email to see them all.</p>
         </>
       )}
       <div className={`grid gap-3 ${compact ? '' : 'sm:grid-cols-[1fr_1.3fr_auto] mt-5'}`}>
