@@ -17,12 +17,10 @@ const VARIANTS = {
 
 export default function PopupManager() {
   const [show, setShow] = useState(false);
-  const [variant, setVariant] = useState<'7day' | 'plan-builder'>('7day');
+  const [variant] = useState<'7day' | 'plan-builder'>('7day');
 
   useEffect(() => {
     if (sessionStorage.getItem('ast-popup-dismissed')) return;
-    // Only the 7-day plan now; the plan builder variant is no longer shown.
-    setVariant('7day');
     const timer = setTimeout(() => setShow(true), 3000);
     return () => clearTimeout(timer);
   }, []);
@@ -43,7 +41,7 @@ export default function PopupManager() {
     >
       <div className="absolute inset-0 bg-black/60" />
       <div
-        className="relative max-w-[580px] w-full rounded-2xl overflow-hidden shadow-[0_25px_80px_rgba(0,0,0,0.3)]"
+        className="relative max-w-[740px] w-full rounded-2xl overflow-hidden shadow-[0_25px_80px_rgba(0,0,0,0.3)]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -53,13 +51,26 @@ export default function PopupManager() {
         >
           &times;
         </button>
-        <a href={v.href} onClick={dismiss}>
-          <img
-            src={v.image}
-            alt={v.alt}
-            className="w-full block"
-          />
-        </a>
+        {/* Free-7-Day-Plan design (Neil 2026-12-20) */}
+        <div className="bg-white grid md:grid-cols-[40%_60%] md:min-h-[400px]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/popup-7day-player-mobile.webp" alt="" className="md:hidden w-full h-44 object-cover object-top" width={560} height={500} />
+          <div className="hidden md:block relative">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/popup-7day-player.webp" alt="" className="absolute inset-0 w-full h-full object-cover object-left" width={585} height={944} />
+          </div>
+          <div className="flex flex-col items-center justify-center text-center px-6 py-8 md:px-8 md:py-12">
+            <style>{`@font-face{font-family:'BarlowCond';src:url(/hub/fonts/BarlowCondensed_700Bold.woff) format('woff');font-weight:700;font-display:swap}`}</style>
+            <h2 className="uppercase italic leading-[0.95] text-[36px] sm:text-[48px] md:text-[54px]" style={{ fontFamily: "'BarlowCond', 'Arial Narrow', Arial, sans-serif", fontWeight: 700, letterSpacing: '-0.01em' }}>
+              <span className="text-navy block">Become the most</span>
+              <span className="text-red block">technical player</span>
+              <span className="text-navy block">on your team</span>
+            </h2>
+            <a href={v.href} onClick={dismiss} className="mt-7 bg-red hover:bg-red-dark text-white font-bold text-lg px-8 py-3.5 rounded-xl transition-colors">
+              Get my free 7-day plan
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   );
