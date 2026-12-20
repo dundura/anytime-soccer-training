@@ -9,3 +9,8 @@
 .ast-moves:focus-visible{outline:3px solid #dc373e;outline-offset:-4px}
 @media(max-width:900px){.ast-moves .description{display:none}.ast-moves .strip{justify-content:space-between;gap:8px;padding:18px 5%}.ast-moves .name{font-size:17px;gap:8px}.ast-moves .name svg{width:28px;height:28px}.ast-moves .browse{font-size:14px;margin:0;gap:5px}.ast-moves .browse svg{width:17px}.ast-moves .long{display:none}}
 @media(max-width:365px){.ast-moves .name{font-size:15px}.ast-moves .browse{font-size:13px}.ast-moves .strip{padding:16px 3%}}
+.ast-moves .player{position:relative;flex:0 0 auto;width:64px;height:76px}
+.ast-moves .player img{width:64px;height:76px;border-radius:10px;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 10px rgba(15,49,84,.25);display:block}
+.ast-moves .player .play{position:absolute;right:-6px;bottom:-5px;width:24px;height:24px;border-radius:50%;background:#dc373e;border:2px solid #fff;display:grid;place-items:center;padding-left:2px}
+.ast-moves .strip{padding-top:14px;padding-bottom:14px}
+@media(max-width:900px){.ast-moves .player,.ast-moves .player img{width:50px;height:60px}.ast-moves .player .play{width:20px;height:20px}.ast-moves .strip{padding-top:12px;padding-bottom:12px}}

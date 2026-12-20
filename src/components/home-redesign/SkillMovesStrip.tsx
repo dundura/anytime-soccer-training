@@ -7,7 +7,13 @@ export default function SkillMovesStrip() {
     <Link className="ast-moves" href="/moves">
       <span className="strip">
         <span className="name">
-          <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0f3154" /><path fill="white" d="M16 12.5L28 20 16 27.5Z" /></svg>
+          <span className="player">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/moves/strip-player.webp" alt="" width={64} height={76} />
+            <span className="play" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="9" height="9"><path fill="white" d="M3 1.5 10 6 3 10.5Z" /></svg>
+            </span>
+          </span>
           Soccer Skill Moves
         </span>
         <span className="description">Short videos your player can follow at home.</span>
