@@ -198,7 +198,6 @@ export default function OurPicksContent() {
             <h2>{title}</h2>
             <p>{sub}</p>
           </div>
-          <small>As an Amazon Associate we earn from qualifying purchases.</small>
         </div>
 
         {visible.length ? (
@@ -233,6 +232,9 @@ export default function OurPicksContent() {
             </button>
           )}
         </div>
+
+        {/* Disclosure as a footnote at the end of the page (Neil, 2026-12-20) */}
+        <p className="opk-foot">As an Amazon Associate we earn from qualifying purchases.</p>
       </main>
     </div>
   );

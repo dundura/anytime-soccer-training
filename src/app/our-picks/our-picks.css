@@ -48,8 +48,9 @@
 .opk-cta:hover{background:#ac202a}
 .opk-ext{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .opk-empty{padding:50px 0;text-align:center;color:var(--ash)}
-.opk-more{text-align:center;margin:28px 0 48px}
+.opk-more{text-align:center;margin:28px 0 36px}
 .opk-outline{border-color:var(--navy)}
+.opk-foot{margin:0;padding:18px 0 28px;border-top:1px solid var(--line);text-align:center;color:var(--ash);font-size:12px}
 
 @media(max-width:1050px){
   .opk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
