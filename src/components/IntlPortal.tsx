@@ -152,6 +152,8 @@ export default function IntlPortal({ token }: { token: string | null }) {
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [stages, setStages] = useState<Stage[]>([]);
   const [emails, setEmails] = useState<SeqEmail[]>([]);
+  // Email 0 (a MyGuestPlayers listing) numbers from 0, so the list reads 0, 1, 2 ... like the sequence.
+  const num0 = emails.length && emails[0].position === 0 ? 0 : 1;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
@@ -403,7 +405,7 @@ export default function IntlPortal({ token }: { token: string | null }) {
           <div className="border-t border-gray-100 divide-y divide-gray-100">
             {emails.map((e, i) => (
               <div key={e.id} className="flex gap-3 px-4 py-3">
-                <span className="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-[11px] font-black flex items-center justify-center">{i + 1}</span>
+                <span className="w-6 h-6 shrink-0 rounded-full bg-navy text-white text-[11px] font-black flex items-center justify-center">{i + num0}</span>
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-bold text-navy">{e.subject}</div>
                   {e.delayDays ? <div className="text-[11px] text-gray-500 mt-0.5">After {e.delayDays} day{e.delayDays === 1 ? '' : 's'}</div> : null}
@@ -502,7 +504,7 @@ export default function IntlPortal({ token }: { token: string | null }) {
                     return (
                       <div key={e.id} className="flex items-center gap-2">
                         <span className={`w-4 text-center text-[11px] ${done ? 'text-emerald-600' : 'text-gray-300'}`}>{done ? '✓' : '○'}</span>
-                        <span className={`flex-1 text-[11px] ${done ? 'text-gray-400 line-through' : 'text-navy font-semibold'}`}>{i + 1}. {e.subject}</span>
+                        <span className={`flex-1 text-[11px] ${done ? 'text-gray-400 line-through' : 'text-navy font-semibold'}`}>{i + num0}. {e.subject}</span>
                         <button
                           onClick={() => openPreview(e)}
                           disabled={!!busy}
@@ -518,7 +520,7 @@ export default function IntlPortal({ token }: { token: string | null }) {
                     return (
                       <div key={m.key} className="flex items-center gap-2">
                         <span className={`w-4 text-center text-[11px] ${done ? 'text-emerald-600' : 'text-gray-300'}`}>{done ? '✓' : '○'}</span>
-                        <span className={`flex-1 text-[11px] ${done ? 'text-gray-400 line-through' : 'text-navy font-semibold'}`}>{emails.length + i + 1}. {m.label}</span>
+                        <span className={`flex-1 text-[11px] ${done ? 'text-gray-400 line-through' : 'text-navy font-semibold'}`}>{emails.length + i + num0}. {m.label}</span>
                         <button
                           onClick={() => setManualPreview({ subject: m.subject, body: m.body(current.name) })}
                           className="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[10px] font-bold hover:bg-gray-200 shrink-0"
