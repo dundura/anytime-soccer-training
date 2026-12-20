@@ -68,10 +68,10 @@ export default function Header() {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6" ref={navRef}>
+            <Link href="/for-coaches" className={link}>For Coaches</Link>
             {dropdown('training', 'Training', trainingDropdown)}
             <Link href="/moves" className={link}>Skill Moves</Link>
             {dropdown('resources', 'Free Resources', resourcesDropdown)}
-            <Link href="/for-coaches" className={link}>For Coaches</Link>
             <SkillMoveSearchDesktop />
             <Link href="https://app.anytime-soccer.com/auth/login" className={link}>Sign in</Link>
             <Link href="/pricing" className="bg-red hover:bg-red-dark text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">
