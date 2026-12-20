@@ -1,0 +1,11 @@
+/* Homepage "Soccer Skill Moves" strip (Homepage-Banner design, 2026-12-20):
+   between the hero and the free 7-day plan. Inherits the site font. */
+.ast-moves{display:block;background:#edf3f9;color:#0f3154;text-decoration:none;font:inherit;border-bottom:1px solid #dbe5ef}
+.ast-moves .strip{display:flex;align-items:center;justify-content:center;gap:20px;padding:23px 5%;margin:auto;max-width:1280px}
+.ast-moves .name,.ast-moves .browse{display:flex;align-items:center;gap:13px;font-weight:700;font-size:22px;letter-spacing:-.6px}
+.ast-moves .description{border-left:1px solid #b8c8d8;padding-left:20px;line-height:1.4;font-size:17px;color:#415975}
+.ast-moves .browse{font-size:17px;color:#bf2431;margin-left:18px;letter-spacing:-.25px;gap:9px}
+.ast-moves:hover .browse{text-decoration:underline;text-underline-offset:4px}
+.ast-moves:focus-visible{outline:3px solid #dc373e;outline-offset:-4px}
+@media(max-width:900px){.ast-moves .description{display:none}.ast-moves .strip{justify-content:space-between;gap:8px;padding:18px 5%}.ast-moves .name{font-size:17px;gap:8px}.ast-moves .name svg{width:28px;height:28px}.ast-moves .browse{font-size:14px;margin:0;gap:5px}.ast-moves .browse svg{width:17px}.ast-moves .long{display:none}}
+@media(max-width:365px){.ast-moves .name{font-size:15px}.ast-moves .browse{font-size:13px}.ast-moves .strip{padding:16px 3%}}
