@@ -40,6 +40,14 @@ const GEAR = {
   speaker: ['Bluetooth Speaker', 'https://amzn.to/4sGL2Rc', 'blue_tooth_speaker.jpg', 'Play the follow-along video or interval timer out loud in the yard.'],
 };
 const IMG_BASE = 'https://media.anytime-soccer.com/wp-content/uploads/2026/01/';
+// [[pick:Exact Name]] pulls any product from the shared Amazon catalog (src/data/amazon-picks.json).
+const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/amazon-picks.json'), 'utf8'));
+const PICKBOX = (name) => {
+  const p = CATALOG.products.find((x) => x.name === name); if (!p) throw new Error(`Unknown catalog product: ${name}`);
+  if (!p.image) throw new Error(`Catalog product has no image: ${name}`);
+  const href = p.href || `https://www.amazon.com/s?k=${encodeURIComponent(p.q)}&tag=${CATALOG.tag}`;
+  return BOX(p.name, href, p.image, p.why, p.own ? 'See the book &#8594;' : 'See it on Amazon &#8594;', !p.own);
+};
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const md = (s) => esc(s)
@@ -58,6 +66,7 @@ const TABLE = (rows) => {
   const tr = body.map((r, i) => `<tr style="background:${i % 2 ? '#F9FAFB' : '#fff'};">${r.map((c, j) => `<td style="padding:10px 12px;border-top:1px solid #E5E7EB;font-size:0.9em;color:#374151;vertical-align:top;${j === 0 ? 'font-weight:700;color:#0F3154;' : ''}">${md(c)}</td>`).join('')}</tr>`).join('');
   return `<div style="overflow-x:auto;margin:24px 0;border:1px solid #E5E7EB;border-radius:14px;"><table style="width:100%;border-collapse:collapse;min-width:520px;"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`;
 };
+const BOX = (title, href, img, text, cta, sponsored) => `<div style="background:#F9FAFB;border:1px solid #E5E7EB;border-radius:16px;padding:18px 22px;margin:26px 0;display:flex;gap:16px;align-items:center;"><img src="${img}" alt="${esc(title)}" loading="lazy" style="width:72px;height:72px;object-fit:cover;border-radius:10px;flex-shrink:0;" /><div><p style="font-size:0.75em;font-weight:800;color:#6B7280;text-transform:uppercase;letter-spacing:0.09em;margin:0 0 4px;">Gear that helps</p><p style="font-size:0.98em;font-weight:700;color:#111827;margin:0 0 4px;">${esc(title)}</p><p style="font-size:0.88em;color:#4B5563;margin:0 0 8px;line-height:1.55;">${esc(text)}</p><a href="${href}" target="_blank" rel="${sponsored ? 'sponsored noopener' : 'noopener'}" style="font-size:0.85em;font-weight:700;color:#DC373E;">${cta}</a></div></div>`;
 const GEARBOX = (key) => {
   const g = GEAR[key]; if (!g) throw new Error(`Unknown gear key: ${key}`);
   const [title, href, img, text] = g;
@@ -97,6 +106,9 @@ for (let i = 0; i < lines.length;) {
   if (l.startsWith('> ')) { out.push(QUOTE(l.slice(2))); i++; continue; }
   if (l === '[[cta]]') { out.push(CTA); i++; continue; }
   const im = l.match(/^\[\[img:([^|\]]+)\|([^\]]*)\]\]$/); if (im) { out.push(`<figure style="margin:26px 0;"><img src="${im[1]}" alt="${esc(im[2])}" loading="lazy" style="width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 4px 18px rgba(15,49,84,0.12);" /></figure>`); i++; continue; }
+  const pk = l.match(/^\[\[pick:(.+)\]\]$/); if (pk) { out.push(PICKBOX(pk[1])); usedGear = true; i++; continue; }
+  // [[link:Title|url|image|short text]]: a product box for a non-Amazon partner link.
+  const lk = l.match(/^\[\[link:([^|]+)\|([^|]+)\|([^|]+)\|([^\]]+)\]\]$/); if (lk) { out.push(BOX(lk[1], lk[2], lk[3], lk[4], 'See it &#8594;', true)); i++; continue; }
   const g = l.match(/^\[\[gear:(\w+)\]\]$/); if (g) { out.push(GEARBOX(g[1])); usedGear = true; i++; continue; }
   if (/^[-•] /.test(l)) { const a = []; while (i < lines.length && /^[-•] /.test(lines[i].trim())) a.push(lines[i++].trim().slice(2)); out.push(LISTBOX(UL(a))); continue; }
   if (/^\d+\.\s/.test(l)) { const a = []; while (i < lines.length && /^\d+\.\s/.test(lines[i].trim())) a.push(lines[i++].trim().replace(/^\d+\.\s+/, '')); out.push(LISTBOX(OL(a))); continue; }
@@ -107,6 +119,12 @@ for (let i = 0; i < lines.length;) {
   i++;
 }
 if (inSection) out.push('</section>');
+// "## ... FAQs" section: each "### Question?" + next paragraph becomes FAQPage JSON-LD (for Google and AI answers).
+const faqs = []; { let inFaq = false;
+  for (let j = 0; j < lines.length; j++) { const l = lines[j].trim();
+    if (l.startsWith('## ')) inFaq = /FAQ/i.test(l);
+    else if (inFaq && l.startsWith('### ')) { let k = j + 1; while (k < lines.length && !lines[k].trim()) k++; if (lines[k] && !lines[k].trim().startsWith('#')) faqs.push([l.slice(4), lines[k].trim().replace(/\*\*|\[([^\]]+)\]\([^)]+\)/g, (m, t) => t || '')]); } } }
+const faqLd = faqs.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c')}</script>` : '';
 if (/amzn\.to|amazon\.com/.test(m[2])) usedGear = true;
 
 const day = new Date(meta.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -128,7 +146,7 @@ const spotify = meta.spotify ? `<iframe data-testid="embed-iframe" style="border
 const spotify2 = meta.spotify2 ? `<p style="margin:0 0 10px;font-weight:700;color:#0F3154;">Listen to the follow-up: ${esc(meta.spotify2_title || 'The Quick Recap')}</p><iframe data-testid="embed-iframe" style="border-radius:12px;margin:0 0 28px;" src="https://open.spotify.com/embed/episode/${meta.spotify2}?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${esc(meta.spotify2_title || 'Follow-up episode')} on Spotify"></iframe>` : '';
 const media = [video, spotify, spotify2].filter(Boolean).join(String.fromCharCode(10, 10));
 const body = firstQuote === 0 ? [out[0], media, ...out.slice(1)] : [media, ...out];
-const content = `<div class="post-content">\n\n${[...head, ...body].filter(Boolean).join('\n\n')}${usedGear ? '\n\n' + DISCLOSURE : ''}\n\n</div>`;
+const content = `<div class="post-content">\n\n${[...head, ...body].filter(Boolean).join('\n\n')}${usedGear ? '\n\n' + DISCLOSURE : ''}${faqLd ? '\n\n' + faqLd : ''}\n\n</div>`;
 
 const postsPath = path.join(ROOT, 'src/data/posts.json');
 const posts = JSON.parse(fs.readFileSync(postsPath, 'utf8'));
