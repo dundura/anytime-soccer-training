@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HideOnAdPages from "@/components/HideOnAdPages";
 import HelpLineWidget from "@/components/HelpLineWidget";
+import PopupManager from "@/components/PopupManager";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import MetaPixel from "@/components/MetaPixel";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
@@ -70,6 +71,8 @@ export default function RootLayout({
         <HideOnAdPages><Footer /></HideOnAdPages>
         {/* Site-wide, so a visitor can ask from whatever page raised the question. */}
         <HideOnAdPages><HelpLineWidget /></HideOnAdPages>
+        {/* The one site-wide popup: the free 7-day plan (Neil 2026-12-20). */}
+        <HideOnAdPages><PopupManager /></HideOnAdPages>
         <MetaPixel />
         <GoogleAnalytics />
       </body>

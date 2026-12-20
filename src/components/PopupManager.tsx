@@ -1,6 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+
+// Pages that never show it: internal tools, the plan page itself, and one-job pages.
+const SKIP = ['/admin', '/console', '/onboarding-portal', '/player-portal', '/pre-onboarding', '/teams', '/team-report', '/partner', '/partner-dashboard', '/free-soccer-drills-for-kids', '/moves/confirm', '/unsubscribed', '/r/'];
 
 const VARIANTS = {
   '7day': {
@@ -19,11 +23,20 @@ export default function PopupManager() {
   const [show, setShow] = useState(false);
   const [variant] = useState<'7day' | 'plan-builder'>('7day');
 
+  const path = usePathname() || '/';
+  const skip = SKIP.some((p) => path === p || path.startsWith(p.endsWith('/') ? p : p + '/'));
+
   useEffect(() => {
-    if (sessionStorage.getItem('ast-popup-dismissed')) return;
-    const timer = setTimeout(() => setShow(true), 3000);
-    return () => clearTimeout(timer);
-  }, []);
+    if (skip) return;
+    // A direct /#seven-day link opens it straight away.
+    const onHash = () => { if (location.hash === '#seven-day') setShow(true); };
+    window.addEventListener('hashchange', onHash);
+    const now = location.hash === '#seven-day';
+    const timer = setTimeout(() => {
+      if (now || !sessionStorage.getItem('ast-popup-dismissed')) setShow(true);
+    }, now ? 0 : 3000);
+    return () => { clearTimeout(timer); window.removeEventListener('hashchange', onHash); };
+  }, [skip]);
 
   const dismiss = () => {
     setShow(false);

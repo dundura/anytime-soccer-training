@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import TabbedVideoSection from '@/components/TabbedVideoSection';
-import PopupManager from '@/components/PopupManager';
 import SaleBannerStrip from '@/components/SaleBannerStrip';
 import '@/components/home-redesign/redesign.css';
 import RedesignBehavior from '@/components/home-redesign/RedesignBehavior';
@@ -115,9 +114,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, '\\u003c') }}
       />
-      {/* Runs before PopupManager so a direct /#seven-day link suppresses the timed popup. */}
       <RedesignBehavior source="homepage" />
-      <PopupManager />
       <SaleBannerStrip />
       <link rel="preload" href="/hub/fonts/BarlowCondensed_700Bold.woff" as="font" type="font/woff" crossOrigin="" />
       <div className="ast-home" dangerouslySetInnerHTML={{ __html: HOME_HERO_HTML }} />

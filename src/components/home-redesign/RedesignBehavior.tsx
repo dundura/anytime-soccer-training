@@ -142,27 +142,6 @@ export default function RedesignBehavior({ source }: { source: 'homepage' | 'for
       });
     }
 
-    // Optional 7-day plan popup, opened only by a direct /#seven-day link.
-    const plan = $<HTMLDialogElement>('#seven-day');
-    if (plan && typeof plan.showModal === 'function') {
-      const show = () => {
-        if (plan.open) return;
-        // Suppress the timed campaign popup so the two never overlap.
-        try { sessionStorage.setItem('ast-popup-dismissed', '1'); } catch {}
-        plan.showModal();
-      };
-      on(plan, 'click', (e) => { if (e.target === plan) plan.close(); });
-      on(plan, 'close', () => {
-        if (location.hash === '#seven-day') {
-          try { history.replaceState(null, '', location.pathname + location.search); } catch {}
-        }
-      });
-      const onHash = () => { if (location.hash === '#seven-day') show(); };
-      window.addEventListener('hashchange', onHash);
-      cleanups.push(() => window.removeEventListener('hashchange', onHash));
-      onHash();
-    }
-
     // Zoom dialog for the three-phone illustrations.
     const arts = Array.from(document.querySelectorAll<HTMLAnchorElement>('.ast-home a.app-art'));
     if (arts.length) {
