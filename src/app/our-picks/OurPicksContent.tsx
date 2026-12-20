@@ -53,7 +53,7 @@ const ALL: Card[] = [
   const ra = STARTER_NAMES.indexOf(a.name);
   const rb = STARTER_NAMES.indexOf(b.name);
   if (ra !== rb) return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb);
-  return (b.image ? 1 : 0) - (a.image ? 1 : 0);
+  return (b.image && !b.stock ? 1 : 0) - (a.image && !a.stock ? 1 : 0);
 });
 
 const STARTER_CARDS = STARTER_NAMES.map((n) => ALL.find((p) => p.name === n)).filter(Boolean) as Card[];

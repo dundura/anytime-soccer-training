@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: 'https', hostname: 'd2vm0l3c6tu9qp.cloudfront.net' },
       { protocol: 'https', hostname: 'media.anytime-soccer.com' },
+      { protocol: 'https', hostname: 'www.anytime-soccer.com' }, // catalog photos in public/picks
       { protocol: 'https', hostname: 'img.mailinblue.com' },
       { protocol: 'https', hostname: 'pacificfc.org' },
     ],
