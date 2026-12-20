@@ -34,12 +34,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = `${m.name}: Soccer ${m.category} Move for Kids`;
   const description = `How to do ${m.name.toLowerCase()} in soccer: a free follow-along video, what the move builds, common mistakes and the right age to start.`;
   const url = `${BASE}/${m.slug}`;
-  const img = `/moves/${m.slug}.jpg`;
+  const img = `/moves/thumbs/${m.slug}.jpg`;
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title: `${title} | Anytime Soccer Training`, description, url, type: 'article', images: [{ url: img, width: 401, height: 540, alt: m.name }] },
+    openGraph: { title: `${title} | Anytime Soccer Training`, description, url, type: 'article', images: [{ url: img, width: 600, height: 800, alt: m.name }] },
     twitter: { card: 'summary_large_image', title: `${title} | Anytime Soccer Training`, description, images: [img] },
   };
 }

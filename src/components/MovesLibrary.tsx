@@ -13,7 +13,6 @@ import MovesUnlockForm, { isUnlocked, onUnlockElsewhere } from './MovesUnlockFor
 // Search, group, level and page are kept in the URL so Back returns here.
 const LEVELS = ['Beginner', 'Intermediate'] as const;
 
-const num = (n: number) => String(n).padStart(2, '0');
 const ageLabel = (m: Move) => (m.ages === 'All ages' ? 'All ages' : `Ages ${m.ages.replace(' and up', '+')}`);
 
 function norm(s: string) {
@@ -123,21 +122,21 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
 
   const gridCls = 'grid grid-cols-2 min-[590px]:grid-cols-3 min-[1050px]:grid-cols-4 gap-x-5 gap-y-7';
   const card = (m: Move) => {
-                const n = moves.indexOf(m) + 1;
                 const free = freeSet.has(m.slug);
                 const inner = (
                   <>
                     <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-navy">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={`/moves/${m.slug}.jpg`}
+                        src={`/moves/thumbs/${m.slug}.jpg`}
+                        onError={(e) => { const t = e.currentTarget; if (!t.dataset.fb) { t.dataset.fb = '1'; t.src = `/moves/${m.slug}.jpg`; } }}
                         alt={free ? `${m.name} soccer move` : ''}
                         loading="lazy"
                         width={401}
                         height={540}
                         className={`w-full h-full object-cover transition-transform duration-300 ${free ? 'group-hover:scale-105' : 'blur-[6px] scale-110 opacity-80'}`}
                       />
-                      <span className="mv-display mv-italic absolute left-3 bottom-2 text-white text-3xl drop-shadow">{num(n)}</span>
+                      {/* The branded thumbnail carries the day number, so the card's own number is gone (Neil 2026-12-20). */}
                       {free ? (
                         <span className="absolute right-3 bottom-3 w-9 h-9 rounded-full bg-white text-navy grid place-items-center group-hover:bg-red group-hover:text-white transition-colors" aria-hidden="true">→</span>
                       ) : (
