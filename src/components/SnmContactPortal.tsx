@@ -84,20 +84,17 @@ A week or two later, share that post in the groups too. That way families see yo
 
 Neil`,
   },
-  // For someone who has just created their listing: share it in the groups, and check it has photos
-  // first (Neil, 2026-12-20).
+  // For someone who has just created their listing: share it in the group they first tried to post in,
+  // after checking it has photos. No list of groups (Neil, 2026-12-20).
   {
     key: 'listing-live-share',
     label: 'Listing created, now share it (add photos)',
-    subject: 'Your listing is live: share it in our groups',
+    subject: 'Your listing is live: you can share it now',
     body: (n) => `Hi ${first(n)},
 
 Great to see your listing on Soccer Near Me!
 
-Now that it's live, share it in our Facebook groups with a short message about it:
-- Anytime Soccer Training Group: https://www.facebook.com/groups/anytimesoccerparents
-- Youth Soccer Coach Group: https://www.facebook.com/groups/youthsoccercoach
-- Guest Player Opportunities: https://www.facebook.com/groups/guestplayers
+Now that it's live, you can share it in the Facebook group you first tried to post in, with a short message about it.
 
 Before you share it, make sure you've added photos (and a video if you have one). Listings with good images get far more clicks.
 
