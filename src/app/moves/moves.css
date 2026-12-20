@@ -51,3 +51,8 @@
     align-items: start;
   }
 }
+
+/* Sign-up box (At-Home-Skills design): red diagonal edge on the photo */
+.mv-unlock-photo { clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+.mv-unlock-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: #DC373E; clip-path: polygon(13% 0, 14.2% 0, 1.2% 100%, 0 100%); }
+.mv-unlock-photo-m { clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%); border-bottom: 0; }

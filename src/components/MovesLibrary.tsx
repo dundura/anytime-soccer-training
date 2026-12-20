@@ -213,7 +213,7 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
               {shown.length > 0 && <ul className={gridCls}>{shown.map(card)}</ul>}
               {!unlocked && (
                 <>
-                  <div className="bg-background rounded-2xl p-6 sm:p-8 my-8">
+                  <div className="my-8">
                     <MovesUnlockForm total={moves.length} onUnlocked={() => setUnlocked(true)} />
                   </div>
                   {peek.length > 0 && (

@@ -9,7 +9,7 @@ export default function SkillMovesStrip() {
         <span className="action" aria-hidden="true" />
         <span>
           <span className="headline">Every Skill. <b>One Click Away.</b></span>
-          <span className="sub">Search our free soccer drill library.</span>
+          <span className="sub">Search 1,000s of free soccer skill moves.</span>
         </span>
         <span className="link">
           Explore Free Drills
