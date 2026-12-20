@@ -6,6 +6,7 @@ import '@/components/home-redesign/redesign.css';
 import RedesignBehavior from '@/components/home-redesign/RedesignBehavior';
 import { HOME_HERO_HTML, HOME_BODY_HTML } from '@/components/home-redesign/content';
 import { COACH_STORY_VIDEO_ID } from '@/components/home-redesign/videos';
+import SkillMovesStrip from '@/components/home-redesign/SkillMovesStrip';
 
 const HOME_BODY = HOME_BODY_HTML.replaceAll('__COACH_STORY_ID__', COACH_STORY_VIDEO_ID);
 
@@ -120,6 +121,7 @@ export default function HomePage() {
       <SaleBannerStrip />
       <link rel="preload" href="/hub/fonts/BarlowCondensed_700Bold.woff" as="font" type="font/woff" crossOrigin="" />
       <div className="ast-home" dangerouslySetInnerHTML={{ __html: HOME_HERO_HTML }} />
+      <SkillMovesStrip />
       {/* The site's existing 5-video 7-day plan selector (real thumbnails + player). */}
       <div id="weekly" className="ast-weekly">
         <TabbedVideoSection />

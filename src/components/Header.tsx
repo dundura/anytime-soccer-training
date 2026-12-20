@@ -42,6 +42,9 @@ export default function Header() {
             <Link href="/for-coaches" className="text-white/90 hover:text-white text-sm font-medium transition-colors">
               For Coaches
             </Link>
+            <Link href="/moves" className="text-white/90 hover:text-white text-sm font-medium transition-colors">
+              Skill Moves
+            </Link>
 
             {/* Resources dropdown */}
             <div className="relative" ref={resourcesRef}>
@@ -134,6 +137,13 @@ export default function Header() {
                 onClick={() => setMobileOpen(false)}
               >
                 For Coaches
+              </Link>
+              <Link
+                href="/moves"
+                className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium"
+                onClick={() => setMobileOpen(false)}
+              >
+                Skill Moves
               </Link>
               <div className="border-t border-white/10 my-1" />
               <button
