@@ -20,9 +20,10 @@ import Link from 'next/link';
 
 import { pickFor, pickHref, pickIcon, isAmazon } from '@/lib/amazon-picks';
 
-export default function BlogGear({ title, tags = [] }: { title: string; tags?: string[] }) {
+export default function BlogGear({ title, tags = [], skip }: { title: string; tags?: string[]; skip?: string }) {
   // Match on the title first and the tags as a tie-breaker, from the 100 picks.
-  const products = pickFor(`${title} ${tags.join(' ')}`, 3, title);
+  // skip: the product already shown in the mid-article card.
+  const products = pickFor(`${title} ${tags.join(' ')}`, 4, title).filter((p) => p.name !== skip).slice(0, 3);
 
   return (
     <section className="mt-10 border border-gray-200 rounded-2xl overflow-hidden">

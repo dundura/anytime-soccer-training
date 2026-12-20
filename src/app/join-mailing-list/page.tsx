@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 export default function JoinMailingListPage() {
   return (
     <ResourceLanding
+      noGear
       pill=""
       title="Join the mailing list"
       red="mailing list"

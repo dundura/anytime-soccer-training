@@ -5,6 +5,8 @@ import type { Metadata } from 'next';
 import { getPostBySlug, getAllSlugs, formatDate, getExcerpt } from '@/lib/posts';
 import { InternalLinkBlock } from '@/components/internal-link-block';
 import BlogGear from '@/components/BlogGear';
+import BlogInlinePick from '@/components/BlogInlinePick';
+import { pickFor } from '@/lib/amazon-picks';
 
 function slugify(text: string): string {
   return text
@@ -78,6 +80,63 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+/**
+ * Splits a post for the mid-article product card at the cleanest break nearest
+ * a third of the way down (between 20% and 70%). A break is the start of an <h2>
+ * or <section>, or the end of a paragraph or section, at the outermost content
+ * level (posts sit inside up to four styled wrappers such as
+ * <div class="ast-success-widget">). The wrappers open at the break are closed
+ * on the first half and re-opened on the second, so both halves keep the post's
+ * styling and no card, list or table is cut in two. null when there is no break:
+ * the post then keeps just the gear box at the foot.
+ */
+const BLOCK = 'div|section|table|ul|ol|blockquote|figure';
+
+function midSplit(html: string): [string, string] | null {
+  const at = (re: RegExp, end = false) => [...html.matchAll(re)].map((m) => m.index! + (end ? m[0].length : 0));
+  const candidates = [
+    ...at(/<h2[\s>]/gi),
+    ...at(/<section[\s>]/gi),
+    ...at(/<\/p>/gi, true),
+    ...at(/<\/section>/gi, true),
+  ]
+    .filter((i) => i > html.length * 0.2 && i < html.length * 0.7)
+    .sort((x, y) => x - y);
+  if (!candidates.length) return null;
+
+  // Walk the block tags once, recording the stack of open tags at each candidate.
+  const tags = [...html.matchAll(new RegExp(`<(/?)(${BLOCK})\\b[^>]*>`, 'gi'))];
+  const stacks: string[][] = [];
+  const stack: { name: string; open: string }[] = [];
+  let t = 0;
+  for (const i of candidates) {
+    while (t < tags.length && tags[t].index! < i) {
+      const [full, close, name] = tags[t++];
+      if (!close) stack.push({ name: name.toLowerCase(), open: full });
+      else {
+        const k = stack.map((x) => x.name).lastIndexOf(name.toLowerCase());
+        if (k >= 0) stack.splice(k);
+      }
+    }
+    stacks.push(stack.map((x) => x.open));
+  }
+
+  const floor = Math.min(...stacks.map((st) => st.length));
+  // Only split inside plain wrappers, never inside a list, table or quote.
+  const ok = (st: string[]) => st.length === floor && floor <= 4 && st.every((o) => /^<(div|section)/i.test(o));
+  const target = html.length / 3;
+  let best = -1;
+  candidates.forEach((i, k) => {
+    if (ok(stacks[k]) && (best < 0 || Math.abs(i - target) < Math.abs(candidates[best] - target))) best = k;
+  });
+  if (best < 0) return null;
+
+  const i = candidates[best];
+  const open = stacks[best];
+  const closeTags = open.map((o) => `</${o.match(/^<(\w+)/)![1]}>`).reverse().join('');
+  return [html.slice(0, i) + closeTags, open.join('') + html.slice(i)];
+}
+
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
@@ -90,6 +149,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   // either way, so the post's own links keep working.
   const hasCustomTOC = /data-custom-toc/.test(post.content);
   const showTOC = toc.length >= 3 && !hasCustomTOC;
+  const body = contentWithIds.replace(/^\s*<h[12][^>]*>[\s\S]*?<\/h[12]>\s*/i, '');
+  // Mid-article card gets the best match; the gear box at the foot shows the next three.
+  const gear = pickFor(`${post.title} ${post.tags.join(' ')}`, 1, post.title);
+  const halves = midSplit(body);
 
   return (
     <article className="pt-4 pb-12 bg-background">
@@ -149,14 +212,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           )}
 
           {/* WordPress content — strip leading h1/h2 to avoid duplicate title */}
-          <div
-            className="wp-content"
-            dangerouslySetInnerHTML={{ __html: contentWithIds.replace(/^\s*<h[12][^>]*>[\s\S]*?<\/h[12]>\s*/i, '') }}
-          />
+          {halves ? (
+            <>
+              <div className="wp-content" dangerouslySetInnerHTML={{ __html: halves[0] }} />
+              <BlogInlinePick pick={gear[0]} />
+              <div className="wp-content" dangerouslySetInnerHTML={{ __html: halves[1] }} />
+            </>
+          ) : (
+            <div className="wp-content" dangerouslySetInnerHTML={{ __html: body }} />
+          )}
 
           {/* Every post carries gear now, not just the 46 that happened to have
               an Amazon link pasted into them. */}
-          <BlogGear title={post.title} tags={post.tags} />
+          <BlogGear title={post.title} tags={post.tags} skip={halves ? gear[0].name : undefined} />
 
           {/* Tags */}
           {post.tags.length > 0 && (

@@ -5,6 +5,7 @@
 import type { ReactNode } from 'react';
 import LeadMagnetForm from './LeadMagnetForm';
 import { LEAD_MAGNETS } from '@/lib/leadMagnets';
+import BlogGear from '@/components/BlogGear';
 
 export type ResourceLandingProps = {
   pill: string;
@@ -51,7 +52,7 @@ function storyWithLinks(text: string) {
   });
 }
 
-export default function ResourceLanding(p: ResourceLandingProps) {
+export default function ResourceLanding(p: ResourceLandingProps & { noGear?: boolean }) {
   const formId = Object.keys(LEAD_MAGNETS).find((k) => LEAD_MAGNETS[k].sequence === p.sequence) ?? '';
   return (
     <div className="bg-gray-50">
@@ -118,6 +119,10 @@ export default function ResourceLanding(p: ResourceLandingProps) {
           </div>
           </div>
         </div>
+
+        {/* Gear for this resource, under the form so it never competes with the sign-up
+            (Neil 2026-12-20: affiliate products on every page). Off on pure sign-up pages. */}
+        {!p.noGear && <div className="max-w-3xl mx-auto"><BlogGear title={p.title} /></div>}
       </div>
     </div>
   );
