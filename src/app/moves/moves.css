@@ -43,9 +43,9 @@
 .mv-lesson > .mv-info { grid-area: info; }
 @media (min-width: 768px) {
   .mv-lesson {
-    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
     grid-template-rows: auto 1fr;
-    grid-template-areas: 'demo intro' 'demo info';
+    grid-template-areas: 'intro demo' 'info demo';
     column-gap: 54px;
     row-gap: 20px;
     align-items: start;

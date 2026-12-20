@@ -81,7 +81,7 @@ export default async function MovePage({ params }: { params: Promise<{ slug: str
             </ul>
           </header>
 
-          <div className="mv-demo w-full max-w-[420px] mx-auto md:mx-0 rounded-2xl overflow-hidden shadow-xl">
+          <div className="mv-demo w-full max-w-[420px] mx-auto md:mx-0 md:ml-auto rounded-2xl overflow-hidden shadow-xl">
             <div className="aspect-[9/16] bg-black">
               <iframe
                 src={embed}
