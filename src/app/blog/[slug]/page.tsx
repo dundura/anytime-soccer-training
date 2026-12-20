@@ -225,6 +225,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <>
               <div className="wp-content" dangerouslySetInnerHTML={{ __html: halves[0] }} />
               <BlogInlinePick pick={gear[0]} divider />
+              {/* The free skill moves form in the middle of every post too, not only at the foot (Neil 2026-12-20). */}
+              <div className="my-8"><MovesUnlockForm /></div>
               <div className="wp-content" dangerouslySetInnerHTML={{ __html: halves[1] }} />
             </>
           ) : (
