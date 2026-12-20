@@ -1,0 +1,88 @@
+/* Our Picks (redesign from Neil's handoff, 2026-12-20). Every rule is scoped to .opk so nothing leaks to other pages. */
+.opk{--navy:#0f3154;--red:#cd303b;--red2:#dc373e;--ash:#516579;--line:#dce4ed;
+  font:400 15px/1.45 var(--opk-text),Arial,sans-serif;color:var(--navy);background:#fff}
+.opk *{box-sizing:border-box}
+.opk h1,.opk h2,.opk h3,.opk p{margin:0}
+.opk a{text-decoration:none}
+.opk :focus-visible{outline:3px solid #2d75bd;outline-offset:3px}
+.opk-wrap{width:min(1180px,92%);margin-inline:auto}
+
+/* Hero */
+.opk-hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#f3f7fc,#e5eef8)}
+.opk-field{position:absolute;right:-55px;bottom:-40px;width:350px;opacity:.08;transform:rotate(-15deg);pointer-events:none}
+.opk-hero-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:44px 0}
+.opk-eyebrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:1.7px;text-transform:uppercase;color:var(--red)}
+.opk-eyebrow:before{content:"";width:31px;height:3px;background:currentColor}
+.opk h1{font:italic 700 clamp(60px,6.6vw,94px)/.91 var(--opk-head),Arial Narrow,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin-top:13px;color:var(--navy)}
+.opk h1 em{color:var(--red2);font-style:italic}
+.opk-note{max-width:515px;font-size:19px;line-height:1.55;letter-spacing:-.35px}
+.opk-by{display:flex;align-items:center;gap:14px;margin-top:12px;font-size:14px}
+.opk-by b{font:700 32px var(--opk-sign),cursive;transform:rotate(-4deg);display:inline-block}
+.opk-by span{padding-left:14px;border-left:1px solid #afbfce}
+
+/* Tools */
+.opk-tools{display:flex;align-items:center;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.opk-btn{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:1px solid #ced9e4;border-radius:9px;padding:12px 16px;cursor:pointer;line-height:1.2}
+.opk-btn:hover{border-color:var(--navy)}
+.opk-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opk-select{max-width:260px;min-width:220px}
+.opk-search{font:inherit;color:var(--navy);margin-left:auto;width:300px;border:1px solid #ced9e4;border-radius:9px;padding:12px 16px 12px 40px;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' stroke='%230f3154' stroke-width='2' fill='none'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13L19 19'/%3E%3C/svg%3E") no-repeat 13px center}
+.opk-search:hover{border-color:var(--navy)}
+
+/* Heading + disclosure */
+.opk-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:30px 0 18px}
+.opk h2{font:700 40px/1.1 var(--opk-head),Arial Narrow,sans-serif;letter-spacing:-.5px;color:var(--navy)}
+.opk-heading p,.opk-heading small{color:var(--ash);font-size:13px;line-height:1.55;margin-top:6px}
+.opk-heading small{max-width:350px;text-align:right}
+
+/* Cards */
+.opk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.opk-card{display:flex;flex-direction:column;min-width:0;padding:15px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 14px #13365609}
+.opk-pic{display:block;width:min(100%,166px);aspect-ratio:1;margin:0 auto 13px;object-fit:contain;border-radius:8px;background:#fff}
+.opk-icon{display:flex;align-items:center;justify-content:center;font-size:56px;background:#f1f6fb}
+.opk-tag{align-self:flex-start;background:#eaf1f8;padding:5px 9px;border-radius:6px;font-size:12px;font-weight:700}
+.opk h3{font-size:17px;font-weight:700;letter-spacing:-.45px;line-height:1.25;margin:10px 0 6px;color:var(--navy)}
+.opk-card p{font-size:14px;line-height:1.48;color:#42576d;margin-bottom:16px}
+.opk-cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 6px;border-radius:8px;background:var(--red);color:#fff!important;font-weight:700;font-size:14px;text-align:center}
+.opk-cta:hover{background:#ac202a}
+.opk-ext{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.opk-empty{padding:50px 0;text-align:center;color:var(--ash)}
+.opk-more{text-align:center;margin:28px 0 48px}
+.opk-outline{border-color:var(--navy)}
+
+@media(max-width:1050px){
+  .opk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .opk-tools{flex-wrap:wrap}
+  .opk-search{width:230px}
+  .opk-note{font-size:17px}
+}
+@media(max-width:760px){
+  .opk-hero-in{display:block;padding:26px 0 22px}
+  .opk-field{width:215px;top:0;bottom:auto}
+  .opk h1{font-size:clamp(51px,14vw,72px);margin:11px 0 16px}
+  .opk-eyebrow{font-size:10px}
+  .opk-note{font-size:15px;line-height:1.5;letter-spacing:0}
+  .opk-by{margin-top:5px;font-size:12px}
+  .opk-by b{font-size:26px}
+  .opk-tools{display:grid;grid-template-columns:auto auto 1fr;gap:7px;padding:15px 0}
+  .opk-tools>*{font-size:13px;min-width:0;width:100%;padding:12px 7px}
+  .opk-select{min-width:0;max-width:none}
+  .opk-tools .opk-search{grid-column:1/-1;margin:0;padding-left:40px}
+  .opk-heading{display:block;margin:19px 0 14px}
+  .opk-heading small{display:block;text-align:left;font-size:11px;max-width:none}
+  .opk h2{font-size:31px}
+  .opk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .opk-card{padding:10px;border-radius:12px}
+  .opk-pic{max-width:135px}
+  .opk-icon{font-size:44px}
+  .opk-tag{font-size:11px;padding:4px 6px}
+  .opk h3{font-size:15px}
+  .opk-card p{font-size:13px;margin-bottom:12px}
+  .opk-cta{font-size:12px;gap:4px}
+  /* An odd last card spans both columns with the photo on the left */
+  .opk-card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:38% 1fr;column-gap:12px;align-content:start}
+  .opk-card:last-child:nth-child(odd) .opk-pic{grid-row:span 4;align-self:center;margin:0}
+  .opk-card:last-child:nth-child(odd) .opk-tag{justify-self:start}
+}
+@media(max-width:365px){.opk-cta{font-size:11px}}
