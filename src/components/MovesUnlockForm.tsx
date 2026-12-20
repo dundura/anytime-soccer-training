@@ -10,7 +10,8 @@ import { landingPageWithCampaign, trackLead } from '@/lib/metaPixel';
 // which joins the mailing list, sends the welcome email and unlocks every move
 // in that browser. Nothing unlocks before the email is confirmed.
 const API = 'https://api.anytime-soccer.com';
-export const UNLOCK_KEY = 'ast_moves_unlocked';
+// Renamed when the confirm step went live, so browsers unlocked without confirming lock again.
+export const UNLOCK_KEY = 'ast_moves_confirmed';
 
 /** Calls back when another tab (the confirm link) unlocks the moves. */
 export function onUnlockElsewhere(cb: () => void): () => void {
