@@ -7,6 +7,8 @@ import { InternalLinkBlock } from '@/components/internal-link-block';
 import BlogGear from '@/components/BlogGear';
 import BlogInlinePick from '@/components/BlogInlinePick';
 import { pickFor } from '@/lib/amazon-picks';
+import MovesUnlockForm from '@/components/MovesUnlockForm';
+import '../../moves/moves.css';
 
 function slugify(text: string): string {
   return text
@@ -254,13 +256,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         {/* Internal links */}
         <InternalLinkBlock categories={post.categories} />
 
-        {/* CTA */}
-        <div className="mt-6 bg-navy text-white rounded-none sm:rounded-2xl p-6 sm:p-8 text-center">
-          <h3 className="text-xl font-bold mb-2">Ready to improve?</h3>
-          <p className="text-white/80 mb-4">Access 5,000+ follow-along training videos.</p>
-          <Link href="/pricing" className="bg-red hover:bg-red-dark text-white px-6 py-3 rounded-lg font-semibold transition-colors inline-block">
-            Join for Free
-          </Link>
+        {/* Every blog post ends with the Skill Moves free account (Neil 2026-12-20). */}
+        <div className="mt-6">
+          <MovesUnlockForm />
         </div>
 
         <div className="mt-6 mb-4 text-center px-4 sm:px-0">
