@@ -4,7 +4,15 @@ import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import { SkillMoveSearchDesktop, SkillMoveSearchMobile } from './SkillMoveSearch';
 
-const resourcesDropdown: { href: string; label: string; external?: boolean }[] = [
+// New menu (website redesign v3 kit, Neil 2026-12-20). Dropdown links are always in the HTML
+// (shown with CSS), so Google can follow them; the old menu only rendered them after a click.
+type Item = { href: string; label: string; app?: boolean };
+const trainingDropdown: Item[] = [
+  { href: '/#tonight', label: 'How it works' },
+  { href: '/our-programs', label: 'Programs' },
+  { href: '/install', label: 'Get the app', app: true },
+];
+const resourcesDropdown: Item[] = [
   { href: '/free-resource-hub', label: 'Free Resources' },
   { href: '/blog', label: 'Blog' },
   { href: '/podcast', label: 'Podcast' },
@@ -13,20 +21,41 @@ const resourcesDropdown: { href: string; label: string; external?: boolean }[] =
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [resourcesOpen, setResourcesOpen] = useState(false);
-  const [mobileResOpen, setMobileResOpen] = useState(false);
+  const [open, setOpen] = useState<'' | 'training' | 'resources'>('');
   const [installOpen, setInstallOpen] = useState(false);
-  const resourcesRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (resourcesRef.current && !resourcesRef.current.contains(e.target as Node)) {
-        setResourcesOpen(false);
-      }
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpen('');
     }
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  const link = 'text-white/90 hover:text-white text-sm font-medium transition-colors';
+  const itemCls = 'block px-4 py-2.5 text-sm text-navy hover:bg-background hover:text-red transition-colors font-medium';
+  const pick = (it: Item, close: () => void) => (e: React.MouseEvent) => {
+    if (it.app) { e.preventDefault(); setInstallOpen(true); }
+    close();
+  };
+  const dropdown = (key: 'training' | 'resources', label: string, items: Item[]) => (
+    <div className="relative group">
+      <button type="button" aria-expanded={open === key} onClick={() => setOpen(open === key ? '' : key)} className={link + ' flex items-center gap-1'}>
+        {label}
+        <svg className={`w-3.5 h-3.5 transition-transform ${open === key ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div className={`absolute top-full left-0 pt-2 w-52 z-50 ${open === key ? 'block' : 'hidden group-hover:block'}`}>
+        <div className="bg-white rounded-lg shadow-xl py-2">
+          {items.map((it) => (
+            <Link key={it.href} href={it.href} className={itemCls} onClick={pick(it, () => setOpen(''))}>{it.label}</Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <header className="bg-navy sticky top-0 z-50 shadow-lg">
@@ -38,73 +67,15 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-6">
-            <Link href="/for-coaches" className="text-white/90 hover:text-white text-sm font-medium transition-colors">
-              For Coaches
-            </Link>
-            <Link href="/moves" className="text-white/90 hover:text-white text-sm font-medium transition-colors">
-              Skill Moves
-            </Link>
-
-            {/* Resources dropdown */}
-            <div className="relative" ref={resourcesRef}>
-              <button
-                onClick={() => setResourcesOpen(!resourcesOpen)}
-                className="text-white/90 hover:text-white text-sm font-medium transition-colors flex items-center gap-1"
-              >
-                Resources
-                <svg className={`w-3.5 h-3.5 transition-transform ${resourcesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              {resourcesOpen && (
-                <div className="absolute top-full left-0 mt-2 w-52 bg-white rounded-lg shadow-xl py-2 z-50">
-                  {resourcesDropdown.map((item) => item.external ? (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block px-4 py-2.5 text-sm text-navy hover:bg-background hover:text-red transition-colors font-medium"
-                      onClick={() => setResourcesOpen(false)}
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block px-4 py-2.5 text-sm text-navy hover:bg-background hover:text-red transition-colors font-medium"
-                      onClick={() => setResourcesOpen(false)}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <button
-              onClick={() => setInstallOpen(true)}
-              className="text-white/90 hover:text-white text-sm font-medium transition-colors inline-flex items-center gap-1.5"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-              </svg>
-              Install App
-            </button>
+          <nav className="hidden md:flex items-center gap-6" ref={navRef}>
+            {dropdown('training', 'Training', trainingDropdown)}
+            <Link href="/moves" className={link}>Skill Moves</Link>
+            {dropdown('resources', 'Free Resources', resourcesDropdown)}
+            <Link href="/for-coaches" className={link}>For Coaches</Link>
             <SkillMoveSearchDesktop />
-            <Link
-              href="https://app.anytime-soccer.com/auth/login"
-              className="text-white/90 hover:text-white text-sm font-medium"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/pricing"
-              className="bg-red hover:bg-red-dark text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
-            >
-              Join for Free
+            <Link href="https://app.anytime-soccer.com/auth/login" className={link}>Sign in</Link>
+            <Link href="/pricing" className="bg-red hover:bg-red-dark text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">
+              Start training free
             </Link>
           </nav>
 
@@ -126,79 +97,25 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Mobile menu */}
+        {/* Mobile menu: every link listed, grouped under small headings */}
         {mobileOpen && (
           <div className="md:hidden pb-4 border-t border-white/10">
-            <nav className="flex flex-col gap-2 pt-4">
+            <nav className="flex flex-col gap-1 pt-4">
               <SkillMoveSearchMobile onDone={() => setMobileOpen(false)} />
-              <Link
-                href="/for-coaches"
-                className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium"
-                onClick={() => setMobileOpen(false)}
-              >
-                For Coaches
-              </Link>
-              <Link
-                href="/moves"
-                className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium"
-                onClick={() => setMobileOpen(false)}
-              >
-                Skill Moves
-              </Link>
-              <div className="border-t border-white/10 my-1" />
-              <button
-                onClick={() => setMobileResOpen(!mobileResOpen)}
-                className="px-3 py-1 text-xs text-white/50 uppercase tracking-wider flex items-center justify-between"
-              >
-                Resources
-                <svg className={`w-3.5 h-3.5 transition-transform ${mobileResOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              {mobileResOpen && resourcesDropdown.map((link) => link.external ? (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/90 hover:text-white px-6 py-2 text-sm font-medium"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-white/90 hover:text-white px-6 py-2 text-sm font-medium"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </Link>
+              {([['Training', trainingDropdown], ['Free Resources', resourcesDropdown]] as [string, Item[]][]).map(([h, items]) => (
+                <div key={h} className="flex flex-col">
+                  <p className="px-3 pt-3 pb-1 text-xs text-white/50 uppercase tracking-wider">{h}</p>
+                  {items.map((it) => (
+                    <Link key={it.href} href={it.href} className="text-white/90 hover:text-white px-6 py-2 text-sm font-medium" onClick={(e) => { if (it.app) { e.preventDefault(); setInstallOpen(true); } setMobileOpen(false); }}>{it.label}</Link>
+                  ))}
+                </div>
               ))}
-              <div className="border-t border-white/10 my-1" />
-              <button
-                onClick={() => { setMobileOpen(false); setInstallOpen(true); }}
-                className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium inline-flex items-center gap-1.5 text-left"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-                </svg>
-                Install App
-              </button>
-              <div className="border-t border-white/10 my-1" />
-              <Link
-                href="https://app.anytime-soccer.com/auth/login"
-                className="bg-red hover:bg-red-dark text-white mx-3 px-4 py-2 rounded-lg text-sm font-semibold text-center transition-colors"
-              >
-                Sign In
-              </Link>
-              <Link
-                href="https://www.anytime-soccer.com/pricing"
-                className="text-white/90 hover:text-white mx-3 px-4 py-2 text-sm font-medium text-center"
-              >
-                Join for Free
-              </Link>
+              <div className="border-t border-white/10 my-2" />
+              <Link href="/moves" className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium" onClick={() => setMobileOpen(false)}>Skill Moves</Link>
+              <Link href="/for-coaches" className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium" onClick={() => setMobileOpen(false)}>For Coaches</Link>
+              <div className="border-t border-white/10 my-2" />
+              <Link href="/pricing" className="bg-red hover:bg-red-dark text-white mx-3 px-4 py-2.5 rounded-lg text-sm font-semibold text-center transition-colors" onClick={() => setMobileOpen(false)}>Start training free</Link>
+              <Link href="https://app.anytime-soccer.com/auth/login" className="text-white/90 hover:text-white mx-3 px-4 py-2 text-sm font-medium text-center">Sign in</Link>
             </nav>
           </div>
         )}
