@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: URL,
     type: 'website',
-    images: [{ url: '/moves/skill-moves-hero.webp', width: 2172, height: 358, alt: 'Soccer Skill Moves' }],
+    images: [{ url: '/moves/skill-moves-hero.webp', width: 2172, height: 358, alt: '1,001 Soccer Moves' }],
   },
 };
 
@@ -41,7 +41,7 @@ export default function MovesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="mv-hero text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-10 sm:py-16 min-h-[300px] sm:min-h-[280px] flex flex-col justify-center">
-          <h1 className="mv-display mv-italic text-[56px] sm:text-7xl leading-[0.9] max-w-[9ch] sm:max-w-none drop-shadow">Soccer Skill Moves</h1>
+          <h1 className="mv-display mv-italic text-[56px] sm:text-7xl leading-[0.9] max-w-[9ch] sm:max-w-none drop-shadow">1,001 Soccer Moves</h1>
           <p className="mt-4 text-lg sm:text-xl text-white/95 max-w-[22ch] sm:max-w-none drop-shadow">Pick a move. Grab a ball. Follow along at home.</p>
           <Link
             href={PLAN_URL}
