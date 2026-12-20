@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { MOVES, getMove, nextMoves } from '@/data/moves';
+import { FREE_MOVES, MOVES, getMove, nextMoves } from '@/data/moves';
 import { PICKS, pickHref } from '@/lib/amazon-picks';
 import MoveTimer from '@/components/MoveTimer';
+import MoveVideo from '@/components/MoveVideo';
 import '../moves.css';
 
 // One public page per skill move (v2 design, 2026-12-20): video + 20 s timer on
@@ -49,7 +50,6 @@ export default async function MovePage({ params }: { params: Promise<{ slug: str
   if (!m) notFound();
   const n = MOVES.indexOf(m) + 1;
   const next = nextMoves(m.slug);
-  const embed = `https://www.youtube.com/embed/${m.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${m.youtubeId}&rel=0&playsinline=1&modestbranding=1&cc_load_policy=1`;
   const ages = m.ages === 'All ages' ? 'All ages' : `Ages ${m.ages.replace(' and up', '+')}`;
 
   const jsonLd = {
@@ -82,15 +82,7 @@ export default async function MovePage({ params }: { params: Promise<{ slug: str
           </header>
 
           <div className="mv-demo w-full max-w-[420px] mx-auto md:mx-0 md:ml-auto rounded-2xl overflow-hidden shadow-xl">
-            <div className="aspect-[9/16] bg-black">
-              <iframe
-                src={embed}
-                title={`${m.name} soccer move video`}
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
-            </div>
+            <MoveVideo youtubeId={m.youtubeId} slug={m.slug} name={m.name} free={n <= FREE_MOVES} total={MOVES.length} />
             <MoveTimer />
           </div>
 

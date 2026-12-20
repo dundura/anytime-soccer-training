@@ -3,14 +3,14 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FREE_MOVES, MOVE_GROUPS, type Move } from '@/data/moves';
+import MovesUnlockForm, { isUnlocked } from './MovesUnlockForm';
 
-// Skill Moves library (/moves), v2 design 2026-12-20. Anyone can open the first
-// FREE_MOVES moves; the rest show locked and ask for a free account (Neil:
-// "they can see some but to see all they have to create an account").
+// Skill Moves library (/moves), v2 design 2026-12-20. Visitors see the first
+// FREE_MOVES moves, then the free account box (name + email on this site, no
+// app, no password; Neil 2026-12-20), then a blurred peek at the rest. Once
+// unlocked, every move shows, two rows per page.
 // Every move page still opens from its own link, so Google can read them all.
 // Search, group, level and page are kept in the URL so Back returns here.
-const SIGNUP = 'https://app.anytime-soccer.com/auth/registerFree';
-const LOGIN = 'https://app.anytime-soccer.com/auth/login';
 const LEVELS = ['Beginner', 'Intermediate'] as const;
 
 const num = (n: number) => String(n).padStart(2, '0');
@@ -44,6 +44,7 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [locked, setLocked] = useState<Move | null>(null);
   const [restored, setRestored] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
   const size = usePageSize();
 
   // Restore from the URL (Back from a move page, or the menu search box).
@@ -55,6 +56,7 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
     setGroup(MOVE_GROUPS.some((x) => x.id === g) ? g : 'all');
     setLevel((LEVELS as readonly string[]).includes(l) ? l : '');
     setPage(Math.max(1, Number(p.get('page')) || 1));
+    setUnlocked(isUnlocked());
     setRestored(true);
   }, []);
   useEffect(() => {
@@ -74,19 +76,20 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
     window.history.replaceState(window.history.state, '', qs ? `/moves?${qs}` : '/moves');
   }, [q, group, level, page, restored]);
 
-  const freeSet = useMemo(() => new Set(moves.slice(0, FREE_MOVES).map((m) => m.slug)), [moves]);
+  const freeSet = useMemo(() => new Set((unlocked ? moves : moves.slice(0, FREE_MOVES)).map((m) => m.slug)), [moves, unlocked]);
   const groupDef = MOVE_GROUPS.find((g) => g.id === group) ?? MOVE_GROUPS[0];
   const list = useMemo(
     () => moves.filter((m) => groupDef.test(m) && (!level || m.level === level) && (!q.trim() || matches(m, q))),
     [moves, groupDef, level, q],
   );
-  const pages = Math.max(1, Math.ceil(list.length / size));
+  const pages = unlocked ? Math.max(1, Math.ceil(list.length / size)) : 1;
   const current = Math.min(page, pages);
-  const shown = list.slice((current - 1) * size, current * size);
+  // Locked: the open moves, then the account box, then a peek at 4 locked ones.
+  const shown = unlocked ? list.slice((current - 1) * size, current * size) : list.filter((m) => freeSet.has(m.slug));
+  const peek = unlocked ? [] : list.filter((m) => !freeSet.has(m.slug));
 
   const choose = (id: string) => { setGroup(id); setPage(1); setMenuOpen(false); setQ(''); };
   const toTop = () => document.getElementById('browse')?.scrollIntoView({ behavior: 'smooth' });
-  const lockedCount = moves.length - FREE_MOVES;
 
   const menu = (
     <div>
@@ -116,52 +119,8 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
     </div>
   );
 
-  return (
-    <>
-      <section id="browse" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:grid md:grid-cols-[210px_minmax(0,1fr)] md:gap-10 scroll-mt-20">
-        {/* Desktop menu */}
-        <aside className="hidden md:block">
-          <div className="sticky top-24">{menu}</div>
-        </aside>
-
-        <div>
-          {/* Phone: search, Categories button, level */}
-          <div className="md:hidden space-y-3 mb-6">
-            <SearchBox value={q} onChange={(v) => { setQ(v); setPage(1); }} />
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setMenuOpen(!menuOpen)}
-                aria-expanded={menuOpen}
-                className="border-2 border-[#DCE3EA] rounded-xl px-4 py-3 text-left font-bold text-navy bg-white"
-              >
-                {menuOpen ? '× Close menu' : '≡ Categories'}
-              </button>
-              <LevelSelect value={level} onChange={(v) => { setLevel(v); setPage(1); }} />
-            </div>
-            {menuOpen && <div className="bg-white border-2 border-[#DCE3EA] rounded-xl p-4">{menu}</div>}
-          </div>
-
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
-            <h2 className="mv-display text-4xl text-navy leading-none">
-              {group === 'all' ? 'Ball Mastery' : groupDef.label}
-              <span className="font-sans font-normal text-sm text-navy/60 ml-2 tracking-normal">
-                {list.length} {list.length === 1 ? 'move' : 'moves'}
-              </span>
-            </h2>
-            <div className="hidden md:block w-full max-w-xs">
-              <SearchBox value={q} onChange={(v) => { setQ(v); setPage(1); }} />
-            </div>
-          </div>
-
-          {shown.length === 0 ? (
-            <p className="text-navy/80 py-10">
-              No moves match.{' '}
-              <button type="button" className="underline font-semibold" onClick={() => { setLevel(''); choose('all'); }}>Clear filters</button>
-            </p>
-          ) : (
-            <ul className="grid grid-cols-2 min-[590px]:grid-cols-3 min-[1050px]:grid-cols-4 gap-x-5 gap-y-7">
-              {shown.map((m) => {
+  const gridCls = 'grid grid-cols-2 min-[590px]:grid-cols-3 min-[1050px]:grid-cols-4 gap-x-5 gap-y-7';
+  const card = (m: Move) => {
                 const n = moves.indexOf(m) + 1;
                 const free = freeSet.has(m.slug);
                 const inner = (
@@ -202,8 +161,68 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
                     )}
                   </li>
                 );
-              })}
-            </ul>
+  };
+
+  return (
+    <>
+      <section id="browse" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:grid md:grid-cols-[210px_minmax(0,1fr)] md:gap-10 scroll-mt-20">
+        {/* Desktop menu */}
+        <aside className="hidden md:block">
+          <div className="sticky top-24">{menu}</div>
+        </aside>
+
+        <div>
+          {/* Phone: search, Categories button, level */}
+          <div className="md:hidden space-y-3 mb-6">
+            <SearchBox value={q} onChange={(v) => { setQ(v); setPage(1); }} />
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-expanded={menuOpen}
+                className="border-2 border-[#DCE3EA] rounded-xl px-4 py-3 text-left font-bold text-navy bg-white"
+              >
+                {menuOpen ? '× Close menu' : '≡ Categories'}
+              </button>
+              <LevelSelect value={level} onChange={(v) => { setLevel(v); setPage(1); }} />
+            </div>
+            {menuOpen && <div className="bg-white border-2 border-[#DCE3EA] rounded-xl p-4">{menu}</div>}
+          </div>
+
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
+            <h2 className="mv-display text-4xl text-navy leading-none">
+              {group === 'all' ? 'Ball Mastery' : groupDef.label}
+              <span className="font-sans font-normal text-sm text-navy/60 ml-2 tracking-normal">
+                {list.length} {list.length === 1 ? 'move' : 'moves'}
+              </span>
+            </h2>
+            <div className="hidden md:block w-full max-w-xs">
+              <SearchBox value={q} onChange={(v) => { setQ(v); setPage(1); }} />
+            </div>
+          </div>
+
+          {list.length === 0 ? (
+            <p className="text-navy/80 py-10">
+              No moves match.{' '}
+              <button type="button" className="underline font-semibold" onClick={() => { setLevel(''); choose('all'); }}>Clear filters</button>
+            </p>
+          ) : (
+            <>
+              {shown.length > 0 && <ul className={gridCls}>{shown.map(card)}</ul>}
+              {!unlocked && (
+                <>
+                  <div className="bg-background rounded-2xl p-6 sm:p-8 my-8">
+                    <MovesUnlockForm total={moves.length} onUnlocked={() => setUnlocked(true)} />
+                  </div>
+                  {peek.length > 0 && (
+                    <>
+                      <ul className={gridCls}>{peek.slice(0, 4).map(card)}</ul>
+                      {peek.length > 4 && <p className="text-center text-navy/70 font-semibold mt-6">+ {peek.length - 4} more moves with a free account</p>}
+                    </>
+                  )}
+                </>
+              )}
+            </>
           )}
 
           {pages > 1 && (
@@ -223,16 +242,6 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
             </nav>
           )}
 
-          <div className="mt-12 bg-background rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-            <div>
-              <h2 className="mv-display text-3xl text-navy leading-tight">See all {moves.length} moves</h2>
-              <p className="text-navy/80">The first {FREE_MOVES} are open to everyone. Create a free account to watch the other {lockedCount}.</p>
-            </div>
-            <div className="flex items-center gap-4 flex-shrink-0">
-              <a href={SIGNUP} className="bg-red hover:bg-red-dark text-white font-bold px-6 py-3 rounded-lg transition-colors">Sign up free</a>
-              <a href={LOGIN} className="text-navy font-semibold underline">Log in</a>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -242,9 +251,10 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
             <button type="button" onClick={() => setLocked(null)} aria-label="Close" className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-gray-600">&times;</button>
             <div className="mx-auto w-12 h-12 rounded-full bg-background text-navy grid place-items-center mb-3"><LockIcon big /></div>
             <h2 id="mv-lock-title" className="text-xl font-extrabold text-navy">Create a free account to watch {locked.name}</h2>
-            <p className="text-navy/75 mt-2 text-[15px]">A free account opens every skill move, plus a free 7-day training plan your player can follow at home.</p>
-            <a href={SIGNUP} className="block mt-5 bg-red hover:bg-red-dark text-white font-bold py-3 rounded-lg transition-colors">Sign up free</a>
-            <a href={LOGIN} className="block mt-3 text-navy font-semibold underline">I already have an account</a>
+            <p className="text-navy/75 mt-2 mb-5 text-[15px]">Just your first name and email. Every skill move opens right away.</p>
+            <div className="text-left">
+              <MovesUnlockForm compact total={moves.length} onUnlocked={() => { setUnlocked(true); setLocked(null); }} />
+            </div>
           </div>
         </div>
       )}

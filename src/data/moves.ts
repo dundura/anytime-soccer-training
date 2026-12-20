@@ -690,7 +690,7 @@ export const MOVE_GROUPS: { id: string; label: string; test: (m: Move) => boolea
 ];
 
 /** How many moves anyone can open from the library; the rest need a free account. */
-export const FREE_MOVES = 8;
+export const FREE_MOVES = 4;
 
 /** The next moves in the library order (wraps around). */
 export function nextMoves(slug: string, count = 4): Move[] {
