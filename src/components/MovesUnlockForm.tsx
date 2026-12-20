@@ -83,7 +83,7 @@ export default function MovesUnlockForm({ total, compact = false }: { total: num
       {!compact && (
         <>
           <h2 className="mv-display text-3xl sm:text-4xl text-navy leading-tight">See all {total} moves free</h2>
-          <p className="text-navy/80 mt-1">Create your free account: just your first name and email. Confirm your email and every move opens.</p>
+          <p className="text-navy/80 mt-1">Create your free account. Confirm your email and every move opens.</p>
         </>
       )}
       <div className={`grid gap-3 ${compact ? '' : 'sm:grid-cols-[1fr_1.3fr_auto] mt-5'}`}>

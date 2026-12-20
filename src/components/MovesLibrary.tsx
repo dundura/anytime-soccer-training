@@ -253,7 +253,7 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
             <button type="button" onClick={() => setLocked(null)} aria-label="Close" className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-gray-600">&times;</button>
             <div className="mx-auto w-12 h-12 rounded-full bg-background text-navy grid place-items-center mb-3"><LockIcon big /></div>
             <h2 id="mv-lock-title" className="text-xl font-extrabold text-navy">Create a free account to watch {locked.name}</h2>
-            <p className="text-navy/75 mt-2 mb-5 text-[15px]">Just your first name and email. Confirm your email and every skill move opens.</p>
+            <p className="text-navy/75 mt-2 mb-5 text-[15px]">Confirm your email and every skill move opens.</p>
             <div className="text-left">
               <MovesUnlockForm compact total={moves.length} onUnlocked={() => { setUnlocked(true); setLocked(null); }} />
             </div>
