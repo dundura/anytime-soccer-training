@@ -2,6 +2,7 @@
 // (Neil 2026-12-18): ice background, white card on the left (badge, cover,
 // short description), white form card on the right (headline, checklist, form).
 // The site menu stays.
+import type { ReactNode } from 'react';
 import LeadMagnetForm from './LeadMagnetForm';
 import { LEAD_MAGNETS } from '@/lib/leadMagnets';
 
@@ -28,6 +29,8 @@ export type ResourceLandingProps = {
   summary?: string;
   formRed?: string;
   formSub?: string;
+  /** Form to use instead of the lead magnet form (e.g. the mailing list). */
+  form?: ReactNode;
 };
 
 const FAMILY = '/images/resources/neil-and-sons.jpg';
@@ -68,7 +71,7 @@ export default function ResourceLanding(p: ResourceLandingProps) {
               <>
                 <h2 className="text-3xl md:text-4xl font-black text-navy mb-2">Get Your Free <span className="text-red">{p.formRed}</span></h2>
                 {p.formSub && <p className="text-gray-500 mb-6">{p.formSub}</p>}
-                <LeadMagnetForm formId={formId} bare />
+                {p.form ?? <LeadMagnetForm formId={formId} bare />}
               </>
             ) : (
               <LeadMagnetForm formId={formId} />

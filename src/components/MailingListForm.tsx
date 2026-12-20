@@ -13,7 +13,7 @@ import { landingPageWithCampaign, trackLead } from '@/lib/metaPixel';
 
 const API = 'https://api.anytime-soccer.com';
 
-export default function MailingListForm() {
+export default function MailingListForm({ bare = false }: { bare?: boolean } = {}) {
   const hp = useHoneypot();
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
@@ -65,7 +65,7 @@ export default function MailingListForm() {
   }
 
   return (
-    <form className="ast-lead-form" onSubmit={submit} noValidate>
+    <form className={bare ? 'ast-lead-form ast-lead-form-bare' : 'ast-lead-form'} onSubmit={submit} noValidate>
       <Honeypot inputRef={hp.ref} />
       <label className="ast-lead-field">
         <span>First name</span>
