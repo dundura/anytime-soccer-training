@@ -87,3 +87,10 @@
   .opk-card:last-child:nth-child(odd) .opk-tag{justify-self:start}
 }
 @media(max-width:365px){.opk-cta{font-size:11px}}
+
+/* Gear guides list (2026-12-20) */
+.opk-guides{margin:44px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+.opk-guides ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opk-guides a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-weight:700;color:var(--navy);background:#fff}
+.opk-guides a:hover{border-color:var(--navy);color:var(--red)}
+@media (max-width:640px){.opk-guides ul{grid-template-columns:1fr}}

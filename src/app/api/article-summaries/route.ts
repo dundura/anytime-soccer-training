@@ -11,6 +11,7 @@ const SITE = 'https://www.anytime-soccer.com';
 
 // Posts that 301 elsewhere (next.config.ts redirects); their summaries would point at a redirect.
 const REDIRECTED = [
+  '5-best-soccer-rebounders-for-players-and-coaches-in-2025',
   '15-minute-daily-soccer-routine',
   '7-best-soccer-coaching-apps',
   '9-best-soccer-training-apps-for-players-and-coaches-2024',

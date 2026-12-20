@@ -22,6 +22,7 @@ export interface ListedPost {
 
 // Slugs that 301 to another URL in next.config.ts, so they must not be listed.
 export const REDIRECTED_BLOG_SLUGS = new Set([
+  '5-best-soccer-rebounders-for-players-and-coaches-in-2025',
   '9-best-soccer-training-apps-for-players-and-coaches-2024',
   '9473-2',
   '7-best-soccer-coaching-apps',

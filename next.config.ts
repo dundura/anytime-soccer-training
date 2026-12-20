@@ -68,6 +68,9 @@ const nextConfig: NextConfig = {
       // SEO Phase 3 (2026-12-08): consolidate app listicles
       { source: '/blog/9-best-soccer-training-apps-for-players-and-coaches-2024', destination: '/best-soccer-training-app-for-kids', permanent: true },
       { source: '/9-best-soccer-training-apps-for-players-and-coaches-2024', destination: '/best-soccer-training-app-for-kids', permanent: true },
+      // Gear guides (2026-12-20): old rebounder post -> new one
+      { source: '/blog/5-best-soccer-rebounders-for-players-and-coaches-in-2025', destination: '/blog/best-soccer-rebounders-for-kids', permanent: true },
+      { source: '/5-best-soccer-rebounders-for-players-and-coaches-in-2025', destination: '/blog/best-soccer-rebounders-for-kids', permanent: true },
       { source: '/blog/9473-2', destination: '/blog/best-soccer-coaching-apps-2025', permanent: true },
       { source: '/9473-2', destination: '/blog/best-soccer-coaching-apps-2025', permanent: true },
       { source: '/blog/7-best-soccer-coaching-apps', destination: '/blog/best-soccer-coaching-apps-2025', permanent: true },
@@ -86,7 +89,7 @@ const nextConfig: NextConfig = {
       { source: '/most-expensive-cities-youth-soccer-2026', destination: '/blog/most-least-expensive-us-cities-for-club-soccer-in-2026-cost-guide', permanent: true },
       { source: '/balancing-fun-skill-development-youth-soccer', destination: '/blog/the-elephant-in-the-room-balancing-fun-and-skill-development', permanent: true },
       { source: '/balancing-fun-and-skill-development-soccer', destination: '/blog/the-elephant-in-the-room-balancing-fun-and-skill-development', permanent: true },
-      { source: '/best-soccer-rebounders-2025', destination: '/blog/5-best-soccer-rebounders-for-players-and-coaches-in-2025', permanent: true },
+      { source: '/best-soccer-rebounders-2025', destination: '/blog/best-soccer-rebounders-for-kids', permanent: true },
       { source: '/what-if-your-child-played-soccer-in-manchester-england', destination: '/blog/what-if-your-child-played-soccer-in-luton-town-england', permanent: true },
       { source: '/soccer-development-milestones-by-age', destination: '/blog/soccer-development-milestones-by-age-what-your-child-should-know-at-every-stage', permanent: true },
       { source: '/1000-touch-ball-mastery', destination: '/blog/anytime-soccer-training-1000-touch-ball-mastery-program', permanent: true },

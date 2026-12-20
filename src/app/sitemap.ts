@@ -67,6 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "9-best-soccer-training-apps-for-players-and-coaches-2024",
     "9473-2",
     "7-best-soccer-coaching-apps",
+    "5-best-soccer-rebounders-for-players-and-coaches-in-2025",
   ]);
   const blogPages: MetadataRoute.Sitemap = blogSlugs.filter((slug) => !redirected.has(slug)).map((slug) => ({
     url: `${BASE}/blog/${slug}`,

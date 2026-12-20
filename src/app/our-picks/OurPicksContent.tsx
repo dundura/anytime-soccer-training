@@ -60,6 +60,20 @@ const STARTER_CARDS = STARTER_NAMES.map((n) => ALL.find((p) => p.name === n)).fi
 const CATS = PICK_CATEGORIES.filter((c) => ALL.some((p) => p.cat === c.id)); // empty categories stay hidden
 const PAGE = 20;
 
+// Gear buying guides on the blog (2026-12-20)
+const GUIDES: [string, string][] = [
+  ['best-soccer-rebounders-for-kids', 'Best soccer rebounders for kids'],
+  ['what-size-soccer-ball-for-my-child', 'What size soccer ball for my child?'],
+  ['best-backyard-soccer-goals-for-kids', 'Best backyard soccer goals'],
+  ['best-shin-guards-for-kids', 'Best shin guards for kids'],
+  ['soccer-cleats-vs-turf-shoes', 'Soccer cleats vs. turf shoes'],
+  ['best-goalkeeper-gloves-for-kids', 'Best goalkeeper gloves for kids'],
+  ['home-soccer-training-starter-kit', 'Home soccer starter kit'],
+  ['indoor-soccer-training-gear-for-winter', 'Indoor soccer training gear'],
+  ['soccer-bag-checklist-game-day', 'Soccer bag checklist for game day'],
+  ['best-gifts-for-soccer-players', 'Best gifts for soccer players'],
+];
+
 type View = { mode: 'start' | 'all'; cat: string; q: string };
 
 function readView(): View {
@@ -232,6 +246,22 @@ export default function OurPicksContent() {
             </button>
           )}
         </div>
+
+        <section className="opk-guides" aria-labelledby="opk-guides-h">
+          <div className="opk-heading">
+            <div>
+              <h2 id="opk-guides-h">Gear guides</h2>
+              <p>Not sure what to buy? Our short guides help you pick.</p>
+            </div>
+          </div>
+          <ul>
+            {GUIDES.map(([slug, t]) => (
+              <li key={slug}>
+                <a href={`/blog/${slug}`}>{t} &rarr;</a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* Disclosure as a footnote at the end of the page (Neil, 2026-12-20) */}
         <p className="opk-foot">As an Amazon Associate we earn from qualifying purchases.</p>
