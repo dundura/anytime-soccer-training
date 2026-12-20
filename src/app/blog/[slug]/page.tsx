@@ -123,8 +123,18 @@ function midSplit(html: string): [string, string] | null {
   const best = candidates.findIndex((i, k) => ok(stacks[k]) && textBefore(i) >= 80);
   if (best < 0) return null;
 
-  const i = candidates[best];
-  const open = stacks[best];
+  let i = candidates[best];
+  const open = [...stacks[best]];
+  // If the paragraph is the last thing in its wrapper (e.g. a styled intro box), split after
+  // the wrapper instead, so no empty copy of the box is re-opened below the card.
+  for (;;) {
+    if (!open.length) break;
+    const name = open[open.length - 1].match(/^<(\w+)/)![1];
+    const m = html.slice(i).match(new RegExp(`^\\s*</${name}\\s*>`, 'i'));
+    if (!m) break;
+    i += m[0].length;
+    open.pop();
+  }
   const closeTags = open.map((o) => `</${o.match(/^<(\w+)/)![1]}>`).reverse().join('');
   return [html.slice(0, i) + closeTags, open.join('') + html.slice(i)];
 }
