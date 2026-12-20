@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import ResourceLanding from '@/components/ResourceLanding';
 import MailingListForm from '@/components/MailingListForm';
 
-const TITLE = 'Join the Mailing List | Anytime Soccer Training';
+const TITLE = 'Join the Mailing List';
 const DESC = 'Valuable resources I learned over the years helping my sons, sent to your inbox.';
 
 export const metadata: Metadata = {
