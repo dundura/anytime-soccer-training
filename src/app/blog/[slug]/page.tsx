@@ -156,7 +156,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           {/* Every post carries gear now, not just the 46 that happened to have
               an Amazon link pasted into them. */}
-          <BlogGear title={post.title} />
+          <BlogGear title={post.title} tags={post.tags} />
 
           {/* Tags */}
           {post.tags.length > 0 && (
