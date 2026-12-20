@@ -96,7 +96,12 @@ function midSplit(html: string): [string, string] | null {
   const at = (re: RegExp, end = false) => [...html.matchAll(re)].map((m) => m.index! + (end ? m[0].length : 0));
   // Neil's rule (2026-12-20): the card goes right after the first real paragraph,
   // so the candidates are paragraph ends, earliest first.
-  const candidates = at(/<\/p>/gi, true).sort((x, y) => x - y);
+  // Older WordPress posts have no <p> tags: a blank line is their paragraph break.
+  // Never inside a style/script block, a paragraph, a heading or any other tag.
+  const inside = [...html.matchAll(/<(style|script|p|h[1-6]|iframe|pre)\b[^>]*>[\s\S]*?<\/\1>|<[^>]*>/gi)].map((m) => [m.index!, m.index! + m[0].length]);
+  const free = (i: number) => !inside.some(([a, b]) => i > a && i < b);
+  const blank = at(/\S[ \t]*\r?\n[ \t]*\r?\n/g).map((i) => i + 1).filter(free);
+  const candidates = [...at(/<\/p>/gi, true), ...blank].sort((x, y) => x - y);
   if (!candidates.length) return null;
 
   // Walk the block tags once, recording the stack of open tags at each candidate.

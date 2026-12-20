@@ -43,7 +43,11 @@ export function GET() {
   const posts = getAllPosts()
     .filter((p) => !isRedirected(p.slug))
     .map((p) => {
-      const paras = [...p.content.matchAll(/<p[\s>][\s\S]*?<\/p>/gi)].map((m) => text(m[0])).filter((t) => t.length >= 80);
+      // Paragraphs are <p> blocks or, in older WordPress posts, text between blank lines.
+      const paras = p.content
+        .split(/<\/p>|\r?\n[ \t]*\r?\n|<h[1-6][^>]*>|<\/h[1-6]>|<div[^>]*>|<\/div>/i)
+        .map((chunk) => text(chunk))
+        .filter((t) => t.length >= 80);
       const headings = [...p.content.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)]
         .map((m) => text(m[1]))
         .filter((t) => t && t.length <= 120)
