@@ -226,12 +226,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <div className="wp-content" dangerouslySetInnerHTML={{ __html: halves[1] }} />
             </>
           ) : (
-            <div className="wp-content" dangerouslySetInnerHTML={{ __html: body }} />
+            <>
+              {/* No paragraph to follow (e.g. a post that is only a video or form): card goes first. */}
+              <BlogInlinePick pick={gear[0]} divider />
+              <div className="wp-content" dangerouslySetInnerHTML={{ __html: body }} />
+            </>
           )}
 
           {/* Every post carries gear now, not just the 46 that happened to have
               an Amazon link pasted into them. */}
-          <BlogGear title={post.title} tags={post.tags} skip={halves ? gear[0].name : undefined} />
+          <BlogGear title={post.title} tags={post.tags} skip={gear[0].name} />
 
           {/* Tags */}
           {post.tags.length > 0 && (

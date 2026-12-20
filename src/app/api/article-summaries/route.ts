@@ -39,26 +39,52 @@ function words(s: string, n: number): string {
   return w.length <= n ? s : w.slice(0, n).join(' ').replace(/[,;:]$/, '') + '…';
 }
 
+// The article's outline: its H2s, or failing that H3s, smaller headings, bold-only lines, then list items.
+function outline(html: string): string[] {
+  const grab = (re: RegExp) => [...html.matchAll(re)].map((m) => text(m[1])).filter((t) => t.length >= 4 && t.length <= 120);
+  const tries = [
+    /<h2[^>]*>([\s\S]*?)<\/h2>/gi,
+    /<h3[^>]*>([\s\S]*?)<\/h3>/gi,
+    /<h[4-6][^>]*>([\s\S]*?)<\/h[4-6]>/gi,
+    /^\s*<(?:strong|b)>([^<]{4,120})<\/(?:strong|b)>\s*$/gim,
+    /<li[^>]*>([\s\S]*?)<\/li>/gi,
+  ];
+  for (const re of tries) {
+    const found = [...new Set(grab(re))];
+    if (found.length >= 2) return found.slice(0, 8);
+  }
+  return [];
+}
+
+// Posts this short (a video, a form, an internal page) would make thin summary pages; leave them out.
+const MIN_WORDS = 150;
+
 export function GET() {
   const posts = getAllPosts()
     .filter((p) => !isRedirected(p.slug))
+    .filter((p) => text(p.content).split(' ').length >= MIN_WORDS)
     .map((p) => {
       // Paragraphs are <p> blocks or, in older WordPress posts, text between blank lines.
       const paras = p.content
         .split(/<\/p>|\r?\n[ \t]*\r?\n|<h[1-6][^>]*>|<\/h[1-6]>|<div[^>]*>|<\/div>/i)
         .map((chunk) => text(chunk))
         .filter((t) => t.length >= 80);
-      const headings = [...p.content.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)]
-        .map((m) => text(m[1]))
-        .filter((t) => t && t.length <= 120)
-        .slice(0, 8);
+      const headings = outline(p.content);
+      // No outline to show: the opening sentence of each of the next few paragraphs, as key points.
+      const points = headings.length
+        ? []
+        : paras.slice(1)
+            .map((t) => (t.match(/^.{20,160}?[.!?](?=\s|$)/) ?? [])[0])
+            .filter((s): s is string => !!s)
+            .slice(0, 5);
       const image = p.featuredImage ? (p.featuredImage.startsWith('http') ? p.featuredImage : SITE + p.featuredImage) : null;
       return {
         slug: p.slug,
         title: text(p.title),
         excerpt: text(p.excerpt || ''),
-        intro: words(paras[0] ?? '', 70),
+        intro: words(paras[0] ?? text(p.excerpt || ''), 70),
         headings,
+        points,
         date: new Date(p.date).toISOString(),
         categories: (p.categories || []).filter((c) => c !== 'Blog' && c !== 'Uncategorized'),
         image,
