@@ -7,8 +7,8 @@ import '@/components/our-programs/our-programs.css';
 /**
  * Our Programs. This used to render the old WordPress HTML through the catch-all page, but that
  * markup relied on the WordPress theme's Bootstrap CSS, which this site does not load, so it came
- * out unstyled (Neil 2026-11-25). Redesigned from the ChatGPT handoff (Neil 2026-12-20): hero, skill picker,
- * three steps, the free 10-minute ball mastery session and the free 7-day plan. Site header and footer stay.
+ * out unstyled (Neil 2026-11-25). Redesigned from the ChatGPT handoff (Neil 2026-12-20), cut to four StoryBrand
+ * sections: hero, three steps, skill picker, the free 10-minute session. Site header and footer stay.
  */
 
 export const metadata: Metadata = {
@@ -20,55 +20,41 @@ export const metadata: Metadata = {
 const inter = Inter({ subsets: ['latin'], variable: '--op-inter' });
 const oswald = Oswald({ subsets: ['latin'], weight: '700', variable: '--op-oswald' });
 
-const DEMO_URL =
-  'https://a360f80d.sibforms.com/serve/MUIFAEaDOdl6ujx14otpRBHCVpH05Kley--cpWODsREmYrDwh13CbgWoM62mJRfEAAHCIV51PgInuTooTcaKXBnNlmbkMtbR3GkMhtbmJIcGX0JqVIi-rlfjIRqRpZzKKXQT9ieML53aMhYclXp-f9qyf9DpQyeNjvOL4LnLRbmC4uFcjomhj5NJ5OZrXxN4IdwfWRW5P11FASoZ';
-
 const JOIN = 'https://app.anytime-soccer.com/auth/registerFree';
 const HOW_IT_WORKS_VIDEO = 'R__kQPcB2EM';
 
 export default function OurProgramsPage() {
   return (
     <div className={`op ${inter.variable} ${oswald.variable}`}>
+      {/* StoryBrand, kept short (Neil 2026-12-20): what the parent wants, a 3-step plan, the programs, one offer. */}
       <section className="op-hero">
         <div className="op-photo" />
         <div className="op-wrap">
-          <h1>Everything you<br />need in one place</h1>
-          <p>Your child can practice every skill at home with follow-along videos. Set goals and track progress together.</p>
+          <h1>Help your child<br />get better at home</h1>
+          <p>You don{"’"}t need to have played soccer. Your child presses play and follows the coach, one skill at a time.</p>
           <div className="op-actions">
             <a className="op-btn" href={JOIN}>Start training free</a>
-            <a className="op-btn op-white" href={DEMO_URL} target="_blank" rel="noopener">Request a coach demo</a>
           </div>
           <HowItWorksButton video={HOW_IT_WORKS_VIDEO} />
         </div>
       </section>
       <main className="op-wrap">
-        <section className="op-catalog">
+        <section className="op-panel op-steps" style={{ marginTop: 48 }}>
+          <h2>Three simple steps</h2>
+          <div className="op-three">
+            <div><b>1</b><h3>Pick a skill</h3><p>Ball mastery, juggling, dribbling or passing.</p></div>
+            <div><b>2</b><h3>Press play</h3><p>The coach shows each move in slow motion, then your child follows along with the timer.</p></div>
+            <div><b>3</b><h3>See the progress</h3><p>Track completed sessions and set weekly goals together.</p></div>
+          </div>
+        </section>
+        <section className="op-catalog" style={{ paddingTop: 0 }}>
           <h2>Explore <em>5,000+ training videos</em></h2>
-          <p className="op-intro">Pick a skill to see what your player can practice at home.</p>
+          <p className="op-intro">Pick a skill to see what your child can practice at home.</p>
           <ProgramsExplorer />
         </section>
-        <section className="op-panel op-steps">
-          <h2>From the first drill to game day</h2>
-          <div className="op-three">
-            <div><b>1</b><h3>Choose a goal</h3><p>Start with one skill, like taking a first touch away from a defender.</p></div>
-            <div><b>2</b><h3>Follow the coach</h3><p>Watch each move in slow motion, then train both feet with the timer.</p></div>
-            <div><b>3</b><h3>Track progress</h3><p>See completed sessions, set weekly goals and try a new challenge.</p></div>
-          </div>
-        </section>
-        <section className="op-pair op-month">
-          <div>
-            <div className="op-eyebrow">Free session</div>
-            <h2>Free 10-minute ball mastery session</h2>
-            <p>Grab a ball and press play. Your child gets sharper touches and more confidence on the ball in just 10 minutes.</p>
-            <Link className="op-link" href="/free-10-minute-ball-mastery-session">Get the free session &nbsp;→</Link>
-          </div>
-          <Link className="op-cover" href="/free-10-minute-ball-mastery-session" aria-label="Get the free 10-minute ball mastery session">
-            <img src="/images/resources/thumbs/16-ten-minute-ball-mastery-v2.jpg" alt="Free 10-minute ball mastery session" /><span className="op-circle">▶</span>
-          </Link>
-        </section>
         <section className="op-row op-offer">
-          <div><h2>Get your free 7-day training plan</h2><p>Give your player something new to practice each day.</p></div>
-          <Link className="op-btn op-white" href="/free-soccer-drills-for-kids">Get the free plan →</Link>
+          <div><h2>Start with a free 10-minute ball mastery session</h2><p>Grab a ball and press play. No soccer background needed.</p></div>
+          <Link className="op-btn op-white" href="/free-10-minute-ball-mastery-session">Get the free session →</Link>
         </section>
       </main>
     </div>
