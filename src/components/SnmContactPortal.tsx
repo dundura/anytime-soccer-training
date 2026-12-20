@@ -57,9 +57,9 @@ Once it is live, you can share the listing and a message in the groups like you 
 
 The Soccer Near Me link is the only link that can be in the post.
 
-Neil`,
+Megan`,
 });
-const MANUAL_EMAILS: { key: string; label: string; subject: string; body: (name: string | null) => string }[] = [
+const MANUAL_EMAILS: { key: string; label: string; subject: string; body: (name: string | null, website?: string | null) => string }[] = [
   { key: 'listing-then-share', label: 'Create a listing, then share it', subject: draftReply(null).subject, body: (n) => draftReply(n).body },
   // For someone whose listings are already live: share one in the groups now, then write a post and
   // share that later (Neil, 2026-11-17).
@@ -82,7 +82,7 @@ Then, write a post on Soccer Near Me (for example, what a day at your camp looks
 
 A week or two later, share that post in the groups too. That way families see you more than once, with something new each time.
 
-Neil`,
+Megan`,
   },
   // For someone who has just created their listing: share it in the group they first tried to post in,
   // after checking it has photos. No list of groups (Neil, 2026-12-20).
@@ -90,17 +90,17 @@ Neil`,
     key: 'listing-live-share',
     label: 'Listing created, now share it (add photos)',
     subject: 'Your listing is live: you can share it now',
-    body: (n) => `Hi ${first(n)},
+    body: (n, w) => `Hi ${first(n)},
 
 Great to see your listing on Soccer Near Me!
-
+${w ? '\n' + w + '\n' : ''}
 Now that it's live, you can share it in the Facebook group you first tried to post in, with a short message about it.
 
 Before you share it, make sure you've added photos (and a video if you have one). Listings with good images get far more clicks.
 
 The Soccer Near Me link is the only link that can be in the post.
 
-Neil`,
+Megan`,
   },
 ];
 
@@ -464,7 +464,7 @@ export default function SnmContactPortal({ token }: { token: string | null }) {
                         <span className={`w-4 text-center text-[11px] ${done ? 'text-emerald-600' : 'text-gray-300'}`}>{done ? '✓' : '○'}</span>
                         <span className={`flex-1 text-[11px] ${done ? 'text-gray-400 line-through' : 'text-navy font-semibold'}`}>{i + 1}. {m.label}</span>
                         <button
-                          onClick={() => setManualPreview({ subject: m.subject, body: m.body(current.name) })}
+                          onClick={() => setManualPreview({ subject: m.subject, body: m.body(current.name, current.website) })}
                           className="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[10px] font-bold hover:bg-gray-200 shrink-0"
                         >
                           {done ? 'Send again' : 'Send'}
