@@ -15,7 +15,7 @@
 .op-photo{position:absolute;inset:0;background:linear-gradient(90deg,#092a4a 16%,#092a4ae3 34%,#092a4a13 63%,transparent 80%),url(/programs/hero.webp) right center/auto 100% no-repeat;z-index:-1}
 .op-hero .op-wrap{min-height:clamp(455px,36vw,620px);display:grid;align-content:center;padding:46px 0}
 .op h1{font:700 clamp(44px,4.3vw,66px)/1.08 var(--op-oswald),Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:-1.7px;color:#fff}
-.op-hero p{color:#fff;max-width:min(42vw,461px);font-size:18px;margin:20px 0 24px}
+.op .op-hero p{color:#fff;max-width:min(42vw,461px);font-size:18px;margin:20px 0 24px}
 .op-actions{gap:12px;flex-wrap:wrap}
 .op-watch{gap:9px;font-size:14px;font-weight:bold;margin-top:22px;color:#fff!important}
 .op-circle{display:inline-grid;place-items:center;border:2px solid;border-radius:50%;width:23px;height:23px;font-size:10px;padding-left:2px}
@@ -52,7 +52,7 @@
 .op-month .op-cover{aspect-ratio:16/9}
 .op-offer{border-radius:15px;padding:32px 38px;margin-bottom:50px;background:var(--n);color:#fff}
 .op-offer h2{font-size:28px;color:#fff}
-.op-offer p{color:#dfefff;margin-top:6px}
+.op .op-offer p{color:#dfefff;margin-top:6px}
 .op-catalog h2,.op-offer h2,.op-steps h2{text-wrap:balance}
 .op-dialog{padding:0;border:none;border-radius:14px;width:min(92%,810px);color:#0f3154}
 .op-dialog::backdrop{background:#06192bc9}
