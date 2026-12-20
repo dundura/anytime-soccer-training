@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllSlugs } from "@/lib/posts";
 import { getIndexableCatchAllSlugs } from "@/lib/pages";
 import { getTotalPages } from "@/lib/blogArchive";
+import { MOVES } from "@/data/moves";
 
 const BASE = "https://www.anytime-soccer.com";
 
@@ -19,6 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.9,
+    })),
+    // Skill Moves library (2026-12-20)
+    ...["moves", ...MOVES.map((m) => `moves/${m.slug}`)].map((p) => ({
+      url: `${BASE}/${p}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
     })),
     ...[
       "programs/ball-mastery", "programs/juggling", "programs/dribbling",

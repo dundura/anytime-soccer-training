@@ -1,0 +1,630 @@
+// Skill Moves library (anytime-soccer.com/moves). Generated 2026-12-20 from
+// "Skill of the Day shorts - move list.csv" (To Do 7). Each move plays its
+// existing YouTube Short. To add a move: append an entry with a new unique slug.
+// ages/space/equipment/alsoCalled are first guesses for Neil to check.
+
+export type Move = {
+  slug: string;
+  name: string;
+  day: number;
+  youtubeId: string;
+  category: string;
+  level: 'Beginner' | 'Intermediate';
+  summary: string;
+  mistakes: string;
+  agesLine: string;
+  ages: string;
+  space: string;
+  equipment: string;
+  alsoCalled: string[];
+  /** Extra search words (not shown). */
+  keywords: string[];
+};
+
+export const MOVES: Move[] = [
+  {
+    "slug": "toe-taps",
+    "name": "Toe Taps",
+    "day": 1,
+    "youtubeId": "A56HAf0kHmQ",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Tap the top of the ball with the bottom of one foot, then the other, staying on the balls of your feet. It builds quick feet, balance and the light touch every other move needs.",
+    "mistakes": "Stomping on the ball or standing flat-footed.",
+    "agesLine": "Great first move for ages 5 and up.",
+    "ages": "5 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [
+      "toe touches",
+      "ball taps",
+      "sole taps"
+    ],
+    "keywords": [
+      "toe touches",
+      "ball taps",
+      "sole taps"
+    ]
+  },
+  {
+    "slug": "tick-tocks",
+    "name": "Tick Tocks",
+    "day": 2,
+    "youtubeId": "CGMGn6Tdq5A",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Knock the ball side to side between the insides of both feet, keeping it under your body. It trains soft touches with both feet and keeps the ball close in tight spaces.",
+    "mistakes": "Pushing the ball too far, or looking down the whole time.",
+    "agesLine": "Good for all ages.",
+    "ages": "All ages",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [
+      "inside touches",
+      "bell touches",
+      "inside-inside"
+    ],
+    "keywords": [
+      "inside touches",
+      "bell touches",
+      "inside-inside"
+    ]
+  },
+  {
+    "slug": "toe-tap-and-tick-tock-combo",
+    "name": "Toe Tap + Tick Tock Combo",
+    "day": 3,
+    "youtubeId": "cb9aoJiTv7A",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Do a set of toe taps, then switch straight into tick tocks without stopping, and keep switching. Linking two basic moves trains your player to change rhythm while keeping the ball close.",
+    "mistakes": "Pausing between the moves or letting the ball roll away on the switch.",
+    "agesLine": "Good once toe taps and tick tocks feel easy.",
+    "ages": "6 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "toe touches",
+      "ball taps",
+      "sole taps",
+      "inside touches",
+      "bell touches",
+      "inside-inside"
+    ]
+  },
+  {
+    "slug": "toe-tap-pull-back-inside-foot-combination",
+    "name": "Toe Tap Pull Back Inside Foot Combination",
+    "day": 4,
+    "youtubeId": "ps4hdc0v8JQ",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Toe tap, then pull the ball back with the sole and push it across with the inside of the other foot. It teaches the pull back, one of the most useful ways to escape pressure.",
+    "mistakes": "Pulling the ball too far back or using only the strong foot.",
+    "agesLine": "Good for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "toe touches",
+      "ball taps",
+      "sole taps",
+      "drag back",
+      "pull and push"
+    ]
+  },
+  {
+    "slug": "tick-tock-and-pull-back-inside-foot",
+    "name": "Tick Tock and Pull Back Inside Foot",
+    "day": 5,
+    "youtubeId": "vjrTtN9fITk",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Do a few tick tocks, then pull the ball back with the sole and play it across with the inside of the other foot. It builds control when changing direction with both feet.",
+    "mistakes": "Rushing the pull back or leaning back on the heels.",
+    "agesLine": "Good for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "inside touches",
+      "bell touches",
+      "inside-inside",
+      "drag back",
+      "pull and push"
+    ]
+  },
+  {
+    "slug": "pull-back-to-inside-foot-and-u-pattern",
+    "name": "Pull Back to Inside Foot & U Pattern",
+    "day": 6,
+    "youtubeId": "MYFQ_P2iqfs",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Pull the ball back with the sole, take it across with the inside of the other foot, and keep going so the ball travels in a U shape. It trains turning and protecting the ball in a small space.",
+    "mistakes": "Big heavy touches and stopping between steps.",
+    "agesLine": "Good for ages 7 and up.",
+    "ages": "7 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "drag back",
+      "pull and push",
+      "U-turn",
+      "U drill"
+    ]
+  },
+  {
+    "slug": "pull-push-alternating-feet-laces",
+    "name": "Pull Push Alternating Feet Laces",
+    "day": 7,
+    "youtubeId": "Aflif-IJH2E",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Pull the ball back with the sole, then push it forward with the laces, switching feet each time. It builds control moving forward and back, and comfort with both feet.",
+    "mistakes": "Pushing the ball too far ahead or only using one foot.",
+    "agesLine": "Good for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [
+      "pull push",
+      "pull and push forward"
+    ],
+    "keywords": [
+      "pull push",
+      "pull and push forward"
+    ]
+  },
+  {
+    "slug": "toe-tap-pull-back-to-laces-combination",
+    "name": "Toe Tap Pull Back to Laces Combination",
+    "day": 8,
+    "youtubeId": "6Qv195Il3iY",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Toe tap, pull the ball back with the sole, then push it forward with the laces. It mixes three touches into one smooth pattern and trains rhythm and balance.",
+    "mistakes": "Losing the rhythm or letting the laces touch go too far.",
+    "agesLine": "Good once toe taps and pull backs feel easy.",
+    "ages": "6 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "toe touches",
+      "ball taps",
+      "sole taps",
+      "drag back",
+      "pull and push",
+      "pull push",
+      "pull and push forward"
+    ]
+  },
+  {
+    "slug": "tick-tock-and-pull-back-to-laces",
+    "name": "Tick Tock & Pull Back to Laces",
+    "day": 9,
+    "youtubeId": "eKIetKP4yas",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Do a few tick tocks, then pull the ball back with the sole and push it forward with the laces. It trains your player to switch from side-to-side touches to forward-and-back touches without losing the ball.",
+    "mistakes": "Heavy touches and looking down the whole time.",
+    "agesLine": "Good for ages 7 and up.",
+    "ages": "7 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "inside touches",
+      "bell touches",
+      "inside-inside",
+      "drag back",
+      "pull and push",
+      "pull push",
+      "pull and push forward"
+    ]
+  },
+  {
+    "slug": "pull-back-and-u-pattern-with-sole-roll",
+    "name": "Pull Back & U Pattern with Sole Roll",
+    "day": 10,
+    "youtubeId": "DXboHV4aBg0",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Pull the ball back, roll it across your body with the sole, and keep moving it in a U shape. Sole rolls are key for shielding and shifting the ball away from a defender.",
+    "mistakes": "Rolling the ball too far or standing flat-footed.",
+    "agesLine": "Good for ages 7 and up.",
+    "ages": "7 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "drag back",
+      "pull and push",
+      "sole drag",
+      "roll across",
+      "side roll",
+      "U-turn",
+      "U drill"
+    ]
+  },
+  {
+    "slug": "pull-back-sole-roll-and-u-pattern",
+    "name": "Pull Back, Sole Roll & U Pattern",
+    "day": 11,
+    "youtubeId": "aVyj7ulPegA",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Pull the ball back, roll it across with the sole, then finish the U pattern with the other foot. It builds close control and turning in tight spaces.",
+    "mistakes": "Stopping between touches and using only the strong foot.",
+    "agesLine": "Good for ages 7 and up.",
+    "ages": "7 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "drag back",
+      "pull and push",
+      "sole drag",
+      "roll across",
+      "side roll",
+      "U-turn",
+      "U drill"
+    ]
+  },
+  {
+    "slug": "right-foot-pull-back-and-sole-roll",
+    "name": "Right Foot Pull Back & Sole Roll",
+    "day": 12,
+    "youtubeId": "AnyDSZ2lgz8",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Using only the right foot, pull the ball back and then roll it across your body with the sole. One-foot drills build confidence and control on that side.",
+    "mistakes": "Letting the ball get too far from the standing foot or switching feet without meaning to.",
+    "agesLine": "Good for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "drag back",
+      "pull and push",
+      "sole drag",
+      "roll across",
+      "side roll"
+    ]
+  },
+  {
+    "slug": "left-foot-pull-back-and-sole-roll",
+    "name": "Left Foot Pull Back & Sole Roll",
+    "day": 13,
+    "youtubeId": "gpPxRkuTol0",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Using only the left foot, pull the ball back and then roll it across your body with the sole. It's a simple way to build the weak foot for most players.",
+    "mistakes": "Going too fast before the touch is clean, or giving up on the weaker side.",
+    "agesLine": "Good for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "drag back",
+      "pull and push",
+      "sole drag",
+      "roll across",
+      "side roll"
+    ]
+  },
+  {
+    "slug": "toe-taps-sole-roll",
+    "name": "Toe Taps Sole Roll",
+    "day": 14,
+    "youtubeId": "TL6kU_ByU7I",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Do a few toe taps, then roll the ball across your body with the sole and keep going. It adds a sideways move to toe taps and builds balance on one leg.",
+    "mistakes": "Rolling the ball too far or stomping on it.",
+    "agesLine": "Good for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "toe touches",
+      "ball taps",
+      "sole taps",
+      "sole drag",
+      "roll across",
+      "side roll"
+    ]
+  },
+  {
+    "slug": "tick-tock-sole-roll",
+    "name": "Tick Tock Sole Roll",
+    "day": 15,
+    "youtubeId": "nTgf-U9Uqik",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Do a few tick tocks, then roll the ball across with the sole and carry on with tick tocks. It links inside-foot touches with sole control, both needed to keep the ball close.",
+    "mistakes": "Big heavy touches and losing rhythm on the roll.",
+    "agesLine": "Good for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "inside touches",
+      "bell touches",
+      "inside-inside",
+      "sole drag",
+      "roll across",
+      "side roll"
+    ]
+  },
+  {
+    "slug": "toe-taps-with-two-to-three-rolls",
+    "name": "Toe Taps with Two to Three Rolls",
+    "day": 16,
+    "youtubeId": "vLGLK5-wGoM",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Do toe taps, then roll the ball two or three times across your body with the sole before going back to toe taps. It builds longer sole control and balance.",
+    "mistakes": "Rolling too far on each touch, or rushing the rolls.",
+    "agesLine": "Good for ages 7 and up.",
+    "ages": "7 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "toe touches",
+      "ball taps",
+      "sole taps",
+      "sole drag",
+      "roll across",
+      "side roll"
+    ]
+  },
+  {
+    "slug": "tick-tocks-with-two-to-three-rolls",
+    "name": "Tick Tocks with Two to Three Rolls",
+    "day": 17,
+    "youtubeId": "LlGrTp07DQg",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Do tick tocks, then two or three sole rolls across your body before going back to tick tocks. It trains your player to keep the ball close while it travels sideways.",
+    "mistakes": "Losing the ball on the last roll or looking down the whole time.",
+    "agesLine": "Good for ages 7 and up.",
+    "ages": "7 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "inside touches",
+      "bell touches",
+      "inside-inside",
+      "sole drag",
+      "roll across",
+      "side roll"
+    ]
+  },
+  {
+    "slug": "toe-taps-and-tick-tocks-combo",
+    "name": "Toe Taps & Tick Tocks Combo",
+    "day": 18,
+    "youtubeId": "vveKpbEDZ64",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Switch back and forth between toe taps and tick tocks in a steady rhythm. It builds quick feet and smooth changes between two basic touches.",
+    "mistakes": "Pausing on the switch or letting the ball drift away.",
+    "agesLine": "Good for all ages.",
+    "ages": "All ages",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "toe touches",
+      "ball taps",
+      "sole taps",
+      "inside touches",
+      "bell touches",
+      "inside-inside"
+    ]
+  },
+  {
+    "slug": "toe-taps-and-tick-tocks-combo-with-rolls",
+    "name": "Toe Taps & Tick Tocks Combo with Rolls",
+    "day": 18,
+    "youtubeId": "QKROI-Tcx9w",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Switch between toe taps and tick tocks, then add sole rolls across your body. Combining three basic moves builds rhythm, balance and close control.",
+    "mistakes": "Rushing and losing the ball on the rolls.",
+    "agesLine": "Good once the simple combo feels easy.",
+    "ages": "6 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "toe touches",
+      "ball taps",
+      "sole taps",
+      "inside touches",
+      "bell touches",
+      "inside-inside",
+      "sole drag",
+      "roll across",
+      "side roll"
+    ]
+  },
+  {
+    "slug": "side-to-side-sole-roll-hop-right-foot",
+    "name": "Side to Side Sole Roll Hop - Right Foot",
+    "day": 19,
+    "youtubeId": "gCTX9F3gOIE",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Roll the ball sideways with the sole of the right foot while hopping to stay with it. It builds balance, footwork and control on the move.",
+    "mistakes": "Rolling too far ahead of the hop or landing heavy.",
+    "agesLine": "Good for ages 7 and up.",
+    "ages": "7 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "sole drag",
+      "roll across",
+      "side roll",
+      "hop and roll",
+      "skip roll"
+    ]
+  },
+  {
+    "slug": "side-to-side-sole-roll-hop-left-foot",
+    "name": "Side to Side Sole Roll Hop - Left Foot",
+    "day": 20,
+    "youtubeId": "fZlcXtnBQYo",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Roll the ball sideways with the sole of the left foot while hopping to stay with it. It builds the weak foot and balance at the same time.",
+    "mistakes": "Rolling too far or giving up on the weaker side.",
+    "agesLine": "Good for ages 7 and up.",
+    "ages": "7 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "sole drag",
+      "roll across",
+      "side roll",
+      "hop and roll",
+      "skip roll"
+    ]
+  },
+  {
+    "slug": "side-to-side-sole-roll-hop-and-sole-roll",
+    "name": "Side to Side Sole Roll Hop & Sole Roll",
+    "day": 21,
+    "youtubeId": "AKv_WH_xHzY",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Mix the sole roll hop with a regular sole roll, moving the ball side to side. It trains footwork and control while the ball keeps moving.",
+    "mistakes": "Losing rhythm between the two rolls and landing heavy.",
+    "agesLine": "Good for ages 8 and up.",
+    "ages": "8 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "sole drag",
+      "roll across",
+      "side roll",
+      "hop and roll",
+      "skip roll"
+    ]
+  },
+  {
+    "slug": "toe-tap-side-to-side-roll-combo",
+    "name": "Toe Tap Side to Side Roll Combo",
+    "day": 22,
+    "youtubeId": "nbg0d4cxa-g",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Do toe taps, then roll the ball side to side with the sole, and keep switching. It combines quick feet with sideways control.",
+    "mistakes": "Rolling the ball too far and stopping between moves.",
+    "agesLine": "Good for ages 7 and up.",
+    "ages": "7 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "toe touches",
+      "ball taps",
+      "sole taps",
+      "sole drag",
+      "roll across",
+      "side roll"
+    ]
+  },
+  {
+    "slug": "tick-tock-side-to-side-roll-combo",
+    "name": "Tick Tock Side to Side Roll Combo",
+    "day": 23,
+    "youtubeId": "743ndP8eal4",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Do tick tocks, then roll the ball side to side with the sole, and keep switching. It builds soft touches and sideways control with both feet.",
+    "mistakes": "Heavy touches and losing rhythm on the roll.",
+    "agesLine": "Good for ages 7 and up.",
+    "ages": "7 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "inside touches",
+      "bell touches",
+      "inside-inside",
+      "sole drag",
+      "roll across",
+      "side roll"
+    ]
+  },
+  {
+    "slug": "back-to-front-sole-roll-hop-right-foot",
+    "name": "Back to Front Sole Roll Hop - Right Foot",
+    "day": 24,
+    "youtubeId": "SF3c0-aR8d4",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Roll the ball from back to front with the sole of the right foot while hopping to follow it. It builds balance and control moving forward.",
+    "mistakes": "Rolling the ball too far ahead or landing flat-footed.",
+    "agesLine": "Good for ages 8 and up.",
+    "ages": "8 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "sole drag",
+      "roll across",
+      "side roll",
+      "hop and roll",
+      "skip roll"
+    ]
+  },
+  {
+    "slug": "back-to-front-sole-roll-hop-left-foot",
+    "name": "Back to Front Sole Roll Hop - Left Foot",
+    "day": 25,
+    "youtubeId": "PNeKYtvDQgg",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Roll the ball from back to front with the sole of the left foot while hopping to follow it. It builds the weak foot and balance moving forward.",
+    "mistakes": "Rolling too far ahead or giving up on the weaker side.",
+    "agesLine": "Good for ages 8 and up.",
+    "ages": "8 and up",
+    "space": "Living room",
+    "equipment": "1 ball",
+    "alsoCalled": [],
+    "keywords": [
+      "sole drag",
+      "roll across",
+      "side roll",
+      "hop and roll",
+      "skip roll"
+    ]
+  }
+];
+
+export function getMove(slug: string): Move | undefined {
+  return MOVES.find((m) => m.slug === slug);
+}
+
+/** The next moves in the library order (wraps around). */
+export function nextMoves(slug: string, count = 4): Move[] {
+  const i = MOVES.findIndex((m) => m.slug === slug);
+  return Array.from({ length: Math.min(count, MOVES.length - 1) }, (_, k) => MOVES[(i + 1 + k) % MOVES.length]);
+}

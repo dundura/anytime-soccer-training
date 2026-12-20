@@ -1,18 +1,22 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 
-// "Skill move search" in the main menu: opens the term on the AST YouTube
-// channel's search page in a new tab. The query is never logged or tracked.
-const CHANNEL_SEARCH = 'https://www.youtube.com/@anytimesoccertraining/search?query=';
-const PLACEHOLDER = 'Search skill moves, e.g. La Croqueta';
+// "Skill move search" in the main menu: searches the site's own Skill Moves
+// library at /moves (first search free, then sign up). Not logged or tracked.
+const PLACEHOLDER = 'Search skill moves, e.g. sole roll';
 
-function openSearch(term: string) {
-  const q = term.trim();
-  if (!q) return false;
-  const w = window.open(CHANNEL_SEARCH + encodeURIComponent(q), '_blank', 'noopener');
-  if (w) w.opener = null;
-  return true;
+function useOpenSearch() {
+  const router = useRouter();
+  return (term: string) => {
+    const q = term.trim();
+    if (!q) return false;
+    router.push('/moves?q=' + encodeURIComponent(q));
+    // Already on /moves: tell the library to pick up the new term.
+    setTimeout(() => window.dispatchEvent(new Event('ast:move-search')), 50);
+    return true;
+  };
 }
 
 const SearchIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
@@ -30,6 +34,7 @@ export function SkillMoveSearchDesktop() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const wrapRef = useRef<HTMLFormElement>(null);
   const id = useId();
+  const openSearch = useOpenSearch();
 
   useEffect(() => { if (open) inputRef.current?.focus(); }, [open]);
   useEffect(() => {
@@ -65,7 +70,7 @@ export function SkillMoveSearchDesktop() {
       onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } }}
       className="flex items-center gap-1 bg-white/10 rounded-lg pl-2 pr-1 py-1"
     >
-      <label htmlFor={id} className="sr-only">Search skill moves on our YouTube channel</label>
+      <label htmlFor={id} className="sr-only">Search skill moves</label>
       <SearchIcon className="w-4 h-4 text-white/70 flex-shrink-0" />
       <input
         ref={inputRef}
@@ -89,6 +94,7 @@ export function SkillMoveSearchDesktop() {
 export function SkillMoveSearchMobile({ onDone }: { onDone?: () => void }) {
   const [term, setTerm] = useState('');
   const id = useId();
+  const openSearch = useOpenSearch();
   return (
     <form
       role="search"
@@ -96,7 +102,7 @@ export function SkillMoveSearchMobile({ onDone }: { onDone?: () => void }) {
       onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); setTerm(''); onDone?.(); } }}
       className="mx-3 flex items-center gap-2 bg-white/10 rounded-lg px-3 py-2"
     >
-      <label htmlFor={id} className="sr-only">Search skill moves on our YouTube channel</label>
+      <label htmlFor={id} className="sr-only">Search skill moves</label>
       <SearchIcon className="w-4 h-4 text-white/70 flex-shrink-0" />
       <input
         id={id}
