@@ -1,0 +1,75 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+/* Our Programs redesign (ChatGPT handoff, Neil 2026-12-20): skill picker, the "See how it works" video and
+   the YouTube player popup. Server page renders the rest. */
+
+type Skill = { name: string; img: string; tag: string; title: string; copy: string; items: string[]; video: string };
+
+export const SKILLS: Skill[] = [
+  { name: 'Ball Mastery', img: 'touch', tag: 'Master the ball', title: 'Ball mastery', copy: 'Help your child keep the ball close with quick touches using both feet.', items: ['1,000 Touch Ball Mastery', 'One-cone and two-cone drills', 'Lateral and dynamic footwork'], video: 'JRfulrCeTlM' },
+  { name: 'Juggling', img: 'air', tag: 'Control the ball in the air', title: 'Juggling & aerial control', copy: 'Start with a single touch and a catch. Build up to longer juggling runs and controlled finishes.', items: ['Beginner to advanced juggling', 'Partner and small-ball juggling', 'Aerial control and finishing'], video: 'tascEETaN8A' },
+  { name: 'Dribbling & 1v1', img: 'duel', tag: 'Beat a defender', title: 'Dribbling, 1v1 & finishing', copy: 'Practice a change of direction, accelerate past a defender and finish with a shot.', items: ['Freestyle and line-cone dribbling', '1v1 moves and games', 'Running with the ball and finishing'], video: 'l5yHsvwNXfs' },
+  { name: 'Passing & more', img: 'partner', tag: 'Connect with teammates', title: 'Passing, games & agility', copy: 'Use a wall or a partner to work on passing and receiving. Add a game to practice under pressure.', items: ['Wall, rebounder and partner passing', 'Chasing, racing and soccer tag', 'Warmups, stretching and agility'], video: 'mKefeI8Efs0' },
+];
+
+const JOIN = 'https://app.anytime-soccer.com/auth/registerFree';
+
+function usePlayer() {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [clip, setClip] = useState<{ id: string; title: string } | null>(null);
+  useEffect(() => { if (clip) ref.current?.showModal(); }, [clip]);
+  const dialog = (
+    <dialog ref={ref} className="op-dialog" onClose={() => setClip(null)} aria-label={clip?.title || 'Video'}>
+      {clip && (
+        <>
+          <div className="op-row op-dbar"><span>{clip.title}</span><button type="button" className="op-btn" onClick={() => ref.current?.close()}>Close</button></div>
+          <iframe title={clip.title} src={`https://www.youtube-nocookie.com/embed/${clip.id}?autoplay=1`} allow="autoplay; fullscreen" allowFullScreen />
+          <a target="_blank" rel="noopener" href={`https://www.youtube.com/watch?v=${clip.id}`}>Open on YouTube ↗</a>
+        </>
+      )}
+    </dialog>
+  );
+  return { play: (id: string, title: string) => setClip({ id, title }), dialog };
+}
+
+export function HowItWorksButton({ video }: { video: string }) {
+  const { play, dialog } = usePlayer();
+  return (
+    <>
+      <button type="button" className="op-watch" onClick={() => play(video, 'See how it works')}><span className="op-circle">▶</span>See how it works</button>
+      {dialog}
+    </>
+  );
+}
+
+export default function ProgramsExplorer() {
+  const [i, setI] = useState(0);
+  const { play, dialog } = usePlayer();
+  const s = SKILLS[i];
+  return (
+    <>
+      <div className="op-tabs">
+        {SKILLS.map((k, j) => (
+          <button key={k.name} type="button" aria-pressed={i === j} onClick={() => setI(j)}>
+            <img src={`/programs/${k.img}.webp`} alt="" />{k.name}
+          </button>
+        ))}
+      </div>
+      <div className="op-panel op-pair" aria-live="polite">
+        <button type="button" className="op-cover" aria-label={`Play ${s.name} preview`} onClick={() => play(s.video, s.title)}>
+          <img src={`/programs/${s.img}.webp`} alt="" /><span className="op-circle">▶</span>
+        </button>
+        <div>
+          <div className="op-eyebrow">{s.tag}</div>
+          <h2>{s.title}</h2>
+          <p>{s.copy}</p>
+          <ul>{s.items.map((x) => <li key={x}>{x}</li>)}</ul>
+          <a className="op-link" href={JOIN}>Start training free &nbsp;→</a>
+        </div>
+      </div>
+      {dialog}
+    </>
+  );
+}
