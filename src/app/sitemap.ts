@@ -70,6 +70,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "5-best-soccer-rebounders-for-players-and-coaches-in-2025",
     // SEO check 2026-12-20: these 301 too
     "free-7-day-soccer-skills-challenge",
+    // Exact duplicates, 301 to full versions (2026-12-20)
+    "the-hidden-problem-with-overcrowded-soccer-practices-2",
+    "the-idiot-parents-guide-to-training-your-own-child",
   ]);
   const blogPages: MetadataRoute.Sitemap = blogSlugs.filter((slug) => !redirected.has(slug)).map((slug) => ({
     url: `${BASE}/blog/${slug}`,

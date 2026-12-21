@@ -18,6 +18,8 @@ const REDIRECTED = [
   '9473-2',
   'best-youth-soccer-tournaments',
   'free-7-day-soccer-skills-challenge',
+  'the-hidden-problem-with-overcrowded-soccer-practices-2',
+  'the-idiot-parents-guide-to-training-your-own-child',
 ];
 const isRedirected = (slug: string) =>
   REDIRECTED.includes(slug) || slug.startsWith('help-bring-anytime-soccer-training-to-your-team-for-free-');

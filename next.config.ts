@@ -170,6 +170,11 @@ const nextConfig: NextConfig = {
         destination: 'https://media.anytime-soccer.com/wp-admin/:path*',
         permanent: false,
       },
+      // Exact-duplicate posts 301 to their full versions (Neil, 2026-12-20).
+      { source: '/blog/the-hidden-problem-with-overcrowded-soccer-practices-2', destination: '/blog/the-hidden-problem-with-overcrowded-soccer-practices', permanent: true },
+      { source: '/the-hidden-problem-with-overcrowded-soccer-practices-2', destination: '/blog/the-hidden-problem-with-overcrowded-soccer-practices', permanent: true },
+      { source: '/blog/the-idiot-parents-guide-to-training-your-own-child', destination: '/blog/theidiotsguidetotrainingyourchild', permanent: true },
+      { source: '/the-idiot-parents-guide-to-training-your-own-child', destination: '/blog/theidiotsguidetotrainingyourchild', permanent: true },
 ...blogRedirects,
     ];
   },
