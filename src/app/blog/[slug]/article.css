@@ -206,3 +206,5 @@
    and light blue #1F4E79. In the blog template they use the template's Inter and ink colour. */
 .astpost .wp-content .ast-success-widget { font-family: inherit; color: var(--ink); line-height: 1.68; }
 .astpost .wp-content .ast-success-widget p { color: var(--ink); margin-bottom: 18px; line-height: 1.68; }
+/* "1,001" in red, "FREE SKILL MOVES" navy (Neil 2026-12-21). */
+.astpost .ast-cta .cta-link b .cta-num { color: #dc373e; }

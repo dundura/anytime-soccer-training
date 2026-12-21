@@ -9,7 +9,7 @@
  *  picks     Our Gear Picks, on gear posts in place of resources (disclosure first)
  */
 const ROWS = {
-  skill: { title: 'Free Skill Moves', action: 'Watch moves', href: '/moves', image: '/blog-article/skill.jpg' },
+  skill: { prefix: '1,001', title: 'Free Skill Moves', action: 'Watch moves', href: '/moves', image: '/blog-article/skill.jpg' },
   resources: { title: 'Free Soccer Resources', action: 'Explore', href: '/free-resource-hub', image: '/blog-article/resources.jpg' },
   picks: { title: 'Our Gear Picks', action: 'View picks', href: '/our-picks', image: 'https://media.anytime-soccer.com/wp-content/uploads/2026/01/adidas-mls-soccer-ball.jpg' },
 } as const;
@@ -17,13 +17,13 @@ const ROWS = {
 export const AMAZON_DISCLOSURE = 'As an Amazon Associate we earn from qualifying purchases.';
 
 export default function ArticleCta({ kind, disclosure = false }: { kind: keyof typeof ROWS; disclosure?: boolean }) {
-  const r = ROWS[kind];
+  const r: { prefix?: string; title: string; action: string; href: string; image: string } = ROWS[kind];
   return (
     <aside className="ast-cta" data-kind={kind}>
       {disclosure && <p className="earn">{AMAZON_DISCLOSURE}</p>}
       <a className="cta-link" href={r.href}>
         <img alt="" width={110} height={62} src={r.image} loading="lazy" decoding="async" />
-        <b>{r.title}</b>
+        <b>{r.prefix && <span className="cta-num">{r.prefix} </span>}{r.title}</b>
         <span>{r.action} <span aria-hidden="true">→</span></span>
       </a>
     </aside>
