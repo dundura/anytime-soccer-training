@@ -15,7 +15,7 @@ export const SKILLS: Skill[] = [
   { name: 'And More', img: 'partner', tag: 'Play with teammates', title: 'Passing, games & agility', copy: 'Want more touches between practices? A wall or a partner is all your child needs to practice passing and receiving.', items: ['Wall, rebounder and partner passing', 'Fun games like tag and races', 'Warmups, stretching and agility'], video: 'fkHIe88Cwqo' },
 ];
 
-const JOIN = 'https://app.anytime-soccer.com/auth/registerFree';
+const JOIN = '/pricing'; // Start training free goes to pricing (Neil 2026-12-20)
 
 function usePlayer() {
   const ref = useRef<HTMLDialogElement>(null);
