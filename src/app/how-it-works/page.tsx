@@ -130,7 +130,7 @@ export default function HowItWorksPage() {
               <div>
                 <div className="rounded-[20px] overflow-hidden shadow-[0_25px_80px_rgba(15,49,84,0.15)]">
                   <iframe
-                    src="https://www.youtube.com/embed/R__kQPcB2EM?si=z9fBCg2ddkFX3BeB"
+                    src="https://www.youtube.com/embed/r54wD8GKgSU?si=z9fBCg2ddkFX3BeB"
                     className="w-full aspect-video block border-none"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen

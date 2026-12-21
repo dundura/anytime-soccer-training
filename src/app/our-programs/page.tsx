@@ -21,7 +21,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--op-inter' });
 const oswald = Oswald({ subsets: ['latin'], weight: '700', variable: '--op-oswald' });
 
 const JOIN = '/pricing'; // Start training free goes to pricing (Neil 2026-12-20)
-const HOW_IT_WORKS_VIDEO = 'R__kQPcB2EM';
+const HOW_IT_WORKS_VIDEO = 'r54wD8GKgSU';
 
 export default function OurProgramsPage() {
   return (
