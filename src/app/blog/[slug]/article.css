@@ -194,7 +194,8 @@
 .astpost .wp-content .instagram-media { min-width: 0 !important; max-width: 100% !important; }
 
 /* Subheadings in the article body are black (Neil 2026-12-21), including old posts that
-   colored their headings inline. The red number badge keeps its white digits. */
-.astpost .wp-content :is(h2, h3, h4, h5, h6),
-.astpost .wp-content :is(h2, h3, h4, h5, h6) :not(.ast-num) { color: #111 !important; }
+   colored their headings inline. Headings a post sets in white (on its own dark box) stay
+   white. The red number badge keeps its white digits. */
+.astpost .wp-content :is(h2, h3, h4, h5, h6):not([style*="color:#fff" i], [style*="color: #fff" i], [style*="color:white" i], [style*="color: white" i]),
+.astpost .wp-content :is(h2, h3, h4, h5, h6):not([style*="color:#fff" i], [style*="color: #fff" i], [style*="color:white" i], [style*="color: white" i]) :not(.ast-num) { color: #111 !important; }
 .astpost .wp-content :is(h2, h3, h4, h5, h6) .ast-num { color: #fff !important; }
