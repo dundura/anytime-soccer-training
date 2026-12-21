@@ -16,7 +16,8 @@
 .op-hero .op-wrap{min-height:clamp(455px,36vw,620px);display:grid;align-content:center;padding:46px 0}
 .op h1{font:700 clamp(44px,4.3vw,66px)/1.08 var(--op-oswald),Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:-1.7px;color:#fff}
 .op .op-hero p{color:#fff;max-width:min(42vw,461px);font-size:18px;margin:20px 0 24px}
-.op-actions{gap:12px;flex-wrap:wrap}
+.op-actions{gap:12px 22px;flex-wrap:wrap}
+.op-actions .op-watch{margin-top:0!important}
 .op-watch{gap:9px;font-size:14px;font-weight:bold;margin-top:22px;color:#fff!important}
 .op-circle{display:inline-grid;place-items:center;border:2px solid;border-radius:50%;width:23px;height:23px;font-size:10px;padding-left:2px}
 .op h2{font-size:clamp(28px,3vw,39px);letter-spacing:-1.4px;line-height:1.15;font-weight:700;color:var(--n)}

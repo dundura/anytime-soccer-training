@@ -34,8 +34,8 @@ export default function OurProgramsPage() {
           <p>You don{"’"}t need to have played soccer. Your child presses play and follows the step-by-step session.</p>
           <div className="op-actions">
             <a className="op-btn" href={JOIN}>Start training free</a>
+            <HowItWorksButton video={HOW_IT_WORKS_VIDEO} />
           </div>
-          <HowItWorksButton video={HOW_IT_WORKS_VIDEO} />
         </div>
       </section>
       <main className="op-wrap">
