@@ -11,7 +11,8 @@ const decode = (s: string) =>
   s.replace(/&#8217;|&#039;|&rsquo;/g, "'").replace(/&#8220;|&#8221;|&quot;/g, '"')
     .replace(/&#8211;|&#8212;/g, '-').replace(/&amp;|&#038;/g, '&').replace(/<[^>]+>/g, '').trim();
 
-export function seoTitle(raw: string): string | { absolute: string } {
+export function seoTitle(raw: string | undefined | null): string | { absolute: string } {
+  if (!raw) return 'Anytime Soccer Training';
   const t = decode(raw);
   if ((t + BRAND).length <= MAX) return t;
   if (t.length <= MAX) return { absolute: t };
