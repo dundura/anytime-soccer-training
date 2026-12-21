@@ -192,3 +192,9 @@
 .astpost .wp-content :where(p, li, span, div, td, th, blockquote, strong, em, a)[style*="font-family" i] { font-family: inherit !important; }
 /* Instagram embeds ask for 326px minimum, wider than a 320px phone. */
 .astpost .wp-content .instagram-media { min-width: 0 !important; max-width: 100% !important; }
+
+/* Subheadings in the article body are black (Neil 2026-12-21), including old posts that
+   colored their headings inline. The red number badge keeps its white digits. */
+.astpost .wp-content :is(h2, h3, h4, h5, h6),
+.astpost .wp-content :is(h2, h3, h4, h5, h6) :not(.ast-num) { color: #111 !important; }
+.astpost .wp-content :is(h2, h3, h4, h5, h6) .ast-num { color: #fff !important; }
