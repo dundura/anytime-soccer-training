@@ -1,0 +1,194 @@
+/*
+ * Blog article template (blog redesign 2026-12-21), from Neil's Soccer-AEO design pack
+ * (article.css + calls.css). Everything is scoped to .astpost so nothing leaks into
+ * other pages. White page, navy #0F3154, red #DC373E, Oswald headlines, Inter body.
+ */
+.astpost {
+  --navy: #0f3154; --dark: #0b2948; --ink: #24374b; --muted: #52657a; --line: #dbe4ed;
+  --team: #dc373e; --red-text: #b42131; --tint: #f3f6fa;
+  --oswald: var(--font-oswald), Oswald, Impact, 'Arial Narrow', sans-serif;
+  --inter: var(--font-inter), Inter, Arial, sans-serif;
+  background: #fff; color: var(--ink);
+  font: 400 18px/1.68 var(--inter);
+  overflow-wrap: break-word;
+}
+.astpost *, .astpost *::before, .astpost *::after { box-sizing: border-box; }
+.astpost :focus-visible { outline: 3px solid #175b9c; outline-offset: 3px; }
+.astpost .ast-shell { max-width: 1144px; margin: 0 auto; padding: 18px 32px 56px; }
+
+/* Breadcrumb */
+.astpost .ast-crumbs { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.astpost .ast-crumbs a { color: var(--navy); text-decoration: none; font-weight: 700; }
+.astpost .ast-crumbs a:hover { text-decoration: underline; }
+.astpost .ast-crumbs [aria-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60ch; }
+
+/* Header: angled category tabs, Oswald H1, byline */
+.astpost .ast-head { margin: 26px 0 20px; }
+.astpost .ast-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.astpost .ast-eyebrow, .astpost .ast-league {
+  display: inline-flex; align-items: center; color: #fff; background: var(--team);
+  font: 700 13px/1.4 var(--inter); letter-spacing: 1.1px; text-transform: uppercase;
+  padding: 6px 14px; transform: skewX(-7deg);
+}
+.astpost .ast-league { color: var(--dark); background: transparent; padding-left: 4px; }
+.astpost h1 {
+  font: 700 clamp(31px, 4.6vw, 57px)/1.06 var(--oswald); color: var(--dark);
+  text-transform: uppercase; letter-spacing: -0.02em; margin: 16px 0 14px; text-wrap: balance;
+}
+.astpost .ast-meta { margin: 0; color: #394f65; font-size: 15px; font-weight: 700; }
+.astpost .ast-meta > span:first-child { color: var(--dark); }
+.astpost .ast-disclosure { margin: 8px 0 0; font-size: 13px; color: #475569; }
+
+/* 16:9 lead image, original art kept whole (contain) */
+.astpost .ast-cover { margin: 0 0 32px; aspect-ratio: 16 / 9; width: 100%; background: var(--dark); box-shadow: 0 5px 0 var(--team); overflow: hidden; }
+.astpost .ast-hero { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; border-radius: 0; }
+
+/* Body layout */
+.astpost .ast-body { max-width: 760px; margin: 0 auto; }
+@media (min-width: 960px) {
+  .astpost .ast-body {
+    max-width: none; display: grid; grid-template-columns: minmax(205px, 1fr) minmax(0, 2.6fr);
+    column-gap: 48px; align-items: start;
+  }
+  .astpost .ast-body > .ast-lead, .astpost .ast-body > .ast-cta, .astpost .ast-body > .ast-story { grid-column: 2; }
+  .astpost .ast-body > .ast-contents { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; }
+  .astpost .ast-body > .ast-cta { margin-top: 4px; }
+}
+.astpost .ast-story:focus { outline: none; }
+
+/* Opening paragraph: the direct answer, a little larger */
+.astpost .ast-lead.wp-content p:first-of-type, .astpost .ast-lead.wp-content > :first-child:not(div):not(figure) { font-size: 20px; line-height: 1.55; color: var(--dark); }
+
+/* Table of contents */
+.astpost .ast-contents { font-size: 15px; line-height: 1.45; padding: 14px 0 8px; border-top: 4px solid var(--team); border-bottom: 1px solid var(--line); margin: 0 0 28px; }
+.astpost .ast-contents > b { display: block; font: 700 25px/1.1 var(--oswald); text-transform: uppercase; color: var(--dark); margin-bottom: 4px; }
+.astpost .ast-contents ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.astpost .ast-contents li { counter-increment: toc; margin: 0; }
+.astpost .ast-contents a {
+  display: flex; flex-flow: row nowrap; align-items: baseline; gap: 12px; padding: 10px 2px; min-height: 44px;
+  font-weight: 700; color: var(--dark); text-decoration: none; border-bottom: 1px solid var(--line);
+}
+.astpost .ast-contents li:last-child a { border-bottom: 0; }
+.astpost .ast-contents a::before {
+  content: counter(toc, decimal-leading-zero); flex: 0 0 auto; min-inline-size: 2.2ch; white-space: nowrap;
+  font: 700 18px/1 var(--oswald); color: var(--team); font-variant-numeric: tabular-nums;
+}
+.astpost .ast-contents a::after { content: '↓'; margin-left: auto; color: var(--team); flex: none; padding-left: 6px; }
+.astpost .ast-contents a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Post content (stored WordPress / hand-built HTML) ---------- */
+.astpost .wp-content { font: 400 18px/1.68 var(--inter); color: var(--ink); }
+.astpost .wp-content p { color: var(--ink); line-height: 1.68; margin: 0 0 18px; }
+.astpost .wp-content li { color: var(--ink); line-height: 1.6; }
+.astpost .wp-content strong { color: var(--dark); }
+.astpost .wp-content a { color: var(--red-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 600; }
+.astpost .wp-content a:hover { color: var(--team); }
+.astpost .wp-content h2, .astpost .wp-content h3, .astpost .wp-content h4 { color: var(--dark); scroll-margin-top: 84px; }
+.astpost .wp-content h2:where(:not(.ast-h1-as-h2)) {
+  font: 700 36px/1.1 var(--oswald); letter-spacing: -0.01em; margin: 44px 0 14px; text-wrap: balance;
+}
+.astpost .wp-content h3 { font: 700 23px/1.25 var(--inter); margin: 30px 0 10px; }
+.astpost .wp-content h3.ast-numbered { font: 700 28px/1.15 var(--oswald); }
+.astpost .wp-content h2:where(:not(.ast-h1-as-h2)) + p, .astpost .wp-content h3 + p { margin-top: 0; }
+/* Numbered headings: the two digits stay together in one horizontal badge; only the text wraps. */
+.astpost .wp-content .ast-numbered { display: flex; flex-flow: row nowrap; align-items: baseline; gap: 14px; }
+.astpost .wp-content .ast-num {
+  flex: 0 0 auto; min-inline-size: 1.9em; text-align: center; white-space: nowrap; word-break: keep-all;
+  font: 700 0.75em/1 var(--oswald); font-variant-numeric: tabular-nums; color: #fff; background: var(--team);
+  padding: 6px 9px; transform: skewX(-7deg); border-radius: 3px; position: relative; top: -0.08em;
+}
+.astpost .wp-content .ast-htext { min-width: 0; flex: 1 1 auto; }
+.astpost .wp-content img { border-radius: 6px; height: auto; max-width: 100%; }
+.astpost .wp-content iframe { max-width: 100%; }
+.astpost .wp-content table { display: block; overflow-x: auto; max-width: 100%; }
+@media (min-width: 700px) { .astpost .wp-content table { display: table; } }
+.astpost .wp-content blockquote { background: #fff; border-left: 4px solid var(--team); padding: 6px 0 6px 20px; font-style: normal; }
+.astpost .wp-content hr { border-top: 1px solid var(--line); margin: 36px 0; }
+
+/* Legacy pasted call-to-action buttons and boxes become editorial text links: no fills, no banners. */
+.astpost .wp-content a.cta-button, .astpost .wp-content .cta-box a, .astpost .wp-content .cta a {
+  display: inline-block; background: transparent !important; color: var(--red-text) !important; padding: 4px 0 !important;
+  margin: 4px 22px 4px 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  font: 700 16px/1.4 var(--inter) !important; text-decoration: none !important;
+}
+.astpost .wp-content a.cta-button::after { content: ' →'; }
+.astpost .wp-content a.cta-button:hover, .astpost .wp-content .cta-box a:hover { text-decoration: underline !important; }
+.astpost .wp-content :is([style*="#0f3154" i], [style*="#1f4e79" i], [style*="#0b2948" i], [style*="#1e3a5f" i]) a.cta-button { color: #fff !important; text-decoration: underline !important; }
+.astpost .wp-content .cta-box, .astpost .wp-content .cta {
+  background: #fff !important; border: 0 !important; border-block: 1px solid #d5dfe6 !important; border-radius: 0 !important;
+  box-shadow: none !important; padding: 14px 0 !important; margin: 26px 0 !important; color: var(--ink) !important;
+}
+
+/* ---------- Editorial CTA rows (calls.css) ---------- */
+.astpost .ast-cta { container-type: inline-size; max-width: 720px; margin: 24px 0; background: #fff; }
+.astpost .ast-cta a.cta-link { display: flex; align-items: center; gap: 18px; padding: 10px 0; border-block: 1px solid #d5dfe6; text-decoration: none; color: var(--navy); background: #fff; }
+.astpost .ast-cta .cta-link img { width: 110px; height: 62px; object-fit: cover; flex: none; border-radius: 4px; margin: 0; }
+.astpost .ast-cta[data-kind=skill] img { object-position: 50% 87%; }
+.astpost .ast-cta[data-kind=picks] img { object-fit: contain; }
+.astpost .ast-cta .cta-link b { font: 700 25px/1.12 var(--oswald); letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; }
+.astpost .ast-cta .cta-link > span { margin-left: auto; color: #bd2432; font: 700 14px/1.35 var(--inter); white-space: nowrap; }
+.astpost .ast-cta a.cta-link:is(:focus-visible, :hover) > span { text-decoration: underline; text-underline-offset: 4px; }
+.astpost .ast-cta p.earn { margin: 0 0 7px; color: #475569; font: 400 13px/1.45 var(--inter); }
+@container (max-width: 515px) {
+  .astpost .ast-cta a.cta-link { display: grid; grid-template-columns: 84px 1fr; gap: 4px 12px; padding: 9px 0; }
+  .astpost .ast-cta .cta-link img { grid-row: 1 / 3; width: 84px; height: 54px; }
+  .astpost .ast-cta .cta-link b { align-self: end; font-size: 19px; }
+  .astpost .ast-cta .cta-link > span { align-self: start; margin: 0; font-size: 13px; white-space: normal; }
+}
+@container (max-width: 330px) {
+  .astpost .ast-cta a.cta-link { grid-template-columns: 70px 1fr; }
+  .astpost .ast-cta .cta-link img { width: 70px; }
+  .astpost .ast-cta .cta-link b { font-size: 17px; }
+}
+
+/* Mid-article gear: disclosure + Our Gear Picks row + 1-2 products */
+.astpost .ast-gear { margin: 30px 0; }
+.astpost .ast-gear .ast-cta { margin: 0; }
+.astpost .ast-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; border-bottom: 1px solid #d5dfe6; }
+.astpost .ast-product { display: flex; align-items: center; gap: 12px; padding: 12px 0; font-size: 14px; line-height: 1.45; color: var(--muted); text-decoration: none; }
+.astpost .ast-product img { width: 76px; height: 76px; object-fit: contain; flex: none; margin: 0; }
+.astpost .ast-product b { display: block; color: var(--navy); font-size: 16px; margin-bottom: 3px; }
+.astpost .ast-product em { display: block; font-style: normal; color: #bd2432; font-weight: 700; margin-top: 4px; }
+.astpost .ast-product:hover em { text-decoration: underline; }
+@media (max-width: 600px) { .astpost .ast-products { grid-template-columns: 1fr; } }
+
+/* You may also like */
+.astpost .ast-related { margin-top: 48px; border-top: 5px solid var(--team); padding-top: 18px; }
+.astpost .ast-related h2 { font: 700 34px/1.1 var(--oswald); text-transform: uppercase; color: var(--dark); margin: 0 0 18px; }
+.astpost .ast-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; }
+@media (min-width: 960px) { .astpost .ast-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.astpost .ast-rec { display: block; text-decoration: none; color: var(--navy); font-weight: 700; font-size: 17px; line-height: 1.3; }
+.astpost .ast-rec img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 8px; background: #eff3f7; }
+.astpost .ast-rec small { display: block; color: #bd2432; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin: 10px 0 4px; }
+.astpost .ast-rec:hover img { outline: 3px solid var(--team); }
+.astpost .ast-rec:hover > span { text-decoration: underline; text-underline-offset: 3px; }
+.astpost .ast-related-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 18px 0 0; font-size: 14px; }
+.astpost .ast-related-links a { color: var(--navy); font-weight: 700; text-decoration: none; padding: 10px 0; }
+.astpost .ast-related-links a:hover { text-decoration: underline; }
+
+/* Phones */
+@media (max-width: 600px) {
+  .astpost { font-size: 17px; line-height: 1.62; }
+  .astpost .ast-shell { padding: 12px 20px 36px; }
+  .astpost .ast-head { margin: 18px 0 14px; }
+  .astpost .ast-eyebrow, .astpost .ast-league { font-size: 10px; padding: 5px 8px; letter-spacing: 0.6px; }
+  .astpost h1 { font-size: clamp(31px, 8.7vw, 44px); margin: 12px 0; }
+  .astpost .ast-meta { font-size: 13px; }
+  .astpost .ast-cover { width: calc(100% + 40px); margin: 0 -20px 24px; }
+  .astpost .wp-content { font-size: 17px; }
+  .astpost .ast-lead.wp-content p:first-of-type, .astpost .ast-lead.wp-content > :first-child:not(div):not(figure) { font-size: 18px; }
+  .astpost .wp-content h2:where(:not(.ast-h1-as-h2)) { font-size: 27px; margin-top: 34px; }
+  .astpost .wp-content .ast-numbered { gap: 10px; }
+  .astpost .wp-content h3.ast-numbered { font-size: 23px; }
+  .astpost .ast-related h2 { font-size: 29px; }
+  .astpost .ast-grid { display: block; }
+  .astpost .ast-rec { display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .astpost .ast-rec img { width: 40%; flex: none; }
+  .astpost .ast-rec small { margin: 0 0 4px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .astpost * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Old posts set their own fonts inline (e.g. Georgia); the template keeps one type system. */
+.astpost .wp-content :where(p, li, span, div, td, th, blockquote, strong, em, a)[style*="font-family" i] { font-family: inherit !important; }
+/* Instagram embeds ask for 326px minimum, wider than a 320px phone. */
+.astpost .wp-content .instagram-media { min-width: 0 !important; max-width: 100% !important; }
