@@ -199,3 +199,6 @@
 .astpost .wp-content :is(h2, h3, h4, h5, h6):not([style*="color:#fff" i], [style*="color: #fff" i], [style*="color:white" i], [style*="color: white" i]),
 .astpost .wp-content :is(h2, h3, h4, h5, h6):not([style*="color:#fff" i], [style*="color: #fff" i], [style*="color:white" i], [style*="color: white" i]) :not(.ast-num) { color: #0f3154 !important; }
 .astpost .wp-content :is(h2, h3, h4, h5, h6) .ast-num { color: #fff !important; }
+/* Bold labels ("Pro Tip:", "Why It Works:") are solid navy and bold too, except text a post sets in white. */
+.astpost .wp-content :is(strong, b):not([style*="color:#fff" i], [style*="color: #fff" i], [style*="color:white" i], [style*="color: white" i]) { color: #0f3154 !important; font-weight: 700 !important; }
+.astpost .wp-content :is(h2, h3, h4, h5, h6) { font-weight: 700 !important; opacity: 1 !important; }
