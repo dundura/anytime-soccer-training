@@ -182,7 +182,7 @@ export default function ForCoachesLearnPage() {
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <a
-              href="https://anytime-soccer.com/team-demo-request-anytime-soccer-training/"
+              href="/team-demo-request-anytime-soccer-training"
               className="bg-red text-white! font-bold text-base py-4 px-8 rounded-full no-underline hover:bg-red-dark transition-all hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(220,55,62,0.35)] inline-block"
             >
               Request Team Demo →

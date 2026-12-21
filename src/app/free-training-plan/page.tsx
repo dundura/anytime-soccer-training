@@ -77,7 +77,7 @@ export default function FreeTrainingPlanPage() {
                 </p>
                 <div className="flex flex-wrap gap-4 mb-10">
                   <a
-                    href="https://anytime-soccer.com/team-demo-request-anytime-soccer-training/"
+                    href="/team-demo-request-anytime-soccer-training"
                     className="bg-red hover:bg-red-dark text-white px-8 py-4 rounded-full font-bold text-base transition-all hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(220,55,62,0.35)] hover:shadow-[0_6px_25px_rgba(220,55,62,0.45)] inline-flex items-center gap-2"
                   >
                     Request Team Demo →

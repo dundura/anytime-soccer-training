@@ -22,7 +22,7 @@ const sections: Section[] = [
     steps: [
       {
         text: "Book a 20-minute demo with Neil (online or phone)",
-        link: { href: "https://anytime-soccer.com/team-demo-request-anytime-soccer-training/", label: "Book Demo" },
+        link: { href: "/team-demo-request-anytime-soccer-training", label: "Book Demo" },
       },
       {
         text: (<>Submit team roster to <strong className="text-navy">Megan Chambers</strong> (skip if club already submitted)</>),

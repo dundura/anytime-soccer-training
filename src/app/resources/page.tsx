@@ -39,7 +39,7 @@ export default function ResourcesPage() {
                 </form>
               </div>
               <a
-                href="https://anytime-soccer.com/category/blog/"
+                href="/category/blog"
                 className="bg-red text-white! font-bold text-sm py-3 px-7 rounded-full no-underline hover:bg-red-dark transition-all hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(220,55,62,0.35)] hover:shadow-[0_6px_25px_rgba(220,55,62,0.45)] whitespace-nowrap inline-block"
               >
                 View All Posts →
