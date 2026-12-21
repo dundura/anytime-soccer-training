@@ -16,8 +16,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 /**
  * Gives every editorial H2 a stable id (the same ids the old template made, so old
  * #bookmarks still work) and a horizontal 01, 02, 03 badge, and returns the list for the
- * table of contents. A post with no H2s falls back to its H3s. A leading "1. " that matches the badge is dropped from the visible
- * heading, so a listicle doesn't read "01 1. Weekly Plans"; any other number stays.
+ * table of contents. A post with no H2s falls back to its H3s. A leading "1. " is dropped from the visible
+ * heading, so a listicle doesn't read "01 1. Weekly Plans".
  */
 export function numberSections(html: string): { toc: TocItem[]; html: string; level: 2 | 3 | 0 } {
   const hasH2 = /<h2[^>]*>[\s\S]*?\S[\s\S]*?<\/h2>/i.test(html.replace(/<h2[^>]*data-toc-skip[^>]*>[\s\S]*?<\/h2>/gi, ''));
@@ -36,7 +36,8 @@ export function numberSections(html: string): { toc: TocItem[]; html: string; le
     if (used.has(id)) { const k = used.get(id)! + 1; used.set(id, k); id = `${id}-${k}`; } else used.set(id, 1);
     toc.push({ id, text: decodeText(text).replace(/\s+/g, ' ') });
     let body = inner;
-    if (lead && Number(lead[1]) === n) body = inner.replace(/^(\s*(?:<[^>]+>\s*)*)\d+[.):]\s*/, '$1');
+    // The badge carries the number, as the contents list already did (it never showed "3.").
+    if (lead && /^\d+\.\s/.test(raw)) body = inner.replace(/^(\s*(?:<[^>]+>\s*)*)\d+[.):]\s*/, '$1');
     const cls = /\bclass="/.test(attrs) ? attrs.replace(/\bclass="/, 'class="ast-numbered ') : `${attrs} class="ast-numbered"`;
     return `<h${level} id="${id}"${cls} tabindex="-1"><span class="ast-num" aria-hidden="true">${pad(n)}</span><span class="ast-htext">${body}</span></h${level}>`;
   });
