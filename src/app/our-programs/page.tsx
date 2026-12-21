@@ -31,7 +31,7 @@ export default function OurProgramsPage() {
         <div className="op-photo" />
         <div className="op-wrap">
           <h1>Help your child<br />get better at home</h1>
-          <p>You don{"’"}t need to have played soccer. Your child presses play and follows the coach, one skill at a time.</p>
+          <p>You don{"’"}t need to have played soccer. Your child presses play and follows the step-by-step session.</p>
           <div className="op-actions">
             <a className="op-btn" href={JOIN}>Start training free</a>
           </div>
