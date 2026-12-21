@@ -202,3 +202,7 @@
 /* Bold labels ("Pro Tip:", "Why It Works:") are solid navy and bold too, except text a post sets in white. */
 .astpost .wp-content :is(strong, b):not([style*="color:#fff" i], [style*="color: #fff" i], [style*="color:white" i], [style*="color: white" i]) { color: #0f3154 !important; font-weight: 700 !important; }
 .astpost .wp-content :is(h2, h3, h4, h5, h6) { font-weight: 700 !important; opacity: 1 !important; }
+/* 414 older posts sit in <div class="ast-success-widget">, which globals.css sets in Georgia
+   and light blue #1F4E79. In the blog template they use the template's Inter and ink colour. */
+.astpost .wp-content .ast-success-widget { font-family: inherit; color: var(--ink); line-height: 1.68; }
+.astpost .wp-content .ast-success-widget p { color: var(--ink); margin-bottom: 18px; line-height: 1.68; }
