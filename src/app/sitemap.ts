@@ -9,7 +9,7 @@ const BASE = "https://www.anytime-soccer.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogSlugs = getAllSlugs();
   // Team "getting started" pages are noindex and left out (see isTeamGettingStartedPage)
-  const catchAllSlugs = getIndexableCatchAllSlugs();
+  const catchAllSlugs = getIndexableCatchAllSlugs().filter((s) => s !== "getting-started-with-anytime-soccer-training") /* 301s to the blog post */;
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
@@ -68,6 +68,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "9473-2",
     "7-best-soccer-coaching-apps",
     "5-best-soccer-rebounders-for-players-and-coaches-in-2025",
+    // SEO check 2026-12-20: these 301 too
+    "free-7-day-soccer-skills-challenge",
   ]);
   const blogPages: MetadataRoute.Sitemap = blogSlugs.filter((slug) => !redirected.has(slug)).map((slug) => ({
     url: `${BASE}/blog/${slug}`,

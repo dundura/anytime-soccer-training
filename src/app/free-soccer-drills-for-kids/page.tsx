@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import BeginnerAdPage from '@/components/BeginnerAdPage';
 
 export const metadata: Metadata = {
-  title: 'Free 7-Day Soccer Training Plan | Anytime Soccer Training',
+  title: { absolute: 'Free 7-Day Soccer Training Plan | Anytime Soccer Training' },
   description: 'Get a free 7-day soccer training plan delivered to your inbox. Follow-along video training, just 10 minutes a day. Perfect for ages 6-14.',
   openGraph: {
     title: 'Free 7-Day Soccer Training Plan | Anytime Soccer Training',

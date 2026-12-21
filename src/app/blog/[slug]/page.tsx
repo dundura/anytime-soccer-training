@@ -57,7 +57,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return { title: 'Post Not Found' };
   const description = post.excerpt
     ? post.excerpt.length > 160 ? post.excerpt.substring(0, 157) + '...' : post.excerpt
-    : getExcerpt(post.content, 160);
+    : getExcerpt(post.content, 160)
+      // Video- or form-only posts have no text to excerpt (SEO check 2026-12-20).
+      || `${post.title.replace(/&amp;/g, '&')}. Free tips and follow-along soccer training for kids from Anytime Soccer Training.`.slice(0, 160);
   const url = `https://www.anytime-soccer.com/blog/${slug}`;
   return {
     title: post.title,
