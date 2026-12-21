@@ -66,3 +66,8 @@
 
 .op-free{grid-template-columns:1fr 1.12fr;margin:8px 0 54px}
 @media(max-width:800px){.op-free{grid-template-columns:1fr;margin-bottom:32px}.op-free .op-cover{grid-row:1}}
+
+/* Skill picker sits in one white callout box (Neil 2026-12-20). */
+.op-whitebox{background:#fff;border:1px solid #dbe4ea;border-radius:17px;padding:40px 30px 30px;margin:48px 0 18px;box-shadow:0 10px 30px rgba(15,49,84,.08)}
+.op-whitebox .op-panel{box-shadow:none}
+@media(max-width:800px){.op-whitebox{padding:24px 14px 14px;margin-top:28px}}

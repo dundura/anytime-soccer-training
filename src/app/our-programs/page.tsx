@@ -39,7 +39,7 @@ export default function OurProgramsPage() {
         </div>
       </section>
       <main className="op-wrap">
-        <section className="op-catalog">
+        <section className="op-catalog op-whitebox">
           <h2>What does your child <em>need to work on?</em></h2>
           <p className="op-intro">Pick a skill. There{"\u2019"}s a step-by-step program for it in our 5,000+ videos.</p>
           <ProgramsExplorer />
