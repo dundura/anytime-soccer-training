@@ -55,7 +55,7 @@
 .op-offer h2{font-size:28px;color:#fff}
 .op .op-offer p{color:#dfefff;margin-top:6px}
 .op-catalog h2,.op-offer h2,.op-steps h2{text-wrap:balance}
-.op-dialog{padding:0;border:none;border-radius:14px;width:min(92%,810px);color:#0f3154}
+.op-dialog{position:fixed;inset:0;margin:auto;height:fit-content;max-height:92vh;padding:0;border:none;border-radius:14px;width:min(92%,810px);color:#0f3154}
 .op-dialog::backdrop{background:#06192bc9}
 .op-dbar{background:#0f3154;color:#fff;padding:13px 20px;font-weight:bold;border-bottom:3px solid #dc373e;display:flex;justify-content:space-between;align-items:center}
 .op-dialog .op-btn{min-height:38px;display:inline-flex;align-items:center;border-radius:7px;background:#dc373e;color:#fff;font-weight:700;padding:0 16px;border:0;cursor:pointer}
