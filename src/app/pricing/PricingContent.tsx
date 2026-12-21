@@ -118,7 +118,7 @@ export default function PricingContent() {
             </svg>
             <span className="family-copy">
               <strong>More than one player?</strong>{' '}
-              <span aria-live="polite">Add players for {money(rate.extra)} each per {rate.unit}.</span>
+              <span aria-live="polite">Add a brother or sister for just {money(rate.extra)} a {rate.unit}.</span>
             </span>
             <span className="explain"><span>Family pricing</span><Chevron className="chev" /></span>
           </summary>
