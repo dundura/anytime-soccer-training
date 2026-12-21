@@ -44,9 +44,18 @@ export default function OurProgramsPage() {
           <p className="op-intro">Pick a skill. There{"\u2019"}s a step-by-step program for it in our 5,000+ videos.</p>
           <ProgramsExplorer />
         </section>
-        <section className="op-row op-offer">
-          <div><h2>Start with a free 10-minute ball mastery session</h2><p>Grab a ball and press play. No soccer background needed.</p></div>
-          <Link className="op-btn op-white" href="/free-10-minute-ball-mastery-session">Get the free session →</Link>
+        {/* Free session laid out like the skill card, copy left and picture right (Neil 2026-12-20). */}
+        <section className="op-panel op-pair op-free">
+          <div>
+            <div className="op-eyebrow">Free session</div>
+            <h2>Start with a free 10-minute ball mastery session</h2>
+            <p>Not sure where to begin? Grab a ball and press play. No soccer background needed.</p>
+            <ul><li>Sharper touches and control</li><li>Follow along, start to finish</li><li>Works in a living room or outside</li></ul>
+            <Link className="op-btn" href="/free-10-minute-ball-mastery-session" style={{ marginTop: 6 }}>Get the free session &nbsp;→</Link>
+          </div>
+          <Link className="op-cover" href="/free-10-minute-ball-mastery-session" aria-label="Get the free 10-minute ball mastery session">
+            <img src="/images/resources/thumbs/16-ten-minute-ball-mastery-v2.jpg" alt="Free 10-minute ball mastery session" /><span className="op-circle">▶</span>
+          </Link>
         </section>
       </main>
     </div>
