@@ -9,6 +9,7 @@ import BlogInlinePick from '@/components/BlogInlinePick';
 import { pickFor } from '@/lib/amazon-picks';
 import MovesUnlockForm from '@/components/MovesUnlockForm';
 import '../../moves/moves.css';
+import { seoTitle } from '@/lib/seoTitle';
 
 function slugify(text: string): string {
   return text
@@ -62,7 +63,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       || `${post.title.replace(/&amp;/g, '&')}. Free tips and follow-along soccer training for kids from Anytime Soccer Training.`.slice(0, 160);
   const url = `https://www.anytime-soccer.com/blog/${slug}`;
   return {
-    title: post.title,
+    title: seoTitle(post.title),
     description,
     alternates: { canonical: url },
     openGraph: {

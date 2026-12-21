@@ -6,6 +6,7 @@ import { PICKS, pickHref } from '@/lib/amazon-picks';
 import MoveTimer from '@/components/MoveTimer';
 import MoveVideo from '@/components/MoveVideo';
 import '../moves.css';
+import { seoTitle } from '@/lib/seoTitle';
 
 // One public page per skill move (v2 design, 2026-12-20): video + 20 s timer on
 // the left (first on phones), coaching text, gear and next moves on the right.
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = `${BASE}/${m.slug}`;
   const img = `/moves/thumbs/${m.slug}.jpg`;
   return {
-    title,
+    title: seoTitle(title),
     description,
     alternates: { canonical: url },
     openGraph: { title: `${title} | Anytime Soccer Training`, description, url, type: 'article', images: [{ url: img, width: 600, height: 800, alt: m.name }] },

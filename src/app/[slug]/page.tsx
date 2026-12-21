@@ -7,6 +7,7 @@ import { InlineScriptRunner } from '@/components/InlineScriptRunner';
 import LeadMagnetForms from '@/components/LeadMagnetForms';
 import AgeCalculator from '@/components/AgeCalculator';
 import { replaceLeadForms } from '@/lib/leadMagnets';
+import { seoTitle } from '@/lib/seoTitle';
 
 export async function generateStaticParams() {
   return getCatchAllSlugs().map((slug) => ({ slug }));
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!page) return { title: 'Page Not Found' };
   const description = PAGE_DESCRIPTIONS[slug];
   return {
-    title: page.title,
+    title: seoTitle(page.title),
     ...(description && { description }),
     // Team-only setup pages and junk/empty WordPress pages stay live but out of search results.
     ...(isHiddenFromSearch(page) && { robots: { index: false, follow: true } }),
