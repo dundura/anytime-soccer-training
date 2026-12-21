@@ -3,6 +3,7 @@ title: Protect College Sports Act: What Soccer Parents Should Know
 slug: protect-college-sports-act-what-soccer-parents-should-know
 label: The Inside Scoop · Special Edition
 youtube: IMEi-cMG4R8
+spotify: 50QuTsrB4N1Kt0D2YaDY6E
 date: Sun, 20 Dec 2026 12:00:00 +0000
 image: /images/blog/protect-college-sports-act-dave-morris.jpg
 excerpt: What the Protect College Sports Act means for your soccer player: transfers, international limits, NIL and the five-year clock, with former college coach Dave Morris.
