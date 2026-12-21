@@ -7,11 +7,12 @@ import { useEffect, useRef, useState } from 'react';
 
 type Skill = { name: string; img: string; tag: string; title: string; copy: string; items: string[]; video: string };
 
+// StoryBrand copy (Neil 2026-12-20): the child's problem, then the step-by-step answer. No promised results.
 export const SKILLS: Skill[] = [
-  { name: 'Ball Mastery', img: 'touch', tag: 'Master the ball', title: 'Ball mastery', copy: 'Help your child keep the ball close with quick touches using both feet.', items: ['1,000 Touch Ball Mastery', 'One-cone and two-cone drills', 'Lateral and dynamic footwork'], video: 'JRfulrCeTlM' },
-  { name: 'Juggling', img: 'air', tag: 'Control the ball in the air', title: 'Juggling & aerial control', copy: 'Start with a single touch and a catch. Build up to longer juggling runs and controlled finishes.', items: ['Beginner to advanced juggling', 'Partner and small-ball juggling', 'Aerial control and finishing'], video: 'tascEETaN8A' },
-  { name: 'Dribbling & 1v1', img: 'duel', tag: 'Beat a defender', title: 'Dribbling, 1v1 & finishing', copy: 'Practice a change of direction, accelerate past a defender and finish with a shot.', items: ['Freestyle and line-cone dribbling', '1v1 moves and games', 'Running with the ball and finishing'], video: 'l5yHsvwNXfs' },
-  { name: 'Passing & more', img: 'partner', tag: 'Connect with teammates', title: 'Passing, games & agility', copy: 'Use a wall or a partner to work on passing and receiving. Add a game to practice under pressure.', items: ['Wall, rebounder and partner passing', 'Chasing, racing and soccer tag', 'Warmups, stretching and agility'], video: 'mKefeI8Efs0' },
+  { name: 'Ball Mastery', img: 'touch', tag: 'Keep the ball close', title: 'Ball mastery', copy: 'Losing the ball under pressure? Short daily sessions help your child keep it close with both feet.', items: ['1,000 Touch Ball Mastery', 'One-cone and two-cone drills', 'Lateral and dynamic footwork'], video: 'JRfulrCeTlM' },
+  { name: 'Juggling', img: 'air', tag: 'Control the ball in the air', title: 'Juggling & aerial control', copy: 'Struggling with balls in the air? Your child starts with one touch and a catch, then builds up step by step.', items: ['Beginner to advanced juggling', 'Partner and small-ball juggling', 'Aerial control and finishing'], video: 'tascEETaN8A' },
+  { name: 'Dribbling & 1v1', img: 'duel', tag: 'Beat a defender', title: 'Dribbling, 1v1 & finishing', copy: 'Nervous about taking players on? Your child learns one move at a time, then uses it against a defender.', items: ['Freestyle and line-cone dribbling', '1v1 moves and games', 'Running with the ball and finishing'], video: 'l5yHsvwNXfs' },
+  { name: 'Passing & more', img: 'partner', tag: 'Play with teammates', title: 'Passing, games & agility', copy: 'Want more touches between practices? A wall or a partner is all your child needs to practice passing and receiving.', items: ['Wall, rebounder and partner passing', 'Fun games like tag and races', 'Warmups, stretching and agility'], video: 'mKefeI8Efs0' },
 ];
 
 const JOIN = 'https://app.anytime-soccer.com/auth/registerFree';
@@ -66,7 +67,7 @@ export default function ProgramsExplorer() {
           <h2>{s.title}</h2>
           <p>{s.copy}</p>
           <ul>{s.items.map((x) => <li key={x}>{x}</li>)}</ul>
-          <a className="op-link" href={JOIN}>Start training free &nbsp;→</a>
+          <a className="op-btn" href={JOIN} style={{ marginTop: 6 }}>Start training free &nbsp;→</a>
         </div>
       </div>
       {dialog}

@@ -40,8 +40,8 @@ export default function OurProgramsPage() {
       </section>
       <main className="op-wrap">
         <section className="op-catalog">
-          <h2>Explore <em>5,000+ training videos</em></h2>
-          <p className="op-intro">Pick a skill to see what your child can practice at home.</p>
+          <h2>What does your child <em>need to work on?</em></h2>
+          <p className="op-intro">Pick a skill. There{"\u2019"}s a step-by-step program for it in our 5,000+ videos.</p>
           <ProgramsExplorer />
         </section>
         <section className="op-row op-offer">
