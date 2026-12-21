@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { trackLead } from '@/lib/metaPixel';
 
 const SKILL_AREAS = [
   { label: 'Ball Mastery', icon: '⚽' },
@@ -18,7 +19,8 @@ const inputClass =
 
 type Step = 1 | 2 | 3;
 
-export default function TrainingPlanBuilder() {
+// leadName (optional): fires a Meta Pixel Lead with that name on success, used by /free-30-day-plan.
+export default function TrainingPlanBuilder({ leadName }: { leadName?: string } = {}) {
   const [step, setStep] = useState<Step>(1);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -56,6 +58,7 @@ export default function TrainingPlanBuilder() {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.message || 'Something went wrong');
       }
+      if (leadName) trackLead(leadName);
       setDone(true);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');

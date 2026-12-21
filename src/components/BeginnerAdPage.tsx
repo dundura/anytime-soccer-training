@@ -1,4 +1,5 @@
 // One-screen ad landing layout (Playbook step 12). Used by /go/beginner-parents and /free-soccer-drills-for-kids.
+import type { ReactNode } from 'react';
 import { SevenDayFormCard } from '@/components/SevenDayForm';
 
 const SHIELD = 'https://media.anytime-soccer.com/wp-content/uploads/2026/02/ast_logo_shield_only_blue.png';
@@ -16,7 +17,14 @@ function Stars() {
   );
 }
 
-export default function BeginnerAdPage({ menu = false }: { menu?: boolean } = {}) {
+// form/title/subtitle are optional so /free-30-day-plan (Step 3 test, 2026-12-21) can reuse the approved layout;
+// with no props the page is exactly the 7-day version.
+export default function BeginnerAdPage({
+  menu = false,
+  form,
+  title,
+  subtitle,
+}: { menu?: boolean; form?: ReactNode; title?: ReactNode; subtitle?: string } = {}) {
   return (
     <div className={`min-h-screen bg-gray-50 ${menu ? "" : "lg:h-screen lg:overflow-hidden"} flex flex-col`}>
       {/* Logo only on the ad page (no menu there); pages with the site menu skip it */}
@@ -31,17 +39,17 @@ export default function BeginnerAdPage({ menu = false }: { menu?: boolean } = {}
         {/* Headline names the problem */}
         <div className="text-center mb-6 lg:mb-8">
           <h1 className="text-3xl md:text-5xl font-black text-navy leading-tight">
-            Your player lacks <span className="text-red">confidence</span> on the ball?
+            {title ?? <>Your player lacks <span className="text-red">confidence</span> on the ball?</>}
           </h1>
           <p className="text-gray-600 text-lg md:text-xl mt-3">
-            This program fixes that with short, easy follow-along sessions at home.
+            {subtitle ?? 'This program fixes that with short, easy follow-along sessions at home.'}
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
           {/* Form: first on phones, right on desktop */}
           <div className="order-1 lg:order-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
-            <SevenDayFormCard subtitle="Sharper touches, quicker feet and real confidence in 7 days." />
+            {form ?? <SevenDayFormCard subtitle="Sharper touches, quicker feet and real confidence in 7 days." />}
           </div>
 
           {/* Proof */}
