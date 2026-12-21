@@ -1,0 +1,31 @@
+name: IndexNow new blog posts
+# Daily: send new blog/article links on anytime-soccer.com, soccer-near-me.com and
+# myguestplayers.com to Bing + other IndexNow engines (Bing feeds ChatGPT/Copilot).
+# Compares each sitemap with the list saved by the previous run (Actions cache).
+on:
+  schedule:
+    - cron: "0 13 * * *"   # 8 AM ET
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/indexnow
+      - uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-state
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: indexnow-state-
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/indexnow/submit-new.mjs
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .indexnow-state
+          key: indexnow-state-${{ github.run_id }}
