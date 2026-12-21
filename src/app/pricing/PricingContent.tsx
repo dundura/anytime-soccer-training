@@ -7,8 +7,8 @@ import './pricing.css';
 // kept in integer cents. The Monthly/Annual switch only changes what is shown; both player
 // buttons open free registration, as before, so checkout and payments are unchanged.
 const RATES = {
-  annual: { player: 5998, extra: 1998, unit: 'year', label: 'Annual', hint: 'About $5 a month · Cancel anytime' },
-  monthly: { player: 989, extra: 399, unit: 'month', label: 'Monthly', hint: 'Billed monthly · Cancel anytime' },
+  annual: { player: 5998, extra: 1998, unit: 'year', label: 'Annual', hint: 'Billed yearly at $59.98 · Cancel anytime' },
+  monthly: { player: 998, extra: 399, unit: 'month', label: 'Monthly', hint: 'Billed monthly · Cancel anytime' },
 } as const;
 type Billing = keyof typeof RATES;
 
@@ -72,7 +72,12 @@ export default function PricingContent() {
             </div>
             <div className="body">
               <div aria-live="polite" aria-atomic="true">
-                <div className="price"><strong>{money(rate.player)}</strong><span>/ {rate.unit}</span></div>
+                {billing === 'annual' ? (
+                  // $59.98 / 12 = $4.998, shown as $5 a month; the yearly charge is stated right below.
+                  <div className="price"><strong>$5</strong><span>/ month</span></div>
+                ) : (
+                  <div className="price"><strong>{money(rate.player)}</strong><span>/ {rate.unit}</span></div>
+                )}
                 <p className="term">{rate.hint}</p>
               </div>
               <a className="button primary" href={REGISTER} aria-describedby="enroll-note">Get All Access</a>
