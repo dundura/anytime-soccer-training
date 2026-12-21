@@ -26,7 +26,7 @@ const HOW_IT_WORKS_VIDEO = 'R__kQPcB2EM';
 export default function OurProgramsPage() {
   return (
     <div className={`op ${inter.variable} ${oswald.variable}`}>
-      {/* StoryBrand, kept short (Neil 2026-12-20): what the parent wants, a 3-step plan, the programs, one offer. */}
+      {/* StoryBrand, kept short (Neil 2026-12-20): what the parent wants, the programs, one offer (3 steps removed, Neil 2026-12-20). */}
       <section className="op-hero">
         <div className="op-photo" />
         <div className="op-wrap">
@@ -39,15 +39,7 @@ export default function OurProgramsPage() {
         </div>
       </section>
       <main className="op-wrap">
-        <section className="op-panel op-steps" style={{ marginTop: 48 }}>
-          <h2>Three simple steps</h2>
-          <div className="op-three">
-            <div><b>1</b><h3>Pick a skill</h3><p>Ball mastery, juggling, dribbling or passing.</p></div>
-            <div><b>2</b><h3>Press play</h3><p>The coach shows each move in slow motion, then your child follows along with the timer.</p></div>
-            <div><b>3</b><h3>See the progress</h3><p>Track completed sessions and set weekly goals together.</p></div>
-          </div>
-        </section>
-        <section className="op-catalog" style={{ paddingTop: 0 }}>
+        <section className="op-catalog">
           <h2>Explore <em>5,000+ training videos</em></h2>
           <p className="op-intro">Pick a skill to see what your child can practice at home.</p>
           <ProgramsExplorer />
