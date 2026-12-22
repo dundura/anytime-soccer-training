@@ -93,7 +93,7 @@ You can still move without losing a year if:
 - you face harassment, or
 - your team gets cut.
 
-Moving from a junior college to a four-year school doesn't use up the free transfer.
+Be careful with junior college. The move from a two-year school to a four-year school can use up the one free transfer. Plan that move before you make it.
 
 ### Why the portal needed a reset
 
@@ -159,7 +159,7 @@ If coaches can't cut a scholarship player for performance, they need players who
 
 ### Junior college becomes a smart option
 
-A player could spend two years at a junior college, keep developing, and still have three or four seasons left at a four-year school. Some four-year coaches may even prefer that player to a high schooler, because they already have college minutes.
+A player could spend two years at a junior college, keep developing, and still have three or four seasons left at a four-year school. Some four-year coaches may even prefer that player to a high schooler, because they already have college minutes. Just remember that the move up can use your one free transfer, so look closely at where that junior college's players usually end up.
 
 ### Fewer "surprise" champions in men's soccer
 
@@ -242,6 +242,6 @@ Yes, in NCAA Division I and II. Players get five seasons in five years, starting
 No. Scholarships can't be reduced or taken away for performance or injury.
 
 ### Does going to junior college use up my free transfer?
-No. Moving from a junior college to a four-year school doesn't count against it.
+It can. The move from a junior college to a four-year school can use up the one free transfer, so plan it carefully.
 
 *Source: numbers and analysis from TopDrawerSoccer, "[Protect College Sports Act Impact on Soccer](https://www.topdrawersoccer.com/)" by Victor Olorunfemi, December 21, 2026.*
