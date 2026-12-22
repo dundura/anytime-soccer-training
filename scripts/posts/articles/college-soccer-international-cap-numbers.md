@@ -3,7 +3,7 @@ title: College Soccer's 20% International Cap, by the Numbers
 slug: college-soccer-international-cap-numbers
 label: College Soccer · Parent Guide
 date: Mon, 21 Dec 2026 21:00:00 +0000
-image: /images/blog/protect-college-sports-act-dave-morris.jpg
+image: /images/blog/college-soccer-international-cap-numbers.jpg
 excerpt: How the 20% international cap, one free transfer and five-year eligibility in the Protect College Sports Act change college soccer for your child.
 categories: Blog, College Soccer, Parent Guide
 tags: college soccer international cap, protect college sports act, college soccer, college recruiting, transfer portal, five-for-five, international players, soccer parents
