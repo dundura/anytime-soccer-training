@@ -16,3 +16,6 @@
 .ast-latest .pod .listen{color:#fff;font-weight:700;margin-top:4px}
 .ast-latest .card:hover .title,.ast-latest .pod:hover .listen,.ast-latest .all:hover{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:800px){.ast-latest .grid{grid-template-columns:1fr}.ast-latest .pod{flex-direction:column;align-items:flex-start}.ast-latest .pod img{width:100%;max-width:none}.ast-latest .inner{padding:36px 5%}}
+/* Titles in the same font as the /blog cards (Neil 2026-12-22): Geist 800, uppercase. */
+.ast-latest .card .title,.ast-latest .pod .title{font-family:Geist,'Geist Fallback',system-ui,-apple-system,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:1.2}
+.ast-latest .card .title{font-size:21px}
