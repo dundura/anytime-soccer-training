@@ -122,15 +122,9 @@ You can't control the law. You can control how ready your child is.
 3. **Keep junior college on the list.** It's now a real path, not a backup.
 4. **Keep it about their love of the game.** The rules will keep changing. A player who loves to train keeps getting better no matter what.
 
-## You may also want to hear
+[[workout]]
 
-**The Inside Scoop, Special Edition: Protect College Sports Act, What Soccer Parents Should Know.** I sat down with Dave Morris, a college coach for about two decades and CEO of College Athletic Advisor, to talk about what this law really means for your family.
-
-- Read it: [Protect College Sports Act: What Soccer Parents Should Know](https://www.anytime-soccer.com/blog/protect-college-sports-act-what-soccer-parents-should-know)
-- Watch on YouTube: https://www.youtube.com/watch?v=IMEi-cMG4R8
-- Listen on Spotify: https://open.spotify.com/episode/50QuTsrB4N1Kt0D2YaDY6E
-
-[[cta]]
+[[podcast:Protect College Sports Act: What Soccer Parents Should Know|/blog/protect-college-sports-act-what-soccer-parents-should-know|/images/blog/protect-college-sports-act-dave-morris.jpg|I sat down with Dave Morris, a college coach for about two decades, to talk about what this law really means for your family.]]
 
 ## FAQ
 

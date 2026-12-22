@@ -92,6 +92,10 @@ const LABEL = (s) => `<div style="background:#FFFBEB;border:1px solid #FDE68A;bo
 const LISTBOX = (html) => `<div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:14px;padding:14px 18px 2px;margin:18px 0;">${html}</div>`;
 
 const out = []; const toc = []; let usedGear = false; let inSection = false; let afterH2 = false;
+// [[workout]]: the free 10-minute ball mastery workout box (same offer as the homepage).
+const WORKOUT = `<div style="background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:22px 24px;margin:32px 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 16px rgba(15,49,84,0.08);"><img src="/ast-home/ball-mastery-240.webp" alt="" width="96" height="96" style="width:96px;height:96px;object-fit:cover;border-radius:12px;flex-shrink:0;" /><div style="flex:1;min-width:200px;"><p style="font-size:1.08em;font-weight:800;color:#0F3154;margin:0 0 4px;">Free 10-minute ball mastery workout</p><p style="font-size:0.95em;color:#334155;margin:0;line-height:1.55;">Your child can follow 12 moves in the driveway, hallway or backyard.</p></div><a href="/free-10-minute-ball-mastery-session" style="display:inline-block;background:#DC373E;color:#fff;font-weight:700;font-size:0.92em;padding:11px 22px;border-radius:999px;text-decoration:none;">Request free workout</a></div>`;
+// [[podcast:Title|/blog/slug|image|short text]]: a card for an Inside Scoop episode.
+const PODCAST = (title, url, img, text) => `<div style="background:#0F3154;border-radius:18px;padding:22px 24px;margin:24px 0 32px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;"><img src="${img}" alt="${esc(title)}" loading="lazy" style="width:180px;max-width:100%;height:auto;border-radius:12px;flex-shrink:0;" /><div style="flex:1;min-width:200px;"><p style="font-size:0.75em;font-weight:800;color:#FCA5A5;text-transform:uppercase;letter-spacing:0.09em;margin:0 0 4px;">Latest podcast · The Inside Scoop</p><p style="font-size:1.05em;font-weight:800;color:#fff;margin:0 0 6px;">${esc(title)}</p><p style="font-size:0.92em;color:#CBD5E1;margin:0 0 12px;line-height:1.55;">${text}</p><a href="${url}" style="display:inline-block;background:#DC373E;color:#fff;font-weight:700;font-size:0.9em;padding:10px 20px;border-radius:999px;text-decoration:none;">Listen now &#8594;</a></div></div>`;
 const lines = m[2].split('\n');
 for (let i = 0; i < lines.length;) {
   const l = lines[i].trim();
@@ -105,6 +109,8 @@ for (let i = 0; i < lines.length;) {
   if (l.startsWith('### ')) { out.push(H3(l.slice(4))); i++; continue; }
   if (l.startsWith('> ')) { out.push(QUOTE(l.slice(2))); i++; continue; }
   if (l === '[[cta]]') { out.push(CTA); i++; continue; }
+  if (l === '[[workout]]') { out.push(WORKOUT); i++; continue; }
+  const pc = l.match(/^\[\[podcast:([^|]+)\|([^|]+)\|([^|]+)\|([^\]]+)\]\]$/); if (pc) { out.push(PODCAST(pc[1], pc[2], pc[3], pc[4])); i++; continue; }
   const im = l.match(/^\[\[img:([^|\]]+)\|([^\]]*)\]\]$/); if (im) { out.push(`<figure style="margin:26px 0;"><img src="${im[1]}" alt="${esc(im[2])}" loading="lazy" style="width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 4px 18px rgba(15,49,84,0.12);" /></figure>`); i++; continue; }
   const pk = l.match(/^\[\[pick:(.+)\]\]$/); if (pk) { out.push(PICKBOX(pk[1])); usedGear = true; i++; continue; }
   // [[link:Title|url|image|short text]]: a product box for a non-Amazon partner link.
