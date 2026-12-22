@@ -126,6 +126,8 @@ You can't control the law. You can control how ready your child is.
 
 [[podcast:Protect College Sports Act: What Soccer Parents Should Know|/blog/protect-college-sports-act-what-soccer-parents-should-know|/images/blog/protect-college-sports-act-dave-morris.jpg|I sat down with Dave Morris, a college coach for about two decades, to talk about what this law really means for your family.]]
 
+[[youtube:IMEi-cMG4R8|The Inside Scoop: Protect College Sports Act with Dave Morris]]
+
 ## FAQ
 
 **When does the international cap start?**
