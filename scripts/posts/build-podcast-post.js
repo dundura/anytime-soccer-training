@@ -96,7 +96,7 @@ const out = []; const toc = []; let usedGear = false; let inSection = false; let
 const CTAROW = (title, action, href, img) => `<aside class="ast-cta"><a class="cta-link" href="${href}"><img alt="" width="110" height="62" src="${img}" loading="lazy" decoding="async" /><b>${title}</b><span>${action} <span aria-hidden="true">&#8594;</span></span></a></aside>`;
 const WORKOUT = CTAROW('Free 10-Minute Ball Mastery Workout', 'Request free workout', '/free-10-minute-ball-mastery-session', '/ast-home/ball-mastery-240.webp');
 // [[podcast:Title|/blog/slug|image|short text]]: a card for an Inside Scoop episode.
-const PODCAST = (title, url, img) => CTAROW(`<span class="cta-num">Latest Podcast:</span> ${esc(title)}`, 'Listen now', url, img);
+const PODCAST = (title, url, img) => CTAROW(`<span class="cta-pod">Latest podcast · The Inside Scoop</span>${esc(title)}`, 'Listen now', url, img);
 // Neil 2026-12-21: no long paragraphs on any blog. A paragraph over ~60 words with 3+ sentences
 // is split into chunks of up to 3 sentences / ~50 words. Words are never changed.
 const splitLong = (text) => {
