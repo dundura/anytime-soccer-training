@@ -35,7 +35,7 @@ Top youth national team players are exempt from the limit. The bigger group of i
 
 ## How does the transfer rule change your first college choice?
 Under the bill, athletes get one free transfer. A second transfer costs a year of eligibility.
-Dave did not hold back here. He said it should be called the "Trap the Kids Act." If a player is in a bad situation, they may not be able to leave without a penalty. And if they start at a junior college and move to a four-year school, that move can use up their free transfer.
+Dave did not hold back here. He said it should be called the "Trap the Kids Act." If a player is in a bad situation, they may not be able to leave without a penalty. He was also worried that a move from a junior college to a four-year school could use up the free transfer. (Update: reports on the final bill say junior college moves don't count against the free transfer, but junior college years do count toward the five-year clock.)
 He also explained why moving matters for value. Players earn what they are worth when they can walk away. Take that away, and schools have less reason to pay them fairly.
 His comparison stuck with me. The transfer portal is like musical chairs where no chairs are taken away. Players in the portal are already in college, so every time one moves, they open a spot somewhere else.
 [[cta]]
@@ -60,7 +60,7 @@ I asked Dave what this means for my own U17 son. His answer: for most kids it ch
 
 ## Is junior college still a good path?
 It could become more attractive for some players. Dave believes the bill will stop the NCAA from making junior college transfers follow stricter rules than four-year transfers.
-That could mean one good academic year at a junior college is enough to move up to Division I again. But remember the trade-off: the move from a two-year school can use up the one free transfer. Look closely at where players from that junior college usually end up before you commit. Our [JUCO soccer guide](/blog/complete-guide-juco-soccer-college-recruiting-d1-pipeline) explains this path in more detail.
+That could mean one good academic year at a junior college is enough to move up to Division I again. Under the final bill, the move from a two-year school doesn't use up the free transfer, but junior college years do count toward the five-year clock. Look closely at where players from that junior college usually end up before you commit. Our [JUCO soccer guide](/blog/complete-guide-juco-soccer-college-recruiting-d1-pipeline) explains this path in more detail.
 
 ## What else is in the bill?
 We finished with a speed round of the other key parts.
