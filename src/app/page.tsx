@@ -6,6 +6,7 @@ import RedesignBehavior from '@/components/home-redesign/RedesignBehavior';
 import { HOME_HERO_HTML, HOME_BODY_HTML } from '@/components/home-redesign/content';
 import { COACH_STORY_VIDEO_ID } from '@/components/home-redesign/videos';
 import SkillMovesStrip from '@/components/home-redesign/SkillMovesStrip';
+import HomeLatest from '@/components/home-redesign/HomeLatest';
 
 const HOME_BODY = HOME_BODY_HTML.replaceAll('__COACH_STORY_ID__', COACH_STORY_VIDEO_ID);
 
@@ -124,6 +125,7 @@ export default function HomePage() {
         <TabbedVideoSection />
       </div>
       <div className="ast-home" dangerouslySetInnerHTML={{ __html: HOME_BODY }} />
+      <HomeLatest />
     </>
   );
 }
