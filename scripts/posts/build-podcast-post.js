@@ -97,6 +97,20 @@ const CTAROW = (title, action, href, img) => `<aside class="ast-cta"><a class="c
 const WORKOUT = CTAROW('Free 10-Minute Ball Mastery Workout', 'Request free workout', '/free-10-minute-ball-mastery-session', '/ast-home/ball-mastery-240.webp');
 // [[podcast:Title|/blog/slug|image|short text]]: a card for an Inside Scoop episode.
 const PODCAST = (title, url, img) => CTAROW(`<span class="cta-num">Latest Podcast:</span> ${esc(title)}`, 'Listen now', url, img);
+// Neil 2026-12-21: no long paragraphs on any blog. A paragraph over ~60 words with 3+ sentences
+// is split into chunks of up to 3 sentences / ~50 words. Words are never changed.
+const splitLong = (text) => {
+  const wc = (s) => s.split(/\s+/).filter(Boolean).length;
+  if (wc(text) <= 60) return [text];
+  const ss = text.split(/(?<=[.!?]["\u201d\u2019)]?)\s+(?=[A-Z"\u201c0-9*\[])/).filter((s, i, a) => s);
+  const merged = [];
+  ss.forEach((s) => { const prev = merged[merged.length - 1]; if (prev && /\b(U\.S|Mr|Mrs|Ms|Dr|St|vs|e\.g|i\.e|etc|No|Jr|Sr)\.$/i.test(prev)) merged[merged.length - 1] = prev + ' ' + s; else merged.push(s); });
+  if (merged.length < 3) return [text];
+  const chunks = []; let cur = [];
+  merged.forEach((s) => { if (cur.length && (wc(cur.concat(s).join(' ')) > 50 || cur.length >= 3)) { chunks.push(cur.join(' ')); cur = []; } cur.push(s); });
+  if (cur.length) { if (chunks.length && wc(cur.join(' ')) < 12) chunks[chunks.length - 1] += ' ' + cur.join(' '); else chunks.push(cur.join(' ')); }
+  return chunks;
+};
 const lines = m[2].split('\n');
 for (let i = 0; i < lines.length;) {
   const l = lines[i].trim();
@@ -124,7 +138,7 @@ for (let i = 0; i < lines.length;) {
   if (l.startsWith('|')) { const rows = []; while (i < lines.length && lines[i].trim().startsWith('|')) { const r = lines[i++].trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()); if (!r.every((c) => /^:?-+:?$/.test(c))) rows.push(r); } out.push(TABLE(rows)); continue; }
   if (first) out.push(KEY(l));
   else if (/^\*\*[^*]{2,60}\*\*/.test(l)) out.push(LABEL(l));
-  else out.push(P(l));
+  else splitLong(l).forEach((x) => out.push(P(x)));
   i++;
 }
 if (inSection) out.push('</section>');
