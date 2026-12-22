@@ -16,6 +16,8 @@ If your child dreams of playing college soccer, this law will shape their path. 
 
 I'm a soccer dad, not a lawyer. I've read through the details and the best numbers I could find, mostly from TopDrawerSoccer's analysis. Below is the plain-English version: what changes, the numbers behind it, what could happen next, and what you can do now.
 
+I also interviewed Dave Morris about this law on my podcast, The Inside Scoop. Dave coached college soccer for about two decades, in every division, and is now CEO of College Athletic Advisor. You can watch our full conversation near the end of this article.
+
 ## What is the Protect College Sports Act?
 
 It's a federal law that sets new rules for college athletes in every sport. For soccer families, five parts matter most.
@@ -208,6 +210,10 @@ Start learning about schools at every level: Division I, II, III, NAIA and junio
 5. **Keep it about their love of the game.** The rules will keep changing. A player who loves to train keeps getting better no matter what.
 
 [[workout]]
+
+## Watch my interview with Dave Morris
+
+When the bill passed, my phone was blowing up, and I knew soccer parents would have questions. So I sat down with Dave Morris for a special edition of The Inside Scoop. Dave coached college soccer for about two decades and now helps families make smart choices in their college search. We talk about transfers, the international cap, NIL and the five-year clock, and what it all means for your child.
 
 [[podcast:Protect College Sports Act: What Soccer Parents Should Know|/blog/protect-college-sports-act-what-soccer-parents-should-know|/images/blog/protect-college-sports-act-dave-morris.jpg|x]]
 
