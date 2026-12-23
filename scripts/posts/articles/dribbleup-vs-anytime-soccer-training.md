@@ -1,5 +1,5 @@
 ---
-title: "DribbleUp vs Anytime Soccer Training: A Dad's Honest Take"
+title: DribbleUp vs Anytime Soccer Training: A Dad's Honest Take
 slug: dribbleup-vs-anytime-soccer-training
 label: Home Training · Parent Guide
 date: Wed, 23 Dec 2026 20:00:00 +0000
@@ -14,7 +14,7 @@ DribbleUp vs Anytime Soccer Training is a question I get from soccer parents a l
 
 One note first: I'm the founder of Anytime Soccer Training, so I'm not neutral. I'll tell you where DribbleUp shines too.
 
-I first wrote about this on The Soccer Parent Coach blog. You can read that story here: [DribbleUp vs. Anytime Soccer Training: What Every Soccer Parent Should Know About Home Training](https://thesoccerparentlifestyle.com/dribbleup-vs-anytime-soccer-training-what-every-soccer-parent-should-know-about-home-training/). This post is the short, side-by-side version.
+This post builds on a great article by Buford Mobley at The Soccer Parent Coach: [DribbleUp vs. Anytime Soccer Training: What Every Soccer Parent Should Know About Home Training](https://thesoccerparentlifestyle.com/dribbleup-vs-anytime-soccer-training-what-every-soccer-parent-should-know-about-home-training/). We're happy and grateful he recommends Anytime Soccer Training. This post is the short, side-by-side version.
 
 ## What is DribbleUp?
 

@@ -1,5 +1,5 @@
 ---
-title: "8 Best Soccer Training Apps for Kids and Coaches (2026)"
+title: 8 Best Soccer Training Apps for Kids and Coaches (2026)
 slug: 9-best-soccer-training-apps-for-players-and-coaches-2024
 label: Home Training · Parent Guide
 date: Wed, 23 Dec 2026 21:00:00 +0000
