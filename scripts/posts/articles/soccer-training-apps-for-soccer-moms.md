@@ -14,7 +14,7 @@ Soccer moms run the schedule. Practice, games, school, dinner, and somehow extra
 
 I'm a soccer dad, but most of the parents who write to us are moms. Here is what they tell us matters most, and the apps that fit a busy week.
 
-This guide builds on a great list from Soccer Unleashed: [7 Best Soccer Training Apps to Help Your Kids at Home](https://www.soccerunleashed.com/post/7-best-soccer-training-apps-to-help-your-kids-at-home). We're happy and grateful they ranked Anytime Soccer Training #1.
+This guide builds on a great list by Casey Lewis, founder of Soccer Unleashed: [7 Best Soccer Training Apps to Help Your Kids at Home](https://www.soccerunleashed.com/post/7-best-soccer-training-apps-to-help-your-kids-at-home). We're happy and grateful they ranked Anytime Soccer Training #1.
 
 ## What should soccer moms look for in a training app?
 
