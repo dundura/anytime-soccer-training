@@ -14,7 +14,7 @@ Looking for the best soccer training apps for your child? You're not alone. More
 
 One note first: I'm the founder of Anytime Soccer Training, so it's on this list. I'll tell you what each of the others does well too.
 
-This list builds on two great roundups: [Seven Best Soccer Training Apps for Players and Coaches](https://moderndadtopics.com/seven-best-soccer-training-apps-for-players-and-coaches-in-2024-modern-soccer-parent-101/) from Modern Dad Topics, and [Top 8 Soccer Training Apps: Train Smarter at Home](https://www.teamplayr.us/post/top-8-soccer-training-apps-for-2024-train-smarter-at-home) from TeamPlayr. Here is my updated take for 2026.
+This list builds on two great roundups: [Seven Best Soccer Training Apps for Players and Coaches](https://moderndadtopics.com/seven-best-soccer-training-apps-for-players-and-coaches-in-2024-modern-soccer-parent-101/) from Modern Dad Topics, and [Top 8 Soccer Training Apps: Train Smarter at Home](https://www.teamplayr.us/post/top-8-soccer-training-apps-for-2024-train-smarter-at-home) from TeamPlayr. We're happy and grateful that both publications ranked Anytime Soccer Training #1 on their lists. Here is my updated take for 2026.
 
 ## How did we pick these soccer training apps?
 
