@@ -77,6 +77,8 @@ That is what kept my family consistent. You can read more about that in [90 days
 
 **Or use both.** Some families start with DribbleUp for fun and move to a daily plan once their child wants to improve.
 
+Still comparing? See our list of the [7 best soccer training apps for players and coaches](/blog/9-best-soccer-training-apps-for-players-and-coaches-2024).
+
 Either way, the goal is the same: more touches at home. Here's why that matters: [is your child getting enough touches?](/blog/is-your-child-getting-enough-touches-the-10000-hour-truth)
 
 ## What gear do you need for home training?
