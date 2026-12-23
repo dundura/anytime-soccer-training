@@ -14,7 +14,7 @@ Private soccer trainers see a player for an hour a week. What happens the other 
 
 A good soccer training app fills that gap. You give homework after each session, and the player follows along at home.
 
-This guide builds on a helpful review from Train Daily: [Best Soccer Training Apps for Kids in 2026](https://www.traindaily.com/learn/best-soccer-training-apps-kids/). We're happy and grateful they listed Anytime Soccer Training first and called out our video library.
+This guide builds on a helpful review by Matt McWilliams, co-founder of Train Daily: [Best Soccer Training Apps for Kids in 2026](https://www.traindaily.com/learn/best-soccer-training-apps-kids/). We're happy and grateful they listed Anytime Soccer Training first and called out our video library.
 
 ## Why should private trainers use a soccer training app?
 
