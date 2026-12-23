@@ -30,6 +30,8 @@ There is nothing to set up and nothing to tap during the drill. Your child works
 
 It covers ball mastery, dribbling, passing, juggling and finishing. You can use any ball, in the living room, the driveway or the backyard.
 
+Want to try it first? Our [free 10-Minute Ball Mastery 7-Day Plan](/free-training-plan) gives your child one short session a day for a week. You can also look up any move in our free [Skill Moves library](/moves), from the La Croqueta to the step over.
+
 ## DribbleUp vs Anytime Soccer Training: what's the difference?
 
 Here is the quick view.
@@ -71,7 +73,7 @@ That is what kept my family consistent. You can read more about that in [90 days
 
 **Pick DribbleUp if** your child is young, loves video games and needs a fun way to start touching the ball.
 
-**Pick Anytime Soccer Training if** you want a simple daily plan and want to watch your child get better.
+**Pick Anytime Soccer Training if** you want a simple daily plan and want to watch your child get better. Start with the [free 10-Minute Ball Mastery 7-Day Plan](/free-training-plan).
 
 **Or use both.** Some families start with DribbleUp for fun and move to a daily plan once their child wants to improve.
 
@@ -105,4 +107,8 @@ A little most days beats one long session a week. Even 10 to 15 minutes a day ad
 
 ### Can I try Anytime Soccer Training for free?
 
-Yes. Start with our [free 7-day training plan](/free-training-plan) and see if your child likes it.
+Yes. Start with our [free 10-Minute Ball Mastery 7-Day Plan](/free-training-plan) and see if your child likes it.
+
+### Where can my child learn soccer skill moves for free?
+
+Our [Skill Moves library](/moves) shows each move step by step. Your child can watch a move, then practice it at home.
