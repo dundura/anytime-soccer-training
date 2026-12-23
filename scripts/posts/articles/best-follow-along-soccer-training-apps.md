@@ -2,6 +2,7 @@
 title: Best Follow-Along Soccer Training Apps for Kids
 slug: best-follow-along-soccer-training-apps
 label: Home Training · Guide
+author: A-Champs
 date: Thu, 24 Dec 2026 00:15:00 +0000
 image: /images/blog/best-follow-along-soccer-training-apps.jpg
 excerpt: The best follow-along soccer training apps, where your child presses play and trains with a coach on screen. What to look for and how to start.

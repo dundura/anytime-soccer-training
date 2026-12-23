@@ -12,6 +12,8 @@ export interface Post {
   tags: string[];
   thumbnailId: string;
   featuredImage: string;
+  // Byline when someone other than Neil wrote it (referral posts, Neil 2026-12-23).
+  author?: string;
 }
 
 export function getAllPosts(): Post[] {

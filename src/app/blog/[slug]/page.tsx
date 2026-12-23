@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description,
     keywords: post.tags.length ? post.tags.join(', ') : undefined,
     alternates: { canonical: url },
-    authors: [{ name: 'Neil Crawford' }],
+    authors: [{ name: post.author || 'Neil Crawford' }],
     openGraph: {
       type: 'article',
       url,
@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       siteName: 'Anytime Soccer Training',
       publishedTime: post.date,
-      authors: ['Neil Crawford'],
+      authors: [post.author || 'Neil Crawford'],
       tags: post.tags,
       images: post.featuredImage ? [{ url: post.featuredImage, width: 1200, height: 630, alt: post.title }] : [],
     },
@@ -120,7 +120,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       image: post.featuredImage ? [abs(post.featuredImage)] : undefined,
       datePublished: post.date,
       dateModified: post.date,
-      author: { '@type': 'Person', name: 'Neil Crawford', url: SITE },
+      author: post.author ? { '@type': 'Organization', name: post.author } : { '@type': 'Person', name: 'Neil Crawford', url: SITE },
       publisher: {
         '@type': 'Organization',
         name: 'Anytime Soccer Training',
@@ -163,7 +163,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
             <h1>{title}</h1>
             <p className="ast-meta">
-              By <span>Neil Crawford</span>
+              By <span>{post.author || 'Neil Crawford'}</span>
               <span aria-hidden="true"> · </span>
               <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span aria-hidden="true"> · </span>

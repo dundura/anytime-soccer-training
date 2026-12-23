@@ -155,7 +155,7 @@ const day = new Date(meta.date).toLocaleDateString('en-US', { month: 'short', da
 const tag = meta.episode ? `The Inside Scoop &middot; Episode ${meta.episode}` : esc(meta.label || 'Anytime Soccer Training');
 const head = [
   `<p style="font-size:0.85em;font-weight:700;color:#DC373E;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;display:inline-block;background:#FFF1F2;padding:4px 12px;border-radius:20px;">${tag}</p>`,
-  `<p style="font-size:0.9em;color:#6B7280;margin:0 0 18px;">By Neil Crawford &middot; ${meta.episode ? `The Inside Scoop, Episode ${meta.episode} &middot; ` : ''}${day}</p>`,
+  `<p style="font-size:0.9em;color:#6B7280;margin:0 0 18px;">By ${esc(meta.author || 'Neil Crawford')} &middot; ${meta.episode ? `The Inside Scoop, Episode ${meta.episode} &middot; ` : ''}${day}</p>`,
 ];
 const tocHtml = toc.length ? `<div data-custom-toc="1" style="background:#F0F9FF;border:1px solid #BAE6FD;border-radius:16px;padding:24px 28px;margin:32px 0;"><p style="font-size:0.78em;font-weight:800;color:#0369A1;text-transform:uppercase;letter-spacing:0.1em;margin:0 0 14px;">In this post</p><ol style="font-size:1em;line-height:1.9;color:#0369A1;margin:0;padding-left:20px;">${toc.map((t) => `<li><a href="#${slugify(t)}" style="color:#0369A1;font-weight:600;">${esc(t)}</a></li>`).join('')}</ol></div>` : '';
 const video = meta.youtube ? `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;margin:28px 0;"><iframe src="https://www.youtube.com/embed/${meta.youtube}" title="${meta.episode ? `The Inside Scoop Episode ${meta.episode}` : esc(meta.title)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : '';
@@ -180,6 +180,7 @@ const post = {
   tags: list(meta.tags, ['the inside scoop', 'podcast']),
   featuredImage: meta.image || 'https://d2vm0l3c6tu9qp.cloudfront.net/Boys10.jpg',
   thumbnailId: '',
+  ...(meta.author ? { author: meta.author } : {}),
 };
 const idx = posts.findIndex((p) => p.slug === post.slug);
 if (idx >= 0) posts[idx] = { ...post, id: posts[idx].id };
