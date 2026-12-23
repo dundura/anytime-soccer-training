@@ -42,12 +42,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/blog/free-7-day-soccer-skills-challenge',
-        destination: '/free-soccer-drills-for-kids',
+        destination: '/free-training-plan', // the 10-Minute Ball Mastery 7-Day Plan (Neil 2026-12-23)
         permanent: true,
       },
       {
         source: '/free-7-day-soccer-skills-challenge',
-        destination: '/free-soccer-drills-for-kids',
+        destination: '/free-training-plan', // the 10-Minute Ball Mastery 7-Day Plan (Neil 2026-12-23)
         permanent: true,
       },
       {
