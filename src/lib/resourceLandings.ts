@@ -197,7 +197,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     red: 'in-home training',
     sub: 'Practical tips to help your player improve at home.',
     image: '/images/resources/thumbs/06-soccer-training-at-home.jpg',
-    ogImage: 'https://img.mailinblue.com/4496497/images/rnb/original/6491dbaae73a6110193556a9.png',
+    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1798141316222-ebk01c.jpg',
     imageAlt: 'The Must-Have Guide to In-Home Soccer Training',
     bullets: [
       'Help your child practice at home',
