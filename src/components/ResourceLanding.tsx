@@ -33,7 +33,7 @@ export type ResourceLandingProps = {
   formSub?: string;
   /** Form to use instead of the lead magnet form (e.g. the mailing list). */
   form?: ReactNode;
-  /** Redesigned look (EbookLanding): hero photo on the right of the navy headline. */
+  /** Redesigned look (EbookLanding): 1600x720 hero photo, navy on the left for the headline. */
   heroImage?: string;
   /** Story card photo (defaults to Neil and his sons). */
   storyImage?: string;
@@ -44,8 +44,6 @@ export type ResourceLandingProps = {
   metaDescription?: string;
   /** Social preview description (falls back to metaDescription). */
   shareDescription?: string;
-  /** Per-page hero tuning from the design (shade gradients, photo position, headline size). */
-  hero?: Partial<Record<'shade' | 'shadeMobile' | 'pos' | 'posMobile' | 'h1' | 'h1Mobile', string>>;
 };
 
 const FAMILY = '/images/resources/neil-and-sons.jpg';
