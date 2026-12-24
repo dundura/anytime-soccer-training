@@ -14,6 +14,8 @@ export interface Post {
   featuredImage: string;
   // Byline when someone other than Neil wrote it (referral posts, Neil 2026-12-23).
   author?: string;
+  // Short summary of a fuller guide elsewhere (e.g. MyGuestPlayers): its URL, sent as JSON-LD isBasedOn.
+  isBasedOn?: string;
 }
 
 export function getAllPosts(): Post[] {

@@ -132,6 +132,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       keywords: post.tags.join(', '),
       articleSection: tab,
       wordCount: words,
+      ...(post.isBasedOn ? { isBasedOn: post.isBasedOn } : {}),
     },
     {
       '@context': 'https://schema.org',
