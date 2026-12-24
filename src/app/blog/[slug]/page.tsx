@@ -10,11 +10,13 @@ import { recommendationsFor } from '@/lib/blogRecs';
 import cardMeta from '@/data/blogCardMeta.json';
 import {
   numberSections, splitLead, splitBeforeSection, sectionCount, lazyImages, wordCount,
-  isGearPost, hasAmazonLinks, decodeText, stripPastedByline,
+  isGearPost, hasAmazonLinks, decodeText, stripPastedByline, splitNearRatio,
 } from '@/lib/blogArticle';
 import ArticleCta, { AMAZON_DISCLOSURE } from '@/components/article/ArticleCta';
 import ArticleGear from '@/components/article/ArticleGear';
 import YouMayAlsoLike from '@/components/article/YouMayAlsoLike';
+import ArticleRankings, { hasRankingsCta } from '@/components/article/ArticleRankings';
+import { Fragment, type ReactNode } from 'react';
 import './article.css';
 
 /*
@@ -144,6 +146,45 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const gearBlock = <ArticleGear picks={gear} disclosed={amazonInBody} />;
 
+  // Rankings callout (Neil 2026-12-23): at the section break nearest the middle of the story
+  // (~45% of its text), never on the gear or resources break.
+  const showRank = !hasRankingsCta(post.content);
+  const textLen = (h: string) => h.replace(/<(style|script)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').length;
+  let rankAt: number | null = null;
+  if (showRank && level && sections >= 2) {
+    const total = textLen(restHtml) || 1;
+    let best = Infinity;
+    for (let n = 1; n < sections; n++) {
+      if ((promoSplit && n === 1) || (resourceSplit && n === 3)) continue;
+      const s = splitBeforeSection(restHtml, level, n);
+      if (!s) continue;
+      const d = Math.abs(textLen(s[0]) / total - 0.45);
+      if (d < best) { best = d; rankAt = n; }
+    }
+  }
+  const inserts: { n: number; node: ReactNode }[] = [];
+  if (promoSplit) inserts.push({ n: 1, node: gearBlock });
+  if (resourceSplit) inserts.push({ n: 3, node: <ArticleCta kind="resources" /> });
+  if (rankAt !== null) inserts.push({ n: rankAt, node: <ArticleRankings /> });
+  inserts.sort((a, b) => a.n - b.n);
+  const story: ReactNode[] = [];
+  let rest = restHtml;
+  let consumed = 0;
+  let rankPlaced = false;
+  for (const ins of inserts) {
+    const s = level ? splitBeforeSection(rest, level, ins.n - consumed) : null;
+    if (!s) continue;
+    story.push(<div key={`h${ins.n}`} className="wp-content" dangerouslySetInnerHTML={{ __html: s[0] }} />, <Fragment key={`i${ins.n}`}>{ins.node}</Fragment>);
+    if (ins.n === rankAt) rankPlaced = true;
+    rest = s[1];
+    consumed = ins.n;
+  }
+  // No usable section break: after the paragraph nearest the middle, else at the end.
+  const mid = showRank && !rankPlaced ? splitNearRatio(rest, consumed ? 0.3 : 0.45) : null;
+  if (mid) story.push(<div key="m1" className="wp-content" dangerouslySetInnerHTML={{ __html: mid[0] }} />, <ArticleRankings key="rank-mid" />, <div key="m2" className="wp-content" dangerouslySetInnerHTML={{ __html: mid[1] }} />);
+  else story.push(<div key="end" className="wp-content" dangerouslySetInnerHTML={{ __html: rest }} />);
+  if (showRank && !rankPlaced && !mid) story.push(<ArticleRankings key="rank-end" />);
+
   return (
     <div className={`astpost ${oswald.variable} ${inter.variable}`}>
       <div className="ast-shell">
@@ -206,23 +247,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             )}
 
             <div className="ast-story" id="article-story" tabIndex={-1}>
-              {promoSplit ? (
-                <>
-                  <div className="wp-content" dangerouslySetInnerHTML={{ __html: promoSplit[0] }} />
-                  {gearBlock}
-                  {resourceSplit ? (
-                    <>
-                      <div className="wp-content" dangerouslySetInnerHTML={{ __html: resourceSplit[0] }} />
-                      <ArticleCta kind="resources" />
-                      <div className="wp-content" dangerouslySetInnerHTML={{ __html: resourceSplit[1] }} />
-                    </>
-                  ) : (
-                    <div className="wp-content" dangerouslySetInnerHTML={{ __html: promoSplit[1] }} />
-                  )}
-                </>
-              ) : (
-                <div className="wp-content" dangerouslySetInnerHTML={{ __html: restHtml }} />
-              )}
+              {story}
             </div>
           </div>
         </article>

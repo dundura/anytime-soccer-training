@@ -128,6 +128,31 @@ export function splitLead(html: string): [string, string] | null {
   return splitAt(html, candidates, (usable) => usable.find((i) => textBefore(i) >= 80) ?? null);
 }
 
+/**
+ * Splits after the paragraph nearest `ratio` of the text (for posts with no usable
+ * section breaks). Never inside a list, table or quote; null when nothing fits.
+ */
+export function splitNearRatio(html: string, ratio: number): [string, string] | null {
+  const inside = [...html.matchAll(/<(style|script|p|h[1-6]|iframe|pre)\b[^>]*>[\s\S]*?<\/\1>|<[^>]*>/gi)].map((m) => [m.index!, m.index! + m[0].length]);
+  const free = (i: number) => !inside.some(([a, b]) => i > a && i < b);
+  const ends = [...html.matchAll(/<\/p>/gi)].map((m) => m.index! + m[0].length);
+  const blank = [...html.matchAll(/\S[ \t]*\r?\n[ \t]*\r?\n/g)].map((m) => m.index! + 1).filter(free);
+  const candidates = [...ends, ...blank].sort((x, y) => x - y);
+  const text = (h: string) => h.replace(/<(style|script)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
+  const total = text(html) || 1;
+  return splitAt(html, candidates, (usable) => {
+    let best: number | null = null;
+    let bestD = Infinity;
+    for (const i of usable) {
+      const r = text(html.slice(0, i)) / total;
+      if (r < 0.2 || r > 0.85) continue;
+      const d = Math.abs(r - ratio);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  });
+}
+
 /** Offsets where a numbered section starts (its <h2>, or <h3> for H3-only posts). */
 function sectionStarts(html: string, level: 2 | 3): number[] {
   return [...html.matchAll(new RegExp(`<h${level}\\b[^>]*class="[^"]*ast-numbered`, 'gi'))].map((m) => m.index!);
