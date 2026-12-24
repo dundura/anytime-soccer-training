@@ -34,7 +34,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     red: 'never taught',
     sub: 'A simple tip that changes how your child plays the game.',
     image: '/images/resources/thumbs/05-most-important-soccer-skill.jpg',
-    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1780778827422-9fekul.png',
+    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1798145492803-ebk02v2ir2bc.jpg',
     imageAlt: 'The Most Important Skill Never Taught',
     bullets: [
       'The #1 skill most coaches overlook',
@@ -116,7 +116,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     red: 'guest playing',
     sub: 'Player cards and paperwork, so your child gets more games and exposure.',
     image: '/images/resources/thumbs/09-guest-player-guide.jpg',
-    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1781996818435-nyac0z.png',
+    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1798145492803-ebk06v2ymxac.jpg',
     imageAlt: 'The Ultimate Guest Player Guide',
     bullets: [
       'Understand USYS & US Club Soccer',
@@ -157,7 +157,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     red: 'Playbook',
     sub: '20 unconventional tips for raising a competitive player.',
     image: '/images/resources/thumbs/11-parent-trainers-playbook.jpg',
-    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1798141910231-ebk08c.jpg',
+    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1798145492803-ebk08v2y5yvc.jpg',
     imageAlt: "The Parent Trainer's Playbook",
     bullets: [
       'Skip the expensive private trainers',
@@ -177,7 +177,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     red: 'player cards',
     sub: 'Make sure your player is eligible for every league and event.',
     image: '/images/resources/thumbs/12-soccer-player-card-guide.jpg',
-    ogImage: 'https://media.anytime-soccer.com/wp-content/uploads/2024/11/pro-tips-for-college-showcases-1.png',
+    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1798145492803-ebk09v2alnfc.jpg',
     imageAlt: 'Everything You Need to Know About Player Cards',
     bullets: [
       'Can a player be on multiple teams?',
@@ -197,7 +197,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     red: 'in-home training',
     sub: 'Practical tips to help your player improve at home.',
     image: '/images/resources/thumbs/06-soccer-training-at-home.jpg',
-    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1798141316222-ebk01c.jpg',
+    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1798145492803-ebk01v2iyd0c.jpg',
     imageAlt: 'The Must-Have Guide to In-Home Soccer Training',
     bullets: [
       'Help your child practice at home',
@@ -217,7 +217,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     red: 'Scorecard',
     sub: 'See if your player is developing, not just winning.',
     image: '/images/resources/thumbs/04-soccer-development-scorecard.jpg',
-    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1789481178445-93x8p1.png',
+    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1798145492803-ebk03v29yxnc.jpg',
     imageAlt: 'Soccer Development Scorecard',
     bullets: [
       'Know what development looks like',
