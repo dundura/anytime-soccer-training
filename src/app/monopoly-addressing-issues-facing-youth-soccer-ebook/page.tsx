@@ -1,16 +1,11 @@
-import type { Metadata } from 'next';
 import ResourceLanding from '@/components/ResourceLanding';
-import { RESOURCE_LANDINGS } from '@/lib/resourceLandings';
+import { RESOURCE_LANDINGS, landingMetadata } from '@/lib/resourceLandings';
 
-// Free resource landing page (survey look + slider form). Copy lives in lib/resourceLandings.ts.
-const { metaTitle, ogImage, ...page } = RESOURCE_LANDINGS['monopoly-addressing-issues-facing-youth-soccer-ebook'];
+// Free resource landing page (redesigned ebook look). Copy lives in lib/resourceLandings.ts.
+const SLUG = 'monopoly-addressing-issues-facing-youth-soccer-ebook';
+const page = RESOURCE_LANDINGS[SLUG];
 
-export const metadata: Metadata = {
-  title: metaTitle,
-  description: page.sub,
-  openGraph: { title: metaTitle, description: page.sub, images: [{ url: ogImage }] },
-  twitter: { card: 'summary_large_image', images: [ogImage] },
-};
+export const metadata = landingMetadata(SLUG);
 
 export default function Page() {
   return <ResourceLanding {...page} />;
