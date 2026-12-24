@@ -1,112 +1,36 @@
 import type { Metadata } from 'next';
-import { SevenDayFormCard } from '@/components/SevenDayForm';
 import TabbedVideoSection from '@/components/TabbedVideoSection';
-import CoachHeadline from '@/components/CoachHeadline';
-import { AutoplayYouTube } from '@/components/AutoplayYouTube';
+import { Card, Dot, FormCard, SevenDayGrid, SevenDayPage, SevenDayTop, sevenDayMeta } from '@/components/SevenDayLanding';
 
-export const metadata: Metadata = {
-  title: 'Free Soccer Training Plan — Anytime Soccer Training',
-  description: 'Build a personalized soccer training plan for your player in 60 seconds. Choose skill areas, set your schedule, and get a free PDF emailed to you instantly.',
-  openGraph: {
-    title: 'Free Soccer Training Plan — Anytime Soccer Training',
-    description: 'Build a personalized soccer training plan for your player in 60 seconds. Free PDF emailed instantly.',
-    images: [{ url: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1778974402995-sa4a36.png' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    images: ['https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1778974402995-sa4a36.png'],
-  },
-};
+export const metadata: Metadata = sevenDayMeta(
+  '7 Days of Soccer Drills at Home',
+  'See what your child will practice. Try a video below, then get the free plan by email so you know what to do each day.',
+  '/free-training-plan',
+  'share-free-training-plan.jpg',
+);
 
+// Redesigned 2026-12-24 (pack v3). The video tabs are the live TabbedVideoSection (same sources).
 export default function FreeTrainingPlanPage() {
   return (
-    <main>
-      {/* Hero */}
-      <section className="bg-navy pt-16 pb-8 md:pt-20 md:pb-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-6xl md:text-8xl font-black text-white mb-6 leading-none" style={{ animation: 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite' }}>
-            Stop Guessing.<br />
-            <span className="text-red">Start Training.</span>
-          </h1>
+    <SevenDayPage>
+      <SevenDayTop image="/images/7-day/hero-main.webp" white="Train at Home" red="for 7 Days" />
+      <SevenDayGrid>
+        <Card>
+          <h2>What&rsquo;s inside<Dot /></h2>
+          <p className="sd-intro">See what your child will practice. Try a video below, then get the free plan by email so you know what to do each day.</p>
+          <div className="mt-4">
+            <TabbedVideoSection title="" subtitle="" hideCta={true} compact={true} />
+          </div>
+        </Card>
+        <FormCard />
+      </SevenDayGrid>
+      <Card className="sd-team">
+        <div>
+          <h2>Coach a team?</h2>
+          <p>Assign a session and see who practiced before your next game.</p>
         </div>
-      </section>
-
-      {/* Builder */}
-      <section className="pt-8 pb-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          {/* Section header above both columns */}
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-black text-navy mb-3">Don&apos;t Wait. Start Training<span className="hidden md:inline"> Today</span>.</h2>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-
-            {/* Form card */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-              <SevenDayFormCard />
-            </div>
-
-            {/* Right: tabbed video section */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-              <TabbedVideoSection
-                title=""
-                subtitle=""
-                hideCta={true}
-                compact={true}
-              />
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* For coaches CTA */}
-      <section className="pt-6 pb-16 md:pt-8 md:pb-20 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-black text-navy">Take It to the Whole Team</h2>
-          </div>
-          <div className="bg-navy rounded-3xl px-6 py-16 md:px-12 md:py-20 relative overflow-hidden">
-            <div className="absolute -top-1/2 -right-1/5 w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(220,55,62,0.12)_0%,transparent_70%)] pointer-events-none" />
-            <div className="grid md:grid-cols-2 gap-16 items-center">
-              <div className="relative z-10">
-<CoachHeadline />
-                <p className="text-xl text-white/80 mb-8 max-w-[480px]">
-                  Assign homework, track every session, and have your team show up ready to work.
-                </p>
-                <div className="flex flex-wrap gap-4 mb-10">
-                  <a
-                    href="/team-demo-request-anytime-soccer-training"
-                    className="bg-red hover:bg-red-dark text-white px-8 py-4 rounded-full font-bold text-base transition-all hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(220,55,62,0.35)] hover:shadow-[0_6px_25px_rgba(220,55,62,0.45)] inline-flex items-center gap-2"
-                  >
-                    Request Team Demo →
-                  </a>
-                </div>
-              </div>
-              <div className="relative">
-                <AutoplayYouTube videoId="LOv6Jbk8Bac" title="Coach AST Review" />
-                <div className="flex items-center gap-5 pt-6 border-t border-white/15 flex-wrap mt-4">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex gap-0.5">
-                      {[1,2,3,4].map((i) => (
-                        <span key={i} className="inline-flex items-center justify-center w-6 h-6 bg-[#00b67a] text-white text-xs rounded-[3px]">&#9733;</span>
-                      ))}
-                      <span className="inline-flex items-center justify-center w-6 h-6 bg-gradient-to-r from-[#00b67a] from-50% to-[#dcdce6] to-50% text-white text-xs rounded-[3px]">&#9733;</span>
-                    </div>
-                    <span className="text-sm font-semibold text-white">4.9 (9,651)</span>
-                  </div>
-                  <div className="w-px h-8 bg-white/20 hidden sm:block" />
-                  <div className="text-sm text-white/60">
-                    <strong className="text-white block">Trusted by 50,000+ players</strong>
-                    in 80+ countries worldwide
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+        <a href="/team-demo-request-anytime-soccer-training" className="sd-btn">Request Team Demo →</a>
+      </Card>
+    </SevenDayPage>
   );
 }

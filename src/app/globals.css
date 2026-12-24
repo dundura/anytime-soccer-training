@@ -984,3 +984,117 @@ body {
   .ebook-card-row > img { width: 32%; }
   .ebook-form h2 { font-size: 25px; }
 }
+
+/* ── 7-Day Plan pages, redesigned look (components/SevenDayLanding.tsx, pack v3 2026-12-24) ──
+   Hero + seven-day schedule in one card inside the site container; the 16:9 photo
+   sits on the right with the navy fading into it, big Anton words on the left. */
+.sd-page { background: #f4f7fb; color: #0f3154; padding-bottom: 44px; }
+.sd-wrap {
+  container-type: inline-size; margin-top: 28px; background: #fff; border-radius: 18px;
+  overflow: hidden; box-shadow: 0 1px 6px rgba(15,49,84,.06); border: 1px solid #dfe7f0;
+}
+.sd-hero {
+  position: relative; isolation: isolate; height: 40cqw; padding: 0 4.9cqw;
+  display: flex; flex-direction: column; justify-content: center;
+  background: #0c223b; color: #fff;
+}
+.sd-hero::before {
+  content: ''; position: absolute; inset: 0 0 0 auto; aspect-ratio: 16 / 9; height: 100%; z-index: -1;
+  background: linear-gradient(90deg, #0c223b 0%, rgba(12,34,59,.9) 15%, transparent 57%),
+    var(--sd-img) center / cover no-repeat;
+}
+.sd-hero h1 {
+  margin: 0; font-size: var(--sd-h1); line-height: 1.02; letter-spacing: -.015em;
+  text-transform: uppercase; font-weight: 400; text-shadow: 0 3px 9px rgba(7,30,52,.27);
+}
+.sd-hero h1 > span, .sd-hero h1 > em { display: block; white-space: nowrap; }
+.sd-hero h1 em { font-style: normal; color: #ff5057; }
+.sd-label {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 1.4cqw; font-size: max(13px, 1.46cqw);
+  font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+}
+.sd-label::before { content: ''; width: 36px; height: 4px; background: #ff5057; }
+.sd-week { display: grid; grid-template-columns: repeat(7, 1fr); padding: 18px 6px; border-top: 4px solid #dc373e; }
+.sd-week div {
+  padding: 0 3px; text-align: center; font-size: clamp(11px, 1.19cqw, 14px); font-weight: 700; line-height: 1.32;
+  border-left: 1px solid #dce6ef; display: flex; flex-direction: column; align-items: center; text-wrap: balance;
+}
+.sd-week div:first-child { border: none; }
+.sd-week b { display: block; color: #c02933; letter-spacing: 1.4px; font-size: 11px; text-transform: uppercase; margin-bottom: 6px; }
+.sd-week .sd-today { color: #be2734; }
+.sd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin-top: 20px; }
+.sd-card { background: #fff; border: 1px solid #dfe7f0; border-radius: 18px; padding: 28px; }
+.sd-card h2 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; color: #0f3154; }
+.sd-intro { margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #28445e; }
+.sd-ticks { list-style: none; padding: 0; margin: 18px 0; }
+.sd-ticks li { position: relative; padding-left: 27px; margin: 9px 0; font-size: 17px; }
+.sd-ticks li::before { content: '\2713'; position: absolute; left: 0; color: #dc373e; font-weight: 700; }
+.sd-story { display: flex; align-items: center; gap: 16px; font-size: 14px; line-height: 1.5; border-top: 1px solid #dae3ed; padding-top: 18px; }
+.sd-story img { width: 30%; flex-shrink: 0; border-radius: 10px; aspect-ratio: 1.6; object-fit: cover; }
+.sd-story p { margin: 0; }
+.sd-story b { display: block; font-size: 12px; margin-top: 6px; }
+.sd-reel { display: inline-block; margin-top: 18px; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.sd-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 49px; padding: 14px 28px;
+  background: #dc373e; color: #fff; border-radius: 30px; font-weight: 700; font-size: 17px; text-decoration: none;
+}
+.sd-btn:hover { background: #bc2731; }
+.sd-team { margin-top: 24px; background: #0f3154; color: #fff; border-color: #0f3154; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.sd-team h2 { color: #fff; }
+.sd-team p { margin: 7px 0 0; color: #fff; font-size: 17px; }
+/* The signup form card reuses SevenDayFormCard; pill button like the pack. */
+.sd-form .ast-7day-form-button { border-radius: 30px; }
+@media (max-width: 800px) {
+  .sd-wrap { margin-top: 14px; border-radius: 13px; }
+  .sd-hero { height: 56cqw; padding: 0 4.5cqw; }
+  .sd-hero::before {
+    right: -14cqw;
+    background: linear-gradient(90deg, #0c223b 0%, rgba(12,34,59,.88) 34%, rgba(12,34,59,.35) 60%, transparent 78%), var(--sd-img) center / cover no-repeat;
+  }
+  .sd-hero h1 { font-size: var(--sd-h1-m); line-height: 1; }
+  .sd-label { font-size: 11px; gap: 7px; margin-bottom: 7px; }
+  .sd-label::before { width: 20px; }
+  .sd-week { grid-template-columns: 1fr 1fr; padding: 12px 13px; gap: 10px 5px; }
+  .sd-week div { font-size: clamp(10px, 3.15cqw, 15px); border: 0; flex-direction: row; gap: 6px; text-align: left; padding: 0; }
+  .sd-week b { white-space: nowrap; font-size: .86em; letter-spacing: 0; margin: 0; }
+  .sd-week div:last-child { grid-column: 1 / -1; }
+  .sd-grid { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+  .sd-grid > .sd-form { order: -1; }
+  .sd-card { padding: 21px; }
+  .sd-card h2 { font-size: 24px; }
+  .sd-story { display: block; }
+  .sd-story img { float: left; width: 34%; margin: 0 13px 7px 0; }
+  .sd-team { display: block; margin-top: 16px; }
+  .sd-team .sd-btn { margin-top: 16px; width: 100%; }
+  .sd-card .sd-btn.sd-wide { width: 100%; }
+}
+
+/* Site-wide 7-Day popup (components/PopupManager.tsx), pack v3 popup.css:
+   the main signup hero with live Anton lettering + the seven-day schedule. */
+.sd-pop { container-type: inline-size; position: relative; width: 100%; max-width: min(850px, 92vw); max-height: 94dvh; overflow: auto; background: #fff; border-radius: 14px; box-shadow: 0 20px 90px rgba(5,30,54,.33); color: #0f3154; }
+.sd-pop-cover {
+  position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; padding-left: 5%; color: #fff;
+  background: linear-gradient(90deg, #0f3154 1%, rgba(15,49,84,.92) 24%, rgba(15,49,84,.48) 50%, transparent 68%),
+    url(/images/7-day/hero-main.webp) center / cover no-repeat, #0f3154;
+}
+.sd-pop-cover h2 { margin: 0; font-size: 13cqw; line-height: 1.045; letter-spacing: -.018em; text-transform: uppercase; font-weight: 400; text-shadow: 0 3px 9px rgba(7,30,52,.27); }
+.sd-pop-cover em { font-style: normal; color: #ff555c; }
+.sd-pop-close {
+  position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center;
+  border-radius: 50%; background: rgba(6,30,55,.7); border: 1px solid rgba(255,255,255,.58); color: #fff; font: 25px/1 Arial, sans-serif; cursor: pointer;
+}
+.sd-pop-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.sd-pop .sd-week { padding: 20px 6px; border-top-width: 3px; }
+.sd-pop .sd-week div { font-size: 1.5cqw; }
+.sd-pop-action { padding: 2px 18px 24px; text-align: center; }
+.sd-pop-action .sd-btn { width: min(360px, 100%); }
+@media (max-width: 800px) {
+  .sd-pop { max-width: min(92vw, 410px); }
+  .sd-pop-cover { aspect-ratio: 1.42; background-position: 0 0, 57% center, 0 0; }
+  .sd-pop-cover h2 { font-size: 13.4cqw; }
+  .sd-pop-close { width: 34px; height: 34px; top: 7px; right: 7px; }
+  .sd-pop .sd-week { padding: 18px 4cqw; gap: 11px 5px; }
+  .sd-pop .sd-week div { font-size: clamp(10px, 3.2cqw, 15px); }
+  .sd-pop-action { padding: 0 4cqw 18px; }
+  .sd-pop-action .sd-btn { width: 100%; font-size: 15px; }
+}

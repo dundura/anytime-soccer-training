@@ -30,7 +30,7 @@ export default function TabbedVideoSection({ title, subtitle, hideCta, compact }
       <div className={compact ? "" : "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
         <div className={compact ? "" : "bg-white rounded-2xl p-8 md:p-12 shadow-[0_4px_20px_rgba(15,49,84,0.08)]"}>
           {/* Mobile: heading + 2-col grid tabs */}
-          <div className="md:hidden mb-6">
+          <div className={compact ? "hidden" : "md:hidden mb-6"}>
             {title !== '' && (
               <div className="text-center mb-6">
                 <h2 className="text-3xl font-extrabold text-navy mb-3 uppercase tracking-tight">
@@ -102,19 +102,20 @@ export default function TabbedVideoSection({ title, subtitle, hideCta, compact }
                 </div>
               )}
 
-              {/* Compact: horizontal pill tabs above video */}
+              {/* Compact (/free-training-plan, 7-Day redesign 2026-12-24): pill tabs above the video on
+                  every screen; the page's own card carries the heading. */}
               {compact && (
-                <div className="hidden md:block mb-4">
-                  <h3 className="text-3xl font-black text-navy mb-3">What&apos;s Inside</h3>
-                  <div className="flex flex-wrap gap-2">
+                <div className="mb-4">
+                  <div className="flex flex-wrap gap-1.5">
                   {TABS.map((t, i) => (
                     <button
                       key={t.label}
                       onClick={() => setActive(i)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all border-2 ${
+                      aria-pressed={active === i}
+                      className={`px-3 py-2.5 rounded-full text-xs font-bold transition-colors ${
                         active === i
-                          ? "border-red bg-red/5 text-navy"
-                          : "border-gray-200 text-gray-500 hover:border-gray-300"
+                          ? "bg-navy text-white"
+                          : "bg-[#eff5fb] text-navy hover:bg-[#e2ecf6]"
                       }`}
                     >
                       {t.label}

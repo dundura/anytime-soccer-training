@@ -2,6 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { Anton } from 'next/font/google';
+
+// Live Anton lettering on the popup (7-Day pack v3, 2026-12-24). Not preloaded: most visits never open it.
+const anton = Anton({ weight: '400', subsets: ['latin'], display: 'swap', preload: false });
+const WEEK = ['Ball Mastery', 'Juggling', 'Dribbling', '1v1 Battles', 'Two-Cone Drills', 'Wall Passing', 'Skills Challenges'];
 
 // Pages that never show it: internal tools, the plan page itself, and one-job pages.
 const SKIP = ['/admin', '/console', '/onboarding-portal', '/player-portal', '/pre-onboarding', '/teams', '/team-report', '/partner', '/partner-dashboard', '/free-soccer-drills-for-kids', '/moves/confirm', '/unsubscribed', '/r/'];
@@ -43,6 +48,14 @@ export default function PopupManager() {
     sessionStorage.setItem('ast-popup-dismissed', '1');
   };
 
+  // Escape closes it, same as the close button and an outside click.
+  useEffect(() => {
+    if (!show) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') dismiss(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [show]);
+
   if (!show) return null;
 
   const v = VARIANTS[variant];
@@ -52,37 +65,24 @@ export default function PopupManager() {
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       onClick={dismiss}
     >
-      <div className="absolute inset-0 bg-black/60" />
+      <div className="absolute inset-0 bg-[#051a34b8] backdrop-blur-[6px]" />
+      {/* 7-Day pack v3 (Neil 2026-12-24): the main signup hero with live lettering + the schedule. CSS: .sd-pop in globals.css */}
       <div
-        className="relative max-w-[740px] w-full rounded-2xl overflow-hidden shadow-[0_25px_80px_rgba(0,0,0,0.3)]"
+        className="sd-pop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sd-pop-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          onClick={dismiss}
-          className="absolute top-3 right-3 z-10 w-9 h-9 flex items-center justify-center rounded-full bg-navy/10 hover:bg-navy/20 text-navy text-xl font-bold transition-colors cursor-pointer"
-          aria-label="Close"
-        >
-          &times;
-        </button>
-        {/* Free-7-Day-Plan design (Neil 2026-12-20) */}
-        <div className="bg-white grid md:grid-cols-[40%_60%] md:min-h-[400px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/popup-7day-player-mobile.webp" alt="" className="md:hidden w-full h-44 object-cover object-top" width={560} height={500} />
-          <div className="hidden md:block relative">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/popup-7day-player.webp" alt="" className="absolute inset-0 w-full h-full object-cover object-left" width={585} height={944} />
-          </div>
-          <div className="flex flex-col items-center justify-center text-center px-6 py-8 md:px-8 md:py-12">
-            <style>{`@font-face{font-family:'BarlowCond';src:url(/hub/fonts/BarlowCondensed_700Bold.woff) format('woff');font-weight:700;font-display:swap}`}</style>
-            <h2 className="uppercase italic leading-[0.95] text-[36px] sm:text-[48px] md:text-[54px]" style={{ fontFamily: "'BarlowCond', 'Arial Narrow', Arial, sans-serif", fontWeight: 700, letterSpacing: '-0.01em' }}>
-              <span className="text-navy block">Become the most</span>
-              <span className="text-red block">technical player</span>
-              <span className="text-navy block">on your team</span>
-            </h2>
-            <a href={v.href} onClick={dismiss} className="mt-7 bg-red hover:bg-red-dark text-white font-bold text-lg px-8 py-3.5 rounded-xl transition-colors">
-              Get my free 7-day plan
-            </a>
-          </div>
+        <div className="sd-pop-cover">
+          <button type="button" onClick={dismiss} className="sd-pop-close" aria-label="Close">&times;</button>
+          <h2 id="sd-pop-title" className={anton.className}><em>Free 7-Day</em><br />Soccer<br />Plan</h2>
+        </div>
+        <div className="sd-week" role="list" aria-label="Your 7-day training plan">
+          {WEEK.map((d, i) => <div key={d} role="listitem"><b>Day {i + 1}</b>{d}</div>)}
+        </div>
+        <div className="sd-pop-action">
+          <a href={v.href} onClick={dismiss} className="sd-btn">Get My Free 7-Day Plan</a>
         </div>
       </div>
     </div>

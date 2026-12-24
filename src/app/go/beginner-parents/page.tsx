@@ -1,12 +1,38 @@
 import type { Metadata } from 'next';
-import BeginnerAdPage from '@/components/BeginnerAdPage';
+import { SignupLanding, sevenDayMeta } from '@/components/SevenDayLanding';
 
-// Ad landing page (Playbook step 12): one screen, one job - get the free 7-Day Plan.
-// No menu, banner or footer (HideOnAdPages). Kept out of search: it's for ad traffic only.
+const SHIELD = 'https://media.anytime-soccer.com/wp-content/uploads/2026/02/ast_logo_shield_only_blue.png';
+
+// Ad landing page (Playbook step 12): one job - get the free 7-Day Plan.
+// No menu, banner or footer (HideOnAdPages), just the logo. Kept out of search: it's for ad traffic only.
 export const metadata: Metadata = {
-  title: 'Free 7-Day Soccer Training Plan for Beginners | Anytime Soccer Training',
-  description: 'Easy follow-along soccer training your player can do at home, a few minutes a day. Free 7-Day Plan.',
+  ...sevenDayMeta(
+    'Soccer for Beginners at Home',
+    'You don’t need to know how to coach. Press play, sit with your child for the first session and let them copy the moves.',
+    '/go/beginner-parents',
+    'share-beginner-parents.jpg',
+  ),
   robots: { index: false, follow: false },
 };
 
-export default BeginnerAdPage;
+export default function BeginnerParentsPage() {
+  return (
+    <>
+      <div className="bg-navy">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2.5">
+          <img src={SHIELD} alt="" className="h-7 w-auto brightness-0 invert" />
+          <span className="text-white font-black tracking-wide text-sm sm:text-base">ANYTIME SOCCER TRAINING</span>
+        </div>
+      </div>
+      <SignupLanding
+        image="/images/7-day/hero-beginner-parents.webp"
+        white="New to"
+        red="Soccer?"
+        dot={false}
+        introTitle="Your first session"
+        intro="You don’t need to know how to coach. Press play, sit with your child for the first session and let them copy the moves."
+        bullets={['Get a ball and clear a little space.', 'Watch the first move together.', 'Let your child set the pace.']}
+      />
+    </>
+  );
+}
