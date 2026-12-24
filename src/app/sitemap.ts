@@ -54,6 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "become-a-rec-coach-superhero", "everything-you-need-to-know-about-guest-playing",
       "monopoly-addressing-issues-facing-youth-soccer-ebook", "the-parent-trainers-playbook",
       "everything-you-need-to-know-about-player-cards",
+      // Quizzes
+      "quiz/what-type-of-soccer-player-are-you",
     ].map((p) => ({
       url: `${BASE}/${p}`,
       lastModified: new Date(),

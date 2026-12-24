@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 // Pages that never show it: internal tools, the plan page itself, and one-job pages.
-const SKIP = ['/admin', '/console', '/onboarding-portal', '/player-portal', '/pre-onboarding', '/teams', '/team-report', '/partner', '/partner-dashboard', '/free-soccer-drills-for-kids', '/moves/confirm', '/unsubscribed', '/r/'];
+const SKIP = ['/admin', '/console', '/onboarding-portal', '/player-portal', '/pre-onboarding', '/teams', '/team-report', '/partner', '/partner-dashboard', '/free-soccer-drills-for-kids', '/moves/confirm', '/unsubscribed', '/r/', '/quiz']; // quizzes: don't interrupt mid-question
 
 const VARIANTS = {
   '7day': {
