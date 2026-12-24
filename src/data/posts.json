@@ -110,7 +110,7 @@
       "youth soccer",
       "parents"
     ],
-    "featuredImage": "/images/blog/girls-playing-on-boys-soccer-teams.jpg",
+    "featuredImage": "/images/blog/girls-playing-on-boys-soccer-teams-hero.jpg",
     "thumbnailId": "",
     "id": 100050
   },
@@ -134,7 +134,7 @@
       "youth soccer",
       "parents"
     ],
-    "featuredImage": "https://d2vm0l3c6tu9qp.cloudfront.net/Boys10.jpg",
+    "featuredImage": "/images/blog/what-is-odp-soccer-hero.jpg",
     "thumbnailId": "",
     "id": 100049
   },
@@ -158,7 +158,7 @@
       "club soccer",
       "parents"
     ],
-    "featuredImage": "https://d2vm0l3c6tu9qp.cloudfront.net/Boys7.jpg",
+    "featuredImage": "/images/blog/high-school-soccer-vs-club-soccer-recruiting-hero.jpg",
     "thumbnailId": "",
     "id": 100048
   },
@@ -182,7 +182,7 @@
       "parents",
       "motivation"
     ],
-    "featuredImage": "https://d2vm0l3c6tu9qp.cloudfront.net/Boys4.jpg",
+    "featuredImage": "/images/blog/my-child-wants-to-quit-soccer-hero.jpg",
     "thumbnailId": "",
     "id": 100047
   },
@@ -206,7 +206,7 @@
       "parents",
       "confidence"
     ],
-    "featuredImage": "https://d2vm0l3c6tu9qp.cloudfront.net/Boys2.jpg",
+    "featuredImage": "/images/blog/a-team-or-b-team-playing-time-hero.jpg",
     "thumbnailId": "",
     "id": 100046
   },
@@ -229,7 +229,7 @@
       "small group soccer training",
       "parents"
     ],
-    "featuredImage": "https://d2vm0l3c6tu9qp.cloudfront.net/Boys8.jpg",
+    "featuredImage": "/images/blog/is-private-soccer-training-worth-it-hero.jpg",
     "thumbnailId": "",
     "id": 100045
   },
@@ -253,7 +253,7 @@
       "center back",
       "parents"
     ],
-    "featuredImage": "https://d2vm0l3c6tu9qp.cloudfront.net/Boys6.jpg",
+    "featuredImage": "/images/blog/soccer-positions-for-kids-hero.jpg",
     "thumbnailId": "",
     "id": 100044
   },
@@ -2325,7 +2325,7 @@
       "parents"
     ],
     "thumbnailId": "9060",
-    "featuredImage": "https://d2vm0l3c6tu9qp.cloudfront.net/Boys8.jpg"
+    "featuredImage": "/images/blog/how-much-soccer-training-does-your-child-really-need-a-soccer-dads-guide-to-getting-better-without-burning-out-hero.jpg"
   },
   {
     "id": "9011",
@@ -9785,7 +9785,7 @@
       "parents"
     ],
     "thumbnailId": "",
-    "featuredImage": "https://d2vm0l3c6tu9qp.cloudfront.net/Boys7.jpg"
+    "featuredImage": "/images/blog/the-real-cost-of-youth-soccer-a-parents-breakdown-hero.jpg"
   },
   {
     "id": "11015",
