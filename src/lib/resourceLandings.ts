@@ -157,7 +157,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     red: 'Playbook',
     sub: '20 unconventional tips for raising a competitive player.',
     image: '/images/resources/thumbs/11-parent-trainers-playbook.jpg',
-    ogImage: 'https://media.anytime-soccer.com/wp-content/uploads/2024/08/the-playbook-20-unconventional-tips-for-raising-a-compeitive-soccer-player-thus-far-1024x789.png',
+    ogImage: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1798141910231-ebk08c.jpg',
     imageAlt: "The Parent Trainer's Playbook",
     bullets: [
       'Skip the expensive private trainers',
