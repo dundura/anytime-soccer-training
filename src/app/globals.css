@@ -935,3 +935,42 @@ body {
   font-size: 1.25rem;
   font-weight: 700;
 }
+
+/* ── Ebook landing pages, redesigned look (components/EbookLanding.tsx) ──
+   Per-page hero background and headline size come in as CSS variables. */
+.ebook-landing { background: #f5f7fa; color: #0f3154; }
+.ebook-hero {
+  display: flex; align-items: center; min-height: clamp(300px, 29vw, 490px);
+  background: var(--hero-bg); color: #fff;
+  padding: 32px max(6%, calc((100% - 1110px) / 2)); border-bottom: 4px solid #dc373e;
+}
+.ebook-hero h1 { font-size: var(--hero-h1); line-height: 1.11; text-transform: uppercase; margin: 0; font-weight: 400; letter-spacing: 0; }
+.ebook-hero em, .ebook-form h2 em { font-style: normal; }
+.ebook-hero em { color: #ff5258; }
+.ebook-main {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px;
+  max-width: 1150px; margin: 0 auto; padding: 24px 20px;
+}
+.ebook-cards { display: flex; flex-direction: column; gap: 16px; }
+.ebook-card { background: #fff; border: 1px solid #dfe5eb; border-radius: 14px; padding: 18px; }
+.ebook-card-row { display: flex; gap: 18px; align-items: center; line-height: 1.45; }
+.ebook-card-row > img { width: 35%; flex-shrink: 0; border-radius: 9px; }
+.ebook-card-row p { margin: 0; }
+.ebook-card-row small { display: block; font-size: 13px; margin-top: 8px; }
+.ebook-summary { font-weight: 700; }
+.ebook-card ul { list-style: none; padding: 0; margin: 11px 0 0; }
+.ebook-card li { position: relative; padding-left: 20px; margin: 7px 0; }
+.ebook-card li::before { content: '\2713'; position: absolute; left: 0; color: #dc373e; font-weight: 700; }
+.ebook-form { padding: 24px; align-self: start; }
+.ebook-form h2 { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.2; }
+.ebook-form h2 em { color: #dc373e; }
+.ebook-form-sub { margin: 4px 0 16px; }
+@media (max-width: 720px) {
+  .ebook-hero { padding: 23px 17px; min-height: 56vw; background: var(--hero-bg-m); }
+  .ebook-hero h1 { font-size: var(--hero-h1-m); }
+  .ebook-main { display: flex; flex-direction: column; padding: 14px; gap: 14px; }
+  .ebook-form { order: -1; padding: 18px; }
+  .ebook-card-row { font-size: 14px; padding: 14px; gap: 12px; }
+  .ebook-card-row > img { width: 32%; }
+  .ebook-form h2 { font-size: 25px; }
+}

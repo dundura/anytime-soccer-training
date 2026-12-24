@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import LeadMagnetForm from './LeadMagnetForm';
 import { LEAD_MAGNETS } from '@/lib/leadMagnets';
 import BlogGear from '@/components/BlogGear';
+import EbookLanding from './EbookLanding';
 
 export type ResourceLandingProps = {
   pill: string;
@@ -32,6 +33,19 @@ export type ResourceLandingProps = {
   formSub?: string;
   /** Form to use instead of the lead magnet form (e.g. the mailing list). */
   form?: ReactNode;
+  /** Redesigned look (EbookLanding): hero photo on the right of the navy headline. */
+  heroImage?: string;
+  /** Story card photo (defaults to Neil and his sons). */
+  storyImage?: string;
+  storyAlt?: string;
+  /** Name line under the story quote. */
+  byline?: string;
+  /** Search description (falls back to `sub`). */
+  metaDescription?: string;
+  /** Social preview description (falls back to metaDescription). */
+  shareDescription?: string;
+  /** Per-page hero tuning from the design (shade gradients, photo position, headline size). */
+  hero?: Partial<Record<'shade' | 'shadeMobile' | 'pos' | 'posMobile' | 'h1' | 'h1Mobile', string>>;
 };
 
 const FAMILY = '/images/resources/neil-and-sons.jpg';
@@ -53,6 +67,8 @@ function storyWithLinks(text: string) {
 }
 
 export default function ResourceLanding(p: ResourceLandingProps & { noGear?: boolean }) {
+  // Pages moved to the redesigned look (one at a time, 2026-12-24) set heroImage.
+  if (p.heroImage) return <EbookLanding {...p} />;
   const formId = Object.keys(LEAD_MAGNETS).find((k) => LEAD_MAGNETS[k].sequence === p.sequence) ?? '';
   return (
     <div className="bg-gray-50">
