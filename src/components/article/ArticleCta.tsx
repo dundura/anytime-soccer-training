@@ -6,11 +6,13 @@
  *
  *  skill     Free Skill Moves, exactly once per post, right after the opening paragraph
  *  resources Free Soccer Resources, after a useful section on non-gear posts
+ *  rankings  Soccer Near Me club rankings, mid-article on every post (Neil 2026-12-23)
  *  picks     Our Gear Picks, on gear posts in place of resources (disclosure first)
  */
 const ROWS = {
   skill: { prefix: '1,001', title: 'Free Skill Moves', action: 'Watch moves', href: '/moves', image: '/blog-article/skill.jpg' },
   resources: { title: 'Free Soccer Resources', action: 'Explore', href: '/free-resource-hub', image: '/blog-article/resources.jpg' },
+  rankings: { title: 'How does your club rank?', action: 'See rankings', href: 'https://www.soccer-near-me.com/rankings', image: '/blog-article/rankings.jpg' },
   picks: { title: 'Our Gear Picks', action: 'View picks', href: '/our-picks', image: 'https://media.anytime-soccer.com/wp-content/uploads/2026/01/adidas-mls-soccer-ball.jpg' },
 } as const;
 

@@ -1,5 +1,7 @@
+import ArticleCta from './ArticleCta';
+
 /**
- * Magazine-style promo for the Soccer Near Me youth club rankings, placed mid-article
+ * Soccer Near Me youth club rankings row (same look as Free Skill Moves), placed mid-article
  * on every blog post (Neil 2026-12-23). Skipped when the post already promotes the
  * rankings in a button or box (a plain in-text link is fine).
  */
@@ -16,12 +18,5 @@ export function hasRankingsCta(html: string): boolean {
 }
 
 export default function ArticleRankings() {
-  return (
-    <aside className="ast-rank" aria-label="Youth soccer club rankings">
-      <span className="ast-rank-kicker">Club Rankings</span>
-      <p className="ast-rank-head">How does your club rank?</p>
-      <p className="ast-rank-line">See the top youth soccer clubs near you, by age group and state.</p>
-      <a className="ast-rank-btn" href={RANKINGS_URL}>See the rankings <span aria-hidden="true">→</span></a>
-    </aside>
-  );
+  return <ArticleCta kind="rankings" />;
 }
