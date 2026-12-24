@@ -950,7 +950,7 @@ body {
 }
 .ebook-hero h1 {
   font-size: var(--hero-h1); line-height: 1; text-transform: uppercase; margin: 0; font-weight: 400;
-  max-width: 72%;
+  max-width: var(--hero-w, 72%);
   text-shadow: 0 2px 12px rgba(0,0,0,.35);
 }
 .ebook-hero em, .ebook-form h2 em { font-style: normal; }

@@ -26,14 +26,14 @@ function Line({ text, red }: { text: string; red?: string }) {
 
 export default function EbookLanding(p: ResourceLandingProps & { noGear?: boolean }) {
   const formId = Object.keys(LEAD_MAGNETS).find((k) => LEAD_MAGNETS[k].sequence === p.sequence) ?? '';
-  // Big headline over the full photo (Neil 2026-12-24: "much bigger"). It wraps
-  // naturally in a box on the navy side; the size comes from the headline length
-  // so every page fits inside the hero (cqw = % of hero width).
+  // Big headline over the full photo. Every page uses the Monopoly page's scale
+  // (Neil 2026-12-24: "perfect, all should be like this"); cqw = % of hero width.
   const words = p.title.replace(/\n/g, ' ');
   const heroStyle = {
     '--hero-img': `url(${p.heroImage})`,
-    '--hero-h1': `${Math.min(12, Math.sqrt(5750 / words.length)).toFixed(2)}cqw`,
-    '--hero-h1-m': `${Math.min(17, Math.sqrt(14000 / words.length)).toFixed(2)}cqw`,
+    '--hero-h1': '11.7cqw',
+    '--hero-h1-m': '17cqw',
+    ...(p.heroTextWidth ? { '--hero-w': p.heroTextWidth } : {}),
   } as CSSProperties;
   const story = typeof p.story === 'string' ? p.story : '';
   return (

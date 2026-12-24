@@ -244,6 +244,7 @@ export const RESOURCE_LANDINGS: Record<string, ResourceLandingProps & { metaTitl
     red: 'In-Home',
     sub: 'An easy-to-use guide to help your child get better at soccer. See how I trained my boys at home, what we practiced and how we found the time.',
     heroImage: '/images/landings/in-home-soccer-training-hero.webp',
+    heroTextWidth: '76%',
     story: 'When my sons moved from rec to club, they were behind. We trained at home, a few minutes a day.',
     storyImage: '/images/landings/neil-and-sons-story.webp',
     byline: 'Neil Crawford, soccer dad and founder',

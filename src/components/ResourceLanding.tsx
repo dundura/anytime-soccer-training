@@ -35,6 +35,8 @@ export type ResourceLandingProps = {
   form?: ReactNode;
   /** Redesigned look (EbookLanding): 1600x720 hero photo, navy on the left for the headline. */
   heroImage?: string;
+  /** Desktop headline box width, when a long headline needs a little more room (default 72%). */
+  heroTextWidth?: string;
   /** Story card photo (defaults to Neil and his sons). */
   storyImage?: string;
   storyAlt?: string;
