@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // How It Works retired 2026-12-19: the three steps now live on the homepage at #tonight.
+      { source: '/freebook', destination: '/the-most-important-skill-in-youth-soccer', permanent: true },
       { source: '/how-it-works', destination: '/#tonight', permanent: true },
       { source: '/how-it-works/index.html', destination: '/#tonight', permanent: true },
       // Merch page removed 2026-12-18 (Neil).
