@@ -51,7 +51,7 @@
     column-gap: 48px; align-items: start;
   }
   .astpost .ast-body > .ast-lead, .astpost .ast-body > .ast-cta, .astpost .ast-body > .ast-story { grid-column: 2; }
-  .astpost .ast-body > .ast-contents { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; }
+  .astpost .ast-body > .ast-contents { grid-column: 1; grid-row: 1 / span 4; position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; }
   .astpost .ast-body > .ast-cta { margin-top: 4px; }
 }
 .astpost .ast-story:focus { outline: none; }
@@ -211,3 +211,19 @@
 
 /* Latest podcast row: same look as the homepage card - small label line, then the title (Neil 2026-12-22). */
 .astpost .ast-cta .cta-link b .cta-pod { display: block; margin-bottom: 4px; color: #dc373e; font: 700 12px/1.3 var(--inter); letter-spacing: .06em; text-transform: uppercase; }
+
+/* Gear right after the first paragraph, as a divider (Neil's rule 2026-12-20, applied 2026-12-24) */
+.astpost .ast-gear-divider { margin: 28px 0 32px; padding-bottom: 14px; border-bottom: 1px solid #d5dfe6; max-width: 720px; }
+.astpost .ast-gear-label { display: flex; align-items: center; gap: 14px; margin: 0 0 6px; color: var(--navy); font: 700 15px/1.35 var(--inter); text-align: center; }
+.astpost .ast-gear-label::before, .astpost .ast-gear-label::after { content: ""; flex: 1; height: 1px; background: #d5dfe6; min-width: 24px; }
+.astpost .ast-gear-divider .ast-products { border-bottom: 0; }
+.astpost .ast-products[data-count="1"] { grid-template-columns: 1fr; }
+.astpost .ast-gear-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 2px 0 0; font: 400 13px/1.45 var(--inter); color: #475569; }
+.astpost .ast-gear-foot a { color: #bd2432; font-weight: 700; text-decoration: none; }
+.astpost .ast-gear-foot a:hover { text-decoration: underline; }
+@media (min-width: 960px) { .astpost .ast-body > .ast-gear { grid-column: 2; } }
+@media (max-width: 600px) { .astpost .ast-gear-label { font-size: 14px; gap: 10px; } }
+/* One rule, not two, where the Skill Moves row follows the divider */
+.astpost .ast-gear-divider:has(+ .ast-cta) { margin-bottom: 0; }
+.astpost .ast-gear-divider + .ast-cta { margin-top: 0 !important; }
+.astpost .ast-gear-divider + .ast-cta a.cta-link { border-top: 0; }

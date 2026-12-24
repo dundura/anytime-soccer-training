@@ -23,8 +23,9 @@ import './article.css';
  * Blog article template (blog redesign, 2026-12-21, from Neil's Soccer-AEO design pack).
  * One shared layout for every post, old and new; the stored post HTML is not rewritten.
  * Reading order: category tabs, H1, byline, 16:9 lead image, opening paragraph,
- * Free Skill Moves (once), numbered table of contents, numbered sections with one gear
- * or resources row after a useful section, then "You may also like". Nothing after that.
+ * gear card as a divider ("Before we dive in...", Neil's rule), Free Skill Moves (once),
+ * numbered table of contents, numbered sections with a resources row after a useful
+ * section, then "You may also like". Nothing after that.
  */
 
 const oswald = Oswald({ subsets: ['latin'], weight: '700', variable: '--font-oswald', display: 'swap' });
@@ -99,9 +100,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   // One promotion after a useful section, never stacked: a whole section must come
   // before it and at least one after it. Very short posts get no extra promotion.
   const sections = level ? sectionCount(restHtml, level) : 0;
-  // Gear (Neil keeps affiliate picks on every post) goes before section 2. Gear posts show
-  // two products; others one, plus the Free Soccer Resources row before section 4 when
-  // two or more sections follow, so the two are never stacked.
+  // Gear (Neil keeps affiliate picks on every post) sits right after the opening paragraph
+  // as a divider (Neil's rule 2026-12-20, applied 2026-12-24); gear posts show two products,
+  // others one. The Free Soccer Resources row still goes before section 4 when two or more
+  // sections follow.
   const promoSplit = words >= 400 && level && sections >= 3 ? splitBeforeSection(restHtml, level, 1) : null;
   const resourceSplit = promoSplit && !gearPost && level && sections >= 5 ? splitBeforeSection(promoSplit[1], level, 2) : null;
   const gear = pickFor(`${post.title} ${post.tags.join(' ')}`, gearPost ? 2 : 1, post.title);
@@ -145,7 +147,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     },
   ];
 
-  const gearBlock = <ArticleGear picks={gear} disclosed={amazonInBody} />;
+  // Shown once: after the opening paragraph, or at the end of a post with no usable opening paragraph.
+  const gearBlock = gear.length ? <ArticleGear picks={gear} disclosed={amazonInBody} divider /> : null;
 
   // Rankings callout (Neil 2026-12-23): at the section break nearest the middle of the story
   // (~45% of its text), never on the gear or resources break.
@@ -164,7 +167,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     }
   }
   const inserts: { n: number; node: ReactNode }[] = [];
-  if (promoSplit) inserts.push({ n: 1, node: gearBlock });
   if (resourceSplit) inserts.push({ n: 3, node: <ArticleCta kind="resources" /> });
   if (rankAt !== null) inserts.push({ n: rankAt, node: <ArticleRankings /> });
   inserts.sort((a, b) => a.n - b.n);
@@ -185,6 +187,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (mid) story.push(<div key="m1" className="wp-content" dangerouslySetInnerHTML={{ __html: mid[0] }} />, <ArticleRankings key="rank-mid" />, <div key="m2" className="wp-content" dangerouslySetInnerHTML={{ __html: mid[1] }} />);
   else story.push(<div key="end" className="wp-content" dangerouslySetInnerHTML={{ __html: rest }} />);
   if (showRank && !rankPlaced && !mid) story.push(<ArticleRankings key="rank-end" />);
+  if (!leadHtml && gearBlock) story.push(<Fragment key="gear-end">{gearBlock}</Fragment>);
 
   return (
     <div className={`astpost ${oswald.variable} ${inter.variable}`}>
@@ -230,6 +233,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           <div className="ast-body" id="article-body">
             {leadHtml && <div className="wp-content ast-lead" dangerouslySetInnerHTML={{ __html: leadHtml }} />}
+            {leadHtml && gearBlock}
 
             <ArticleCta kind="skill" />
 
