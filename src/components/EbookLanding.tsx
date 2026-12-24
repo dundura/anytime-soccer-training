@@ -14,25 +14,27 @@ const anton = Anton({ weight: '400', subsets: ['latin'], display: 'swap' });
 
 const FAMILY = '/images/resources/neil-and-sons.jpg';
 
-/** One line of the headline; the `red` words (any case) are shown in red. */
+/** Word joiner after each hyphen, so "IN-HOME" never splits across lines. */
+const keep = (t: string) => t.replace(/-/g, '-\u2060');
+
+/** The headline; the `red` words (any case) are shown in red. */
 function Line({ text, red }: { text: string; red?: string }) {
   const i = red ? text.toLowerCase().indexOf(red.toLowerCase()) : -1;
-  if (!red || i < 0) return <>{text}</>;
-  return <>{text.slice(0, i)}<em>{text.slice(i, i + red.length)}</em>{text.slice(i + red.length)}</>;
+  if (!red || i < 0) return <>{keep(text)}</>;
+  return <>{keep(text.slice(0, i))}<em>{keep(text.slice(i, i + red.length))}</em>{keep(text.slice(i + red.length))}</>;
 }
 
 export default function EbookLanding(p: ResourceLandingProps & { noGear?: boolean }) {
   const formId = Object.keys(LEAD_MAGNETS).find((k) => LEAD_MAGNETS[k].sequence === p.sequence) ?? '';
-  // Headline sits over the full photo; its size follows the longest line so it
-  // stays on the navy side on desktop and fits the width on phones (cqw = % of hero width).
-  const longest = Math.max(...p.title.split('\n').map((l) => l.length));
+  // Big headline over the full photo (Neil 2026-12-24: "much bigger"). It wraps
+  // naturally in a box on the navy side; the size comes from the headline length
+  // so every page fits inside the hero (cqw = % of hero width).
+  const words = p.title.replace(/\n/g, ' ');
   const heroStyle = {
     '--hero-img': `url(${p.heroImage})`,
-    '--hero-h1': `${Math.min(6.5, 84 / longest).toFixed(2)}cqw`,
-    '--hero-h1-m': `${Math.min(8.5, 176 / longest).toFixed(2)}cqw`,
+    '--hero-h1': `${Math.min(12, Math.sqrt(5750 / words.length)).toFixed(2)}cqw`,
+    '--hero-h1-m': `${Math.min(17, Math.sqrt(14000 / words.length)).toFixed(2)}cqw`,
   } as CSSProperties;
-  // "\n" in the title sets the headline's line breaks.
-  const lines = p.title.split('\n');
   const story = typeof p.story === 'string' ? p.story : '';
   return (
     <div className="ebook-landing">
@@ -41,9 +43,7 @@ export default function EbookLanding(p: ResourceLandingProps & { noGear?: boolea
       <link rel="preload" as="image" href={p.heroImage} fetchPriority="high" />
       <section className="ebook-hero" style={heroStyle}>
         <h1 className={anton.className}>
-          {lines.map((l, i) => (
-            <span key={i}>{i > 0 && <br />}<Line text={l} red={p.red} /></span>
-          ))}
+          <Line text={words} red={p.red} />
         </h1>
       </section>
 

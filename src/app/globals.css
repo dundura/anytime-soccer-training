@@ -937,19 +937,20 @@ body {
 }
 
 /* ── Ebook landing pages, redesigned look (components/EbookLanding.tsx) ──
-   The hero is the full 1600x720 photo (navy on its left) with the headline over
+   The hero is the 1600x720 photo (navy on its left; 16:9 crops only that side) with the headline over
    it, inside the site container. Photo comes in as --hero-img. */
 .ebook-landing { background: #f5f7fa; color: #0f3154; }
 .ebook-hero {
   container-type: inline-size;
-  display: flex; align-items: center; aspect-ratio: 1600 / 720; margin-top: 28px;
-  background: linear-gradient(90deg, rgba(15,49,84,.55) 0%, rgba(15,49,84,.2) 42%, transparent 58%),
-    var(--hero-img) center / cover no-repeat, #0f3154;
+  display: flex; align-items: center; aspect-ratio: 16 / 9; margin-top: 28px;
+  background: linear-gradient(90deg, rgba(15,49,84,.9) 0%, rgba(15,49,84,.7) 50%, transparent 78%),
+    var(--hero-img) right center / cover no-repeat, #0f3154;
   color: #fff; padding: 0 4.5%; border-radius: 14px; overflow: hidden;
   border-bottom: 4px solid #dc373e;
 }
 .ebook-hero h1 {
-  font-size: var(--hero-h1); line-height: 1.11; text-transform: uppercase; margin: 0; font-weight: 400;
+  font-size: var(--hero-h1); line-height: 1; text-transform: uppercase; margin: 0; font-weight: 400;
+  max-width: 72%;
   text-shadow: 0 2px 12px rgba(0,0,0,.35);
 }
 .ebook-hero em, .ebook-form h2 em { font-style: normal; }
@@ -970,13 +971,13 @@ body {
 .ebook-form h2 em { color: #dc373e; }
 .ebook-form-sub { margin: 4px 0 16px; }
 @media (max-width: 720px) {
-  /* Phones: 4:3 crop from the right keeps the whole photo; words over its lower part. */
+  /* Phones: square crop from the right keeps the photo; big words over its lower part. */
   .ebook-hero {
-    aspect-ratio: 4 / 3; margin-top: 16px; align-items: flex-end; padding: 0 5% 6%;
-    background: linear-gradient(0deg, rgba(15,49,84,.92) 0%, rgba(15,49,84,.6) 38%, transparent 70%),
+    aspect-ratio: 1 / 1; margin-top: 16px; align-items: flex-end; padding: 0 5% 6%;
+    background: linear-gradient(0deg, rgba(15,49,84,.94) 0%, rgba(15,49,84,.7) 45%, transparent 80%),
       var(--hero-img) right center / cover no-repeat, #0f3154;
   }
-  .ebook-hero h1 { font-size: var(--hero-h1-m); }
+  .ebook-hero h1 { font-size: var(--hero-h1-m); max-width: none; line-height: .95; }
   .ebook-main { display: flex; flex-direction: column; padding: 14px 0; gap: 14px; }
   .ebook-form { order: -1; padding: 18px; align-self: stretch; }
   .ebook-card-row { font-size: 14px; padding: 14px; gap: 12px; }
