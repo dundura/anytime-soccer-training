@@ -323,7 +323,7 @@ export default function ClubPartnershipPage() {
               Join for Free
             </Link>
             <a
-              href="https://media.anytime-soccer.com/wp-content/uploads/2026/01/case_study_ebook.pdf"
+              href="/downloads/case-study-ebook.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block font-bold text-base px-8 py-4 rounded-full bg-navy text-white shadow-[0_4px_20px_rgba(15,49,84,0.35)] hover:bg-navy-light hover:-translate-y-0.5 transition-all"
