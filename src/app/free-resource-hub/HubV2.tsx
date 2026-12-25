@@ -36,6 +36,7 @@ export default function HubV2() {
   const [count, setCount] = useState(STEP);
   const [announce, setAnnounce] = useState('');
   const [view, setView] = useState<View>('grid');
+  const [browsing, setBrowsing] = useState(false);
   const picksRef = useRef<HTMLDivElement>(null);
   const moreRef = useRef<HTMLButtonElement>(null);
 
@@ -52,6 +53,7 @@ export default function HubV2() {
 
   function pickView(v: View) {
     setView(v);
+    setBrowsing(true);
     try { localStorage.setItem(VIEW_KEY, v); } catch { /* this visit only */ }
   }
 
@@ -133,14 +135,14 @@ export default function HubV2() {
               <button type="button" key={v} aria-pressed={view === v} aria-label={cap(v)} onClick={() => pickView(v)}><Icon d={VIEW_ICON[v]} /><span>{cap(v)}</span></button>
             ))}
           </div>
-          {(view !== 'grid' || filtered) && <button type="button" className="h2-home" onClick={() => { clearAll(); pickView('grid'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Reset</button>}
+          {(browsing || view !== 'grid' || filtered) && <button type="button" className="h2-home" onClick={() => { clearAll(); pickView('grid'); setBrowsing(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Reset</button>}
           <button type="button" className={'h2-saved' + (savedOnly ? ' on' : '')} aria-pressed={savedOnly}
             onClick={() => { const was = savedOnly; clearAll(); setSavedOnly(!was); scrollToPicks(); }}>
             <Icon d={MARK} /><span>Saved{saved.length ? ' ' + saved.length : ''}</span>
           </button>
         </div>
 
-        <div className="h2-tiles" hidden={view !== 'grid'}>
+        <div className="h2-tiles" hidden={browsing || view !== 'grid'}>
           {TILES.map(t => (
             <button type="button" key={t.group} className={'h2-tile ' + t.word} aria-pressed={group === t.group} onClick={() => pickGroup(t.group)}>
               <img className="h2-photo" src={IMG(t.word, 800)} srcSet={`${IMG(t.word, 480)} 480w, ${IMG(t.word, 800)} 800w`}
