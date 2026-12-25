@@ -7,61 +7,72 @@
   font-family: var(--font-inter), Arial, sans-serif;
 }
 
-/* ── Hero ── */
+/* ── Hero ──
+   Same frame as the site's other heroes (EbookLanding): inside the header's
+   max-w-7xl container, 28px from the nav, 14px corners, red bottom rule.
+   Desktop: big words on the left, the step card on the right, so the hero and
+   the first question fit on one screen. */
+.page {
+  padding-bottom: 32px;
+}
 .hero {
-  min-height: 43.75vw;
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 470px;
+  gap: 44px;
+  align-items: center;
+  padding: 40px 4.5%;
+  border-radius: 14px;
+  overflow: hidden;
+  border-bottom: 4px solid #dc373e;
   background:
-    linear-gradient(90deg, #0f3154 1%, rgba(15, 49, 84, 0.93) 29%, rgba(15, 49, 84, 0) 68%),
-    url('/images/survey/survey-hero.webp') center top / cover;
+    linear-gradient(90deg, #0f3154 0%, rgba(15, 49, 84, 0.93) 38%, rgba(15, 49, 84, 0.55) 70%, rgba(15, 49, 84, 0.35) 100%),
+    url('/images/survey/survey-hero.webp') right center / cover no-repeat,
+    #0f3154;
   color: #fff;
-  padding: 54px 7% 92px;
 }
 .tag {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 12px;
-  letter-spacing: 1.5px;
+  gap: 14px;
+  font-size: 17px;
+  letter-spacing: 2px;
   font-weight: 700;
   text-transform: uppercase;
 }
 .tag::before {
   content: '';
-  width: 36px;
-  height: 4px;
+  width: 44px;
+  height: 5px;
   background: #dc373e;
 }
 .title {
   font-family: var(--font-anton), Impact, sans-serif;
   font-weight: 400;
-  font-size: clamp(48px, 4.65vw, 78px);
-  line-height: 1.1;
+  font-size: clamp(56px, 5.7vw, 88px);
+  line-height: 1.02;
   text-transform: uppercase;
-  margin: 18px 0;
+  margin: 18px 0 20px;
   color: #fff;
-}
-.title span {
-  display: block;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 }
 .lede {
-  max-width: 465px;
   margin: 0;
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 22px;
+  line-height: 1.5;
 }
 
 /* ── Card ── */
 .wrap {
-  margin: -32px auto 0;
-  width: min(720px, 92%);
-  padding-bottom: 40px;
+  width: 100%;
   position: relative;
 }
 .card {
   background: #fff;
-  padding: 30px 36px;
-  border-radius: 18px;
-  box-shadow: 0 10px 35px rgba(15, 49, 84, 0.09);
+  padding: 26px 28px;
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(5, 25, 45, 0.35);
+  color: #0f3154;
 }
 .progressLine {
   display: flex;
@@ -90,10 +101,10 @@
 .stepTitle {
   font-family: var(--font-anton), Impact, sans-serif;
   font-weight: 400;
-  font-size: 36px;
+  font-size: 34px;
   line-height: 1.1;
   text-transform: uppercase;
-  margin: 24px 0 6px;
+  margin: 18px 0 6px;
   color: #0f3154;
 }
 .allBlock + .allBlock {
@@ -104,17 +115,17 @@
 .hint {
   margin: 0;
   color: #485e73;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
 .calc {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin: 24px 0;
+  gap: 10px;
+  margin: 18px 0 20px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13px;
 }
 .calc label {
   flex: 1;
@@ -130,8 +141,8 @@
 .output {
   display: block;
   width: 100%;
-  padding: 10px 12px;
-  font: 700 20px var(--font-inter), Arial, sans-serif;
+  padding: 10px 10px;
+  font: 700 19px var(--font-inter), Arial, sans-serif;
   border: 1px solid #bdccda;
   border-radius: 8px;
   margin-top: 6px;
@@ -253,8 +264,8 @@
   justify-content: center;
   align-items: center;
   font-size: 13px;
-  color: #50687f;
-  margin: 20px 0;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 14px 0 0;
 }
 
 .done {
@@ -275,45 +286,54 @@
   text-decoration: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .hero {
-    padding: 25px 5% 0;
-    background: #0f3154;
-    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
-  .hero::after {
-    display: block;
-    content: '';
-    margin: 0 -5.56%;
-    height: clamp(220px, 61vw, 340px);
+  .wrap {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    margin-top: 16px;
+    padding: 24px 5% 20px;
+    gap: 18px;
     background:
-      linear-gradient(#0f3154, transparent 12%),
-      url('/images/survey/survey-hero.webp') 91% 45% / cover;
+      linear-gradient(180deg, rgba(15, 49, 84, 0.93) 0%, rgba(15, 49, 84, 0.86) 55%, #0f3154 100%),
+      url('/images/survey/survey-hero.webp') 70% center / cover no-repeat,
+      #0f3154;
   }
-  .tag,
+  .tag {
+    font-size: 15px;
+    letter-spacing: 1.6px;
+    gap: 10px;
+  }
+  .tag::before {
+    width: 30px;
+    height: 4px;
+  }
   .progressLine {
     font-size: 10px;
   }
   .title {
-    font-size: clamp(29px, 8.9vw, 55px);
-    margin: 12px 0;
+    font-size: clamp(40px, 12.4vw, 56px);
+    line-height: 1;
+    margin: 12px 0 12px;
   }
   .lede {
-    font-size: 14px;
-    line-height: 1.45;
-    max-width: none;
-  }
-  .wrap {
-    margin-top: -16px;
-    padding-bottom: 12px;
+    font-size: 19px;
+    line-height: 1.42;
   }
   .card {
-    padding: 20px;
+    padding: 18px;
     border-radius: 14px;
   }
   .stepTitle {
     font-size: 28px;
-    margin: 17px 0 5px;
+    margin: 14px 0 4px;
   }
   .hint {
     font-size: 14px;
@@ -321,7 +341,7 @@
   .calc {
     gap: 6px;
     font-size: 11px;
-    margin: 18px 0;
+    margin: 14px 0 16px;
   }
   .op {
     font-size: 15px;
@@ -332,7 +352,7 @@
     padding: 9px 6px;
   }
   .bottom {
-    padding-top: 14px;
+    padding-top: 12px;
     flex-wrap: wrap;
   }
   .link,
@@ -341,7 +361,7 @@
     font-size: 13px;
   }
   .next {
-    padding: 13px 18px;
+    padding: 12px 18px;
   }
   /* "Send my report" wraps under Back on phones; keep it full width there. */
   .send {
@@ -354,6 +374,6 @@
   }
   .privacy {
     font-size: 12px;
-    margin: 16px 0;
+    margin: 12px 0 0;
   }
 }

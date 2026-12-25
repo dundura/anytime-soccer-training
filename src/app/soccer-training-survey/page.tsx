@@ -23,16 +23,21 @@ export const metadata: Metadata = {
 export default function SurveyPage() {
   return (
     <main className={`${anton.variable} ${inter.variable} ${styles.page}`}>
-      <section className={styles.hero}>
-        <div className={styles.tag}>Free training report.</div>
-        <h1 className={styles.title}>
-          See how your child<span>compares to the</span>world&rsquo;s top academies.
-        </h1>
-        <p className={styles.lede}>
-          Enter your child&rsquo;s weekly hours. We&rsquo;ll email you a free PDF that compares their routine by age and activity with MLS NEXT, ECNL and Manchester City Academy.
-        </p>
-      </section>
-      <SurveyForm />
+      {/* Same container as the site header and the other heroes (EbookLanding). */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className={styles.hero}>
+          <div>
+            <div className={styles.tag}>Free training report.</div>
+            <h1 className={styles.title}>
+              See how your child compares to the world&rsquo;s top academies.
+            </h1>
+            <p className={styles.lede}>
+              Enter your child&rsquo;s weekly hours. We&rsquo;ll email you a free PDF that compares their routine by age and activity with MLS NEXT, ECNL and Manchester City Academy.
+            </p>
+          </div>
+          <SurveyForm />
+        </section>
+      </div>
     </main>
   );
 }
