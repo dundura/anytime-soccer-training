@@ -2,7 +2,7 @@
    Base rules below replace the design's preview shell (preview.css), which is not used in production. */
 @font-face{font-family:DM;src:url(/hub/fonts/DMSans_400Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:DM;src:url(/hub/fonts/DMSans_700Bold.woff) format("woff");font-weight:700;font-display:swap}
-.ast-pod{--navy:#0f3154;--red:#cf2835;--ink:#0a2948;--muted:#455a71;--line:#dce4ed;--ice:#f4f7fb;color:var(--ink);font:100%/1.5 DM,Arial,sans-serif}
+.ast-pod{--navy:#0f3154;--red:#DC373E;--ink:#0F3154;--muted:#455a71;--line:#dce4ed;--ice:#f4f7fb;color:var(--ink);font:100%/1.5 DM,Arial,sans-serif}
 :where(.ast-pod) *{box-sizing:border-box}
 :where(.ast-pod) :is(p,h1,h2,h3){margin:0}
 :where(.ast-pod) :is(h1,h2,h3,b,strong){font-weight:700}
@@ -95,7 +95,7 @@
 :where(.ast-pod) .pod-host>img{display:block;width:100%;height:auto;aspect-ratio:1.57;object-fit:cover;object-position:50% 7%}
 :where(.ast-pod) .pod-host>div{padding:23px 25px 14px}
 :where(.ast-pod) .pod-label{color:#bf2735;font-size:.79rem;gap:9px;margin-bottom:7px}
-:where(.ast-pod) .pod-label:before{content:'';width:24px;height:3px;background:#cf2835}
+:where(.ast-pod) .pod-label:before{content:'';width:24px;height:3px;background:#DC373E}
 :where(.ast-pod) .pod-side h2,:where(.ast-pod) .pod-free h2{font:800 1.7rem/1.13 var(--font-geist-sans),DM,sans-serif;letter-spacing:-.03em}
 :where(.ast-pod) .pod-host p:not(.pod-label){margin-top:10px;color:#334f69;font-size:1.03rem;line-height:1.52}
 :where(.ast-pod) .pod-side .join{display:flex;width:100%;margin-top:20px}

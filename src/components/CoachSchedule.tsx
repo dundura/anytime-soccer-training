@@ -191,7 +191,7 @@ export default function CoachSchedule() {
       {/* Total bar */}
       <div style={{
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        background: '#0f2642', borderRadius: '10px', padding: '14px 20px',
+        background: '#0F3154', borderRadius: '10px', padding: '14px 20px',
       }}>
         <div>
           <div style={{ fontSize: '13px', fontWeight: '600', color: '#fff' }}>Total annual coaching cost</div>

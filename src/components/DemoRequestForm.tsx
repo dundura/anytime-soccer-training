@@ -33,7 +33,7 @@ const FIELDS: Field[] = [
 ];
 
 const INPUT =
-  'w-full px-4 py-3 rounded-lg border border-gray-200 text-[15px] text-[#0f2642] outline-none transition-colors focus:border-[#c80b3d] focus:ring-2 focus:ring-[#c80b3d]/15';
+  'w-full px-4 py-3 rounded-lg border border-gray-200 text-[15px] text-[#0F3154] outline-none transition-colors focus:border-[#DC373E] focus:ring-2 focus:ring-[#DC373E]/15';
 
 export default function DemoRequestForm() {
   const hp = useHoneypot();
@@ -76,14 +76,14 @@ export default function DemoRequestForm() {
     return (
       <div className="text-center py-10">
         <div className="text-5xl mb-4">&#9917;</div>
-        <h3 className="text-[#0f2642] text-2xl mb-3 tracking-[1px]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+        <h3 className="text-[#0F3154] text-2xl mb-3 tracking-[1px]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
           GOT IT — THANK YOU
         </h3>
         <p className="text-gray-600 leading-relaxed max-w-[340px] mx-auto">
           We will come back to you personally, usually the same day. Check your inbox for a confirmation.
         </p>
         <p className="text-gray-500 text-sm mt-5">
-          In a hurry? Call <a href="tel:+18034311082" className="text-[#c80b3d] font-bold">803-431-1082</a>
+          In a hurry? Call <a href="tel:+18034311082" className="text-[#DC373E] font-bold">803-431-1082</a>
         </p>
       </div>
     );
@@ -95,9 +95,9 @@ export default function DemoRequestForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {FIELDS.map((f) => (
           <div key={f.name} className={f.half ? '' : 'sm:col-span-2'}>
-            <label htmlFor={f.name} className="block text-[13px] font-bold text-[#0f2642] mb-1.5">
+            <label htmlFor={f.name} className="block text-[13px] font-bold text-[#0F3154] mb-1.5">
               {f.label}
-              {f.required && <span className="text-[#c80b3d]"> *</span>}
+              {f.required && <span className="text-[#DC373E]"> *</span>}
             </label>
             <input
               id={f.name}
@@ -113,7 +113,7 @@ export default function DemoRequestForm() {
           </div>
         ))}
         <div className="sm:col-span-2">
-          <label htmlFor="notes" className="block text-[13px] font-bold text-[#0f2642] mb-1.5">
+          <label htmlFor="notes" className="block text-[13px] font-bold text-[#0F3154] mb-1.5">
             Anything you want to cover?
           </label>
           <textarea
@@ -138,7 +138,7 @@ export default function DemoRequestForm() {
       <button
         type="submit"
         disabled={sending}
-        className="w-full mt-6 py-4 rounded-lg bg-[#c80b3d] text-white text-lg tracking-[1px] transition-all hover:bg-[#a80932] disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full mt-6 py-4 rounded-lg bg-[#DC373E] text-white text-lg tracking-[1px] transition-all hover:bg-[#a80932] disabled:opacity-60 disabled:cursor-not-allowed"
         style={{ fontFamily: "'Bebas Neue', sans-serif" }}
       >
         {sending ? 'SENDING…' : 'REQUEST MY FREE DEMO'}

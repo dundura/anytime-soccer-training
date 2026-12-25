@@ -197,7 +197,7 @@ export default function PartnerLanding({ partner, code }: { partner: Partner; co
               spreadsheet row. */}
           <div className="grid md:grid-cols-2 gap-5 max-w-[820px] mx-auto">
             <article className="bg-white rounded-2xl p-6">
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wide text-[color:var(--p-brand,#c80b3d)] mb-2">For coaches, teams and clubs</span>
+              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wide text-[color:var(--p-brand,#DC373E)] mb-2">For coaches, teams and clubs</span>
               <h3 className="text-xl font-extrabold text-[color:var(--p-ink,#0F3154)] mb-3">Team Training</h3>
               <div className="flex items-end gap-2 mb-4">
                 <strong className="text-4xl font-extrabold text-[color:var(--p-ink,#0F3154)] leading-none">$10</strong>
@@ -205,10 +205,10 @@ export default function PartnerLanding({ partner, code }: { partner: Partner; co
               </div>
               <ul className="space-y-1.5 mb-5">
                 {['Every coach account is free', 'Assign team or individual homework', 'See who actually completed it', 'Challenges, contests and leaderboards', '20% off at five or more teams'].map((li) => (
-                  <li key={li} className="flex gap-2 text-sm text-gray"><span className="text-[color:var(--p-brand,#c80b3d)] font-bold">&#10003;</span>{li}</li>
+                  <li key={li} className="flex gap-2 text-sm text-gray"><span className="text-[color:var(--p-brand,#DC373E)] font-bold">&#10003;</span>{li}</li>
                 ))}
               </ul>
-              <button onClick={() => ask('team')} className="w-full bg-[color:var(--p-brand,#c80b3d)] text-white font-bold text-sm py-3.5 rounded-lg hover:bg-[color:var(--p-brand-dark,#c42f36)] transition-colors">
+              <button onClick={() => ask('team')} className="w-full bg-[color:var(--p-brand,#DC373E)] text-white font-bold text-sm py-3.5 rounded-lg hover:bg-[color:var(--p-brand-dark,#c42f36)] transition-colors">
                 Book my free demo &rarr;
               </button>
             </article>
@@ -222,7 +222,7 @@ export default function PartnerLanding({ partner, code }: { partner: Partner; co
               </div>
               <ul className="space-y-1.5 mb-5">
                 {['Follow-along training for ages 6-17', 'Ball mastery, dribbling, passing and more', 'Personalised sessions and progress tracking', 'Streaks, badges and rewards', 'Upgrade only when you are ready'].map((li) => (
-                  <li key={li} className="flex gap-2 text-sm text-gray"><span className="text-[color:var(--p-brand,#c80b3d)] font-bold">&#10003;</span>{li}</li>
+                  <li key={li} className="flex gap-2 text-sm text-gray"><span className="text-[color:var(--p-brand,#DC373E)] font-bold">&#10003;</span>{li}</li>
                 ))}
               </ul>
               <button onClick={() => ask('player')} className="w-full bg-white border-2 border-[color:var(--p-ink,#0F3154)] text-[color:var(--p-ink,#0F3154)] font-bold text-sm py-3.5 rounded-lg hover:bg-[color:var(--p-ink,#0F3154)] hover:text-white transition-colors">
@@ -246,7 +246,7 @@ export default function PartnerLanding({ partner, code }: { partner: Partner; co
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
          <div className="bg-white border border-gray-200 rounded-3xl px-6 pt-7 pb-9 md:px-10 md:pb-10">
           <div className="max-w-[820px] mx-auto">
-          <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[color:var(--p-brand,#c80b3d)] mb-2">Questions before you start</p>
+          <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[color:var(--p-brand,#DC373E)] mb-2">Questions before you start</p>
           <h2 className="text-2xl md:text-[32px] font-extrabold text-[color:var(--p-ink,#0F3154)] mb-6">Frequently asked questions</h2>
           <div className="divide-y divide-gray-200 border-t border-b border-gray-200">
             {[
@@ -259,7 +259,7 @@ export default function PartnerLanding({ partner, code }: { partner: Partner; co
               <details key={q} className="group py-4">
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-[color:var(--p-ink,#0F3154)] text-[15px]">
                   {q}
-                  <span className="text-[color:var(--p-brand,#c80b3d)] text-lg shrink-0 transition-transform group-open:rotate-45">+</span>
+                  <span className="text-[color:var(--p-brand,#DC373E)] text-lg shrink-0 transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="text-sm text-gray leading-relaxed mt-2.5">{a}</p>
               </details>
@@ -273,7 +273,7 @@ export default function PartnerLanding({ partner, code }: { partner: Partner; co
       {/* One last capture point at the bottom of the scroll. */}
       <section className="bg-background pt-3 pb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-         <div className="bg-[color:var(--p-brand,#c80b3d)] rounded-3xl px-6 py-10 md:px-10">
+         <div className="bg-[color:var(--p-brand,#DC373E)] rounded-3xl px-6 py-10 md:px-10">
           <div className="max-w-[820px] mx-auto grid md:grid-cols-[1.3fr_1fr] gap-8 items-center">
           <div>
             <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-white/70 mb-2">Start with the path that fits</p>
@@ -285,10 +285,10 @@ export default function PartnerLanding({ partner, code }: { partner: Partner; co
             </p>
           </div>
           <div className="flex flex-col gap-3">
-            <button onClick={() => ask('team')} className="bg-white text-[color:var(--p-brand,#c80b3d)] font-bold text-sm px-6 py-3.5 rounded-lg hover:bg-white/90 transition-colors">
+            <button onClick={() => ask('team')} className="bg-white text-[color:var(--p-brand,#DC373E)] font-bold text-sm px-6 py-3.5 rounded-lg hover:bg-white/90 transition-colors">
               Request team demo &rarr;
             </button>
-            <button onClick={() => ask('player')} className="bg-transparent border-2 border-white text-white font-bold text-sm px-6 py-3.5 rounded-lg hover:bg-white hover:text-[color:var(--p-brand,#c80b3d)] transition-colors">
+            <button onClick={() => ask('player')} className="bg-transparent border-2 border-white text-white font-bold text-sm px-6 py-3.5 rounded-lg hover:bg-white hover:text-[color:var(--p-brand,#DC373E)] transition-colors">
               Start individual training &rarr;
             </button>
           </div>

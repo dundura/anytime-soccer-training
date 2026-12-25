@@ -208,7 +208,7 @@ function HowToContent() {
       <div className="p-6">
         <h2 className="text-2xl font-black text-navy mb-1">How to Increase Engagement</h2>
         <p className="text-sm text-navy/50 mb-1">Follow these steps week by week to drive player engagement and build great training habits on your team.</p>
-        <p className="text-sm text-navy/40 mb-6">Questions? Email <a href="mailto:megan@anytime-soccer.com" className="text-[#e63946] font-semibold hover:underline">megan@anytime-soccer.com</a> or call <a href="tel:8034311082" className="text-[#e63946] font-semibold hover:underline">803-431-1082</a>.</p>
+        <p className="text-sm text-navy/40 mb-6">Questions? Email <a href="mailto:megan@anytime-soccer.com" className="text-[#DC373E] font-semibold hover:underline">megan@anytime-soccer.com</a> or call <a href="tel:8034311082" className="text-[#DC373E] font-semibold hover:underline">803-431-1082</a>.</p>
         <div className="flex flex-wrap gap-2 mb-8 pb-6 border-b border-gray-100">
           <button onClick={() => { setHowToFilter(null); setExpandedSteps(new Set(HOW_TO_STEPS.map(s => s.key))); }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 text-xs font-bold transition-all ${howToFilter === null ? "bg-navy text-white border-navy" : "border-gray-200 text-navy/60 hover:border-navy/40 hover:text-navy"}`}>
@@ -361,7 +361,7 @@ function CoachEngagementView({ ranking, period, teams, onUpdate, showGoals, onSh
             </div>
             <button
               onClick={() => { setShowAll(a => !a); setPageIndex(0); }}
-              className="text-xs font-bold text-[#e63946] hover:underline"
+              className="text-xs font-bold text-[#DC373E] hover:underline"
             >{showAll ? "Show less" : `Show all ${teams.length}`}</button>
           </div>
         )}
@@ -369,7 +369,7 @@ function CoachEngagementView({ ranking, period, teams, onUpdate, showGoals, onSh
           <div className="flex gap-1 bg-white rounded-xl p-1 shadow-sm">
             <button
               onClick={() => { setShowHowTo(false); onShowGoals(); }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${showGoals ? "bg-[#e63946] text-white shadow" : "text-navy/60 hover:text-navy"}`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${showGoals ? "bg-[#DC373E] text-white shadow" : "text-navy/60 hover:text-navy"}`}
             >Coach Engagement</button>
             <button
               onClick={() => { setShowHowTo(false); onShowPlayers(); }}
@@ -397,7 +397,7 @@ function CoachEngagementView({ ranking, period, teams, onUpdate, showGoals, onSh
             <button
               disabled={!actionTeamId}
               onClick={() => { if (!actionTeamId) return; const t = teams.find(x => x.teamId === actionTeamId); if (!t) return; setEmailForms(f => ({ ...f, [actionTeamId]: f[actionTeamId] ? null : { mode: "manager", selectedId: t.coaches[0]?.childId ?? null, firstName: "", email: "", sending: false, sent: false } })); }}
-              className="text-xs font-bold border border-[#e63946] text-[#e63946] px-2.5 py-1 rounded-lg hover:bg-[#e63946]/5 disabled:opacity-30 transition-colors">✉ Email</button>
+              className="text-xs font-bold border border-[#DC373E] text-[#DC373E] px-2.5 py-1 rounded-lg hover:bg-[#DC373E]/5 disabled:opacity-30 transition-colors">✉ Email</button>
             <button
               disabled={!actionTeamId}
               onClick={() => { if (!actionTeamId) return; const params = new URLSearchParams({ period }); if (goals.participation) params.set("participation_goal", goals.participation); if (goals.videosPerMonth) params.set("videos_goal", goals.videosPerMonth); window.open(`${API}/${actionTeamId}/pdf?${params}`, "_blank"); }}
@@ -533,7 +533,7 @@ function CoachEngagementView({ ranking, period, teams, onUpdate, showGoals, onSh
                       <input type="radio" name={`email-${t.teamId}`}
                         checked={form.mode === "manager" && form.selectedId === c.childId}
                         onChange={() => setEmailForms(f => ({ ...f, [t.teamId]: { ...form, mode: "manager", selectedId: c.childId } }))}
-                        className="accent-[#e63946]" />
+                        className="accent-[#DC373E]" />
                       <span className="text-sm text-navy">{c.name}</span>
                     </label>
                   ))}
@@ -541,7 +541,7 @@ function CoachEngagementView({ ranking, period, teams, onUpdate, showGoals, onSh
                     <input type="radio" name={`email-${t.teamId}`}
                       checked={form.mode === "custom"}
                       onChange={() => setEmailForms(f => ({ ...f, [t.teamId]: { ...form, mode: "custom", selectedId: null } }))}
-                      className="accent-[#e63946]" />
+                      className="accent-[#DC373E]" />
                     <span className="text-sm text-navy">Other</span>
                   </label>
                   {form.mode === "custom" && (
@@ -556,7 +556,7 @@ function CoachEngagementView({ ranking, period, teams, onUpdate, showGoals, onSh
                   )}
                   <button onClick={() => sendEmailPlan(t)}
                     disabled={form.sending || !resolvedRecipient(t, form).email}
-                    className="text-sm font-bold bg-[#e63946] text-white px-4 py-1.5 rounded-lg disabled:opacity-40 hover:bg-[#c1121f] transition-colors">
+                    className="text-sm font-bold bg-[#DC373E] text-white px-4 py-1.5 rounded-lg disabled:opacity-40 hover:bg-[#c1121f] transition-colors">
                     {form.sending ? "Sending..." : "Send"}
                   </button>
                 </div>
@@ -564,7 +564,7 @@ function CoachEngagementView({ ranking, period, teams, onUpdate, showGoals, onSh
             </div>
           );
         })}
-        <div className="px-4 py-2 text-[10px] text-[#e63946] border-t border-gray-100">
+        <div className="px-4 py-2 text-[10px] text-[#DC373E] border-t border-gray-100">
           Engagement reflects actual in-app activity — to update Goals, visit the New Players tab within your team.
         </div>
       </>)}
@@ -1005,7 +1005,7 @@ export default function TeamReportPage() {
               <div className="bg-white rounded-2xl shadow-sm p-8 mb-6">
                 <h2 className="text-2xl font-black text-navy mb-1">How To Use Your Coaching Plan</h2>
                 <p className="text-sm text-navy/50 mb-1">Follow these steps week by week to drive player engagement and build great training habits on your team.</p>
-                <p className="text-sm text-navy/40 mb-6">Questions? Email <a href="mailto:megan@anytime-soccer.com" className="text-[#e63946] font-semibold hover:underline">megan@anytime-soccer.com</a> or call <a href="tel:8034311082" className="text-[#e63946] font-semibold hover:underline">803-431-1082</a>.</p>
+                <p className="text-sm text-navy/40 mb-6">Questions? Email <a href="mailto:megan@anytime-soccer.com" className="text-[#DC373E] font-semibold hover:underline">megan@anytime-soccer.com</a> or call <a href="tel:8034311082" className="text-[#DC373E] font-semibold hover:underline">803-431-1082</a>.</p>
 
                 {/* Pills */}
                 <div className="flex flex-wrap gap-2 mb-8 pb-6 border-b border-gray-100">

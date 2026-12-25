@@ -86,7 +86,7 @@ export default function SendRosterForm({
       <main className={embedded ? '' : 'min-h-screen bg-[#f4f6f9] px-5 py-16'}>
         <div className={`text-center ${embedded ? '' : 'mx-auto max-w-[560px] rounded-2xl bg-white p-8 shadow-sm sm:p-12'}`}>
           <div className="mb-4 text-4xl">✅</div>
-          <h1 className="mb-3 text-2xl font-extrabold text-[#0f2642]">That&rsquo;s everything we need</h1>
+          <h1 className="mb-3 text-2xl font-extrabold text-[#0F3154]">That&rsquo;s everything we need</h1>
           <p className="mb-6 text-[15px] leading-relaxed text-gray-700">
             {choice === 'roster'
               ? <>The template is on its way to your inbox. Fill in what you have and send it back to <a href="mailto:megan@anytime-soccer.com" className="font-semibold text-[#DC373E] hover:underline">megan@anytime-soccer.com</a> &mdash; you don&rsquo;t need every player to start.</>
@@ -105,7 +105,7 @@ export default function SendRosterForm({
     <main className={embedded ? '' : 'min-h-screen bg-[#f4f6f9] px-5 py-12 sm:py-16'}>
       <div className={embedded ? '' : 'mx-auto max-w-[620px]'}>
         {embedded ? null : (
-          <div className="rounded-2xl bg-gradient-to-br from-[#0f2642] to-[#1e3a5f] p-8 text-white sm:p-10">
+          <div className="rounded-2xl bg-gradient-to-br from-[#0F3154] to-[#0F3154] p-8 text-white sm:p-10">
             <h1 className="mb-3 text-[clamp(24px,4vw,32px)] font-extrabold leading-tight">
               Download the roster template
             </h1>
@@ -140,12 +140,12 @@ export default function SendRosterForm({
                 type="button"
                 onClick={() => { setChoice(opt.value); setError(''); }}
                 className={`flex w-full items-start gap-4 rounded-xl border-2 p-5 text-left transition-colors ${
-                  choice === opt.value ? 'border-[#0f2642] bg-blue-50' : 'border-gray-200 bg-white hover:border-[#0f2642]'
+                  choice === opt.value ? 'border-[#0F3154] bg-blue-50' : 'border-gray-200 bg-white hover:border-[#0F3154]'
                 }`}
               >
                 <span className="text-2xl leading-none">{opt.icon}</span>
                 <span>
-                  <span className="block font-bold text-[#0f2642]" dangerouslySetInnerHTML={{ __html: opt.label }} />
+                  <span className="block font-bold text-[#0F3154]" dangerouslySetInnerHTML={{ __html: opt.label }} />
                   <span className="mt-1 block text-sm leading-relaxed text-gray-600" dangerouslySetInnerHTML={{ __html: opt.hint }} />
                 </span>
               </button>
@@ -156,34 +156,34 @@ export default function SendRosterForm({
             <form onSubmit={submit} className="grid gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
-                  <span className="mb-1 block text-[13px] font-bold text-[#0f2642]">Your name</span>
+                  <span className="mb-1 block text-[13px] font-bold text-[#0F3154]">Your name</span>
                   <input value={form.name} onChange={set('name')} autoComplete="name"
-                    className="w-full rounded-lg border-2 border-gray-200 px-3 py-2.5 text-[15px] focus:border-[#0f2642] focus:outline-none" />
+                    className="w-full rounded-lg border-2 border-gray-200 px-3 py-2.5 text-[15px] focus:border-[#0F3154] focus:outline-none" />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-[13px] font-bold text-[#0f2642]">Email</span>
+                  <span className="mb-1 block text-[13px] font-bold text-[#0F3154]">Email</span>
                   <input value={form.email} onChange={set('email')} type="email" required autoComplete="email"
-                    className="w-full rounded-lg border-2 border-gray-200 px-3 py-2.5 text-[15px] focus:border-[#0f2642] focus:outline-none" />
+                    className="w-full rounded-lg border-2 border-gray-200 px-3 py-2.5 text-[15px] focus:border-[#0F3154] focus:outline-none" />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-[13px] font-bold text-[#0f2642]">Phone</span>
+                  <span className="mb-1 block text-[13px] font-bold text-[#0F3154]">Phone</span>
                   <input value={form.phone} onChange={set('phone')} type="tel" autoComplete="tel"
-                    className="w-full rounded-lg border-2 border-gray-200 px-3 py-2.5 text-[15px] focus:border-[#0f2642] focus:outline-none" />
+                    className="w-full rounded-lg border-2 border-gray-200 px-3 py-2.5 text-[15px] focus:border-[#0F3154] focus:outline-none" />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-[13px] font-bold text-[#0f2642]">Team</span>
+                  <span className="mb-1 block text-[13px] font-bold text-[#0F3154]">Team</span>
                   <input value={form.teamName} onChange={set('teamName')}
-                    className="w-full rounded-lg border-2 border-gray-200 px-3 py-2.5 text-[15px] focus:border-[#0f2642] focus:outline-none" />
+                    className="w-full rounded-lg border-2 border-gray-200 px-3 py-2.5 text-[15px] focus:border-[#0F3154] focus:outline-none" />
                 </label>
               </div>
 
               {choice === 'estimate' && (
                 <label className="block">
-                  <span className="mb-1 block text-[13px] font-bold text-[#0f2642]">
+                  <span className="mb-1 block text-[13px] font-bold text-[#0F3154]">
                     Roughly how many players?
                   </span>
                   <input value={form.estimatedPlayers} onChange={set('estimatedPlayers')} type="number" min={1} max={500}
-                    className="w-full max-w-[160px] rounded-lg border-2 border-gray-200 px-3 py-2.5 text-[15px] focus:border-[#0f2642] focus:outline-none" />
+                    className="w-full max-w-[160px] rounded-lg border-2 border-gray-200 px-3 py-2.5 text-[15px] focus:border-[#0F3154] focus:outline-none" />
                   <span className="mt-1 block text-[13px] leading-relaxed text-gray-500">
                     An estimate is fine.
                   </span>

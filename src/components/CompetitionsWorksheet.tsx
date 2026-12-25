@@ -98,7 +98,7 @@ export default function CompetitionsWorksheet() {
       </div>
 
       {/* Total summary */}
-      <div style={{ background: '#0f2642', borderRadius: '12px', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+      <div style={{ background: '#0F3154', borderRadius: '12px', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <span style={{ fontSize: '13px', fontWeight: '600', color: '#fff' }}>Total competitions & leagues</span>
         <span style={{ fontSize: '24px', fontWeight: '800', color: '#fff' }}>{fmt(total)}</span>
       </div>

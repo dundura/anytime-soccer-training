@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function CompetitionsWorksheetPage() {
   return (
     <main>
-      <section className="bg-[#0f2642] py-8 md:py-10">
+      <section className="bg-[#0F3154] py-8 md:py-10">
         <div className="max-w-[680px] mx-auto px-5">
           <div className="inline-flex items-center bg-[#DC373E] text-white text-[11px] font-bold tracking-widest uppercase rounded px-3 py-1 mb-5">
             Free Worksheet

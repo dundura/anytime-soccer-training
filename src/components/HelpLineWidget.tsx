@@ -160,7 +160,7 @@ export default function HelpLineWidget() {
 
   const field: React.CSSProperties = {
     width: '100%', border: '1px solid #DFE5EE', borderRadius: 9, padding: '9px 11px',
-    fontSize: 13.5, fontFamily: 'inherit', color: '#0F2642', outline: 'none', marginBottom: 8,
+    fontSize: 13.5, fontFamily: 'inherit', color: '#0F3154', outline: 'none', marginBottom: 8,
   };
 
   return (
@@ -172,7 +172,7 @@ export default function HelpLineWidget() {
           boxShadow: '0 12px 34px rgba(15,38,66,0.22)', marginBottom: 10,
           display: 'flex', flexDirection: 'column', overflow: 'hidden',
         }}>
-          <div style={{ background: '#0F2642', padding: '12px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ background: '#0F3154', padding: '12px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div>
               <div style={{ color: '#fff', fontSize: 14, fontWeight: 800 }}>Ask us anything</div>
               <div style={{ color: 'rgba(255,255,255,0.65)', fontSize: 11 }}>We usually reply within 24 hours</div>
@@ -195,7 +195,7 @@ export default function HelpLineWidget() {
               return (
                 <div key={m.id} style={{ display: 'flex', justifyContent: mine ? 'flex-end' : 'flex-start', marginBottom: 8 }}>
                   <div style={{
-                    maxWidth: '82%', background: mine ? '#0F2642' : '#EEF2F7', color: mine ? '#fff' : '#0F2642',
+                    maxWidth: '82%', background: mine ? '#0F3154' : '#EEF2F7', color: mine ? '#fff' : '#0F3154',
                     borderRadius: mine ? '12px 12px 4px 12px' : '12px 12px 12px 4px',
                     padding: '8px 11px', fontSize: 13, lineHeight: 1.5, whiteSpace: 'pre-wrap', wordBreak: 'break-word',
                   }}>
@@ -257,7 +257,7 @@ export default function HelpLineWidget() {
             maxWidth: 'calc(100vw - 100px)',
           }}>
             <button type="button" onClick={() => setOpen(true)}
-              style={{ background: 'none', border: 'none', padding: 0, fontFamily: 'inherit', fontSize: 12.5, fontWeight: 700, color: '#0F2642', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+              style={{ background: 'none', border: 'none', padding: 0, fontFamily: 'inherit', fontSize: 12.5, fontWeight: 700, color: '#0F3154', cursor: 'pointer', whiteSpace: 'nowrap' }}>
               Help
             </button>
             <button type="button" onClick={dismissNudge} aria-label="Dismiss"

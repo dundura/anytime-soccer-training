@@ -40,11 +40,11 @@ export default async function PartnerProgramPage() {
   const team = (rates.teamBasisPoints ?? 2000) / 100;
 
   return (
-    <div className="bg-gradient-to-br from-[#0f2642] via-[#1a3a5c] to-[#0f2642] py-16 px-5" style={{ fontFamily: "'Source Sans Pro', sans-serif" }}>
+    <div className="bg-gradient-to-br from-[#0F3154] via-[#1a3a5c] to-[#0F3154] py-16 px-5" style={{ fontFamily: "'Source Sans Pro', sans-serif" }}>
       <div className="max-w-[1100px] mx-auto">
         <div className="text-center mb-10">
           <h1 className="text-white text-[clamp(2.2rem,5vw,3rem)] tracking-[2px] mb-2.5" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-            BECOME A <span className="text-[#c80b3d]">PARTNER</span>
+            BECOME A <span className="text-[#DC373E]">PARTNER</span>
           </h1>
           <p className="text-white/80 text-xl max-w-[560px] mx-auto">
             Earn on every family and club you send our way
@@ -68,7 +68,7 @@ export default async function PartnerProgramPage() {
             </div>
 
             <h2 className="text-white text-2xl mb-4 tracking-[1px]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-              THE <span className="text-[#c80b3d]">TERMS</span>
+              THE <span className="text-[#DC373E]">TERMS</span>
             </h2>
             <div className="space-y-4">
               {terms(ind, team, rates.holdDays ?? 30, money(rates.minimumPayoutCents ?? 5000)).map(([title, body]) => (
@@ -81,7 +81,7 @@ export default async function PartnerProgramPage() {
           </div>
 
           <div className="bg-white rounded-2xl p-8 sm:p-10 shadow-[0_25px_50px_rgba(0,0,0,0.3)] order-1 lg:order-2">
-            <h2 className="text-[#0f2642] text-3xl text-center mb-2.5 tracking-[1px]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            <h2 className="text-[#0F3154] text-3xl text-center mb-2.5 tracking-[1px]" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
               APPLY TO JOIN
             </h2>
             <p className="text-center text-gray-500 mb-4">Takes a minute. We approve by hand.</p>

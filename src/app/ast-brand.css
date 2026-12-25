@@ -1,0 +1,97 @@
+/* AST sitewide type + colour (approved homepage handoff, Neil 2026-12-25).
+   - Anton 400 for major display headlines: uppercase, skewX(-5deg) from the bottom left,
+     letter-spacing -0.013em, line-height 1.12. Existing sizes are kept.
+   - Inter for body text, smaller headings, navigation, buttons, forms and links.
+   Fonts are bundled in /public/fonts with their OFL licenses (Inter-OFL.txt, Anton-OFL.txt).
+   !important is used on purpose: many pages carry their own font stacks (DM Sans, Barlow,
+   Bebas Neue, Fraunces, Geist) in page CSS or inline <style>, and this change must reach them all. */
+
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:italic;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/anton-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/anton-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ast-navy:#0F3154;
+  --ast-red:#DC373E;
+  --ast-red-on-navy:#ff6468;
+  --ast-sans:Inter,Arial,Helvetica,sans-serif;
+  --ast-display:Anton,Impact,"Arial Narrow",sans-serif;
+  /* Older page CSS still asks for these names; point them at Inter. */
+  --font-geist-sans:Inter;
+  --font-inter:Inter;
+  --font-anton:Anton;
+}
+
+/* Body text, navigation, buttons, forms, links. */
+/* :where() keeps this at (0,0,2) so the display rules below (0,0,3)+ win. */
+html body,
+html body :where(*:not(svg, svg *, code, pre, kbd, samp, .font-mono)){font-family:var(--ast-sans)!important}
+
+/* Major display headlines: every h1, and section h2s. Smaller h2s keep Inter:
+   article body headings (.wp-content / .post-content / .prose), dialogs, forms, nav, footer,
+   tables, lists, asides, and Tailwind h2s whose base size is text-xl or smaller. */
+html body h1,
+html body h2:not(.wp-content h2, .post-content h2, .prose h2, dialog h2, form h2, nav h2, footer h2, table h2, li h2, aside h2, [class~=text-xs], [class~=text-sm], [class~=text-base], [class~=text-lg], [class~=text-xl]),
+html body .ast-display{
+  font-family:var(--ast-display)!important;
+  font-weight:400!important;
+  font-style:normal!important;
+  text-transform:uppercase!important;
+  letter-spacing:-.013em!important;
+  line-height:1.12!important;
+  transform:skewX(-5deg);
+  transform-origin:bottom left;
+  font-synthesis:none;
+  overflow-wrap:break-word;
+}
+html body h1 *,
+html body h2:not(.wp-content h2, .post-content h2, .prose h2, dialog h2, form h2, nav h2, footer h2, table h2, li h2, aside h2, [class~=text-xs], [class~=text-sm], [class~=text-base], [class~=text-lg], [class~=text-xl]) *,
+html body .ast-display *{font-family:inherit!important;font-weight:inherit!important;font-style:normal!important;letter-spacing:inherit!important}
+
+/* Article body headings: AST navy. */
+.wp-content :is(h1,h2,h3,h4,h5,h6),.post-content :is(h1,h2,h3,h4,h5,h6){color:var(--ast-navy)}
+
+/* ---------- Homepage header, banner and footer (approved design) ---------- */
+.ast-bar{display:flex;align-items:center;justify-content:center;gap:14px;height:42px;padding:0 48px;background:var(--ast-red);color:#fff;font-size:14px;font-weight:700;position:relative}
+.ast-bar a{color:#fff;text-decoration:none}
+.ast-bar a:hover{text-decoration:underline}
+.ast-bar b{font-size:20px;line-height:1}
+.ast-bar button{position:absolute;right:24px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:4px}
+@media (max-width:740px){.ast-bar{height:36px;font-size:11.5px;gap:7px;padding:0 30px}.ast-bar b{font-size:15px}.ast-bar button{font-size:17px;right:9px}}
+
+header.hdr-light{background:#fff!important;box-shadow:none!important;border-bottom:1px solid #e5ebf1}
+header.hdr-light > div{max-width:none;padding-left:6%;padding-right:6%}
+header.hdr-light .hdr-row{height:80px}
+@media (max-width:740px){header.hdr-light .hdr-row{height:60px}header.hdr-light .hdr-brand img{height:29px}header.hdr-light .hdr-brand span{font-size:16px}}
+header.hdr-light .hdr-brand{color:var(--ast-navy)!important;gap:10px}
+header.hdr-light .hdr-brand span{font-size:19px;letter-spacing:-.6px}
+header.hdr-light nav,header.hdr-light nav a:not(.bg-red),header.hdr-light nav button,header.hdr-light .md\:hidden{color:var(--ast-navy)!important}
+header.hdr-light nav a:not(.bg-red),header.hdr-light nav > div > button{font-weight:700}
+header.hdr-light nav a:not(.bg-red):hover,header.hdr-light nav button:hover{text-decoration:underline}
+header.hdr-light .bg-white\/10{background:#f2f6fa!important}
+header.hdr-light input{color:var(--ast-navy)!important}
+header.hdr-light input::placeholder{color:#5a7089!important}
+header.hdr-light .text-white\/50{color:#5a7089!important}
+header.hdr-light .border-white\/10{border-color:#e5ebf1!important}
+header.hdr-light nav a.bg-red{padding:11px 19px;border-radius:8px;font-weight:700}
+/* Approved design: the homepage shows the menu button up to 1160px. */
+@media (min-width:768px) and (max-width:1160px){
+  header.hdr-light nav.md\:flex{display:none}
+  header.hdr-light button.md\:hidden,header.hdr-light div.md\:hidden{display:block}
+}
+
+.ast-foot{background:var(--ast-navy);color:#fff;border-top:5px solid var(--ast-red)}
+.ast-foot .wrap{width:84%;max-width:1200px;margin:auto}
+.ast-foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:26px;padding:58px 0 30px}
+.ast-foot .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.6px;color:#fff}
+.ast-foot .brand img{width:38px;height:auto}
+.ast-foot b{display:block;margin-bottom:18px;font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.ast-foot a,.ast-foot p{display:block;margin:10px 0;font-size:14px;line-height:1.65;color:#d1deeb;text-decoration:none}
+.ast-foot a:hover{text-decoration:underline;color:#fff}
+.ast-foot .legal{display:flex;align-items:center;gap:30px;padding:20px 0;border-top:1px solid #ffffff30;font-size:13px;color:#d1deeb}
+.ast-foot .legal a{margin:0;font-size:13px}
+.ast-foot .legal a:first-of-type{margin-left:auto}
+@media (max-width:1150px){.ast-foot .wrap{width:90%}.ast-foot .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:740px){.ast-foot .wrap{width:89%}.ast-foot .cols{padding:32px 0;gap:20px 10px}.ast-foot .cols>div:first-child,.ast-foot .cols>div:last-child{grid-column:1/-1}.ast-foot .cols>div:first-child p{font-size:16px}.ast-foot a{font-size:13px}.ast-foot b{font-size:11px;margin-bottom:10px}.ast-foot .legal{font-size:11px;gap:10px}.ast-foot .legal a{font-size:11px}}

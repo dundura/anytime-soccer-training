@@ -9,8 +9,8 @@
   --color-red-dark: #c42f36;
   --color-gray-light: #f8fafc;
   --color-gray: #6b7280;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: Inter, Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 body {
@@ -36,7 +36,7 @@ body {
 .post-content {
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   line-height: 1.8;
-  color: #1F4E79;
+  color: #0F3154;
 }
 
 /* Typography */
@@ -46,7 +46,7 @@ body {
 .wp-content h4,
 .wp-content h5,
 .wp-content h6 {
-  color: #1F4E79;
+  color: #0F3154;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -64,7 +64,7 @@ body {
 .wp-content h6 { font-size: 1em; margin: 20px 0 12px 0; }
 
 .wp-content p {
-  color: #1F4E79;
+  color: #0F3154;
   margin-bottom: 30px;
   line-height: 1.9;
 }
@@ -77,7 +77,7 @@ body {
 }
 
 .wp-content strong {
-  color: #1F4E79;
+  color: #0F3154;
   font-weight: 700;
 }
 
@@ -85,7 +85,7 @@ body {
 
 /* Links */
 .wp-content a {
-  color: #1F4E79;
+  color: #0F3154;
   text-decoration: none;
   font-weight: 500;
 }
@@ -125,7 +125,7 @@ body {
 
 .wp-content li {
   margin: 10px 0;
-  color: #1F4E79;
+  color: #0F3154;
   line-height: 1.7;
 }
 
@@ -139,7 +139,7 @@ body {
 }
 
 .wp-content thead tr {
-  background-color: #1F4E79;
+  background-color: #0F3154;
   color: white;
   text-align: left;
 }
@@ -154,7 +154,7 @@ body {
 .wp-content td {
   padding: 12px;
   border-bottom: 1px solid #ddd;
-  color: #1F4E79;
+  color: #0F3154;
 }
 
 .wp-content tbody tr:nth-child(even) {
@@ -167,7 +167,7 @@ body {
 
 /* Blockquotes */
 .wp-content blockquote {
-  border-left: 4px solid #1F4E79;
+  border-left: 4px solid #0F3154;
   padding: 25px;
   margin: 30px 0;
   background-color: #f9f9f9;
@@ -250,7 +250,7 @@ body {
 /* Action Box */
 .wp-content .action-box {
   background-color: #f0f8ff;
-  border: 2px solid #1F4E79;
+  border: 2px solid #0F3154;
   padding: 20px;
   margin: 30px 0;
   border-radius: 5px;
@@ -261,7 +261,7 @@ body {
 /* Testimonial Box */
 .wp-content .testimonial-box {
   background-color: #f9f9f9;
-  border-left: 4px solid #1F4E79;
+  border-left: 4px solid #0F3154;
   padding: 25px;
   margin: 30px 0;
   font-style: italic;
@@ -331,7 +331,7 @@ body {
 .wp-content .quote-author {
   text-align: right;
   font-weight: 700;
-  color: #1F4E79;
+  color: #0F3154;
   margin-top: 15px;
   font-style: normal;
 }
@@ -344,7 +344,7 @@ body {
   font-size: 0.8em;
   font-weight: 700;
   margin-left: 10px;
-  background-color: #1F4E79;
+  background-color: #0F3154;
   color: white;
 }
 
@@ -380,12 +380,12 @@ body {
 .ast-success-widget {
   font-family: Georgia, serif;
   line-height: 1.8;
-  color: #1F4E79;
+  color: #0F3154;
   max-width: 100%;
   margin: 0 auto;
 }
 
-.ast-success-widget p { color: #1F4E79; margin-bottom: 30px; line-height: 1.9; }
+.ast-success-widget p { color: #0F3154; margin-bottom: 30px; line-height: 1.9; }
 .ast-success-widget h2 + p,
 .ast-success-widget h3 + p,
 .ast-success-widget h4 + p { margin-top: 20px; }
@@ -398,19 +398,19 @@ body {
 .ast-success-widget h1,
 .ast-success-widget h2,
 .ast-success-widget h3,
-.ast-success-widget h4 { color: #1F4E79 !important; font-weight: 700; }
+.ast-success-widget h4 { color: #0F3154 !important; font-weight: 700; }
 
 .ast-success-widget h1 { font-size: 2.5em; line-height: 1.3; margin-bottom: 20px; }
 .ast-success-widget h2 { font-size: 1.8em; margin-top: 50px; margin-bottom: 25px; }
 .ast-success-widget h3 { font-size: 1.4em; margin-top: 35px; margin-bottom: 20px; }
 .ast-success-widget h4 { font-size: 1.2em; margin-top: 25px; margin-bottom: 15px; }
 
-.ast-success-widget a { color: #1F4E79; text-decoration: none; font-weight: 500; }
+.ast-success-widget a { color: #0F3154; text-decoration: none; font-weight: 500; }
 .ast-success-widget a:hover { color: #DC373E; text-decoration: underline; }
-.ast-success-widget strong { color: #1F4E79; font-weight: 700; }
+.ast-success-widget strong { color: #0F3154; font-weight: 700; }
 .ast-success-widget ul,
 .ast-success-widget ol { margin: 15px 0 25px 0; padding-left: 30px; }
-.ast-success-widget li { margin: 10px 0; color: #1F4E79; }
+.ast-success-widget li { margin: 10px 0; color: #0F3154; }
 .ast-success-widget hr { border: none; border-top: 2px solid #ddd; margin: 50px 0; }
 
 .ast-success-widget .category-tag { display: inline-block; background-color: #DC373E; color: white; padding: 8px 16px; font-size: 0.85em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
@@ -418,15 +418,15 @@ body {
 .ast-success-widget .timeline-title { overflow: hidden; margin-bottom: 20px; }
 
 .ast-success-widget table { width: 100%; border-collapse: collapse; margin: 30px 0; font-size: 0.95em; border: 1px solid #ddd; }
-.ast-success-widget thead tr { background-color: #1F4E79; color: white; text-align: left; }
+.ast-success-widget thead tr { background-color: #0F3154; color: white; text-align: left; }
 .ast-success-widget th { padding: 12px; text-align: left; font-weight: 700; color: white; }
-.ast-success-widget td { padding: 12px; border-bottom: 1px solid #ddd; color: #1F4E79; }
+.ast-success-widget td { padding: 12px; border-bottom: 1px solid #ddd; color: #0F3154; }
 .ast-success-widget tbody tr:nth-child(even) { background-color: #f9f9f9; }
 .ast-success-widget tbody tr:hover { background-color: #f5f5f5; }
 
 .ast-success-widget .highlight-box { background-color: #fffbf0; border-left: 4px solid #DC373E; padding: 20px; margin: 30px 0; }
-.ast-success-widget .action-box { background-color: #f0f8ff; border: 2px solid #1F4E79; padding: 20px; margin: 30px 0; border-radius: 5px; }
-.ast-success-widget .testimonial-box { background-color: #f9f9f9; border-left: 4px solid #1F4E79; padding: 25px; margin: 30px 0; font-style: italic; }
+.ast-success-widget .action-box { background-color: #f0f8ff; border: 2px solid #0F3154; padding: 20px; margin: 30px 0; border-radius: 5px; }
+.ast-success-widget .testimonial-box { background-color: #f9f9f9; border-left: 4px solid #0F3154; padding: 25px; margin: 30px 0; font-style: italic; }
 .ast-success-widget .warning-box { background-color: #fff3cd; border-left: 4px solid #DC373E; padding: 20px; margin: 30px 0; }
 .ast-success-widget .stat-highlight { font-weight: 700; color: #DC373E; font-size: 1.1em; }
 
@@ -436,9 +436,9 @@ body {
 .ast-success-widget .checklist { list-style-type: none; padding-left: 0; }
 .ast-success-widget .checklist li { padding: 10px 0; padding-left: 30px; position: relative; }
 .ast-success-widget .checklist li::before { content: "✓"; position: absolute; left: 0; font-size: 1.3em; color: #DC373E; font-weight: 700; }
-.ast-success-widget .quote-author { text-align: right; font-weight: 700; color: #1F4E79; margin-top: 15px; font-style: normal; }
+.ast-success-widget .quote-author { text-align: right; font-weight: 700; color: #0F3154; margin-top: 15px; font-style: normal; }
 
-.ast-success-widget .badge { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 0.8em; font-weight: 700; margin-left: 10px; background-color: #1F4E79; color: white; }
+.ast-success-widget .badge { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 0.8em; font-weight: 700; margin-left: 10px; background-color: #0F3154; color: white; }
 .ast-success-widget .success-badge { background-color: #28a745; }
 
 .ast-success-widget .progress-bar { background-color: #e0e0e0; border-radius: 10px; height: 25px; margin: 20px 0; overflow: hidden; }
@@ -573,7 +573,7 @@ body {
 .ast-team-access-footer { text-align: center; margin-top: 16px; font-size: 0.8125rem; color: #6b7280; }
 
 /* 30-Day Training Plan Landing Page */
-.ast-training-landing { --navy-primary: #1e3a5f; --navy-dark: #0f2642; --red-primary: #e94560; --red-dark: #d63651; --light-gray: #f5f7fa; --text-dark: #2c3e50; --text-light: #6c7a89; margin: 0 !important; padding: 0 !important; width: 100% !important; }
+.ast-training-landing { --navy-primary: #0F3154; --navy-dark: #0F3154; --red-primary: #DC373E; --red-dark: #d63651; --light-gray: #f5f7fa; --text-dark: #2c3e50; --text-light: #6c7a89; margin: 0 !important; padding: 0 !important; width: 100% !important; }
 .ast-training-landing * { box-sizing: border-box; }
 .ast-landing-container { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; gap: 0; }
 .ast-left-panel { background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%); padding: 50px 40px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }

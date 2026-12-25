@@ -544,7 +544,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
     return (
       <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setAllEmails(false)}>
         <div className="bg-white rounded-2xl w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden" onClick={(ev) => ev.stopPropagation()}>
-          <div className="px-5 py-4 bg-gradient-to-br from-[#0f2642] to-[#1e3a5f] text-white flex items-start justify-between gap-3">
+          <div className="px-5 py-4 bg-gradient-to-br from-[#0F3154] to-[#0F3154] text-white flex items-start justify-between gap-3">
             <div>
               <div className="text-base font-black">All emails</div>
               <div className="text-[11px] text-blue-100">{flat.length} emails, in stage order. Preview one, or send it to people.</div>
@@ -592,7 +592,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
     return (
       <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => !bulk.sending && setBulk(null)}>
         <div className="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden" onClick={(ev) => ev.stopPropagation()}>
-          <div className="px-5 py-4 bg-gradient-to-br from-[#0f2642] to-[#1e3a5f] text-white flex items-start justify-between gap-3">
+          <div className="px-5 py-4 bg-gradient-to-br from-[#0F3154] to-[#0F3154] text-white flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="text-base font-black truncate">Send: {bulk.email.label}</div>
               <div className="text-[11px] text-blue-100 truncate">{bulk.all ? 'Any contact.' : 'The people in ' + shown(bulk.gName) + '.'} Tick who gets it.</div>
@@ -789,7 +789,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
     return (
       <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={close}>
         <div className="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden" onClick={(ev) => ev.stopPropagation()}>
-          <div className="px-5 py-4 bg-gradient-to-br from-[#0f2642] to-[#1e3a5f] text-white flex items-start justify-between gap-3">
+          <div className="px-5 py-4 bg-gradient-to-br from-[#0F3154] to-[#0F3154] text-white flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="text-base font-black">{lead ? 'Where should they go?' : 'Move a contact'}</div>
               <div className="text-[11px] text-blue-100 truncate">{lead ? contactName(lead) + ' · now at: ' + place : 'Pick the person first'}</div>
@@ -840,7 +840,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
                   return (
                   <div key={g.name}>
                     {parent && num === 1 && (
-                      <div className="px-5 pt-3 pb-1.5 bg-[#0f2642] text-[12px] font-black uppercase tracking-wide text-white">{parent.name}</div>
+                      <div className="px-5 pt-3 pb-1.5 bg-[#0F3154] text-[12px] font-black uppercase tracking-wide text-white">{parent.name}</div>
                     )}
                     <div
                       className={`flex items-center gap-2 pr-3 ${at < 0 && !waitingOf(lead) ? (gi % 2 ? 'py-1.5 bg-white cursor-pointer' : 'py-1.5 bg-blue-100 cursor-pointer') : 'bg-gray-100 cursor-pointer'}`}
@@ -1142,7 +1142,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
         return (
           <div className="fixed inset-0 z-[80] bg-black/40 flex items-center justify-center p-4" onClick={() => setAllEmailsFor(null)}>
             <div className="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden" onClick={(ev) => ev.stopPropagation()}>
-              <div className="px-5 py-4 bg-gradient-to-br from-[#0f2642] to-[#1e3a5f] text-white flex items-start justify-between gap-3">
+              <div className="px-5 py-4 bg-gradient-to-br from-[#0F3154] to-[#0F3154] text-white flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-base font-black">Send an email</div>
                   <div className="text-[11px] text-blue-100 truncate">To {lead.name || lead.email || 'this contact'}{lead.email ? ' · ' + lead.email : ''}</div>
@@ -1162,7 +1162,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
       {stagesPop && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setStagesPop(false)}>
           <div className="bg-white rounded-2xl w-full max-w-sm max-h-[85vh] flex flex-col overflow-hidden" onClick={(ev) => ev.stopPropagation()}>
-            <div className="px-5 py-4 bg-gradient-to-br from-[#0f2642] to-[#1e3a5f] text-white flex items-start justify-between gap-3">
+            <div className="px-5 py-4 bg-gradient-to-br from-[#0F3154] to-[#0F3154] text-white flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-base font-black">Stages</div>
                 <div className="text-[11px] text-blue-100">Pick one to see just that stage</div>
@@ -1196,7 +1196,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
         return (
           <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setPillPop(null)}>
             <div className="bg-white rounded-2xl w-full max-w-sm max-h-[85vh] flex flex-col overflow-hidden" onClick={(ev) => ev.stopPropagation()}>
-              <div className="px-5 py-4 bg-gradient-to-br from-[#0f2642] to-[#1e3a5f] text-white flex items-start justify-between gap-3">
+              <div className="px-5 py-4 bg-gradient-to-br from-[#0F3154] to-[#0F3154] text-white flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-base font-black">{shown(st.name)}</div>
                   <div className="text-[11px] text-blue-100">Show all of it, or just one section</div>
@@ -1222,7 +1222,7 @@ export default function EmailSequence({ token, mode = 'sequence', sendTab = fals
       {whoPop && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setWhoPop(false)}>
           <div className="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden" onClick={(ev) => ev.stopPropagation()}>
-            <div className="px-5 py-4 bg-gradient-to-br from-[#0f2642] to-[#1e3a5f] text-white flex items-start justify-between gap-3">
+            <div className="px-5 py-4 bg-gradient-to-br from-[#0F3154] to-[#0F3154] text-white flex items-start justify-between gap-3">
               <div className="text-base font-black">Who is where</div>
               <button onClick={() => setWhoPop(false)} className="text-white/70 text-xl leading-none">×</button>
             </div>

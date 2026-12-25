@@ -6,7 +6,7 @@ export const metadata: Metadata = {
 };
 
 // Same palette as the pricing email: blue header, orange rule, blue callouts on a slate page.
-const callout = 'rounded-lg border border-[#bfdbfe] border-l-4 border-l-[#1e40af] bg-[#eff6ff] px-5 py-4 text-[#0f2642]';
+const callout = 'rounded-lg border border-[#bfdbfe] border-l-4 border-l-[#1e40af] bg-[#eff6ff] px-5 py-4 text-[#0F3154]';
 
 export default function HowTeamPricingWorksPage() {
   return (

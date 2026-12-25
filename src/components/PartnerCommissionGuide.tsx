@@ -46,7 +46,7 @@ export default function PartnerCommissionGuide({ rates }: { rates: Rates }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="text-sm font-bold text-[#c80b3d] underline underline-offset-4 hover:no-underline"
+        className="text-sm font-bold text-[#DC373E] underline underline-offset-4 hover:no-underline"
       >
         See the commission guide &rarr;
       </button>
@@ -62,7 +62,7 @@ export default function PartnerCommissionGuide({ rates }: { rates: Rates }) {
             className="bg-white rounded-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto relative"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 bg-[#0f2642] px-6 py-4 flex items-center justify-between">
+            <div className="sticky top-0 bg-[#0F3154] px-6 py-4 flex items-center justify-between">
               <h3 className="text-white font-extrabold text-lg">Commission guide</h3>
               <button onClick={() => setOpen(false)} aria-label="Close" className="text-white/60 text-2xl leading-none hover:text-white">
                 &times;

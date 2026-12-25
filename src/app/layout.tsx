@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import "./globals.css";
+import "./ast-brand.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HideOnAdPages from "@/components/HideOnAdPages";
@@ -9,11 +9,6 @@ import PopupManager from "@/components/PopupManager";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import MetaPixel from "@/components/MetaPixel";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.anytime-soccer.com"),
@@ -60,11 +55,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+        {/* Bundled site fonts (OFL, see /fonts/*-OFL.txt): Inter for text, Anton for display headlines. */}
+        <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
-      <body className={`${geistSans.variable} antialiased`}>
+      <body className="antialiased">
         <HideOnAdPages><AnnouncementBanner /></HideOnAdPages>
 <HideOnAdPages><Header /></HideOnAdPages>
         <main className="min-h-screen">{children}</main>

@@ -12,7 +12,7 @@ export default function RosterTemplatePage() {
   return (
     <main>
       {/* Header */}
-      <section className="bg-[#0f2642] py-10 md:py-12">
+      <section className="bg-[#0F3154] py-10 md:py-12">
         <div className="max-w-[760px] mx-auto px-5">
           <div className="inline-flex items-center bg-[#DC373E] text-white text-[11px] font-bold tracking-widest uppercase rounded px-3 py-1 mb-5">
             Roster Template
@@ -38,23 +38,23 @@ export default function RosterTemplatePage() {
       {/* Instructions */}
       <section className="py-12 md:py-14 bg-white">
         <div className="max-w-[760px] mx-auto px-5">
-          <h2 className="text-[#0f2642] text-xl font-extrabold mb-5">How to fill it in</h2>
+          <h2 className="text-[#0F3154] text-xl font-extrabold mb-5">How to fill it in</h2>
 
           <ol className="space-y-4 mb-10">
             {[
               <>
-                <strong className="text-[#0f2642]">Download the file</strong> &mdash; opens in Excel.
+                <strong className="text-[#0F3154]">Download the file</strong> &mdash; opens in Excel.
               </>,
               <>
-                <strong className="text-[#0f2642]">Add one row per player.</strong>
+                <strong className="text-[#0F3154]">Add one row per player.</strong>
               </>,
               <>
-                <strong className="text-[#0f2642]">Add yourself as a Coach.</strong> Use the{' '}
+                <strong className="text-[#0F3154]">Add yourself as a Coach.</strong> Use the{' '}
                 <em>Coach or Player</em> dropdown. Every team gets one free coach account. Include
                 your child on your row.
               </>,
               <>
-                <strong className="text-[#0f2642]">Send it back as an Excel file (.xlsx).</strong>{' '}
+                <strong className="text-[#0F3154]">Send it back as an Excel file (.xlsx).</strong>{' '}
                 Send to{' '}
                 <a href="mailto:megan@anytime-soccer.com" className="text-[#DC373E] font-semibold hover:underline">
                   megan@anytime-soccer.com
@@ -62,7 +62,7 @@ export default function RosterTemplatePage() {
               </>,
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-4">
-                <span className="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#0f2642] text-white font-bold text-sm">
+                <span className="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#0F3154] text-white font-bold text-sm">
                   {i + 1}
                 </span>
                 <span className="text-gray-700 leading-relaxed pt-1">{item}</span>
@@ -84,7 +84,7 @@ export default function RosterTemplatePage() {
             <a
               href={FILE}
               download
-              className="inline-flex items-center gap-2 bg-[#0f2642] hover:opacity-90 text-white font-bold text-[15px] px-7 py-3 rounded-xl transition-opacity"
+              className="inline-flex items-center gap-2 bg-[#0F3154] hover:opacity-90 text-white font-bold text-[15px] px-7 py-3 rounded-xl transition-opacity"
             >
               ⬇ Download the Excel Template
             </a>

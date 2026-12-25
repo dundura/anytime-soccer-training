@@ -1149,7 +1149,7 @@ export default function ClubBudgetCalculator() {
         </div>
       </div>}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#0f2642', borderRadius: '10px', padding: '12px 16px', margin: '4px 0 16px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#0F3154', borderRadius: '10px', padding: '12px 16px', margin: '4px 0 16px' }}>
         <span style={{ fontSize: '13px', fontWeight: '600', color: '#fff' }}>Total annual costs</span>
         <span style={{ fontSize: '18px', fontWeight: '700', color: '#fff' }}>{fmt(totalCosts)}</span>
       </div>

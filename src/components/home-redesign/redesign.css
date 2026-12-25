@@ -2,7 +2,7 @@
 @font-face{font-family:DM;src:url(/hub/fonts/DMSans_400Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:DM;src:url(/hub/fonts/DMSans_700Bold.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:BC;src:url(/hub/fonts/BarlowCondensed_700Bold.woff) format("woff");font-weight:700;font-display:swap}
-.ast-home{--navy:#0f3154;--red:#cf2835;--ink:#0a2948;--muted:#455a71;--line:#dce4ed;--ice:#f4f7fb;color:var(--ink);font:100%/1.5 DM,Arial,sans-serif}
+.ast-home{--navy:#0f3154;--red:#DC373E;--ink:#0F3154;--muted:#455a71;--line:#dce4ed;--ice:#f4f7fb;color:var(--ink);font:100%/1.5 DM,Arial,sans-serif}
 :where(.ast-home) *{box-sizing:border-box}
 .ast-home,:where(.ast-home) p,:where(.ast-home) h1,:where(.ast-home) h2,:where(.ast-home) h3{margin:0}
 :where(.ast-home) [hidden]{display:none!important}
@@ -20,12 +20,12 @@
 .ast-home{background:var(--ice)}
 :where(.ast-home) .hero{position:relative;isolation:isolate;background:#062244;overflow:hidden;color:white}
 :where(.ast-home) .banner,:where(.ast-home) .hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 5%;z-index:-2}
-:where(.ast-home) .hero:after{content:'';background:linear-gradient(90deg,#072746 0%,rgba(6,37,68,.92) 23%,rgba(8,38,67,.7) 40%,rgba(8,38,67,0) 61%);z-index:-1}
+:where(.ast-home) .hero:after{content:'';background:linear-gradient(90deg,#0F3154 0%,rgba(6,37,68,.92) 23%,rgba(8,38,67,.7) 40%,rgba(8,38,67,0) 61%);z-index:-1}
 :where(.ast-home) .intro{padding-block:clamp(46px,4.35vw,74px)}
 :where(.ast-home) h1{font:700 clamp(2.9rem,4.85vw,4.65rem)/1.04 BC,Arial,sans-serif;letter-spacing:-.014em;text-transform:uppercase}
 :where(.ast-home) .intro p{font-size:1.17rem;max-width:min(460px,44%);line-height:1.43;margin:13px 0 0;color:#f2f6fb}
 :where(.ast-home) .icon{flex:none;display:inline-block;vertical-align:middle}
-:where(.ast-home) .hero:after{background:linear-gradient(90deg,#072746 1%,#072746ee 24%,#08264399 41%,#08264300 60%)}
+:where(.ast-home) .hero:after{background:linear-gradient(90deg,#0F3154 1%,#072746ee 24%,#08264399 41%,#08264300 60%)}
 :where(.ast-home) .intro{padding-block:clamp(39px,3.7vw,64px)}
 :where(.ast-home) h1{font-size:clamp(2.8rem,4.72vw,4.15rem)}
 :where(.ast-home) .intro p{max-width:min(430px,44%);text-wrap:pretty}
@@ -47,7 +47,7 @@
 :where(.ast-home) .steps p{margin-top:6px;color:#40536b;line-height:1.5;text-wrap:pretty}
 :where(.ast-home) .action svg{width:21px;height:21px}
 @media(min-width:1450px){:where(.ast-home) .banner{left:auto;width:min(100%,1550px)}
-:where(.ast-home) .hero:after{background:linear-gradient(90deg,#072746 0%,#072746 23%,#082643b0 43%,transparent 60%)}}
+:where(.ast-home) .hero:after{background:linear-gradient(90deg,#0F3154 0%,#0F3154 23%,#082643b0 43%,transparent 60%)}}
 @media(min-width:1651px){:where(.ast-home) .banner{right:calc((100vw - 1650px)/2);mask-image:linear-gradient(90deg,transparent,#000 29%,#000 91%,transparent)}}
 @media(max-width:1170px){:where(.ast-home) .steps li{padding:23px 18px;gap:12px}
 :where(.ast-home) .actions{gap:16px}}
@@ -68,7 +68,7 @@
 :where(.ast-home) h1{font-size:clamp(2.25rem,7.45vw,3.25rem);max-width:52%;line-height:1}
 :where(.ast-home) .intro p{font-size:1rem;max-width:59%;line-height:1.36;letter-spacing:-.012em}
 :where(.ast-home) .banner{width:122%;left:auto;right:-6%;height:81%;object-position:76% 0}
-:where(.ast-home) .hero:after{background:linear-gradient(0deg,#072746 19%,#0727469c 40%,transparent 73%),linear-gradient(90deg,#072746 4%,#072746ed 28%,#07274670 51%,transparent 74%)}
+:where(.ast-home) .hero:after{background:linear-gradient(0deg,#0F3154 19%,#0727469c 40%,transparent 73%),linear-gradient(90deg,#0F3154 4%,#072746ed 28%,#07274670 51%,transparent 74%)}
 :where(.ast-home) .steps{grid-template-columns:1fr}
 :where(.ast-home) .actions .join{padding:12px 13px}
 :where(.ast-home) .actions .video-link{gap:6px}
@@ -79,7 +79,7 @@
 @media(max-width:530px){:where(.ast-home) .intro p{font-size:.95rem}
 :where(.ast-home) h1{max-width:50%;font-size:clamp(2.05rem,8.8vw,2.7rem)}
 :where(.ast-home) .banner{width:113%;height:72%;right:-3%;object-position:80% 0}
-:where(.ast-home) .hero:after{background:linear-gradient(0deg,#072746 28%,#072746b0 44%,transparent 72%),linear-gradient(90deg,#072746 5%,#072746ef 29%,#0727464f 57%,transparent 85%)}
+:where(.ast-home) .hero:after{background:linear-gradient(0deg,#0F3154 28%,#072746b0 44%,transparent 72%),linear-gradient(90deg,#0F3154 5%,#072746ef 29%,#0727464f 57%,transparent 85%)}
 :where(.ast-home) .intro p{max-width:75%;margin-top:19px;text-shadow:0 1px 5px #061d36}
 :where(.ast-home) .actions .video-link,:where(.ast-home) .actions .join{font-size:.85rem}}
 @media(max-width:360px){:where(.ast-home) .actions .video-link,:where(.ast-home) .actions .join{font-size:.79rem}

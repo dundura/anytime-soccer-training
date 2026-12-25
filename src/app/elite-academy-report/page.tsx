@@ -16,7 +16,7 @@ const css = `
   }
 
   .ast-hero {
-    background: linear-gradient(135deg, #0f2642 0%, #1a3a5c 100%);
+    background: linear-gradient(135deg, #0F3154 0%, #1a3a5c 100%);
     padding: 48px 24px 44px;
     text-align: center;
   }
@@ -64,7 +64,7 @@ const css = `
   .ast-section-title {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 22px;
-    color: #0f2642;
+    color: #0F3154;
     letter-spacing: 0.1em;
     margin: 48px 0 18px;
     display: flex;
@@ -106,7 +106,7 @@ const css = `
   .ast-age-label {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 20px;
-    color: #0f2642;
+    color: #0F3154;
     letter-spacing: 0.04em;
   }
 
@@ -161,7 +161,7 @@ const css = `
   .ast-bar-hrs {
     font-size: 12px;
     font-weight: 600;
-    color: #0f2642;
+    color: #0F3154;
     width: 44px;
     text-align: right;
     flex-shrink: 0;
@@ -294,7 +294,7 @@ const css = `
   .ast-academy-name {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 17px;
-    color: #0f2642;
+    color: #0F3154;
     letter-spacing: 0.04em;
   }
 
@@ -333,7 +333,7 @@ const css = `
   .ast-table-title {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 20px;
-    color: #0f2642;
+    color: #0F3154;
     letter-spacing: 0.05em;
     margin-bottom: 4px;
   }
@@ -373,7 +373,7 @@ const css = `
   .ast-schedule td:first-child {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 14px;
-    color: #0f2642;
+    color: #0F3154;
     letter-spacing: 0.04em;
     text-align: left;
     padding-left: 14px;
@@ -439,7 +439,7 @@ const css = `
   .ast-hrs-mid  { color: #b45309; }
   .ast-hrs-low  { color: #9ca3af; }
 
-  .ast-club-name { font-family: 'Bebas Neue', sans-serif; font-size: 15px; color: #0f2642; letter-spacing: 0.04em; display: block; }
+  .ast-club-name { font-family: 'Bebas Neue', sans-serif; font-size: 15px; color: #0F3154; letter-spacing: 0.04em; display: block; }
   .ast-club-country { font-size: 11px; color: #9ca3af; }
   .ast-note-text { font-size: 12px; color: #6b7280; line-height: 1.5; }
   .ast-note-text strong { color: #DC373E; }
@@ -480,7 +480,7 @@ const css = `
 
   .ast-findings-table td:first-child {
     font-weight: 700;
-    color: #0f2642;
+    color: #0F3154;
     width: 38%;
     border-right: 1px solid #f3f4f6;
   }
@@ -524,7 +524,7 @@ const css = `
     gap: 12px;
     font-family: 'Bebas Neue', sans-serif;
     font-size: 22px;
-    color: #0f2642;
+    color: #0F3154;
     letter-spacing: 0.1em;
     margin: 48px 0 18px;
     user-select: none;
@@ -633,7 +633,7 @@ export default function EliteAcademyReport() {
             { label: 'Recovery', href: '#bottom-line' },
             { label: 'Athletic Movement', href: '#key-findings' },
           ].map(({ label, href }) => (
-            <a key={label} href={href} style={{ fontSize: '12px', fontWeight: '600', color: '#0f2642', background: '#f3f4f6', border: '1px solid #e5e7eb', borderRadius: '20px', padding: '5px 14px', textDecoration: 'none', whiteSpace: 'nowrap', transition: 'background 0.15s' }}>
+            <a key={label} href={href} style={{ fontSize: '12px', fontWeight: '600', color: '#0F3154', background: '#f3f4f6', border: '1px solid #e5e7eb', borderRadius: '20px', padding: '5px 14px', textDecoration: 'none', whiteSpace: 'nowrap', transition: 'background 0.15s' }}>
               {label}
             </a>
           ))}
