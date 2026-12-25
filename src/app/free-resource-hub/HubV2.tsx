@@ -69,7 +69,7 @@ export default function HubV2() {
     return matches.sort((a, b) => rank(a) - rank(b));
   }, [group, type, query, savedOnly, saved]);
 
-  const all = view !== 'grid';
+  const all = browsing || view !== 'grid';
   const shown = new Set(all ? order : order.slice(0, count));
   // Matches first (in rank order), then the rest (hidden) so every resource stays in the HTML.
   const listed = [...order, ...RESOURCES.map((_, i) => i).filter(i => !order.includes(i))];
@@ -106,7 +106,7 @@ export default function HubV2() {
   );
 
   const title: [string, string] = savedOnly ? ['Saved', 'resources.'] : query.trim() ? ['Search', 'results.'] :
-    group ? ['For', group + '.'] : type ? ['Free', 'resources.'] : ['Top', 'picks.'];
+    group ? ['For', group + '.'] : type ? ['Free', 'resources.'] : browsing ? ['All', 'resources.'] : ['Top', 'picks.'];
   const filtered = !!(group || type || query.trim() || savedOnly);
 
   return (
