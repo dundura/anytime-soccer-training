@@ -9,12 +9,12 @@
 
 /* ── Hero ── */
 .hero {
-  min-height: 43.75vw;
+  min-height: min(43.75vw, 620px);
   background:
     linear-gradient(90deg, #0f3154 1%, rgba(15, 49, 84, 0.93) 29%, rgba(15, 49, 84, 0) 68%),
     url('/images/survey/survey-hero.webp') center top / cover;
   color: #fff;
-  padding: 16px 7% 92px;
+  padding: 16px max(7%, calc((100% - 1280px) / 2)) 92px;
 }
 .tag {
   display: flex;
@@ -34,19 +34,18 @@
 .title {
   font-family: var(--font-anton), Impact, sans-serif;
   font-weight: 400;
-  font-size: clamp(64px, 8.2vw, 112px);
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  word-spacing: 0.1em;
+  font-size: clamp(44px, 5.6vw, 88px); /* same cap as the homepage hero (Neil 2026-12-25) */
+  line-height: 1.02;
+  letter-spacing: 0.01em;
   max-width: min(760px, 62vw);
   text-transform: uppercase;
-  margin: 32px 0 22px;
+  margin: 20px 0 18px;
   color: #fff;
 }
 .lede {
-  max-width: 700px;
+  max-width: 640px;
   margin: 0;
-  font-size: 26px;
+  font-size: 20px;
   line-height: 1.5;
 }
 
