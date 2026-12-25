@@ -13,7 +13,7 @@ export const metadata: Metadata = sevenDayMeta(
 export default function FreeTrainingPlanPage() {
   return (
     <SevenDayPage>
-      <SevenDayTop image="/images/7-day/hero-main.webp" white="Train at Home" red="for 7 Days" />
+      <SevenDayTop image="/images/7-day/hero-main.webp" white="Train at Home" red="with a Free Plan" />
       <SevenDayGrid>
         <Card>
           <h2>What&rsquo;s inside<Dot /></h2>

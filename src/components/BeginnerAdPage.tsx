@@ -49,7 +49,7 @@ export default function BeginnerAdPage({
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
           {/* Form: first on phones, right on desktop */}
           <div className="order-1 lg:order-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
-            {form ?? <SevenDayFormCard subtitle="Sharper touches, quicker feet and real confidence in 7 days." />}
+            {form ?? <SevenDayFormCard subtitle="Sharper touches, quicker feet and real confidence, a few minutes a day." />}
           </div>
 
           {/* Proof */}

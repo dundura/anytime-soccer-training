@@ -201,7 +201,7 @@ const toc: { id: string; label: string; sub?: { id: string; label: string }[] }[
     ],
   },
   { id: 'faq', label: 'Frequently asked questions' },
-  { id: 'free-7-day-plan', label: 'Try it free for 7 days' },
+  { id: 'free-7-day-plan', label: 'Get the free training plan' },
 ];
 
 export default function BestSoccerTrainingAppForKidsPage() {
@@ -471,7 +471,7 @@ export default function BestSoccerTrainingAppForKidsPage() {
 
         <section className="ast-bsta-final" id="free-7-day-plan">
           <div className="ast-bsta-wrap">
-            <h2>Try it free for 7 days</h2>
+            <h2>Get the free training plan.</h2>
             <p>Get a free training plan with follow-along videos.</p>
             <Link className="ast-bsta-cta" href="/free-soccer-drills-for-kids">Start the Free Training Plan &rarr;</Link>
           </div>
