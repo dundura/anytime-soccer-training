@@ -71,7 +71,9 @@
 .hub2 .h2-table thead{background:var(--navy);color:#fff}
 .hub2 .h2-table th,.hub2 .h2-table td{padding:16px 12px;font-size:15px;border-bottom:1px solid #dbe4ec}
 .hub2 .h2-table td{font:400 15px/1.4 var(--hub-inter),Arial,sans-serif}
-.hub2 .h2-table tbody tr:nth-child(even of :not([hidden])){background:#f6f9fc}
+.hub2 .h2-table tbody tr:nth-child(even of :not([hidden])){background:#e8f3fc}
+.hub2 .h2-list .h2-line:nth-child(even of :not([hidden])){background:#e8f3fc}
+.hub2 .h2-list .h2-line{background:#fff;border-radius:10px;border-bottom:0}
 .hub2 .h2-table tbody small{display:none}
 .hub2 .h2-table .h2-cta{font-size:14px;white-space:nowrap;padding:11px 14px}
 .hub2 .h2-cta:hover{background:#bc2830}
@@ -135,7 +137,7 @@
   .hub2 .h2-meta{font-size:9px;padding:6px 7px;min-height:48px;gap:3px}
   .hub2 .h2-flag{width:32px;height:32px}
   .hub2 .h2-card .h2-cta{margin:0 7px 8px;font-size:13px;padding:11px 3px}
-  .hub2 .h2-line{grid-template-columns:72px 1fr 34px;gap:7px 12px;padding:12px 0}
+  .hub2 .h2-line{grid-template-columns:72px 1fr 34px;gap:7px 12px;padding:12px 10px}
   .hub2 .h2-line .h2-art{grid-row:1/3}
   .hub2 .h2-line img{width:72px}
   .hub2 .h2-line h3{font-size:15px}
