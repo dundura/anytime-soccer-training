@@ -7,7 +7,7 @@ const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--font-anton
 const inter = Inter({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-inter', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'How Much Does Your Child Train? | Anytime Soccer Training',
+  title: 'How Much Does Your Child Train?',
   description: 'Take our free 2-minute survey and find out how your child\'s soccer training compares to other players their age. Get a personalized PDF report.',
   openGraph: {
     title: 'How does your child\'s training compare to the world\'s elite?',

@@ -196,7 +196,7 @@ export default function SurveyForm() {
               {s.body}
             </div>
           ))}
-          <div className={styles.bottom}>
+          <div className={styles.bottom} data-avoid-helpline>
             <button type="button" className={styles.link} onClick={() => setShowAll(false)}>Answer one at a time</button>
             {sendButton}
           </div>
@@ -218,7 +218,7 @@ export default function SurveyForm() {
         <h2 className={styles.stepTitle}>{cur.title}.</h2>
         <p className={styles.hint}>{cur.hint}</p>
         <div key={step}>{cur.body}</div>
-        <div className={styles.bottom}>
+        <div className={styles.bottom} data-avoid-helpline>
           <button type="button" className={styles.link} onClick={() => setShowAll(true)}>See all questions</button>
           {step > 0 && <button type="button" className={styles.back} onClick={() => setStep(step - 1)}>Back</button>}
           {step < last

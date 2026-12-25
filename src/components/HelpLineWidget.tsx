@@ -33,6 +33,41 @@ export default function HelpLineWidget() {
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
   const endRef = useRef<HTMLDivElement | null>(null);
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  // Bottom offset. Rises above anything marked data-avoid-helpline (e.g. the
+  // survey's Next button) when that sits under the closed bubble on a phone.
+  const [lift, setLift] = useState(16);
+
+  useEffect(() => {
+    if (open) { setLift(16); return undefined; }
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const wrap = wrapRef.current;
+      if (!wrap) return;
+      const vh = window.innerHeight;
+      const w = wrap.getBoundingClientRect();
+      const zoneTop = vh - 16 - w.height;
+      let need = 16;
+      document.querySelectorAll('[data-avoid-helpline]').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (!r.height || r.right <= w.left || r.left >= w.right) return;
+        if (r.bottom > zoneTop && r.top < vh - 16) need = Math.max(need, Math.ceil(vh - r.top + 10));
+      });
+      setLift((cur) => (cur === need ? cur : need));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const t = setInterval(schedule, 1000); // step changes move the button without a scroll
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      clearInterval(t);
+    };
+  }, [open, nudge]);
 
   useEffect(() => {
     try {
@@ -129,7 +164,7 @@ export default function HelpLineWidget() {
   };
 
   return (
-    <div style={{ position: 'fixed', right: 16, bottom: 16, zIndex: 2000, fontFamily: 'inherit' }}>
+    <div ref={wrapRef} style={{ position: 'fixed', right: 16, bottom: lift, zIndex: 2000, fontFamily: 'inherit' }}>
       {open && (
         <div style={{
           width: 'min(360px, calc(100vw - 32px))', maxHeight: 'min(560px, calc(100vh - 120px))',
