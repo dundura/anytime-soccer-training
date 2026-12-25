@@ -165,3 +165,5 @@
 
 .hub2 .h2-line h3{margin:0 0 4px}
 .hub2 .h2-line small{margin:0}
+.hub2 .h2-home{color:var(--red);font-weight:700;white-space:nowrap}
+.hub2 .h2-home:hover{text-decoration:underline}

@@ -133,6 +133,7 @@ export default function HubV2() {
               <button type="button" key={v} aria-pressed={view === v} aria-label={cap(v)} onClick={() => pickView(v)}><Icon d={VIEW_ICON[v]} /><span>{cap(v)}</span></button>
             ))}
           </div>
+          {(view !== 'grid' || filtered) && <button type="button" className="h2-home" onClick={() => { clearAll(); pickView('grid'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Reset</button>}
           <button type="button" className={'h2-saved' + (savedOnly ? ' on' : '')} aria-pressed={savedOnly}
             onClick={() => { const was = savedOnly; clearAll(); setSavedOnly(!was); scrollToPicks(); }}>
             <Icon d={MARK} /><span>Saved{saved.length ? ' ' + saved.length : ''}</span>
