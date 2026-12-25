@@ -14,7 +14,7 @@
     linear-gradient(90deg, #0f3154 1%, rgba(15, 49, 84, 0.93) 29%, rgba(15, 49, 84, 0) 68%),
     url('/images/survey/survey-hero.webp') center top / cover;
   color: #fff;
-  padding: 54px 7% 92px;
+  padding: 28px 7% 92px;
 }
 .tag {
   display: flex;
@@ -35,10 +35,12 @@
   font-family: var(--font-anton), Impact, sans-serif;
   font-weight: 400;
   font-size: clamp(64px, 8.2vw, 112px);
-  line-height: 1;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  word-spacing: 0.1em;
   max-width: min(760px, 62vw);
   text-transform: uppercase;
-  margin: 20px 0 22px;
+  margin: 32px 0 22px;
   color: #fff;
 }
 .lede {
@@ -50,7 +52,7 @@
 
 /* ── Card ── */
 .wrap {
-  margin: -84px auto 0;
+  margin: -72px auto 0;
   width: min(720px, 92%);
   padding-bottom: 40px;
   position: relative;
@@ -296,18 +298,18 @@
     font-size: 10px;
   }
   .title {
-    font-size: clamp(44px, 13.6vw, 54px);
-    line-height: 1;
+    font-size: clamp(42px, 12.8vw, 50px);
+    line-height: 1.1;
     max-width: none;
-    margin: 12px 0 14px;
+    margin: 20px 0 14px;
   }
   .lede {
     font-size: 21px;
-    line-height: 1.4;
+    line-height: 1.5;
     max-width: none;
   }
   .wrap {
-    margin-top: -56px;
+    margin-top: -150px;
     padding-bottom: 12px;
   }
   .card {
