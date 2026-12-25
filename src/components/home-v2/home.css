@@ -238,3 +238,7 @@ body:has(.ast-hp dialog[open]){overflow:hidden}
 @media (min-width:901px) and (max-height:820px){
   .ast-hp .hero h1{font-size:clamp(56px,min(5.7vw,9.2svh),88px)!important}
 }
+
+/* Less space above Game day (Neil 2026-12-25): trim the bottom of How it works / Inside the app. */
+.ast-hp #tonight{padding-bottom:40px}
+@media (max-width:740px){.ast-hp #tonight{padding-bottom:24px}}
