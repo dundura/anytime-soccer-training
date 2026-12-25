@@ -4,9 +4,9 @@
 import fs from "node:fs";
 
 const KEY = "dac01f3692cc35f6cdef0acb46ec8c41";
+// soccer-near-me.com now 301s to myguestplayers.com (site move), so it is no longer submitted on its own.
 const SITES = [
   { host: "www.anytime-soccer.com", match: /\/blog\// },
-  { host: "www.soccer-near-me.com", match: /\/(articles|blog)\// },
   { host: "myguestplayers.com", match: /\/(articles|blog)\// },
 ];
 const DIR = ".indexnow-state";
