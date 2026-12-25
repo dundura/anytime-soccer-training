@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { TABS } from '@/components/TabbedVideoSection';
 
-// Homepage 7-day plan skill selector (Neil 2026-12-25): the approved tab design, with the
+// Homepage training plan skill selector (Neil 2026-12-25): the approved tab design, with the
 // live site's original thumbnails, clips and player from TabbedVideoSection
 // (YouTube thumbnails; Bunny MP4 that autoplays muted and loops, no caption).
 const NAMES: Record<string, string> = { 'Ball Mastery': 'Ball mastery' };

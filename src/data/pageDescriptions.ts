@@ -35,7 +35,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   'applying-team-code-to-existing-account':
     'Already have an Anytime Soccer Training account? Apply your team code in three steps: sign in, open Account Management, then enter your code and click Apply.',
   'anytime-soccer-training-free-7-day-plan':
-    "Welcome to the free 7-Day Plan. Get started in 4 steps: create a free account, add your first player, open the Free Area, then go to the 7-Day Skills Plan.",
+    "Welcome to the free Training Plan. Get started in 4 steps: create a free account, add your first player, open the Free Area, then go to the 7-Day Skills Plan.",
   'anytime-soccer-training-line-cone-dribbling':
     'Line cone dribbling with 500+ videos, beginner to advanced. A video for each move and each foot, short 5-10 minute sessions, and every surface of the foot.',
   'anytime-soccer-training-juggling-program':

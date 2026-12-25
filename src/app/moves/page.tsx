@@ -47,7 +47,7 @@ export default function MovesPage() {
             href={PLAN_URL}
             className="mt-7 self-stretch sm:self-start text-center bg-red hover:bg-red-dark text-white font-bold text-lg px-6 py-4 rounded-lg shadow-lg transition-colors"
           >
-            Get Your Free 7-Day Training Plan &nbsp;→
+            Get Your Free Training Plan &nbsp;→
           </Link>
         </div>
       </section>

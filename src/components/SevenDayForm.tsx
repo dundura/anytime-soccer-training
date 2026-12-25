@@ -6,7 +6,7 @@ import Honeypot, { useHoneypot } from './Honeypot';
 import { landingPageWithCampaign, trackLead } from '@/lib/metaPixel';
 
 /**
- * Signup form for the free 7-Day Training Plan — our own, replacing the Go High
+ * Signup form for the free Training Plan — our own, replacing the Go High
  * Level iframe.
  *
  * The surrounding page is one large block of static HTML rendered through
@@ -231,7 +231,7 @@ export function SevenDayFormCard({ subtitle, period }: { subtitle?: string; peri
   return (
     <div className="ast-7day-card">
       <style>{CARD_CSS}</style>
-      <h2 className="text-3xl md:text-4xl font-black text-navy mb-2">Get Your Free <span className="text-red">7-Day Plan</span>{period && <span className="hidden md:inline">.</span>}</h2>
+      <h2 className="text-3xl md:text-4xl font-black text-navy mb-2">Get Your Free <span className="text-red">Training Plan</span>{period && <span className="hidden md:inline">.</span>}</h2>
       <p className="text-gray-500 mb-6">{subtitle ?? '7 daily emails with follow-along video training. No credit card required.'}</p>
       <Form />
       <p className="text-gray-400 text-sm text-center mt-4">We respect your privacy. Unsubscribe anytime.</p>

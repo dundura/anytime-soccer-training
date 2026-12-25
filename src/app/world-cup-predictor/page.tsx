@@ -61,7 +61,7 @@ export default function WorldCupPredictorPage() {
               </div>
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-8 gap-y-2 mt-8 text-gray text-sm font-semibold">
                 <span>⚡ Takes about a minute</span>
-                <span>🎁 Free 7-day training plan</span>
+                <span>🎁 Free training plan</span>
                 <span>📊 Compare with the bookies</span>
               </div>
             </div>

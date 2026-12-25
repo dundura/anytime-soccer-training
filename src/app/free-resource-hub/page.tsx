@@ -8,7 +8,7 @@ const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--hub-anton'
 const inter = Inter({ weight: ['400', '700'], subsets: ['latin'], variable: '--hub-inter', display: 'swap' });
 
 const TITLE = 'Free Soccer Drills, Training Plans & Guides | Anytime Soccer Training';
-const DESC = 'Find 100+ free soccer drills by age, a 7-day training plan, a player scorecard and practical guides for youth soccer parents and coaches.';
+const DESC = 'Find 100+ free soccer drills by age, a training plan, a player scorecard and practical guides for youth soccer parents and coaches.';
 const URL = 'https://www.anytime-soccer.com/free-resource-hub';
 const IMG = 'https://www.anytime-soccer.com/images/resources/100-free-soccer-drills-v2.jpg';
 

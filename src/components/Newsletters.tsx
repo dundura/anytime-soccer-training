@@ -68,7 +68,7 @@ const fmtTime = (d: string | null) =>
   d ? new Date(d).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—';
 
 // The gap between signup and this email. Minutes for the first hour because
-// the 7-day plan spaces two emails fifteen minutes apart, then hours, then the
+// the training plan spaces two emails fifteen minutes apart, then hours, then the
 // days that most of a sequence is measured in.
 const delayLabel = (mins: number) => {
   if (!mins) return 'On signup';

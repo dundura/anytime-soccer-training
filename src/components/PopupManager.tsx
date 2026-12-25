@@ -78,11 +78,11 @@ export default function PopupManager() {
           <button type="button" onClick={dismiss} className="sd-pop-close" aria-label="Close">&times;</button>
           <h2 id="sd-pop-title" className={anton.className}><em>Free 7-Day</em><br />Soccer<br />Plan</h2>
         </div>
-        <div className="sd-week" role="list" aria-label="Your 7-day training plan">
+        <div className="sd-week" role="list" aria-label="Your training plan">
           {WEEK.map((d, i) => <div key={d} role="listitem"><b>Day {i + 1}</b>{d}</div>)}
         </div>
         <div className="sd-pop-action">
-          <a href={v.href} onClick={dismiss} className="sd-btn">Get My Free 7-Day Plan</a>
+          <a href={v.href} onClick={dismiss} className="sd-btn">Get My Free Training Plan</a>
         </div>
       </div>
     </div>

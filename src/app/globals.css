@@ -985,7 +985,7 @@ body {
   .ebook-form h2 { font-size: 25px; }
 }
 
-/* ── 7-Day Plan pages, redesigned look (components/SevenDayLanding.tsx, pack v3 2026-12-24) ──
+/* ── Training Plan pages, redesigned look (components/SevenDayLanding.tsx, pack v3 2026-12-24) ──
    Hero + seven-day schedule in one card inside the site container; the 16:9 photo
    sits on the right with the navy fading into it, big Anton words on the left. */
 .sd-page { background: #f4f7fb; color: #0f3154; padding-bottom: 44px; }

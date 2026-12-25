@@ -13,7 +13,7 @@ const BENEFITS = [
   { title: '5,000+ training videos' },
 ];
 
-// Same one-screen layout as the 7-Day Plan page (/free-soccer-drills-for-kids):
+// Same one-screen layout as the Training Plan page (/free-soccer-drills-for-kids):
 // light background, centered headline, white form card on the right (first on
 // phones), white info cards on the left. Copy is the page's existing copy.
 export default function TeamDemoPage() {

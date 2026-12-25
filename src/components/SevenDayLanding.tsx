@@ -1,4 +1,4 @@
-// 7-Day Plan pages, redesigned look (Neil's ChatGPT pack "209. 7-Day pages redesign" v3,
+// Training Plan pages, redesigned look (Neil's ChatGPT pack "209. 7-Day pages redesign" v3,
 // 2026-12-24). Same hero style as the ebook landings (EbookLanding.tsx): headline-only,
 // inside the site margins, the full photo with big Anton words over it, then the
 // seven-day schedule under it. Used by /free-soccer-drills-for-kids, /go/beginner-parents,
@@ -21,7 +21,7 @@ export const Dot = () => <span className="hidden md:inline">.</span>;
 /** The seven days; `today` (1-7) is shown in red on the day pages. */
 export function Week({ today }: { today?: number }) {
   return (
-    <div className="sd-week" role="list" aria-label="Your 7-day training plan">
+    <div className="sd-week" role="list" aria-label="Your training plan">
       {WEEK.map((d, i) => (
         <div key={d} role="listitem" className={today === i + 1 ? 'sd-today' : undefined}>
           <b>Day {i + 1}</b>{d}

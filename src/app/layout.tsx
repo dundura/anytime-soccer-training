@@ -66,7 +66,7 @@ export default function RootLayout({
         <HideOnAdPages><Footer /></HideOnAdPages>
         {/* Site-wide, so a visitor can ask from whatever page raised the question. */}
         <HideOnAdPages><HelpLineWidget /></HideOnAdPages>
-        {/* The one site-wide popup: the free 7-day plan (Neil 2026-12-20). */}
+        {/* The one site-wide popup: the free training plan (Neil 2026-12-20). */}
         <HideOnAdPages><PopupManager /></HideOnAdPages>
         <MetaPixel />
         <GoogleAnalytics />

@@ -56,7 +56,7 @@ export default function PricingContent() {
               <p className="term">No credit card required</p>
               <a className="button light" href={REGISTER}>Start for free</a>
               <ul>
-                <li>Free 7-day training plan</li>
+                <li>Free training plan</li>
                 <li>Dozens of follow-along videos</li>
                 <li>Ball mastery and dribbling drills</li>
                 <li>Games and 1v1 challenges</li>

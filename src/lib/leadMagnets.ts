@@ -6,7 +6,7 @@
  * editing — most of them live inside `pages.json` as blobs of HTML, and
  * hand-editing those is how a stray unclosed tag gets shipped.
  *
- * `live` is the switch, and it is off for everything but the 7-day plan. A
+ * `live` is the switch, and it is off for everything but the training plan. A
  * magnet only crosses over once its sequence has emails written: taking the GHL
  * form away first captures the signup and then sends them nothing at all, which
  * is worse than leaving it where it was. Flip `live` to true in the same change

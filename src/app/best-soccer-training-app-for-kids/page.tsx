@@ -26,7 +26,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'What is the best free soccer training app?',
-    a: 'Anytime Soccer Training has a Free Forever plan with dozens of free videos and a free 7-day training plan. MOJO also offers free drills and practice plans, and the Coerver Coaching app is free to download with a 7-day free trial of its subscription content.',
+    a: 'Anytime Soccer Training has a Free Forever plan with dozens of free videos and a free training plan. MOJO also offers free drills and practice plans, and the Coerver Coaching app is free to download with a 7-day free trial of its subscription content.',
   },
   {
     q: 'Can kids train soccer by themselves?',
@@ -416,7 +416,7 @@ export default function BestSoccerTrainingAppForKidsPage() {
                   $10/player/year. See <Link className="inline" href="/pricing">pricing</Link>.
                 </li>
               </ul>
-              <Link className="ast-bsta-pick-cta" href="/free-soccer-drills-for-kids">Try the free 7-day plan &rarr;</Link>
+              <Link className="ast-bsta-pick-cta" href="/free-soccer-drills-for-kids">Try the free training plan &rarr;</Link>
             </div>
 
             <div className="ast-bsta-cards">
@@ -472,8 +472,8 @@ export default function BestSoccerTrainingAppForKidsPage() {
         <section className="ast-bsta-final" id="free-7-day-plan">
           <div className="ast-bsta-wrap">
             <h2>Try it free for 7 days</h2>
-            <p>Get a free 7-day training plan with follow-along videos.</p>
-            <Link className="ast-bsta-cta" href="/free-soccer-drills-for-kids">Start the Free 7-Day Training Plan &rarr;</Link>
+            <p>Get a free training plan with follow-along videos.</p>
+            <Link className="ast-bsta-cta" href="/free-soccer-drills-for-kids">Start the Free Training Plan &rarr;</Link>
           </div>
         </section>
 

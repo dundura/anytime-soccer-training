@@ -59,7 +59,7 @@
 .ast-hp .strip p{margin:7px 0 0;font-size:16px}
 .ast-hp .strip .go{margin-left:auto;white-space:nowrap}
 
-/* 7-day plan skill picker */
+/* training plan skill picker */
 .ast-hp .plan-head{display:flex;align-items:center;justify-content:space-between;gap:24px 40px}
 .ast-hp .plan-head .btn{margin-top:0;flex:none;white-space:nowrap}
 .ast-hp .training{display:grid;grid-template-columns:30% 1fr;gap:4%;margin:38px 0 20px}

@@ -3,7 +3,7 @@ import { SignupLanding, sevenDayMeta } from '@/components/SevenDayLanding';
 
 const SHIELD = 'https://media.anytime-soccer.com/wp-content/uploads/2026/02/ast_logo_shield_only_blue.png';
 
-// Ad landing page (Playbook step 12): one job - get the free 7-Day Plan.
+// Ad landing page (Playbook step 12): one job - get the free Training Plan.
 // No menu, banner or footer (HideOnAdPages), just the logo. Kept out of search: it's for ad traffic only.
 export const metadata: Metadata = {
   ...sevenDayMeta(

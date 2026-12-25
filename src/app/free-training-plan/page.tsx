@@ -3,7 +3,7 @@ import TabbedVideoSection from '@/components/TabbedVideoSection';
 import { Card, Dot, FormCard, SevenDayGrid, SevenDayPage, SevenDayTop, sevenDayMeta } from '@/components/SevenDayLanding';
 
 export const metadata: Metadata = sevenDayMeta(
-  '7 Days of Soccer Drills at Home',
+  'Free Soccer Training Plan at Home',
   'See what your child will practice. Try a video below, then get the free plan by email so you know what to do each day.',
   '/free-training-plan',
   'share-free-training-plan.jpg',

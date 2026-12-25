@@ -117,7 +117,7 @@ export function renderTop(episodes: PodEpisode[]) {
 export function renderBottom(episodes: PodEpisode[]) {
   const featured = episodes[0];
   const data = JSON.stringify({ episodes, picks: PICKS }).replaceAll('<', '\\u003c');
-  return `<section class="pod-free"><div class="wrap"><div><h2>Ready to try it with your player?</h2><p>Follow along with a free week of soccer training.</p></div><a class="join" href="/free-soccer-drills-for-kids">Get the free 7-day plan ${svg('arrow')}</a></div></section>
+  return `<section class="pod-free"><div class="wrap"><div><h2>Ready to try it with your player?</h2><p>Follow along with a free week of soccer training.</p></div><a class="join" href="/free-soccer-drills-for-kids">Get the free training plan ${svg('arrow')}</a></div></section>
  <dialog id="pod-screen" aria-labelledby="video-name"><div><h2 id="video-name">Watch the episode</h2><form method="dialog"><button aria-label="Close video">${svg('close', 24)}</button></form></div><div class="video-frame"></div><a href="${YOUTUBE}" target="_blank" rel="noopener">Watch on YouTube ${svg('out', 17)}</a></dialog>
  <audio id="pod-audio" preload="none"></audio>
  <div id="pod-dock" role="region" aria-label="Episode player" hidden>

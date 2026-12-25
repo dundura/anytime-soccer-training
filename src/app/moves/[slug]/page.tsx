@@ -144,7 +144,7 @@ export default async function MovePage({ params }: { params: Promise<{ slug: str
             <p className="text-[#243447]">One ball. One new move each day.</p>
           </div>
           <Link href={PLAN} className="text-center bg-red hover:bg-red-dark text-white font-bold px-6 py-3.5 rounded-lg transition-colors">
-            Get Your Free 7-Day Training Plan →
+            Get Your Free Training Plan →
           </Link>
         </div>
 

@@ -50,7 +50,7 @@ export const TILES: { group: Group; word: string; line: string }[] = [
 
 // Answers are HTML (internal links only).
 export const FAQS: { q: string; a: string }[] = [
-  { q: 'What can my player do at home in 10 minutes?', a: 'Start with day one of the <a href="/free-soccer-drills-for-kids">7-day training plan</a>. Clear a small space, grab a ball and follow the ball mastery video. Day two introduces juggling.' },
+  { q: 'What can my player do at home in 10 minutes?', a: 'Start with day one of the <a href="/free-soccer-drills-for-kids">training plan</a>. Clear a small space, grab a ball and follow the ball mastery video. Day two introduces juggling.' },
   { q: 'How do I find drills for my age group?', a: 'Open the <a href="/free-soccer-training-videos-100-youtube-drills-by-age-group">soccer drill library</a> and pick U6, U8, U10, U12 or advanced. Choose one drill that fits the space and number of players you have.' },
   { q: 'Which resources help a first-time coach?', a: 'Start with the <a href="/become-a-rec-coach-superhero">rec coaching guide</a> for a practice plan. Pick a game your team can play, then use the <a href="/soccer-development-scorecard">scorecard</a> to decide what to watch during the next match.' },
   { q: 'How do I get the free resources?', a: 'Choose a resource above and enter your email on its signup page. The training survey also asks about your weekly routine. Community links open Facebook, where you can request to join a group.' },

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import BeginnerAdPage from '@/components/BeginnerAdPage';
 import TrainingPlanBuilder from '@/components/TrainingPlanBuilder';
 
-// Step 3 offer test (approved 2026-12-21): Free 30-Day Plan vs the free 7-day plan
+// Step 3 offer test (approved 2026-12-21): Free 30-Day Plan vs the free training plan
 // (/free-soccer-drills-for-kids). Same approved one-screen layout; the form is the
 // plan builder set to 4 weeks. Split by link: utm_campaign=plan30 here, plan7 there.
 export const metadata: Metadata = {

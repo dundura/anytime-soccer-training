@@ -34,7 +34,7 @@ export default function TabbedVideoSection({ title, subtitle, hideCta, compact }
             {title !== '' && (
               <div className="text-center mb-6">
                 <h2 className="text-3xl font-extrabold text-navy mb-3 uppercase tracking-tight">
-                  {title || <>Get Your Free <span className="text-red">7-Day Training Plan</span></>}
+                  {title || <>Get Your Free <span className="text-red">Training Plan</span></>}
                 </h2>
                 {subtitle !== undefined ? (
                   subtitle && <p className="text-gray text-lg max-w-xl mx-auto">{subtitle}</p>
@@ -92,7 +92,7 @@ export default function TabbedVideoSection({ title, subtitle, hideCta, compact }
               {title !== '' && (
                 <div className="text-center mb-6 hidden md:block">
                   <h2 className="text-3xl md:text-4xl font-extrabold text-navy mb-3 uppercase tracking-tight">
-                    {title || <>Get Your Free <span className="text-red">7-Day Training Plan</span></>}
+                    {title || <>Get Your Free <span className="text-red">Training Plan</span></>}
                   </h2>
                   {subtitle !== undefined ? (
                     subtitle && <p className="text-gray text-lg max-w-xl mx-auto">{subtitle}</p>
@@ -157,7 +157,7 @@ export default function TabbedVideoSection({ title, subtitle, hideCta, compact }
                     href="/free-soccer-drills-for-kids"
                     className="bg-red hover:bg-red-dark text-white px-10 py-4 rounded-full font-bold text-lg transition-all hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(220,55,62,0.35)] hover:shadow-[0_6px_25px_rgba(220,55,62,0.45)] inline-flex items-center gap-2"
                   >
-                    Get the Free 7-Day Plan &rarr;
+                    Get the Free Training Plan &rarr;
                   </Link>
                 </div>
               )}

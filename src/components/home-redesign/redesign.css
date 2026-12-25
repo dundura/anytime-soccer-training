@@ -439,6 +439,6 @@ body:has(#phone-zoom[open]){overflow:hidden}
 .ast-weekly>section>div>div{box-shadow:none;padding-inline:0;padding-top:clamp(10px,1.6vw,24px);padding-bottom:0}
 .ast-weekly h2{font-family:var(--font-geist-sans),Arial,sans-serif;font-weight:800;letter-spacing:-.025em}
 
-/* No gray gap under the 7-day plan button (Neil 2026-12-19): keep the ride-home margin inside the white wrapper and tighten it. */
+/* No gray gap under the training plan button (Neil 2026-12-19): keep the ride-home margin inside the white wrapper and tighten it. */
 .ast-weekly+.ast-home{display:flow-root;background:#fff}
 .ast-weekly+.ast-home .scene.ride{margin-top:clamp(16px,2vw,28px)}
