@@ -1,14 +1,10 @@
 import type { Metadata } from 'next';
-import TabbedVideoSection from '@/components/TabbedVideoSection';
-import SaleBannerStrip from '@/components/SaleBannerStrip';
-import '@/components/home-redesign/redesign.css';
+import Link from 'next/link';
+import postsData from '@/data/posts.json';
+import '@/components/home-v2/home.css';
 import RedesignBehavior from '@/components/home-redesign/RedesignBehavior';
-import { HOME_HERO_HTML, HOME_BODY_HTML } from '@/components/home-redesign/content';
 import { COACH_STORY_VIDEO_ID } from '@/components/home-redesign/videos';
-import SkillMovesStrip from '@/components/home-redesign/SkillMovesStrip';
-import HomeLatest from '@/components/home-redesign/HomeLatest';
-
-const HOME_BODY = HOME_BODY_HTML.replaceAll('__COACH_STORY_ID__', COACH_STORY_VIDEO_ID);
+import SkillPicker from '@/components/home-v2/SkillPicker';
 
 const SITE_URL = 'https://www.anytime-soccer.com';
 
@@ -108,7 +104,24 @@ const homeJsonLd = {
   ],
 };
 
+
+// "From the blog" + latest Inside Scoop episode: the 3 newest articles and the newest
+// podcast post from posts.json, as HomeLatest did (Neil 2026-12-21).
+type Post = { slug: string; title: string; date: string; categories: string[]; featuredImage?: string };
+const posts = (postsData as Post[])
+  .filter((p) => p.title && p.date)
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+const isPodcast = (p: Post) => (p.categories || []).includes('Podcast');
+const clean = (s = '') => s.replace(/<[^>]+>/g, '').replace(/&#8217;/g, '’').replace(/&amp;/g, '&').trim();
+
+const HOW_IT_WORKS_MP4 = 'https://vz-61d41acf-acf.b-cdn.net/ff1c143e-b567-4262-9a03-30007cbdff31/play_720p.mp4';
+const PLAY_ICON = (
+  <i aria-hidden="true"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1L9 6L1 11Z" fill="currentColor" /></svg></i>
+);
+
 export default function HomePage() {
+  const podcast = posts.find(isPodcast);
+  const articles = posts.filter((p) => !isPodcast(p)).slice(0, 3);
   return (
     <>
       <script
@@ -116,16 +129,152 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, '\\u003c') }}
       />
       <RedesignBehavior source="homepage" />
-      <SaleBannerStrip />
-      <link rel="preload" href="/hub/fonts/BarlowCondensed_700Bold.woff" as="font" type="font/woff" crossOrigin="" />
-      <div className="ast-home" dangerouslySetInnerHTML={{ __html: HOME_HERO_HTML }} />
-      <SkillMovesStrip />
-      {/* The site's existing 5-video 7-day plan selector (real thumbnails + player). */}
-      <div id="weekly" className="ast-weekly">
-        <TabbedVideoSection />
+      <div className="ast-hp">
+        <section className="hero" aria-labelledby="home-head">
+          <img
+            className="hero-photo"
+            src="/ast-home/v2/hero-family-1672.webp"
+            srcSet="/ast-home/v2/hero-family-720.webp 720w, /ast-home/v2/hero-family-1080.webp 1080w, /ast-home/v2/hero-family-1672.webp 1672w"
+            sizes="(max-width:740px) 100vw, 1280px"
+            width={1672}
+            height={941}
+            alt="A dad and his son walk off the field together after soccer practice."
+            fetchPriority="high"
+          />
+          <div className="hero-copy">
+            <div className="slashes" aria-hidden="true"><i /><i /><i /></div>
+            <h1 id="home-head">Help your child<br />build confidence<br /><em>on the ball.</em></h1>
+            <p className="coach-line"><Link href="/for-coaches">For coaches</Link> — Assign homework to your team and see who completes it.</p>
+            <div className="actions">
+              <Link className="cta join" href="/pricing">Start training free <span className="arrow" aria-hidden="true" /></Link>
+              <Link className="cta out join team-demo" href="/team-demo-request-anytime-soccer-training">Request a coach demo</Link>
+              <a className="play watch video-link overview" data-title="See how it works" data-mp4={HOW_IT_WORKS_MP4} href={HOW_IT_WORKS_MP4}>{PLAY_ICON} See how it works</a>
+            </div>
+          </div>
+        </section>
+
+        <div className="dark" id="moves">
+          <div className="wrap strip">
+            <img src="/ast-home/v2/skill-strip.webp" alt="" width={768} height={512} loading="lazy" decoding="async" />
+            <div>
+              <h2>Every skill. <em>One click away.</em></h2>
+              <p>Search thousands of free soccer drills.</p>
+            </div>
+            <Link className="go" href="/moves">Explore free drills</Link>
+          </div>
+        </div>
+
+        <section className="wrap block" id="plan" aria-labelledby="plan-title">
+          <div className="label">At-home training</div>
+          <h2 id="plan-title">Get your free <em>7‑day training plan.</em></h2>
+          <SkillPicker />
+          <div className="center"><Link className="btn" href="/free-soccer-drills-for-kids">Get the free 7-day plan</Link></div>
+        </section>
+
+        <section id="ride-home" className="pair story" aria-labelledby="ride-heading">
+          <img src="/ast-home/v2/ride-home.webp" alt="A boy holding a soccer ball talks with his dad at the back of the car after practice." width={768} height={512} loading="lazy" decoding="async" />
+          <div className="copy">
+            <div className="label">The ride home</div>
+            <h2 id="ride-heading">“Dad, how do I get <em>more playing time?”</em></h2>
+            <p>You can’t decide who starts. You can give your child a plan to practice at home.</p>
+            <p><b>“This week, let’s get more touches on the ball.”</b></p>
+            <a className="btn join ride-register" href="https://app.anytime-soccer.com/auth/registerFree">Start training free</a>
+          </div>
+        </section>
+
+        <section className="wrap block" id="tonight" tabIndex={-1} aria-labelledby="steps-title">
+          <div className="label">How it works</div>
+          <h2 id="steps-title">If the coach says <em>“better first touch.”</em></h2>
+          <ol className="steps">
+            <li><b>Pick a skill</b><p>Start with wall passing. All you need is a ball and a wall.</p></li>
+            <li><b>Follow the plan</b><p>Each video shows your child how to receive the ball and pass it back.</p></li>
+            <li><b>Let them take over</b><p>Built-in timers guide each drill so your child can practice with both feet.</p></li>
+          </ol>
+          <div className="pair app">
+            <a className="app-art" href="/ast-home/anytime-player.webp" aria-label="Enlarge app screens">
+              <img src="/ast-home/anytime-player.webp" alt="App screens for tracking, training and team contests." width={2160} height={1660} loading="lazy" decoding="async" />
+              <svg className="expand-image" viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M8 20H4v-4" /></svg>
+            </a>
+            <div className="copy">
+              <div className="label">Inside the app</div>
+              <h2>Your child can <em>take it from here.</em></h2>
+              <p>Press play. Watch the demo. Practice along with the coach.</p>
+              <a className="watch video-link" data-title="See how it works" data-mp4={HOW_IT_WORKS_MP4} href={HOW_IT_WORKS_MP4}>See how it works</a>
+              <Link className="btn join try-training" href="/pricing">Start training free</Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="game" className="wrap pair game" aria-labelledby="game-heading">
+          <div className="copy">
+            <div className="label">Game day</div>
+            <h2 id="game-heading">“Coach, when did he get so <em>comfortable on the ball?”</em></h2>
+            <p>A parent asks on the sideline. You’ve seen the work in the app, one practice at a time.</p>
+            <Link className="go team-demo" href="/team-demo-request-anytime-soccer-training">Request a coach demo</Link>
+          </div>
+          <a className="watch story-video" data-title="Coach review" href={`https://www.youtube.com/watch?v=${COACH_STORY_VIDEO_ID}`} aria-label="Play the coach review video">
+            <img src="/ast-home/coach-noticed-1200.webp" srcSet="/ast-home/coach-noticed-640.webp 640w, /ast-home/coach-noticed-1200.webp 1200w" sizes="(max-width:740px) 90vw, 560px" width={1200} height={676} loading="lazy" decoding="async" alt="The coach noticed: a coach describes a player who improved with Anytime Soccer Training." />
+          </a>
+        </section>
+
+        <section className="workout" id="workout" aria-labelledby="workout-heading">
+          <div className="wrap">
+            <div className="label">Try a free workout</div>
+            <h2 id="workout-heading">10 minutes.<br />12 moves.<br /><em>One ball.</em></h2>
+            <p>Build ball mastery in the driveway, hallway or backyard.</p>
+            <Link className="btn" href="/free-10-minute-ball-mastery-session">Get the free 10-minute workout</Link>
+          </div>
+        </section>
+
+        <section className="wrap pair block founder" id="family" aria-labelledby="family-heading">
+          <img src="/ast-home/crawford-family-1200.webp" srcSet="/ast-home/crawford-family-640.webp 640w, /ast-home/crawford-family-1200.webp 1200w" sizes="(max-width:740px) 90vw, 560px" width={1200} height={675} loading="lazy" decoding="async" alt="Anytime Soccer Training founder Neil Crawford with his sons. The journey starts at home." />
+          <div className="copy">
+            <div className="label">Why I built Anytime</div>
+            <h2 id="family-heading">From rec soccer to <em>Charlotte FC Academy.</em></h2>
+            <p>I didn’t grow up playing soccer. We started with a ball, a wall and 15 minutes before team practice.</p>
+            <p>One of my boys joined Charlotte FC Academy. The other received an offer, too. I built Anytime to give other families a place to start.</p>
+            <b>Neil Crawford, dad and founder</b>
+            <Link className="go family-plan" href="/blog/the-15-minute-daily-soccer-routine-i-used-to-train-my-sons-rec-to-academy">Get the same plan</Link>
+          </div>
+        </section>
+
+        <section className="tint" id="blog" aria-labelledby="blog-heading">
+          <div className="wrap block">
+            <div className="row">
+              <h2 id="blog-heading">From the <em>blog.</em></h2>
+              <Link className="go" href="/blog">All articles</Link>
+            </div>
+            <div className="posts">
+              {articles.map((p) => (
+                <Link key={p.slug} href={`/blog/${p.slug}`}>
+                  {p.featuredImage && <img src={p.featuredImage} alt="" width={640} height={360} loading="lazy" decoding="async" />}
+                  {clean(p.title)}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {podcast && (
+          <section className="wrap strip podcast" id="podcast" aria-labelledby="pod-heading">
+            {podcast.featuredImage && <img src={podcast.featuredImage} alt="" width={640} height={360} loading="lazy" decoding="async" />}
+            <div>
+              <h2 id="pod-heading">Latest podcast: <em>The Inside Scoop.</em></h2>
+              <p>{clean(podcast.title)}</p>
+            </div>
+            <Link className="go" href={`/blog/${podcast.slug}`}>Listen now</Link>
+          </section>
+        )}
+
+        <dialog id="training-video" aria-labelledby="training-title">
+          <div className="review-head">
+            <h2 id="training-title">See how it works</h2>
+            <form method="dialog"><button type="submit" aria-label="Close video" autoFocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.9"><path d="m6 6 12 12M6 18 18 6" /></svg></button></form>
+          </div>
+          <div className="review-player" />
+          <div className="clip-footer"><a className="yt" href={HOW_IT_WORKS_MP4} target="_blank" rel="noopener">Open the video in a new tab</a></div>
+        </dialog>
       </div>
-      <div className="ast-home" dangerouslySetInnerHTML={{ __html: HOME_BODY }} />
-      <HomeLatest />
     </>
   );
 }

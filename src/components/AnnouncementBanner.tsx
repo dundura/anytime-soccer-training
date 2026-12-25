@@ -11,6 +11,16 @@ export default function AnnouncementBanner() {
 
   if (dismissed) return null;
 
+  // Homepage: the approved design's bar (Neil 2026-12-25).
+  if (pathname === '/') {
+    return (
+      <div className="ast-bar">
+        <Link href="/free-10-minute-ball-mastery-session">Get your free 10-minute ball mastery session <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline', verticalAlign: '-2px', marginLeft: 4 }}><path d="M4 12h15m-6-6.5L19.5 12 13 18.5" /></svg></Link>
+        <button type="button" onClick={() => setDismissed(true)} aria-label="Dismiss banner">×</button>
+      </div>
+    );
+  }
+
   if (isSalePage) {
     return (
       <div className="bg-red text-white text-center py-2.5 px-12 relative">

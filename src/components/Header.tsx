@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { SkillMoveSearchDesktop, SkillMoveSearchMobile } from './SkillMoveSearch';
 
 // New menu (website redesign v3 kit, Neil 2026-12-20). Dropdown links are always in the HTML
@@ -20,6 +21,8 @@ const resourcesDropdown: Item[] = [
 ];
 
 export default function Header() {
+  // Homepage uses the approved light header (white bar, navy links); every other page keeps navy.
+  const light = usePathname() === '/';
   const [mobileOpen, setMobileOpen] = useState(false);
   const [open, setOpen] = useState<'' | 'training' | 'resources'>('');
   const [installOpen, setInstallOpen] = useState(false);
@@ -58,10 +61,10 @@ export default function Header() {
   );
 
   return (
-    <header className="bg-navy sticky top-0 z-50 shadow-lg">
+    <header className={`bg-navy sticky top-0 z-50 shadow-lg${light ? ' hdr-light' : ''}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2 text-white font-bold text-lg">
+        <div className="hdr-row flex items-center justify-between h-16">
+          <Link href="/" className="hdr-brand flex items-center gap-2 text-white font-bold text-lg">
             <img src="https://media.anytime-soccer.com/wp-content/uploads/2026/02/ast_logo_shield_only_blue.png" alt="Anytime Soccer Training" className="h-8 w-auto" />
             <span className="text-xl">Anytime Soccer Training</span>
           </Link>

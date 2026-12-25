@@ -2,10 +2,35 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+
+const LOGO = 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1774958366003-w9xngw.png';
+
+// Homepage footer from the approved design (Neil 2026-12-25). Same destinations as the site footer.
+function HomeFooter() {
+  return (
+    <footer className="ast-foot">
+      <div className="wrap">
+        <div className="cols">
+          <div>
+            <div className="brand"><Image src={LOGO} alt="" width={38} height={38} />Anytime Soccer Training</div>
+            <p>Follow-along soccer training for kids at home and on the field.</p>
+          </div>
+          <div><b>Quick links</b><Link href="/join-mailing-list">Join our mailing list</Link><Link href="/for-coaches">For coaches</Link><Link href="/best-soccer-training-app-for-kids">Soccer training app for kids</Link></div>
+          <div><b>Resources</b><Link href="/free-resource-hub">Free resource hub</Link><Link href="/free-10-minute-ball-mastery-session">Free 10-minute session</Link><Link href="/pricing">Pricing</Link></div>
+          <div><b>Contact us</b><a href="mailto:support@anytime-soccer.com">support@anytime-soccer.com</a><Link href="/contact">Contact form</Link></div>
+        </div>
+        <div className="legal">© {new Date().getFullYear()} Anytime Soccer Training <Link href="/privacy-policy">Privacy</Link><Link href="/terms-conditions">Terms</Link></div>
+      </div>
+    </footer>
+  );
+}
 
 export default function Footer() {
+  const home = usePathname() === '/';
+  if (home) return <HomeFooter />;
   return (
-    <footer className="relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0a1628 0%, #0f2642 50%, #162d50 100%)' }}>
+    <footer className="relative overflow-hidden" style={{ background: '#0F3154' }}>
       {/* Subtle top border accent */}
       <div className="h-1" style={{ background: 'linear-gradient(90deg, #DC373E, #e85d64, #DC373E)' }} />
 
@@ -16,7 +41,7 @@ export default function Footer() {
           <div className="md:col-span-5">
             <div className="flex items-center gap-3 mb-5">
               <Image
-                src="https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1774958366003-w9xngw.png"
+                src={LOGO}
                 alt="Anytime Soccer Training"
                 width={44}
                 height={44}

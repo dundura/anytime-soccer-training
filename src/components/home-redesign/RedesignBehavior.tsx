@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { landingPageWithCampaign, trackLead } from '@/lib/metaPixel';
 
-// Dialogs and the free workout form for the redesigned homepage and /for-coaches
+// Dialogs and the free workout form for the homepage (.ast-hp) and /for-coaches (.ast-home)
 // (ported from the design's navigation.js; the site header/footer replace its menu).
 // YouTube loads only after a click and stops when the dialog closes.
 // The workout form files the email under the 'ball-mastery-session' sequence,
@@ -13,7 +13,7 @@ const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 
 export default function RedesignBehavior({ source }: { source: 'homepage' | 'for-coaches' }) {
   useEffect(() => {
-    const roots = Array.from(document.querySelectorAll<HTMLElement>('.ast-home'));
+    const roots = Array.from(document.querySelectorAll<HTMLElement>('.ast-home, .ast-hp'));
     if (!roots.length) return;
     const $ = <T extends Element>(sel: string) => document.querySelector<T>(sel);
     const cleanups: Array<() => void> = [];
@@ -143,7 +143,7 @@ export default function RedesignBehavior({ source }: { source: 'homepage' | 'for
     }
 
     // Zoom dialog for the three-phone illustrations.
-    const arts = Array.from(document.querySelectorAll<HTMLAnchorElement>('.ast-home a.app-art'));
+    const arts = Array.from(document.querySelectorAll<HTMLAnchorElement>('.ast-home a.app-art, .ast-hp a.app-art'));
     if (arts.length) {
       const zoom = document.createElement('dialog');
       if (typeof zoom.showModal === 'function') {
@@ -158,7 +158,7 @@ export default function RedesignBehavior({ source }: { source: 'homepage' | 'for
       </button>
     </div>
     <div class="zoom-scroll" role="region" aria-label="App screens" tabindex="-1"><img id="zoom-image" alt=""></div>`;
-        const host = arts[0].closest<HTMLElement>('.ast-home')!;
+        const host = arts[0].closest<HTMLElement>('.ast-home, .ast-hp')!;
         host.append(zoom);
         cleanups.push(() => zoom.remove());
         const image = zoom.querySelector('img')!;

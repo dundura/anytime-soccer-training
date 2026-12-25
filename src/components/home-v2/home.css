@@ -1,0 +1,219 @@
+/* Homepage, approved design (ChatGPT handoff AST-Homepage-Claude, Neil 2026-12-25).
+   Ported from homepage.css and scoped under .ast-hp. Fonts (Anton, Inter) come from src/app/ast-brand.css. */
+.ast-hp{--navy:#0F3154;--red:#DC373E;--red-on-navy:#ff6468;--ice:#f2f6fa;background:#fff;color:var(--navy);font:16px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+.ast-hp *{box-sizing:border-box}
+.ast-hp img{display:block;max-width:100%;height:auto}
+.ast-hp a{color:inherit;text-underline-offset:3px}
+.ast-hp em{font-style:normal;color:var(--red)}
+.ast-hp h1,.ast-hp h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;transform:skewX(-5deg);transform-origin:bottom left;margin:0;color:inherit}
+.ast-hp :focus-visible{outline:3px solid #218cee;outline-offset:2px}
+
+/* Hero: dad-and-son photo on the right, white fade on the left. */
+.ast-hp .hero{position:relative;isolation:isolate;min-height:max(700px,50vw);display:flex;align-items:center;background:#fff;overflow:hidden}
+.ast-hp .hero-photo{position:absolute;z-index:-2;top:0;right:0;height:100%;width:auto;max-width:none;object-fit:cover;object-position:right top}
+.ast-hp .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,#fff 3%,#fff 34%,#ffffffed 40%,#ffffff00 62%)}
+.ast-hp .hero-copy{padding:48px 0 54px;margin-left:7.6%}
+.ast-hp .slashes{display:flex;gap:5px;transform:skew(-20deg);margin:0 0 20px 15px}
+.ast-hp .slashes i{height:7px;width:29px;background:var(--red)}
+.ast-hp .slashes i:nth-child(2){width:16px}
+.ast-hp .slashes i:nth-child(3){width:8px}
+.ast-hp h1{font-size:clamp(65px,5.7vw,100px)!important;line-height:1.06!important;letter-spacing:-.018em!important;margin:0 0 22px}
+.ast-hp .coach-line{font-size:20px;line-height:1.52;max-width:465px;margin:0 0 26px;text-wrap:balance}
+.ast-hp .coach-line a{font-weight:700;text-decoration:underline}
+.ast-hp .actions{display:flex;align-items:center;gap:13px}
+.ast-hp .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 18px;border-radius:8px;background:var(--red);color:#fff;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ast-hp .cta .arrow{display:inline-block;width:20px;height:20px}
+.ast-hp .cta:hover{background:#c42f36}
+.ast-hp .cta.out{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.ast-hp .cta.out:hover{background:var(--ice)}
+.ast-hp .play{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:30px;background:#fffffff2;font-size:15px;font-weight:700;text-decoration:none}
+.ast-hp .play:hover{text-decoration:underline}
+.ast-hp .play i{display:grid;place-items:center;width:27px;height:27px;border:1.8px solid var(--navy);border-radius:50%;padding-left:2px}
+
+/* Shared section pieces */
+.ast-hp .wrap{width:84%;max-width:1200px;margin:auto}
+.ast-hp .block{padding:88px 0}
+.ast-hp .dark{background:var(--navy);color:#fff}
+.ast-hp .dark em,.ast-hp .workout em,.ast-hp .story em{color:var(--red-on-navy)}
+.ast-hp h2{font-size:clamp(38px,4.1vw,74px);line-height:1.12;letter-spacing:-.013em;text-wrap:balance}
+.ast-hp p{font-size:18px;line-height:1.56;margin:16px 0;text-wrap:pretty}
+.ast-hp .label{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.ast-hp .label:before{content:"";width:37px;height:4px;background:var(--red);transform:skew(-20deg)}
+.ast-hp .go,.ast-hp .btn,.ast-hp .watch{display:inline-flex;align-items:center;justify-content:center;gap:14px;font-weight:700;text-decoration:none}
+.ast-hp .go:hover,.ast-hp .watch:hover{text-decoration:underline}
+.ast-hp .go:after,.ast-hp .btn:after,.ast-hp .cta .arrow{content:"";flex:none;width:1.15em;height:1.15em;background:var(--red);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15m-6-6.5L19.5 12 13 18.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15m-6-6.5L19.5 12 13 18.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.ast-hp .dark .go:after{background:var(--red-on-navy)}
+.ast-hp .btn{background:#d9343d;color:#fff;padding:16px 24px;border-radius:8px;margin-top:12px}
+.ast-hp .btn:after,.ast-hp .cta .arrow{background:#fff}
+.ast-hp .btn:hover{background:#bb2630}
+.ast-hp .copy .go,.ast-hp .copy .watch{display:flex;width:fit-content;margin:24px 0}
+.ast-hp .watch:not(.story-video,.play):before{content:"▶";font-size:12px;line-height:1;border:2px solid;border-radius:50%;padding:5px 6px 5px 8px}
+.ast-hp .pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%}
+.ast-hp .pair img{width:100%;border-radius:14px}
+.ast-hp .center{text-align:center}
+
+/* Skill moves strip + podcast strip */
+.ast-hp .strip{display:flex;align-items:center;gap:30px;padding:32px 0}
+.ast-hp .strip img{width:15%;aspect-ratio:1.7;object-fit:cover;border-radius:14px}
+.ast-hp .strip h2{font-size:clamp(30px,3vw,52px)}
+.ast-hp .strip p{margin:7px 0 0;font-size:16px}
+.ast-hp .strip .go{margin-left:auto;white-space:nowrap}
+
+/* 7-day plan skill picker */
+.ast-hp .training{display:grid;grid-template-columns:30% 1fr;gap:4%;margin:38px 0 20px}
+.ast-hp .tabs{display:grid;gap:10px}
+.ast-hp .tabs button{display:flex;align-items:center;justify-content:flex-start;gap:20px;padding:12px;border:0;border-radius:9px;background:var(--ice);color:var(--navy);font-size:19px;font-weight:700;cursor:pointer;text-align:left}
+.ast-hp .tabs button:hover{background:#e2ebf4}
+.ast-hp .tabs img{width:34%;aspect-ratio:1.65;object-fit:cover;border-radius:6px}
+.ast-hp .tabs button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:inset 5px 0 var(--red)}
+.ast-hp .demo{position:relative;display:flex;flex-direction:column;border-radius:14px;background:var(--navy);overflow:hidden}
+.ast-hp .demo video{display:block;width:100%;height:0;flex:1;min-height:300px;object-fit:cover;object-position:50% 58%;background:#0b2847}
+.ast-hp .demo div{color:#fff;padding:20px 26px;line-height:1.45}
+.ast-hp .demo small{display:block;margin:0 0 5px;color:#adcee9;font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.ast-hp .demo strong{display:block}
+
+/* The ride home */
+.ast-hp .story{background:var(--navy);color:#fff}
+.ast-hp .story img{border-radius:0;height:100%;object-fit:cover;object-position:center top}
+.ast-hp .story .copy{padding:64px 14% 64px 0}
+
+/* How it works */
+.ast-hp .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin:48px 0;padding:0;list-style:none;counter-reset:num}
+.ast-hp .steps li{position:relative;padding:6px 0 0 68px;counter-increment:num}
+.ast-hp .steps li:before{content:counter(num);position:absolute;left:0;top:0;display:grid;place-items:center;width:49px;height:49px;border-radius:50%;background:var(--navy);color:#fff;font:24px Anton,Impact,sans-serif}
+.ast-hp .steps b{font-size:21px}
+.ast-hp .steps p{font-size:16px;margin:9px 0}
+.ast-hp .app{background:var(--ice);padding:4%;border-radius:18px}
+.ast-hp .app-art{position:relative;display:block;border-radius:14px;overflow:hidden;cursor:zoom-in}
+.ast-hp .app-art img{border-radius:14px}
+.ast-hp .app-art .expand-image{position:absolute;right:9px;top:9px;width:34px;height:34px;padding:6px;border-radius:8px;color:#fff;background:#ffffff17}
+.ast-hp .app-art:hover .expand-image,.ast-hp .app-art:focus-visible .expand-image{background:#d12637}
+
+/* Game day */
+.ast-hp .game{padding-bottom:85px}
+.ast-hp .story-video{display:block;border-radius:14px;overflow:hidden}
+
+/* Free workout */
+.ast-hp .workout{background:linear-gradient(90deg,#0f3154 40%,#0f3154dd 44%,#0f315400 69%),url(/ast-home/v2/workout.webp) right 57%/60% auto no-repeat,#0f3154;color:#fff;padding:64px 0}
+.ast-hp .workout p{width:37%}
+
+/* Founder */
+.ast-hp .founder b{display:block}
+
+/* Blog */
+.ast-hp .tint{background:var(--ice)}
+.ast-hp .row{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.ast-hp .row .go{white-space:nowrap}
+.ast-hp .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:32px}
+.ast-hp .posts a{font-size:21px;font-weight:700;line-height:1.3;text-decoration:none}
+.ast-hp .posts a:hover{text-decoration:underline}
+.ast-hp .posts img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:16px}
+
+/* Video + zoom dialogs (opened by RedesignBehavior) */
+.ast-hp dialog{margin:auto}
+.ast-hp dialog:not([open]){display:none}
+.ast-hp dialog h2{font:700 18px/1.3 Inter,Arial,sans-serif!important;text-transform:none!important;transform:none!important;letter-spacing:-.01em!important}
+.ast-hp #training-video{background:#fff;border:0;padding:0;color:var(--navy);width:min(860px,94vw,calc((100dvh - 145px)*1.7778));min-width:min(90vw,300px);max-height:94dvh;border-radius:15px;overflow:hidden}
+.ast-hp #training-video::backdrop{background:#061c33d9}
+body:has(.ast-hp dialog[open]){overflow:hidden}
+.ast-hp .review-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 20px}
+.ast-hp .review-head button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:none;color:inherit;cursor:pointer}
+.ast-hp .review-head button:hover{background:var(--ice)}
+.ast-hp .review-player{aspect-ratio:16/9;width:100%;background:#041b32}
+.ast-hp .review-player iframe{display:block;border:0;width:100%;height:100%}
+.ast-hp .clip-footer{display:flex;align-items:center;padding:6px 18px}
+.ast-hp .clip-footer a{display:flex;align-items:center;min-height:42px;font-weight:700;text-decoration:underline}
+.ast-hp #phone-zoom{width:min(95vw,1180px,calc((95dvh - 60px)*1.3));max-width:95vw;max-height:95dvh;padding:0;border:0;border-radius:16px;background:#fff;color:var(--navy)}
+.ast-hp #phone-zoom[open]{display:flex;flex-direction:column}
+.ast-hp #phone-zoom::backdrop{background:#061c33dc}
+.ast-hp #phone-zoom .zoom-bar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 19px}
+.ast-hp #phone-zoom h2{flex:1}
+.ast-hp #phone-zoom button{display:grid;place-items:center;min-height:44px;min-width:44px;font-size:.9rem;font-weight:700;border:0;border-radius:9px;background:none;color:inherit;cursor:pointer}
+.ast-hp #phone-zoom .zoom-toggle{padding:0 13px;background:var(--ice);white-space:nowrap}
+.ast-hp #phone-zoom button:hover{background:#e2eaf4}
+.ast-hp #phone-zoom .zoom-scroll{min-height:0;overflow:auto;overscroll-behavior:contain}
+.ast-hp #phone-zoom img{width:100%;border-radius:0}
+.ast-hp #phone-zoom.full{width:min(95vw,1320px)}
+.ast-hp #phone-zoom.full img{width:auto;max-width:none}
+
+/* Tablet */
+@media (max-width:1160px){
+  .ast-hp .hero-photo{right:-16%}
+  .ast-hp .hero:before{background:linear-gradient(95deg,#fff 3%,#fff 40%,#ffffffe0 50%,#ffffff00 72%)}
+  .ast-hp .hero-copy{margin-left:5%}
+}
+@media (max-width:1150px){
+  .ast-hp .actions{flex-wrap:wrap;max-width:440px}
+  .ast-hp .wrap{width:90%}
+  .ast-hp .training{grid-template-columns:32% 1fr;gap:2%}
+  .ast-hp .tabs button{font-size:16px}
+  .ast-hp .pair{gap:4%}
+  .ast-hp .story .copy{padding:36px 6% 36px 0}
+  .ast-hp .strip{gap:14px}
+  .ast-hp .workout{background-size:cover,cover}
+  .ast-hp .steps li{padding-left:0;padding-top:65px}
+}
+
+/* Hero stacks (photo on top, copy below) on phones and small tablets. */
+@media (max-width:900px){
+  .ast-hp .hero{display:block;min-height:0;padding-top:calc(min(84vw,620px) + 12px)}
+  .ast-hp .hero-photo{top:0;right:auto;left:0;width:100%;height:min(84vw,620px);object-position:100% top}
+  .ast-hp .hero:before{inset:0 0 auto;height:min(84vw,620px);background:linear-gradient(0deg,#fff 1%,#ffffffeb 3%,#ffffff00 12%);box-shadow:inset 0 -3px #fff}
+  .ast-hp .hero-copy{margin:0;padding:0 5.5% 26px}
+  .ast-hp .slashes{margin:0 0 16px 5px}
+  .ast-hp .slashes i{height:5px}
+  .ast-hp h1{font-size:min(11.8vw,84px)!important;margin-bottom:15px}
+  .ast-hp .coach-line{max-width:none;font-size:clamp(16px,2.4vw,19px);line-height:1.46;margin:0 0 19px}
+  .ast-hp .actions{display:grid;grid-template-columns:1fr 1.12fr;gap:9px;max-width:560px}
+  .ast-hp .actions .cta{height:49px;padding:0 3px;font-size:clamp(12px,3.65vw,16px);letter-spacing:-.3px}
+  .ast-hp .cta .arrow{display:none}
+  .ast-hp .play{grid-column:1/-1;justify-self:center;font-size:14px}
+  .ast-hp .play i{width:23px;height:23px}
+}
+
+/* Phones */
+@media (max-width:740px){
+
+  .ast-hp .wrap{width:89%}
+  .ast-hp .block{padding:46px 0}
+  .ast-hp h2{font-size:clamp(34px,9.5vw,48px)}
+  .ast-hp p{font-size:16px;margin:14px 0}
+  .ast-hp .label{font-size:11px;margin-bottom:12px}
+  .ast-hp .strip{display:grid;grid-template-columns:29% 1fr;gap:10px 16px;padding:24px 0}
+  .ast-hp .strip img{width:100%;aspect-ratio:1;grid-row:1/3}
+  .ast-hp .strip h2{font-size:6.1vw}
+  .ast-hp .strip p{font-size:14px;margin:6px 0 0}
+  .ast-hp .strip .go,.ast-hp .row .go{margin:0;justify-self:start;font-size:14px}
+  .ast-hp .training,.ast-hp .pair,.ast-hp .steps,.ast-hp .posts{grid-template-columns:100%;gap:22px}
+  .ast-hp .training{margin:22px 0 4px;gap:16px}
+  .ast-hp #plan h2 em{display:block}
+  .ast-hp #plan h2{font-size:min(8.8vw,48px)}
+  .ast-hp .tabs{display:flex;flex-wrap:wrap;gap:7px}
+  .ast-hp .tabs button{font-size:13px;padding:10px 11px;border-radius:6px}
+  .ast-hp .tabs img{display:none}
+  .ast-hp .demo video{flex:none;height:auto;min-height:0;aspect-ratio:1.55}
+  .ast-hp .demo div{padding:14px 16px;font-size:14px;min-height:89px}
+  .ast-hp .demo small{font-size:11px}
+  .ast-hp .btn{width:100%;font-size:15px;padding:15px 8px;gap:8px}
+  .ast-hp .story{gap:0}
+  .ast-hp .story img{height:auto}
+  .ast-hp .story .copy{padding:4px 5.5% 38px}
+  .ast-hp .steps{margin:28px 0}
+  .ast-hp .steps li{padding:0 0 0 56px}
+  .ast-hp .steps li:before{width:40px;height:40px;font-size:20px}
+  .ast-hp .steps b{font-size:18px}
+  .ast-hp .steps p{font-size:15px;margin:5px 0}
+  .ast-hp .app{padding:18px}
+  .ast-hp .app h2{font-size:32px}
+  .ast-hp .copy .watch{margin:16px 0}
+  .ast-hp .game{padding-bottom:40px}
+  .ast-hp .game .go{margin:16px 0 0}
+  .ast-hp .workout{padding:36px 0;background:linear-gradient(90deg,#0f3154 26%,#0f315400 70%),linear-gradient(0deg,#0f3154 5%,#0f315400 60%),url(/ast-home/v2/workout.webp) 95px center/auto 100% no-repeat,#0f3154}
+  .ast-hp .workout p{width:80%}
+  .ast-hp .founder .go{margin-bottom:0}
+  .ast-hp .row{gap:8px}
+  .ast-hp .posts{margin-top:20px;gap:28px}
+  .ast-hp .posts a{font-size:18px}
+  .ast-hp .posts img{margin-bottom:10px}
+  .ast-hp .app-art .expand-image{width:24px;height:24px;right:5px;top:4px;padding:4px;border-radius:6px}
+}
