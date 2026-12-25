@@ -1,0 +1,354 @@
+/* Training Hours survey (/soccer-training-survey) - AST v2 look from the
+   ChatGPT return, 2026-12-24: navy hero with photo, Anton headline, step card. */
+
+.page {
+  background: #f5f7fa;
+  color: #0f3154;
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+
+/* ── Hero ── */
+.hero {
+  min-height: 43.75vw;
+  background:
+    linear-gradient(90deg, #0f3154 1%, rgba(15, 49, 84, 0.93) 29%, rgba(15, 49, 84, 0) 68%),
+    url('/images/survey/survey-hero.webp') center top / cover;
+  color: #fff;
+  padding: 54px 7% 92px;
+}
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.tag::before {
+  content: '';
+  width: 36px;
+  height: 4px;
+  background: #dc373e;
+}
+.title {
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(48px, 4.65vw, 78px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 18px 0;
+  color: #fff;
+}
+.title span {
+  display: block;
+}
+.lede {
+  max-width: 465px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ── Card ── */
+.wrap {
+  margin: -32px auto 0;
+  width: min(720px, 92%);
+  padding-bottom: 40px;
+  position: relative;
+}
+.card {
+  background: #fff;
+  padding: 30px 36px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(15, 49, 84, 0.09);
+}
+.progressLine {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.track {
+  flex: 1;
+  height: 7px;
+  min-width: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e6ebf1;
+}
+.fill {
+  height: 100%;
+  background: #dc373e;
+  border-radius: 8px;
+  transition: width 0.25s;
+}
+.stepTitle {
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 24px 0 6px;
+  color: #0f3154;
+}
+.allBlock + .allBlock {
+  border-top: 1px solid #e1e7ef;
+  margin-top: 8px;
+  padding-top: 4px;
+}
+.hint {
+  margin: 0;
+  color: #485e73;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.calc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+.calc label {
+  flex: 1;
+  min-width: 0;
+}
+.op {
+  margin-top: 24px;
+  font-size: 22px;
+  color: #60768b;
+  font-style: normal;
+}
+.input,
+.output {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  font: 700 20px var(--font-inter), Arial, sans-serif;
+  border: 1px solid #bdccda;
+  border-radius: 8px;
+  margin-top: 6px;
+  color: #0f3154;
+  background: #fff;
+  outline: none;
+}
+.input:focus {
+  border-color: #0f3154;
+}
+.output {
+  background: #edf3f9;
+  border-color: transparent;
+}
+
+.profile {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 24px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.profileRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.field {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font: 400 16px var(--font-inter), Arial, sans-serif;
+  padding: 10px;
+  border: 1px solid #bdccda;
+  border-radius: 6px;
+  color: #0f3154;
+  background: #fff;
+  outline: none;
+}
+.field:focus {
+  border-color: #0f3154;
+}
+.yesNo {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.yesNo button {
+  padding: 8px 18px;
+  font: 700 14px var(--font-inter), Arial, sans-serif;
+  border-radius: 8px;
+  border: 1px solid #bdccda;
+  background: #fff;
+  color: #0f3154;
+  cursor: pointer;
+}
+.yesNo button[aria-pressed='true'] {
+  background: #0f3154;
+  border-color: #0f3154;
+  color: #fff;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #e1e7ef;
+  padding-top: 20px;
+}
+.link {
+  background: none;
+  border: 0;
+  padding: 10px 0;
+  cursor: pointer;
+  font: 700 15px var(--font-inter), Arial, sans-serif;
+  color: #0f3154;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.back {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  padding: 10px 6px;
+  cursor: pointer;
+  font: 700 15px var(--font-inter), Arial, sans-serif;
+  color: #0f3154;
+}
+.next {
+  margin-left: auto;
+  background: #dc373e;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  font: 700 15px var(--font-inter), Arial, sans-serif;
+}
+.back + .next {
+  margin-left: 0;
+}
+.next:disabled {
+  background: #c9d3dd;
+  cursor: not-allowed;
+}
+.error {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #dc373e;
+}
+
+.privacy {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  color: #50687f;
+  margin: 20px 0;
+}
+
+.done {
+  text-align: center;
+  padding: 40px 36px;
+}
+.done .hint {
+  margin: 0 0 24px;
+}
+.done a {
+  display: inline-block;
+  background: #dc373e;
+  color: #fff;
+  border-radius: 8px;
+  padding: 14px 28px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 25px 5% 0;
+    background: #0f3154;
+    min-height: 0;
+  }
+  .hero::after {
+    display: block;
+    content: '';
+    margin: 0 -5.56%;
+    height: clamp(220px, 61vw, 340px);
+    background:
+      linear-gradient(#0f3154, transparent 12%),
+      url('/images/survey/survey-hero.webp') 91% 45% / cover;
+  }
+  .tag,
+  .progressLine {
+    font-size: 10px;
+  }
+  .title {
+    font-size: clamp(29px, 8.9vw, 55px);
+    margin: 12px 0;
+  }
+  .lede {
+    font-size: 14px;
+    line-height: 1.45;
+    max-width: none;
+  }
+  .wrap {
+    margin-top: -16px;
+    padding-bottom: 12px;
+  }
+  .card {
+    padding: 20px;
+    border-radius: 14px;
+  }
+  .stepTitle {
+    font-size: 28px;
+    margin: 17px 0 5px;
+  }
+  .hint {
+    font-size: 14px;
+  }
+  .calc {
+    gap: 6px;
+    font-size: 11px;
+    margin: 18px 0;
+  }
+  .op {
+    font-size: 15px;
+  }
+  .input,
+  .output {
+    font-size: 17px;
+    padding: 9px 6px;
+  }
+  .bottom {
+    padding-top: 14px;
+    flex-wrap: wrap;
+  }
+  .link,
+  .back,
+  .next {
+    font-size: 13px;
+  }
+  .next {
+    padding: 13px 18px;
+  }
+  .yesNo button {
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+  .privacy {
+    font-size: 12px;
+    margin: 16px 0;
+  }
+}
