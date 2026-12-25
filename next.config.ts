@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Free 30-Day plan retired 2026-12-25 (Neil: "it's not needed").
+      { source: '/free-30-day-plan', destination: '/free-training-plan', permanent: true },
+      { source: '/free-30-day-training-plan', destination: '/free-training-plan', permanent: true },
       // How It Works retired 2026-12-19: the three steps now live on the homepage at #tonight.
       { source: '/freebook', destination: '/the-most-important-skill-in-youth-soccer', permanent: true },
       { source: '/how-it-works', destination: '/#tonight', permanent: true },

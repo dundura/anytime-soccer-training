@@ -2,7 +2,7 @@ type Resource = { label: string; href: string; desc: string; emoji: string };
 
 const CATEGORY_RESOURCES: Record<string, Resource[]> = {
   "Anytime Skills Challenges": [
-    { emoji: "🆓", label: "Free Training Plan", href: "/free-training-plan", desc: "Get a free 30-day plan" },
+    { emoji: "🆓", label: "Free Training Plan", href: "/free-training-plan", desc: "Get a free training plan" },
     { emoji: "⚽", label: "Free Soccer Drills", href: "/free-soccer-drills-for-kids", desc: "Drills for kids at home" },
     { emoji: "🎯", label: "Ball Mastery Program", href: "/programs/ball-mastery", desc: "Master the ball with daily reps" },
   ],
@@ -59,7 +59,7 @@ const CATEGORY_RESOURCES: Record<string, Resource[]> = {
   ],
   "Ball Mastery": [
     { emoji: "⚽", label: "Ball Mastery Program", href: "/programs/ball-mastery", desc: "Structured ball mastery reps" },
-    { emoji: "🆓", label: "Free Training Plan", href: "/free-training-plan", desc: "Try a free 30-day plan" },
+    { emoji: "🆓", label: "Free Training Plan", href: "/free-training-plan", desc: "Try a free training plan" },
     { emoji: "🏃", label: "Dribbling Program", href: "/programs/dribbling", desc: "Combine with dribbling skills" },
   ],
   "College Recruiting": [

@@ -28,7 +28,7 @@ export const LEAD_MAGNETS: Record<string, LeadMagnet> = {
     label: 'Free 30-Day Training Plan',
     heading: 'Get the free 30-day plan',
     button: 'Send It To Me',
-    live: true,
+    live: false, // retired 2026-12-25 (Neil): the 30-Day plan is off the site and its emails are off
   },
   lo6FcFawUsELKVA34oTo: {
     sequence: 'youtube-drills',
