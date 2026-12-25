@@ -82,7 +82,7 @@ export async function GET(req: Request) {
   if (!p) {
     return new ImageResponse(
       (
-        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: NAVY, padding: '56px 56px 90px', position: 'relative', fontFamily: 'DM Sans' }}>
+        <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', background: NAVY, padding: '46px 56px', position: 'relative', fontFamily: 'DM Sans' }}>
           {PLAYER_ART_READY && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={imgs[HERO_IMAGE]} width={1200} height={630} alt="" style={{ position: 'absolute', left: 0, top: 0 }} />
