@@ -5,17 +5,23 @@
  * Flow: name (optional) → position → top strengths (up to 3) → want to improve
  * (up to 3) → fun style questions → Player Profile result.
  *
- * Images: every pro has a slot at /quiz/players/<slug>.jpg (600x600). Until a
- * file exists the page shows an initials circle, so it works with no art.
+ * Images: every pro has /quiz/players/<slug>.webp (400x400, used on the page)
+ * and <slug>.jpg (240x240, used by the next/og share card, which can't read
+ * webp). If a file is missing the page falls back to an initials circle.
  */
 
 export const QUIZ_PATH = '/quiz/what-type-of-soccer-player-are-you';
 export const QUIZ_TITLE = 'What Type of Soccer Player Are You?';
 export const FREE_PLAN_HREF = '/free-soccer-drills-for-kids';
-export const HERO_IMAGE = '/quiz/players/hero.jpg'; // 1200x630, optional
-/** Flip to true once the pro images are saved in public/quiz/players/. Until then: initials circles. */
-export const PLAYER_ART_READY = false;
-export const CARD_BG_IMAGE = '/quiz/players/card-bg.jpg'; // 1200x630, optional (behind share-card text)
+export const HERO_IMAGE = '/quiz/players/hero.jpg'; // 1200x630, share card (next/og)
+export const HERO_IMAGE_WEB = '/quiz/players/hero.webp'; // start screen
+/** Pro portraits are saved in public/quiz/players/. Set to false to show initials circles instead. */
+export const PLAYER_ART_READY = true;
+export const CARD_BG_IMAGE = '/quiz/players/card-bg.jpg'; // 1200x630, behind share-card text (next/og)
+export const CARD_BG_IMAGE_WEB = '/quiz/players/card-bg.webp'; // pitch panels on the result page
+
+/** Portrait for the page (webp) or for the next/og share card (jpg). */
+export const proImage = (slug: string, forCard = false) => `/quiz/players/${slug}.${forCard ? 'jpg' : 'webp'}`;
 
 export type PositionKey = 'goalkeeper' | 'defender' | 'midfielder' | 'winger' | 'striker';
 export type SkillKey =

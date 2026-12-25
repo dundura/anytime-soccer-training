@@ -4,6 +4,9 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   PLAYER_ART_READY,
+  HERO_IMAGE_WEB,
+  CARD_BG_IMAGE_WEB,
+  proImage,
   POSITIONS,
   SKILLS,
   IMPROVE_SKILLS,
@@ -26,7 +29,7 @@ import {
   type SharedProfile,
   type Pro,
 } from '@/data/quiz/playerQuiz';
-import { ProgressBar, Tile, ProAvatar, Confetti, ShareButtons, bebas } from './QuizBits';
+import { ProgressBar, Tile, PickTile, ProAvatar, Confetti, ShareButtons, SlashMark, display, capCls } from './QuizBits';
 
 const SITE = 'https://www.anytime-soccer.com';
 const MAX_PICKS = 3;
@@ -87,51 +90,57 @@ export default function PlayerQuiz({ shared }: { shared: SharedProfile | null })
     });
 
   return (
-    <section className="max-w-xl mx-auto px-4 py-8 md:py-12">
+    <section className="max-w-[660px] mx-auto px-4 pt-[22px] md:pt-[30px] pb-10">
       {step === 0 && (
-        <div className="text-center">
-          <div className="inline-flex items-center bg-red text-white text-[11px] font-bold tracking-widest uppercase rounded-full px-3 py-1 mb-4">
-            Free player quiz · 2 minutes
-          </div>
-          <h1 className="text-navy text-[44px] md:text-[60px] leading-[0.95] mb-4" style={bebas}>
-            {QUIZ_TITLE}
-          </h1>
-          <p className="text-navy/75 text-lg mb-6">
-            Pick your position and your strengths. Find out which pro you&rsquo;re most similar to, and the player you should
-            watch to get even better.
-          </p>
-          <label className="block text-left max-w-sm mx-auto mb-5">
-            <span className="text-sm font-bold text-navy/70">Your first name (optional, for your card)</span>
-            <input
-              type="text"
-              value={a.name}
-              maxLength={20}
-              onChange={(e) => setA({ ...a, name: e.target.value })}
-              onKeyDown={(e) => e.key === 'Enter' && next()}
-              autoComplete="off"
-              placeholder="e.g. Sam"
-              className="mt-1 w-full rounded-2xl border-2 border-navy/15 bg-white px-4 py-3 text-lg text-navy focus:border-navy outline-none"
-            />
-          </label>
-          <button
-            type="button"
-            onClick={next}
-            className="inline-block bg-red hover:bg-red-dark text-white px-10 py-4 rounded-full font-bold text-lg shadow-[0_4px_20px_rgba(220,55,62,0.35)] transition-all hover:-translate-y-0.5"
+        <div className={paperCls}>
+          <div
+            className="relative bg-navy text-white aspect-[1200/630] px-3.5 py-3 md:px-[22px] md:py-[22px]"
+            style={{ backgroundImage: `url(${HERO_IMAGE_WEB})`, backgroundSize: 'cover', backgroundPosition: 'right center' }}
           >
-            Start the quiz ⚽
-          </button>
+            <span className={`inline-block bg-red text-white rounded-full px-2 py-1.5 md:px-3 md:py-[7px] text-[9px] md:text-[11px] font-bold tracking-[0.85px] uppercase`}>
+              Free player quiz · 2 minutes
+            </span>
+            <h1 className="mt-3 max-w-[48%] md:max-w-[45%] text-[28px] md:text-[39px] leading-[1.12] [text-wrap:balance]" style={display}>
+              {QUIZ_TITLE}
+            </h1>
+          </div>
+          <form
+            className="p-5 md:p-[22px]"
+            onSubmit={(e) => {
+              e.preventDefault();
+              next();
+            }}
+          >
+            <p className="mb-[22px] text-[16px] leading-[1.48]">
+              Pick your position and your strengths. Find out which pro you&rsquo;re most similar to, and the player you should watch to get
+              even better.
+            </p>
+            <label className="block text-sm font-bold">
+              Your first name (optional, for your card)
+              <input
+                type="text"
+                value={a.name}
+                maxLength={20}
+                onChange={(e) => setA({ ...a, name: e.target.value })}
+                autoComplete="off"
+                placeholder="e.g. Sam"
+                className="block w-full mt-[7px] mb-[18px] rounded-[13px] border-2 border-[#dae3ee] bg-white p-[13px] text-base font-normal text-navy focus:border-navy outline-none"
+              />
+            </label>
+            <button type="submit" className={primaryCls}>
+              Start the quiz ⚽
+            </button>
+          </form>
         </div>
       )}
 
       {step > 0 && (
         <>
-          <div className="flex items-center gap-3 mb-6">
-            <button type="button" onClick={back} className="shrink-0 rounded-full bg-white border-2 border-navy/15 px-4 py-2 font-bold text-navy text-sm">
+          <div className="flex items-center gap-3.5 mb-6">
+            <button type="button" onClick={back} className="shrink-0 rounded-full bg-white px-[17px] py-2.5 font-bold text-sm text-navy hover:brightness-95">
               Back
             </button>
-            <div className="flex-1">
-              <ProgressBar step={step} total={TOTAL} />
-            </div>
+            <ProgressBar step={step} total={TOTAL} />
           </div>
 
           {step === 1 && (
@@ -202,13 +211,21 @@ export default function PlayerQuiz({ shared }: { shared: SharedProfile | null })
   );
 }
 
+const paperCls = 'bg-white rounded-[22px] shadow-[0_8px_26px_rgba(15,49,84,0.07)] overflow-hidden';
+const ctaCls =
+  'min-h-[54px] inline-flex items-center justify-center gap-2 rounded-full bg-red text-white font-bold px-5 shadow-[0_5px_12px_rgba(220,55,62,0.19)] transition-all hover:-translate-y-px hover:brightness-110 disabled:bg-[#dce4ec] disabled:text-[#66798e] disabled:shadow-none disabled:translate-y-0 disabled:brightness-100';
+const primaryCls = `${ctaCls} w-full text-[17px]`;
+const pitchStyle = { backgroundImage: `url(${CARD_BG_IMAGE_WEB})`, backgroundSize: 'cover', backgroundPosition: 'center' } as const;
+const qTitleCls = 'text-[35px] md:text-[44px] leading-[1.12] [text-wrap:balance]';
+
 function Question({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="text-navy text-[34px] md:text-[42px] leading-none mb-5" style={bebas}>
+      <SlashMark />
+      <h2 className={`${qTitleCls} mb-5`} style={display}>
         {title}
       </h2>
-      <div className="grid gap-3">{children}</div>
+      <div className="grid gap-[11px]">{children}</div>
     </div>
   );
 }
@@ -231,26 +248,38 @@ function MultiQuestion({
   const full = picked.length >= MAX_PICKS;
   return (
     <div>
-      <h2 className="text-navy text-[34px] md:text-[42px] leading-none mb-1" style={bebas}>
+      <SlashMark />
+      <h2 className={`${qTitleCls} mb-3`} style={display}>
         {title}
       </h2>
-      <p className="text-navy/60 font-semibold mb-4">
-        {hint} · {picked.length} picked
+      <p className="text-[15px] mb-4">
+        {hint} · <b className="text-[#c92730]">{picked.length} picked</b>
       </p>
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-2 gap-2.5 md:gap-[11px] mb-5">
         {options.map((o) => {
           const sel = picked.includes(o.key);
-          return <Tile key={o.key} emoji={o.emoji} label={o.label} selected={sel} disabled={full && !sel} onClick={() => onToggle(o.key)} />;
+          return <PickTile key={o.key} emoji={o.emoji} label={o.label} selected={sel} disabled={full && !sel} onClick={() => onToggle(o.key)} />;
         })}
       </div>
-      <button
-        type="button"
-        onClick={onNext}
-        disabled={picked.length === 0}
-        className="mt-5 w-full bg-red disabled:bg-navy/20 text-white py-4 rounded-full font-bold text-lg transition-all"
-      >
+      <button type="button" onClick={onNext} disabled={picked.length === 0} className={primaryCls}>
         {picked.length === 0 ? 'Pick at least 1' : 'Next →'}
       </button>
+    </div>
+  );
+}
+
+/** Static confetti bits beside the trophy (same pattern as the design). */
+function Bits() {
+  const colors = ['#DC373E', '#0F3154', '#FBBF24'];
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+      {Array.from({ length: 34 }, (_, i) => (
+        <i
+          key={i}
+          className="absolute w-[5px] h-[11px]"
+          style={{ left: `${(i % 2 ? 74 : 1) + ((i * 17) % 24)}%`, top: `${(i * 23) % 53}%`, background: colors[i % 3], transform: `rotate(${i * 71}deg)` }}
+        />
+      ))}
     </div>
   );
 }
@@ -270,31 +299,38 @@ function ProfileView({ p, mine, onRestart }: { p: SharedProfile; mine: boolean; 
   }, [p.improve, p.position]);
 
   return (
-    <section className="max-w-2xl mx-auto px-4 py-8 md:py-12">
+    <section className="max-w-[660px] mx-auto px-4 pt-[22px] md:pt-[30px] pb-10">
       {mine && <Confetti />}
-      <div className="text-center mb-6">
-        <div className="text-5xl mb-2" aria-hidden>
-          🏆
-        </div>
-        <p className="text-red font-bold uppercase tracking-widest text-sm">{mine ? 'Quiz complete!' : 'Shared Player Profile'}</p>
-        <h1 className="text-navy text-[44px] md:text-[58px] leading-[0.95]" style={bebas}>
+      <div className="relative text-center mb-5">
+        {mine ? (
+          <>
+            <Bits />
+            <div className="relative text-[50px] leading-none mb-[5px]" aria-hidden>
+              🏆
+            </div>
+            <p className={`relative ${capCls} text-[#c92730]`}>Quiz complete!</p>
+          </>
+        ) : (
+          <span className="inline-block bg-red text-white rounded-full px-3 py-[7px] text-[11px] font-bold tracking-[0.85px] uppercase">Shared Player Profile</span>
+        )}
+        <h1 className="relative mt-[9px] text-[34px] md:text-[44px] leading-[1.12] [text-wrap:balance]" style={display}>
           {who} Player Profile
         </h1>
       </div>
 
-      <div className="bg-white rounded-3xl shadow-[0_8px_40px_rgba(15,49,84,0.12)] overflow-hidden">
+      <div className={paperCls}>
         {/* Position + strengths */}
-        <div className="bg-navy text-white px-6 py-6 text-center">
-          <p className="text-white/70 text-xs font-bold uppercase tracking-widest">Position</p>
-          <p className="text-[38px] leading-none mt-1" style={bebas}>
+        <div className="bg-navy text-white text-center px-2.5 py-[25px]" style={pitchStyle}>
+          <p className={capCls}>Position</p>
+          <p className="text-[48px] md:text-[56px] leading-[1.12] mt-[5px] mb-[18px]" style={display}>
             {POSITIONS.find((x) => x.key === p.position)?.emoji} {positionLabel(p.position)}
           </p>
           {p.strengths.length > 0 && (
             <>
-              <p className="text-white/70 text-xs font-bold uppercase tracking-widest mt-4 mb-2">Top strengths</p>
-              <div className="flex flex-wrap justify-center gap-2">
+              <p className={capCls}>Top strengths</p>
+              <div className="flex flex-wrap justify-center gap-[7px] mt-2.5">
                 {p.strengths.map((s) => (
-                  <span key={s} className="bg-red text-white rounded-full px-4 py-1.5 font-bold text-sm">
+                  <span key={s} className="bg-red text-white rounded-full px-2.5 md:px-3 py-[7px] font-bold text-[13px] md:text-sm">
                     {SKILLS.find((x) => x.key === s)?.emoji} {skillLabel(s)}
                   </span>
                 ))}
@@ -304,84 +340,83 @@ function ProfileView({ p, mine, onRestart }: { p: SharedProfile; mine: boolean; 
         </div>
 
         <ProBlock label="You're most similar to:" pro={p.similar}>
-          <p className="text-navy/80">{similarWhy(ans, p.similar)}</p>
+          <p>{similarWhy(ans, p.similar)}</p>
         </ProBlock>
 
         <ProBlock label="The player you should watch:" pro={p.watch}>
-          <p className="text-navy/80 mb-2">
+          <p>
             Great for <strong>{skillLabel(watchInfo.skill).toLowerCase()}</strong>. {watchInfo.why}
           </p>
-          <p className="text-navy font-bold text-sm mb-1">Watch for:</p>
-          <ul className="list-disc pl-5 text-navy/80 space-y-0.5">
-            {watchInfo.watchFor.map((w) => (
-              <li key={w}>{w}</li>
-            ))}
-          </ul>
+          <div className="bg-[#eff5fb] rounded-[14px] p-3.5 mt-3.5 text-[15px]">
+            <p className="font-bold">Watch for:</p>
+            <ul className="list-disc pl-5 mt-[5px] marker:text-red">
+              {watchInfo.watchFor.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          </div>
         </ProBlock>
 
         {p.improve.length > 0 && (
-          <div className="px-6 py-6 border-t border-navy/10">
-            <p className="text-red font-bold uppercase tracking-widest text-xs mb-3">Working on</p>
-            <div className="grid gap-2.5">
-              {p.improve.map((k) => {
-                const t = TRAINING_AREAS[k];
-                return (
-                  <Link key={k} href={t.href} className="flex items-center gap-3 rounded-2xl border-2 border-navy/10 px-4 py-3 hover:border-navy/30 transition-all">
-                    <span className="text-2xl" aria-hidden>
-                      {SKILLS.find((x) => x.key === k)?.emoji}
+          <div className="px-[18px] py-[21px] md:p-6">
+            <p className={`${capCls} text-[#c92730]`}>Working on</p>
+            {p.improve.map((k) => {
+              const t = TRAINING_AREAS[k];
+              return (
+                <Link
+                  key={k}
+                  href={t.href}
+                  className="flex items-center gap-2.5 mt-3 rounded-2xl border-2 border-[#e1eaf3] p-3 leading-[1.32] hover:border-navy/30 transition-all"
+                >
+                  <span className="w-[35px] text-[21px] text-center shrink-0" aria-hidden>
+                    {SKILLS.find((x) => x.key === k)?.emoji}
+                  </span>
+                  <span className="flex-1 font-bold text-[17px]">
+                    {skillLabel(k)}
+                    <span className="block text-sm font-normal text-[#496583] mt-[3px]">
+                      Train it: {t.area}. {t.line}
                     </span>
-                    <span className="flex-1">
-                      <span className="block font-bold text-navy">{skillLabel(k)}</span>
-                      <span className="block text-sm text-navy/65">
-                        Train it: {t.area}. {t.line}
-                      </span>
-                    </span>
-                    <span className="text-red font-bold" aria-hidden>
-                      →
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
+                  </span>
+                  <span className="text-red text-xl ml-auto" aria-hidden>
+                    →
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         )}
       </div>
 
       {mine ? (
-        <div className="mt-8 text-center">
-          <p className="text-navy font-bold mb-3">Share your Player Profile</p>
-          <ShareButtons url={shareUrl} text={shareText} cardUrl={cardUrl} />
-        </div>
-      ) : (
-        <div className="mt-8 text-center">
-          <p className="text-navy font-bold text-lg mb-3">Which pro do YOU play like?</p>
-          <button
-            type="button"
-            onClick={onRestart}
-            className="inline-block bg-red hover:bg-red-dark text-white px-10 py-4 rounded-full font-bold text-lg shadow-[0_4px_20px_rgba(220,55,62,0.35)]"
-          >
-            Take the quiz ⚽
-          </button>
-        </div>
-      )}
-
-      {/* CTA */}
-      <div className="mt-10 bg-navy rounded-3xl px-6 py-8 text-center text-white">
-        <h2 className="text-[34px] leading-none mb-2" style={bebas}>
-          Get better at it, starting this week
-        </h2>
-        <p className="text-white/80 mb-5">
-          Easy follow-along videos you can do at home. Try the free 7-day plan and start on what you want to improve.
-        </p>
-        <Link href={FREE_PLAN_HREF} className="inline-block bg-red hover:bg-red-dark text-white px-8 py-4 rounded-full font-bold text-lg">
-          Start the free 7-day plan →
-        </Link>
-      </div>
-
-      {mine && (
-        <div className="mt-6 text-center">
-          <button type="button" onClick={onRestart} className="text-navy/70 font-bold underline">
+        <>
+          <div className="my-[26px] text-center">
+            <p className="font-bold">Share your Player Profile</p>
+            <ShareButtons url={shareUrl} text={shareText} cardUrl={cardUrl} />
+          </div>
+          <div className="bg-navy text-white text-center rounded-[22px] px-4 py-6 md:p-[29px]" style={pitchStyle}>
+            <SlashMark center />
+            <h2 className="text-[28px] md:text-[32px] leading-[1.12] [text-wrap:balance]" style={display}>
+              Get better at it, starting this week.
+            </h2>
+            <p className="mt-[13px] text-white/90">
+              Easy follow-along videos you can do at home. Try the free 7-day plan and start on what you want to improve.
+            </p>
+            <Link href={FREE_PLAN_HREF} className={`${ctaCls} mt-5 text-base`}>
+              Start the free 7-day plan →
+            </Link>
+          </div>
+          <button type="button" onClick={onRestart} className="block mx-auto mt-3 px-5 py-3 font-bold underline">
             Take it again
+          </button>
+        </>
+      ) : (
+        <div className="mt-6 bg-navy text-white text-center rounded-[22px] px-4 py-6 md:p-[29px]" style={pitchStyle}>
+          <SlashMark center />
+          <h2 className="text-[28px] md:text-[32px] leading-[1.12] [text-wrap:balance]" style={display}>
+            Which pro do YOU play like?
+          </h2>
+          <button type="button" onClick={onRestart} className={`${ctaCls} mt-5 text-base`}>
+            Take the quiz ⚽
           </button>
         </div>
       )}
@@ -391,21 +426,20 @@ function ProfileView({ p, mine, onRestart }: { p: SharedProfile; mine: boolean; 
 
 function ProBlock({ label, pro, children }: { label: string; pro: Pro; children: React.ReactNode }) {
   return (
-    <div className="px-6 py-6 border-t border-navy/10">
-      <p className="text-red font-bold uppercase tracking-widest text-xs mb-3">{label}</p>
-      <div className="flex gap-4 items-start">
-        <ProAvatar name={pro.name} initials={initials(pro.name)} src={`/quiz/players/${pro.slug}.jpg`} useImage={PLAYER_ART_READY} size={72} />
+    <div className="px-[18px] py-[21px] md:p-6 border-b border-[#dae3ee]">
+      <p className={`${capCls} text-[#c92730]`}>{label}</p>
+      <div className="flex items-center gap-3.5 mt-3.5 mb-[13px]">
+        <ProAvatar name={pro.name} initials={initials(pro.name)} src={proImage(pro.slug)} useImage={PLAYER_ART_READY} size={80} sizeCls="w-20 h-20 md:w-[92px] md:h-[92px]" />
         <div className="flex-1 min-w-0">
-          <p className="text-navy text-[30px] leading-none" style={bebas}>
+          <p className="text-[27px] md:text-[32px] leading-[1.12]" style={display}>
             {pro.name}
           </p>
-          <p className="text-navy/60 font-bold text-sm mb-2">
+          <p className="text-sm font-bold text-[#496583] mt-1">
             {pro.title} · {pro.country}
           </p>
-          {children}
         </div>
       </div>
+      {children}
     </div>
   );
 }
-

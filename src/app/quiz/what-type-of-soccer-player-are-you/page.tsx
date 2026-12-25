@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
+import { Anton, Inter } from 'next/font/google';
 import PlayerQuiz from '@/components/quiz/PlayerQuiz';
 import { QUIZ_PATH, QUIZ_TITLE, decodeProfile, encodeProfile } from '@/data/quiz/playerQuiz';
+
+// Quiz design: Anton headlines, Inter body (scoped to this page).
+const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--font-anton', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
@@ -29,7 +34,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const shared = decodeProfile((k) => one(sp[k]));
   return (
-    <div className="bg-background min-h-screen">
+    <div className={`${anton.variable} ${inter.variable} bg-background min-h-screen text-navy`} style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}>
       <PlayerQuiz shared={shared} />
     </div>
   );
