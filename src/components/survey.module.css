@@ -37,7 +37,7 @@
   font-size: clamp(44px, 4.7vw, 66px); /* ChatGPT design size (Neil 2026-12-25) */
   line-height: 1.02;
   letter-spacing: 0.01em;
-  max-width: min(760px, 62vw);
+  max-width: min(9.2em, 62vw); /* three lines like the ChatGPT design */
   text-transform: uppercase;
   margin: 20px 0 18px;
   color: #fff;
