@@ -24,13 +24,6 @@ export default function FreeTrainingPlanPage() {
         </Card>
         <FormCard />
       </SevenDayGrid>
-      <Card className="sd-team">
-        <div>
-          <h2>Coach a team?</h2>
-          <p>Assign a session and see who practiced before your next game.</p>
-        </div>
-        <a href="/team-demo-request-anytime-soccer-training" className="sd-btn">Request Team Demo →</a>
-      </Card>
     </SevenDayPage>
   );
 }
