@@ -179,7 +179,7 @@ export default function SurveyForm() {
   const last = steps.length - 1;
 
   const sendButton = (
-    <button type="button" className={styles.next} onClick={submit} disabled={!canSubmit || status === 'loading'}>
+    <button type="button" className={`${styles.next} ${styles.send}`} onClick={submit} disabled={!canSubmit || status === 'loading'}>
       <span>{status === 'loading' ? 'Sending…' : 'Send my report'}</span><ArrowIcon />
     </button>
   );
