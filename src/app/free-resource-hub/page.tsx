@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
+import { Anton, Inter } from 'next/font/google';
 import './hub.css';
-import HubBehavior from './HubBehavior';
-import { HUB_HTML, HUB_JSONLD } from './hubContent';
+import HubV2 from './HubV2';
+import { hubJsonLd } from './hubData';
+
+const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--hub-anton', display: 'swap' });
+const inter = Inter({ weight: ['400', '700'], subsets: ['latin'], variable: '--hub-inter', display: 'swap' });
 
 const TITLE = 'Free Soccer Drills, Training Plans & Guides | Anytime Soccer Training';
 const DESC = 'Find 100+ free soccer drills by age, a 7-day training plan, a player scorecard and practical guides for youth soccer parents and coaches.';
@@ -18,11 +22,9 @@ export const metadata: Metadata = {
 
 export default function FreeResourceHubPage() {
   return (
-    <>
-      <link rel="preload" href="/hub/fonts/BarlowCondensed_700Bold.woff" as="font" type="font/woff" crossOrigin="" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: HUB_JSONLD }} />
-      <div className="ast-hub" dangerouslySetInnerHTML={{ __html: HUB_HTML }} />
-      <HubBehavior />
-    </>
+    <div className={`${anton.variable} ${inter.variable}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: hubJsonLd(URL, DESC) }} />
+      <HubV2 />
+    </div>
   );
 }

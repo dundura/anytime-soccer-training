@@ -5,13 +5,13 @@
  * thumbnail its source listing shows:
  *   - episodes: src/data/podcast.json (the list behind /podcast), episode artwork, Spotify link
  *   - articles: src/data/posts.json + blogCardMeta.json (the /blog listing card image + short title)
- *   - resources: the cards on /free-resource-hub (hubContent.ts)
+ *   - resources: the cards on /free-resource-hub (hubData.ts)
  * Runs at build time (posts are statically generated), so it costs nothing per request.
  */
 import postsData from '@/data/posts.json';
 import cardMeta from '@/data/blogCardMeta.json';
 import episodes from '@/data/podcast.json';
-import { HUB_HTML } from '@/app/free-resource-hub/hubContent';
+import { RESOURCES } from '@/app/free-resource-hub/hubData';
 import { REDIRECTED_BLOG_SLUGS } from '@/lib/blogArchive';
 
 export type Rec = { kind: 'Podcast' | 'Article' | 'Free resource'; title: string; href: string; image: string; external?: boolean };
@@ -57,16 +57,12 @@ for (const e of epList) artCount.set(e.image, (artCount.get(e.image) ?? 0) + 1);
 const epImage = (img: string) => (img.startsWith('assets/podcast/') ? '/ast-pod/podcast/' + img.slice('assets/podcast/'.length) : img);
 const epBag = new Map(epList.map((e) => [e.id, { title: words(e.title), summary: words(e.summary ?? '') }]));
 
-// Free resource cards, parsed once from the hub's own markup.
+// Free resource cards: the same list /free-resource-hub shows (hubData.ts). The blog cards
+// keep the v1 photo thumbnails (the v2 hub art has the title baked in, and the card shows the title).
 type Res = { id: string; title: string; href: string; image: string; audience: string; tags: Set<string>; titleWords: Set<string> };
-const resources: Res[] = [...HUB_HTML.matchAll(/<article class="resource" data-id="([^"]+)" data-audience="([^"]*)" data-tags="([^"]*)">([\s\S]*?)<\/article>/g)]
-  .map(([, id, audience, tags, body]) => {
-    const href = body.match(/<a class="item" href="([^"]+)"/)?.[1] ?? '';
-    const image = body.match(/<img class="thumb" src="([^"]+)"/)?.[1] ?? '';
-    const title = decode(body.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1].replace(/<[^>]+>/g, '').trim() ?? '');
-    return { id, title, href, image, audience, tags: words(tags), titleWords: words(title) };
-  })
-  .filter((r) => r.href && r.image && r.title && !/facebook\.com/.test(r.href));
+const resources: Res[] = RESOURCES
+  .filter((r) => !/facebook\.com/.test(r.url))
+  .map((r) => ({ id: r.id, title: r.name, href: r.url, image: `/hub/cards/${r.id}-384.webp`, audience: r.groups.join(' '), tags: words(r.tags), titleWords: words(r.name) }));
 
 const AUD: Record<string, string> = { P: 'players', F: 'parents', C: 'coaches' };
 

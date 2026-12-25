@@ -75,6 +75,7 @@ export default function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: 'rgba(255,255,255,0.4)' }}>Resources</h4>
             <ul className="space-y-3">
               {[
+                { href: '/free-10-minute-ball-mastery-session', label: 'Free 10-minute session' },
                 { href: '/privacy-policy', label: 'Privacy Policy' },
                 { href: '/terms-conditions', label: 'Terms & Conditions' },
               ].map(({ href, label }) => (
