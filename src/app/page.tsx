@@ -165,7 +165,7 @@ export default function HomePage() {
         <section className="wrap block" id="plan" aria-labelledby="plan-title">
           <div className="label">At-home training</div>
           <div className="plan-head">
-            <h2 id="plan-title">Get your free <em>7‑day training plan.</em></h2>
+            <h2 id="plan-title">Get your free <em>training plan.</em></h2>
             <Link className="btn" href="/free-soccer-drills-for-kids">Get the free training plan</Link>
           </div>
           <SkillPicker />
