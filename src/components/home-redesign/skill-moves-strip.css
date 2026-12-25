@@ -1,6 +1,9 @@
 /* Homepage "Every Skill. One Click Away." banner (Free-Drills-Practice-Banner
    design, 2026-12-20): under the hero, above the free 7-day plan. Uses the
    homepage's own fonts (BC = Barlow Condensed Bold, DM = DM Sans). */
+@font-face{font-family:DM;src:url(/hub/fonts/DMSans_400Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(/hub/fonts/DMSans_700Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:BC;src:url(/hub/fonts/BarlowCondensed_700Bold.woff) format("woff");font-weight:700;font-display:swap}
 .ast-library{display:block;background:#fff;border-bottom:1px solid #dae2ec;color:#0f3154;text-decoration:none;font-family:DM,Arial,sans-serif;container-type:inline-size}
 .ast-library .inner{display:flex;align-items:center;max-width:1260px;margin:auto;padding:20px 5%;gap:30px}
 .ast-library .action{width:198px;height:132px;background:url(/moves/strip-players.webp) center center/cover no-repeat;border-radius:12px;flex:none}
@@ -18,3 +21,7 @@
 /* The free workout offer in the same banner look, above "Why I built Anytime" (Neil 2026-12-21). */
 .ast-workout{border-top:1px solid #dae2ec}
 .ast-workout .action{background-image:url(/ast-home/ball-mastery-480.webp)}
+
+/* Sitewide display font (Neil 2026-12-25): banner headlines use Anton like every other
+   major headline; everything else in these banners stays as it was. */
+html body .ast-library .headline{font-family:Anton,Impact,sans-serif!important;font-style:normal;font-weight:400;letter-spacing:-.013em;line-height:1!important;transform:skewX(-5deg);transform-origin:bottom left}

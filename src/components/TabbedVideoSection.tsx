@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-const TABS = [
+export const TABS = [
   { label: "Ball Mastery", videoId: "qL5twf5dycE", start: 28, end: 58, mp4: "https://vz-61d41acf-acf.b-cdn.net/207aad0d-a703-42a8-a6a4-3974a27be429/play_720p.mp4" },
   { label: "Dribbling", videoId: "jKlUqKMDrK0", start: 56, end: 86, mp4: "https://vz-61d41acf-acf.b-cdn.net/fdc38f95-1a3d-48ee-ac06-0aef5c925e1d/play_720p.mp4" },
   { label: "Juggling", videoId: "89WWaQ46OcE", start: 33, end: 63, mp4: "https://vz-61d41acf-acf.b-cdn.net/686e7576-4a74-4d42-af05-2a4f73aa362a/play_720p.mp4" },

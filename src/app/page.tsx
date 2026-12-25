@@ -5,6 +5,12 @@ import '@/components/home-v2/home.css';
 import RedesignBehavior from '@/components/home-redesign/RedesignBehavior';
 import { COACH_STORY_VIDEO_ID } from '@/components/home-redesign/videos';
 import SkillPicker from '@/components/home-v2/SkillPicker';
+import SkillMovesStrip from '@/components/home-redesign/SkillMovesStrip';
+import '@/components/home-redesign/redesign.css';
+import { HOME_BODY_HTML } from '@/components/home-redesign/content';
+
+// The live homepage's "Why I built Anytime" section, unchanged.
+const FAMILY_HTML = HOME_BODY_HTML.slice(HOME_BODY_HTML.indexOf('<section id="family"'), HOME_BODY_HTML.indexOf('</section>', HOME_BODY_HTML.indexOf('<section id="family"')) + 10);
 
 const SITE_URL = 'https://www.anytime-soccer.com';
 
@@ -153,22 +159,16 @@ export default function HomePage() {
           </div>
         </section>
 
-        <div className="dark" id="moves">
-          <div className="wrap strip">
-            <img src="/ast-home/v2/skill-strip.webp" alt="" width={768} height={512} loading="lazy" decoding="async" />
-            <div>
-              <h2>Every skill. <em>One click away.</em></h2>
-              <p>Search thousands of free soccer drills.</p>
-            </div>
-            <Link className="go" href="/moves">Explore free drills</Link>
-          </div>
-        </div>
+        {/* The live site's white free-drills strip, unchanged (Neil 2026-12-25). */}
+        <SkillMovesStrip />
 
         <section className="wrap block" id="plan" aria-labelledby="plan-title">
           <div className="label">At-home training</div>
-          <h2 id="plan-title">Get your free <em>7‑day training plan.</em></h2>
+          <div className="plan-head">
+            <h2 id="plan-title">Get your free <em>7‑day training plan.</em></h2>
+            <Link className="btn" href="/free-soccer-drills-for-kids">Get the free 7-day plan</Link>
+          </div>
           <SkillPicker />
-          <div className="center"><Link className="btn" href="/free-soccer-drills-for-kids">Get the free 7-day plan</Link></div>
         </section>
 
         <section id="ride-home" className="pair story" aria-labelledby="ride-heading">
@@ -217,27 +217,23 @@ export default function HomePage() {
           </a>
         </section>
 
-        <section className="workout" id="workout" aria-labelledby="workout-heading">
-          <div className="wrap">
-            <div className="label">Try a free workout</div>
-            <h2 id="workout-heading">10 minutes.<br />12 moves.<br /><em>One ball.</em></h2>
-            <p>Build ball mastery in the driveway, hallway or backyard.</p>
-            <Link className="btn" href="/free-10-minute-ball-mastery-session">Get the free 10-minute workout</Link>
-          </div>
-        </section>
+      </div>
 
-        <section className="wrap pair block founder" id="family" aria-labelledby="family-heading">
-          <img src="/ast-home/crawford-family-1200.webp" srcSet="/ast-home/crawford-family-640.webp 640w, /ast-home/crawford-family-1200.webp 1200w" sizes="(max-width:740px) 90vw, 560px" width={1200} height={675} loading="lazy" decoding="async" alt="Anytime Soccer Training founder Neil Crawford with his sons. The journey starts at home." />
-          <div className="copy">
-            <div className="label">Why I built Anytime</div>
-            <h2 id="family-heading">From rec soccer to <em>Charlotte FC Academy.</em></h2>
-            <p>I didn’t grow up playing soccer. We started with a ball, a wall and 15 minutes before team practice.</p>
-            <p>One of my boys joined Charlotte FC Academy. The other received an offer, too. I built Anytime to give other families a place to start.</p>
-            <b>Neil Crawford, dad and founder</b>
-            <Link className="go family-plan" href="/blog/the-15-minute-daily-soccer-routine-i-used-to-train-my-sons-rec-to-academy">Get the same plan</Link>
-          </div>
-        </section>
+      {/* Free workout banner and "Why I built Anytime", exactly as on the live homepage
+          (Neil 2026-12-25). Outside .ast-hp so the redesign's styles don't touch them. */}
+      <Link className="ast-library ast-workout" href="/free-10-minute-ball-mastery-session" aria-labelledby="workout-heading">
+        <span className="inner">
+          <span className="action" aria-hidden="true" />
+          <span>
+            <span className="headline" id="workout-heading">Free 10-Minute <b>Ball Mastery Workout.</b></span>
+            <span className="sub">Your child can follow 12 moves in the driveway, hallway or backyard.</span>
+          </span>
+          <span className="link">Request Free Workout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg></span>
+        </span>
+      </Link>
+      <div className="ast-home" dangerouslySetInnerHTML={{ __html: FAMILY_HTML }} />
 
+      <div className="ast-hp">
         <section className="tint" id="blog" aria-labelledby="blog-heading">
           <div className="wrap block">
             <div className="row">

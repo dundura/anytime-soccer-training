@@ -1,6 +1,6 @@
 /* Homepage, approved design (ChatGPT handoff AST-Homepage-Claude, Neil 2026-12-25).
    Ported from homepage.css and scoped under .ast-hp. Fonts (Anton, Inter) come from src/app/ast-brand.css. */
-.ast-hp{--navy:#0F3154;--red:#DC373E;--red-on-navy:#ff6468;--ice:#f2f6fa;background:#fff;color:var(--navy);font:16px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+.ast-hp{--navy:#0F3154;--red:#DC373E;--red-on-navy:#ff6468;--ice:#f2f6fa;background:#fff;color:var(--navy);font:16px/1.5 Inter,Arial,sans-serif;overflow-x:clip;display:flow-root}
 .ast-hp *{box-sizing:border-box}
 .ast-hp img{display:block;max-width:100%;height:auto}
 .ast-hp a{color:inherit;text-underline-offset:3px}
@@ -34,7 +34,7 @@
 .ast-hp .wrap{width:84%;max-width:1200px;margin:auto}
 .ast-hp .block{padding:88px 0}
 .ast-hp .dark{background:var(--navy);color:#fff}
-.ast-hp .dark em,.ast-hp .workout em,.ast-hp .story em{color:var(--red-on-navy)}
+.ast-hp .dark em,.ast-hp .workout em{color:var(--red-on-navy)}
 .ast-hp h2{font-size:clamp(38px,4.1vw,74px);line-height:1.12;letter-spacing:-.013em;text-wrap:balance}
 .ast-hp p{font-size:18px;line-height:1.56;margin:16px 0;text-wrap:pretty}
 .ast-hp .label{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
@@ -60,37 +60,43 @@
 .ast-hp .strip .go{margin-left:auto;white-space:nowrap}
 
 /* 7-day plan skill picker */
+.ast-hp .plan-head{display:flex;align-items:center;justify-content:space-between;gap:24px 40px}
+.ast-hp .plan-head .btn{margin-top:0;flex:none;white-space:nowrap}
 .ast-hp .training{display:grid;grid-template-columns:30% 1fr;gap:4%;margin:38px 0 20px}
 .ast-hp .tabs{display:grid;gap:10px}
 .ast-hp .tabs button{display:flex;align-items:center;justify-content:flex-start;gap:20px;padding:12px;border:0;border-radius:9px;background:var(--ice);color:var(--navy);font-size:19px;font-weight:700;cursor:pointer;text-align:left}
 .ast-hp .tabs button:hover{background:#e2ebf4}
-.ast-hp .tabs img{width:34%;aspect-ratio:1.65;object-fit:cover;border-radius:6px}
+.ast-hp .tabs img{width:34%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
 .ast-hp .tabs button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:inset 5px 0 var(--red)}
-.ast-hp .demo{position:relative;display:flex;flex-direction:column;border-radius:14px;background:var(--navy);overflow:hidden}
-.ast-hp .demo video{display:block;width:100%;height:0;flex:1;min-height:300px;object-fit:cover;object-position:50% 58%;background:#0b2847}
-.ast-hp .demo div{color:#fff;padding:20px 26px;line-height:1.45}
-.ast-hp .demo small{display:block;margin:0 0 5px;color:#adcee9;font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
-.ast-hp .demo strong{display:block}
+.ast-hp .training{align-items:center}
+.ast-hp .demo{position:relative;aspect-ratio:16/9;border-radius:14px;background:var(--navy);overflow:hidden;box-shadow:0 10px 40px rgba(15,49,84,.12)}
+.ast-hp .demo video{display:block;width:100%;height:100%;object-fit:cover;background:#0b2847}
 
 /* The ride home */
-.ast-hp .story{background:var(--navy);color:#fff}
+/* Contained light panel, same left/right edges as the hero copy (max 1280px). */
+.ast-hp .story{background:var(--ice);color:var(--navy);width:min(1280px,84.8%);margin:0 auto;border-radius:18px;overflow:hidden}
+.ast-hp .story .label{color:var(--red)}
 .ast-hp .story img{border-radius:0;height:100%;object-fit:cover;object-position:center top}
 .ast-hp .story .copy{padding:64px 14% 64px 0}
 
 /* How it works */
 .ast-hp .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin:48px 0;padding:0;list-style:none;counter-reset:num}
+/* Same edges as the hero; the 3 steps sit in a white outlined card (Neil 2026-12-25). */
+.ast-hp #tonight{width:min(1280px,84.8%);max-width:none}
+.ast-hp .steps{background:#fff;border:1px solid #dfe6ee;border-radius:14px;padding:34px 38px;margin:32px 0 48px}
 .ast-hp .steps li{position:relative;padding:6px 0 0 68px;counter-increment:num}
 .ast-hp .steps li:before{content:counter(num);position:absolute;left:0;top:0;display:grid;place-items:center;width:49px;height:49px;border-radius:50%;background:var(--navy);color:#fff;font:24px Anton,Impact,sans-serif}
 .ast-hp .steps b{font-size:21px}
 .ast-hp .steps p{font-size:16px;margin:9px 0}
-.ast-hp .app{background:var(--ice);padding:4%;border-radius:18px}
+.ast-hp .app{background:#fff;border:1px solid #dfe6ee;padding:4%;border-radius:14px}
 .ast-hp .app-art{position:relative;display:block;border-radius:14px;overflow:hidden;cursor:zoom-in}
 .ast-hp .app-art img{border-radius:14px}
 .ast-hp .app-art .expand-image{position:absolute;right:9px;top:9px;width:34px;height:34px;padding:6px;border-radius:8px;color:#fff;background:#ffffff17}
 .ast-hp .app-art:hover .expand-image,.ast-hp .app-art:focus-visible .expand-image{background:#d12637}
 
 /* Game day */
-.ast-hp .game{padding-bottom:85px}
+/* Game day: white outlined card at the hero width, like How it works (Neil 2026-12-25). */
+.ast-hp .game{width:min(1280px,84.8%);max-width:none;background:#fff;border:1px solid #dfe6ee;border-radius:14px;padding:4%;margin-bottom:85px}
 .ast-hp .story-video{display:block;border-radius:14px;overflow:hidden}
 
 /* Free workout */
@@ -185,20 +191,20 @@ body:has(.ast-hp dialog[open]){overflow:hidden}
   .ast-hp .strip p{font-size:14px;margin:6px 0 0}
   .ast-hp .strip .go,.ast-hp .row .go{margin:0;justify-self:start;font-size:14px}
   .ast-hp .training,.ast-hp .pair,.ast-hp .steps,.ast-hp .posts{grid-template-columns:100%;gap:22px}
-  .ast-hp .training{margin:22px 0 4px;gap:16px}
+  .ast-hp .training{margin:22px 0 0;gap:16px}
   .ast-hp #plan h2 em{display:block}
   .ast-hp #plan h2{font-size:min(8.8vw,48px)}
+  .ast-hp .plan-head{display:block}
+  .ast-hp .plan-head .btn{margin-top:18px}
   .ast-hp .tabs{display:flex;flex-wrap:wrap;gap:7px}
   .ast-hp .tabs button{font-size:13px;padding:10px 11px;border-radius:6px}
   .ast-hp .tabs img{display:none}
-  .ast-hp .demo video{flex:none;height:auto;min-height:0;aspect-ratio:1.55}
-  .ast-hp .demo div{padding:14px 16px;font-size:14px;min-height:89px}
-  .ast-hp .demo small{font-size:11px}
   .ast-hp .btn{width:100%;font-size:15px;padding:15px 8px;gap:8px}
-  .ast-hp .story{gap:0}
+  .ast-hp .story{gap:0;width:89%;border-radius:14px}
   .ast-hp .story img{height:auto}
   .ast-hp .story .copy{padding:4px 5.5% 38px}
-  .ast-hp .steps{margin:28px 0}
+  .ast-hp #tonight{width:89%}
+  .ast-hp .steps{margin:22px 0 28px;padding:24px 18px}
   .ast-hp .steps li{padding:0 0 0 56px}
   .ast-hp .steps li:before{width:40px;height:40px;font-size:20px}
   .ast-hp .steps b{font-size:18px}
@@ -206,7 +212,7 @@ body:has(.ast-hp dialog[open]){overflow:hidden}
   .ast-hp .app{padding:18px}
   .ast-hp .app h2{font-size:32px}
   .ast-hp .copy .watch{margin:16px 0}
-  .ast-hp .game{padding-bottom:40px}
+  .ast-hp .game{width:89%;padding:22px 18px;margin-bottom:40px}
   .ast-hp .game .go{margin:16px 0 0}
   .ast-hp .workout{padding:36px 0;background:linear-gradient(90deg,#0f3154 26%,#0f315400 70%),linear-gradient(0deg,#0f3154 5%,#0f315400 60%),url(/ast-home/v2/workout.webp) 95px center/auto 100% no-repeat,#0f3154}
   .ast-hp .workout p{width:80%}
@@ -216,4 +222,19 @@ body:has(.ast-hp dialog[open]){overflow:hidden}
   .ast-hp .posts a{font-size:18px}
   .ast-hp .posts img{margin-bottom:10px}
   .ast-hp .app-art .expand-image{width:24px;height:24px;right:5px;top:4px;padding:4px;border-radius:6px}
+}
+
+/* Desktop hero sizing (Neil 2026-12-25), hero only: headline max 88px, hero max 620px tall
+   and no taller than the first screen (top bar 42px + header 80px), copy max 1280px wide,
+   less space above the headline. The hero grows instead of clipping if the copy needs room. */
+@media (min-width:901px){
+  .ast-hp .hero{min-height:min(620px,max(440px,calc(100svh - 122px)))}
+  .ast-hp .hero-photo{width:max(66%,1102px);object-fit:cover;object-position:right center}
+  .ast-hp .hero-copy{padding:24px 0 40px;margin-left:max(7.6%,calc((100% - 1280px)/2));max-width:1280px}
+  .ast-hp .hero .slashes{margin-bottom:14px}
+  .ast-hp .hero h1{font-size:clamp(56px,5.7vw,88px)!important;margin-bottom:18px}
+  .ast-hp .hero .coach-line{margin-bottom:22px}
+}
+@media (min-width:901px) and (max-height:820px){
+  .ast-hp .hero h1{font-size:clamp(56px,min(5.7vw,9.2svh),88px)!important}
 }

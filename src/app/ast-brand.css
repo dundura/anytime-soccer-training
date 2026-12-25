@@ -25,9 +25,10 @@
 }
 
 /* Body text, navigation, buttons, forms, links. */
-/* :where() keeps this at (0,0,2) so the display rules below (0,0,3)+ win. */
+/* .ast-library = the homepage free-drills strip, kept exactly as it was (Neil 2026-12-25).
+   :where() keeps this at (0,0,2) so the display rules below (0,0,3)+ win. */
 html body,
-html body :where(*:not(svg, svg *, code, pre, kbd, samp, .font-mono)){font-family:var(--ast-sans)!important}
+html body :where(*:not(svg, svg *, code, pre, kbd, samp, .font-mono, .ast-library, .ast-library *)){font-family:var(--ast-sans)!important}
 
 /* Major display headlines: every h1, and section h2s. Smaller h2s keep Inter:
    article body headings (.wp-content / .post-content / .prose), dialogs, forms, nav, footer,
