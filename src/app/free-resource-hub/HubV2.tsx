@@ -67,7 +67,8 @@ export default function HubV2() {
     return matches.sort((a, b) => rank(a) - rank(b));
   }, [group, type, query, savedOnly, saved]);
 
-  const shown = new Set(order.slice(0, count));
+  const all = view !== 'grid';
+  const shown = new Set(all ? order : order.slice(0, count));
   // Matches first (in rank order), then the rest (hidden) so every resource stays in the HTML.
   const listed = [...order, ...RESOURCES.map((_, i) => i).filter(i => !order.includes(i))];
 
@@ -138,7 +139,7 @@ export default function HubV2() {
           </button>
         </div>
 
-        <div className="h2-tiles">
+        <div className="h2-tiles" hidden={view !== 'grid'}>
           {TILES.map(t => (
             <button type="button" key={t.group} className={'h2-tile ' + t.word} aria-pressed={group === t.group} onClick={() => pickGroup(t.group)}>
               <img className="h2-photo" src={IMG(t.word, 800)} srcSet={`${IMG(t.word, 480)} 480w, ${IMG(t.word, 800)} 800w`}
@@ -205,7 +206,7 @@ export default function HubV2() {
             <p className="h2-empty">{savedOnly && !saved.length ? 'Tap the bookmark on any resource to save it here.' : 'No matches. Try another search or choose All resources.'}</p>
           )}
         </div>
-        {count < order.length && <button type="button" ref={moreRef} className="h2-more" onClick={seeMore}>See more ↓</button>}
+        {!all && count < order.length && <button type="button" ref={moreRef} className="h2-more" onClick={seeMore}>See more ↓</button>}
       </section>
 
       <section className="h2-faq" aria-labelledby="faq-title">

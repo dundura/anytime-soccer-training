@@ -159,3 +159,4 @@
   .hub2 .h2-type{max-width:76px}
   .hub2 .h2-saved{font-size:11px}
 }
+.hub2 .h2-tiles[hidden]{display:none}
