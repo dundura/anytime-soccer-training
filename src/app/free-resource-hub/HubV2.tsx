@@ -189,7 +189,7 @@ export default function HubV2() {
             return view === 'list' ? (
               <article key={r.id} className="h2-line" hidden={!shown.has(i)}>
                 {art(400, '85px')}
-                <div className="h2-name"><small>{TYPES[r.type]}</small><h3><a href={r.url} {...ext(r.url)}>{r.name}</a></h3></div>
+                <div className="h2-name"><h3><a href={r.url} {...ext(r.url)}>{r.name}</a></h3><small>{TYPES[r.type]}</small></div>
                 {flag(r.id, r.name)}
                 {cta(r)}
               </article>
