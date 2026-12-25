@@ -20,37 +20,37 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 17px;
-  letter-spacing: 2px;
+  font-size: 20px;
+  letter-spacing: 2.2px;
   font-weight: 700;
   text-transform: uppercase;
 }
 .tag::before {
   content: '';
-  width: 44px;
-  height: 5px;
+  width: 52px;
+  height: 6px;
   background: #dc373e;
 }
 .title {
   font-family: var(--font-anton), Impact, sans-serif;
   font-weight: 400;
-  font-size: clamp(56px, 6.4vw, 88px);
-  line-height: 1.02;
-  max-width: min(660px, 54vw);
+  font-size: clamp(64px, 8.2vw, 112px);
+  line-height: 1;
+  max-width: min(760px, 62vw);
   text-transform: uppercase;
   margin: 20px 0 22px;
   color: #fff;
 }
 .lede {
-  max-width: 580px;
+  max-width: 700px;
   margin: 0;
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1.5;
 }
 
 /* ── Card ── */
 .wrap {
-  margin: -32px auto 0;
+  margin: -84px auto 0;
   width: min(720px, 92%);
   padding-bottom: 40px;
   position: relative;
@@ -289,25 +289,25 @@
       url('/images/survey/survey-hero.webp') 91% 45% / cover;
   }
   .tag {
-    font-size: 15px;
+    font-size: 16px;
     letter-spacing: 1.6px;
   }
   .progressLine {
     font-size: 10px;
   }
   .title {
-    font-size: clamp(40px, 12.4vw, 52px);
+    font-size: clamp(44px, 13.6vw, 54px);
     line-height: 1;
     max-width: none;
     margin: 12px 0 14px;
   }
   .lede {
-    font-size: 19px;
-    line-height: 1.42;
+    font-size: 21px;
+    line-height: 1.4;
     max-width: none;
   }
   .wrap {
-    margin-top: -16px;
+    margin-top: -56px;
     padding-bottom: 12px;
   }
   .card {
