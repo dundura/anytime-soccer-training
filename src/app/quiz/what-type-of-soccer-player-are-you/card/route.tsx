@@ -41,11 +41,25 @@ export async function GET(req: Request) {
   const fonts = await loadFonts();
   const opts = { width: 1200, height: 630, fonts, headers: { 'Cache-Control': 'public, max-age=86400, s-maxage=31536000, immutable' } };
   const abs = (path: string) => `${url.origin}${path}`;
+  // Read the art straight from public/ (works on protected previews too); fall back to the URL.
+  const src = async (path: string) => {
+    try {
+      const buf = await readFile(join(process.cwd(), 'public', path));
+      return `data:image/jpeg;base64,${buf.toString('base64')}`;
+    } catch {
+      return abs(path);
+    }
+  };
+  const imgs: Record<string, string> = {};
+  if (PLAYER_ART_READY) {
+    const paths = p ? [CARD_BG_IMAGE, proImage(p.similar.slug, true), proImage(p.watch.slug, true)] : [HERO_IMAGE];
+    await Promise.all(paths.map(async (x) => (imgs[x] = await src(x))));
+  }
   const avatar = (pro: Pro) =>
     PLAYER_ART_READY ? (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={abs(proImage(pro.slug, true))}
+        src={imgs[proImage(pro.slug, true)]}
         width={116}
         height={116}
         alt=""
@@ -71,7 +85,7 @@ export async function GET(req: Request) {
         <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: NAVY, padding: '56px 56px 90px', position: 'relative', fontFamily: 'DM Sans' }}>
           {PLAYER_ART_READY && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={abs(HERO_IMAGE)} width={1200} height={630} alt="" style={{ position: 'absolute', left: 0, top: 0 }} />
+            <img src={imgs[HERO_IMAGE]} width={1200} height={630} alt="" style={{ position: 'absolute', left: 0, top: 0 }} />
           )}
           <div style={{ display: 'flex', color: RED, fontSize: 30, fontWeight: 700, letterSpacing: 4 }}>FREE PLAYER QUIZ</div>
           <div style={{ display: 'flex', color: 'white', fontSize: 92, ...ANTON, lineHeight: 1.08, marginTop: 12, maxWidth: 620 }}>{QUIZ_TITLE}</div>
@@ -105,7 +119,7 @@ export async function GET(req: Request) {
       <div style={{ width: '100%', height: '100%', display: 'flex', background: NAVY, padding: 60, gap: 32, position: 'relative', fontFamily: 'DM Sans' }}>
         {PLAYER_ART_READY && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={abs(CARD_BG_IMAGE)} width={1200} height={630} alt="" style={{ position: 'absolute', left: 0, top: 0 }} />
+          <img src={imgs[CARD_BG_IMAGE]} width={1200} height={630} alt="" style={{ position: 'absolute', left: 0, top: 0 }} />
         )}
         <div style={{ display: 'flex', flexDirection: 'column', width: 508 }}>
           <div style={{ display: 'flex', color: 'white', fontSize: 39, ...ANTON, lineHeight: 1.12 }}>{p.name ? `${p.name}'s` : 'My'} Player Profile</div>
