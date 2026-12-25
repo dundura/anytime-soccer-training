@@ -94,13 +94,13 @@ export default function PlayerQuiz({ shared }: { shared: SharedProfile | null })
       {step === 0 && (
         <div className={paperCls}>
           <div
-            className="relative bg-navy text-white aspect-[1200/630] px-3.5 py-3 md:px-[22px] md:py-[22px]"
-            style={{ backgroundImage: `url(${HERO_IMAGE_WEB})`, backgroundSize: 'cover', backgroundPosition: 'right center' }}
+            className="relative bg-navy text-white min-h-[216px] md:min-h-[320px] px-3.5 pt-3 pb-12 md:px-[22px] md:pt-[22px] md:pb-[76px]"
+            style={{ backgroundImage: `url(${HERO_IMAGE_WEB})`, backgroundSize: '100% 100%', backgroundPosition: 'right center' }}
           >
             <span className={`inline-block bg-red text-white rounded-full px-2 py-1.5 md:px-3 md:py-[7px] text-[9px] md:text-[11px] font-bold tracking-[0.85px] uppercase`}>
               Free player quiz · 2 minutes
             </span>
-            <h1 className="mt-3 max-w-[48%] md:max-w-[45%] text-[28px] md:text-[39px] leading-[1.12] [text-wrap:balance]" style={display}>
+            <h1 className="mt-3 max-w-[48%] md:max-w-[45%] text-[28px] md:text-[39px] leading-[1.05] md:leading-[1.12] [text-wrap:balance]" style={display}>
               {QUIZ_TITLE}
             </h1>
           </div>
