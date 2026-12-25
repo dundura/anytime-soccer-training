@@ -47,9 +47,8 @@
 .hub2 .h2-bar h2,.hub2 .h2-faq h2{font-size:42px}
 .hub2 .h2-reset{color:var(--red);margin-left:auto;margin-right:22px}
 .hub2 .h2-reset:hover{text-decoration:underline}
-.hub2 .h2-modes{margin-left:auto;display:flex;gap:3px;padding:4px;border-radius:12px;background:#edf3f8}
-.hub2 .h2-reset+.h2-modes{margin-left:0}
-.hub2 .h2-modes button{color:#16395c;padding:10px 15px;display:flex;align-items:center;gap:7px;border-radius:9px;font-size:14px}
+.hub2 .h2-modes{display:flex;gap:3px;padding:4px;border-radius:12px;background:#edf3f8}
+.hub2 .h2-modes button{color:#16395c;padding:8px 13px;display:flex;align-items:center;gap:7px;border-radius:9px;font-size:14px}
 .hub2 .h2-modes svg{width:16px;height:16px}
 .hub2 .h2-modes [aria-pressed=true]{background:var(--navy);color:#fff}
 .hub2 .h2-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1320px;margin-inline:auto}
@@ -128,8 +127,9 @@
   .hub2 .h2-faq p{font-size:15px}
 }
 @media(max-width:700px){
-  .hub2 .h2-modes{width:100%;margin-top:16px}
-  .hub2 .h2-modes button{flex:1;justify-content:center;padding:9px 4px}
+  .hub2 .h2-modes{padding:3px}
+  .hub2 .h2-modes button{padding:7px 8px}
+  .hub2 .h2-modes span{display:none}
   .hub2 .h2-reset{margin-right:0}
   .hub2 .h2-cards{gap:12px}
   .hub2 .h2-meta{font-size:9px;padding:6px 7px;min-height:48px;gap:3px}

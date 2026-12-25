@@ -127,6 +127,11 @@ export default function HubV2() {
             <option value="">All types</option>
             {TYPES.map((t, i) => <option key={t} value={i}>{t}</option>)}
           </select>
+          <div className="h2-modes" role="group" aria-label="Resource view">
+            {VIEWS.map(v => (
+              <button type="button" key={v} aria-pressed={view === v} aria-label={cap(v)} onClick={() => pickView(v)}><Icon d={VIEW_ICON[v]} /><span>{cap(v)}</span></button>
+            ))}
+          </div>
           <button type="button" className={'h2-saved' + (savedOnly ? ' on' : '')} aria-pressed={savedOnly}
             onClick={() => { const was = savedOnly; clearAll(); setSavedOnly(!was); scrollToPicks(); }}>
             <Icon d={MARK} /><span>Saved{saved.length ? ' ' + saved.length : ''}</span>
@@ -150,11 +155,6 @@ export default function HubV2() {
         <div className="h2-bar">
           <h2 id="picks-title">{title[0]} <em>{title[1]}</em></h2>
           {filtered && <button type="button" className="h2-reset" onClick={clearAll}>All resources</button>}
-          <div className="h2-modes" role="group" aria-label="Resource view">
-            {VIEWS.map(v => (
-              <button type="button" key={v} aria-pressed={view === v} onClick={() => pickView(v)}><Icon d={VIEW_ICON[v]} />{cap(v)}</button>
-            ))}
-          </div>
         </div>
         <div className="sr" role="status" aria-live="polite">{announce}</div>
         <div className={'h2-cards h2-' + view}>
