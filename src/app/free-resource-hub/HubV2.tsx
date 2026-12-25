@@ -3,9 +3,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { FAQS, PICKS, RESOURCES, TILES, TYPES, type Group } from './hubData';
 
 // Free Resource Hub: audience tiles, search, type filter, saved bookmarks,
-// three picks + "See more". Every card is in the server HTML (extra ones are hidden).
+// Grid / List / Table views, four picks + "See more". Every resource is in the server HTML (extra ones are hidden).
 const STORAGE_KEY = 'ast.resourceBookmarks.v1';
-const STEP = 3;
+const VIEW_KEY = 'ast.resourceView.v1';
+const VIEWS = ['grid', 'list', 'table'] as const;
+type View = typeof VIEWS[number];
+const STEP = 4;
+const cap = (g: string) => g[0].toUpperCase() + g.slice(1);
 const norm = (v: string) => v.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9+]+/g, ' ').trim();
 const SEARCH_TEXT = RESOURCES.map(r => norm([r.name, r.tags, r.groups.join(' '), TYPES[r.type]].join(' ')));
 const IMG = (name: string, w: number) => `/hub/v2/${name}-${w}.webp`;
@@ -17,6 +21,11 @@ const SEARCH = 'M10.6 3.3a7.3 7.3 0 1 0 0 14.6 7.3 7.3 0 0 0 0-14.6ZM16 16l5 5';
 const MARK = 'M6.5 3.5h11v17L12 16.6l-5.5 3.9Z';
 const ARROW = 'M5 12h14M13 6l6 6-6 6';
 const X = 'm6 6 12 12M6 18 18 6';
+const VIEW_ICON: Record<View, string> = {
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  list: 'M3 4h5v5H3zM3 15h5v5H3zM12 6h9M12 17h9',
+  table: 'M2 4h20v16H2zM2 10h20M2 15h20M10 10v10',
+};
 
 export default function HubV2() {
   const [group, setGroup] = useState<Group | ''>('');
@@ -26,6 +35,7 @@ export default function HubV2() {
   const [saved, setSaved] = useState<string[]>([]);
   const [count, setCount] = useState(STEP);
   const [announce, setAnnounce] = useState('');
+  const [view, setView] = useState<View>('grid');
   const picksRef = useRef<HTMLDivElement>(null);
   const moreRef = useRef<HTMLButtonElement>(null);
 
@@ -34,7 +44,16 @@ export default function HubV2() {
       const ids = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
       if (Array.isArray(ids)) setSaved(ids.filter((id: string) => RESOURCES.some(r => r.id === id)));
     } catch { /* bookmarks still work for this visit */ }
+    try {
+      const v = new URLSearchParams(location.search).get('view') || localStorage.getItem(VIEW_KEY);
+      if (VIEWS.includes(v as View)) setView(v as View);
+    } catch { /* grid */ }
   }, []);
+
+  function pickView(v: View) {
+    setView(v);
+    try { localStorage.setItem(VIEW_KEY, v); } catch { /* this visit only */ }
+  }
 
   const order = useMemo(() => {
     const words = norm(query).split(' ').filter(Boolean);
@@ -49,7 +68,8 @@ export default function HubV2() {
   }, [group, type, query, savedOnly, saved]);
 
   const shown = new Set(order.slice(0, count));
-  const position = new Map(order.map((i, n) => [i, n]));
+  // Matches first (in rank order), then the rest (hidden) so every resource stays in the HTML.
+  const listed = [...order, ...RESOURCES.map((_, i) => i).filter(i => !order.includes(i))];
 
   function scrollToPicks() { picksRef.current?.scrollIntoView({ behavior: 'smooth' }); }
   function clearAll() { setQuery(''); setGroup(''); setSavedOnly(false); setType(''); setCount(STEP); }
@@ -67,6 +87,20 @@ export default function HubV2() {
     setCount(c => c + STEP);
     requestAnimationFrame(() => window.scrollTo({ top: top - 10, behavior: 'smooth' }));
   }
+
+  const ext = (url: string) => (url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+  const flag = (id: string, name: string) => {
+    const marked = saved.includes(id);
+    return (
+      <button type="button" className={'h2-flag' + (marked ? ' on' : '')} aria-pressed={marked}
+        aria-label={(marked ? 'Remove ' : 'Save ') + name} onClick={() => toggleSaved(id, name)}><Icon d={MARK} /></button>
+    );
+  };
+  const cta = (r: typeof RESOURCES[number]) => (
+    <a className="h2-cta" href={r.url} {...ext(r.url)}>
+      {r.cta}<span className="sr"> · {r.name}{r.url.startsWith('http') ? ' (opens in a new tab)' : ''}</span>
+    </a>
+  );
 
   const title: [string, string] = savedOnly ? ['Saved', 'resources.'] : query.trim() ? ['Search', 'results.'] :
     group ? ['For', group + '.'] : type ? ['Free', 'resources.'] : ['Top', 'picks.'];
@@ -115,28 +149,55 @@ export default function HubV2() {
       <section className="h2-band" id="picks" ref={picksRef} aria-labelledby="picks-title">
         <div className="h2-bar">
           <h2 id="picks-title">{title[0]} <em>{title[1]}</em></h2>
-          {filtered && <button type="button" onClick={clearAll}>All resources</button>}
+          {filtered && <button type="button" className="h2-reset" onClick={clearAll}>All resources</button>}
+          <div className="h2-modes" role="group" aria-label="Resource view">
+            {VIEWS.map(v => (
+              <button type="button" key={v} aria-pressed={view === v} onClick={() => pickView(v)}><Icon d={VIEW_ICON[v]} />{cap(v)}</button>
+            ))}
+          </div>
         </div>
         <div className="sr" role="status" aria-live="polite">{announce}</div>
-        <div className="h2-cards">
-          {RESOURCES.map((r, i) => {
-            const external = r.url.startsWith('http');
-            const marked = saved.includes(r.id);
-            return (
-              <article key={r.id} className="h2-card" hidden={!shown.has(i)} style={{ order: position.get(i) ?? 99 }}>
-                <a href={r.url} className="h2-art" tabIndex={-1} aria-hidden="true" {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                  <img src={IMG(r.image, 800)} srcSet={`${IMG(r.image, 400)} 400w, ${IMG(r.image, 800)} 800w`}
-                    sizes="(max-width:680px) 92vw, 31vw" width={800} height={800} loading="lazy" decoding="async" alt="" />
-                </a>
+        <div className={'h2-cards h2-' + view}>
+          {view === 'table' ? (
+            <table hidden={!order.length}>
+              <thead><tr><th scope="col">Resource</th><th scope="col" className="h2-wide">Type</th><th scope="col" className="h2-wide">For</th><th scope="col">Save</th><th scope="col">Access</th></tr></thead>
+              <tbody>
+                {listed.map(i => {
+                  const r = RESOURCES[i];
+                  const who = r.groups.map(cap).join(', ');
+                  return (
+                    <tr key={r.id} hidden={!shown.has(i)}>
+                      <th scope="row"><a href={r.url} {...ext(r.url)}>{r.name}</a><small>{TYPES[r.type]} · {who}</small></th>
+                      <td className="h2-wide">{TYPES[r.type]}</td>
+                      <td className="h2-wide">{who}</td>
+                      <td>{flag(r.id, r.name)}</td>
+                      <td>{cta(r)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          ) : listed.map(i => {
+            const r = RESOURCES[i];
+            const art = (w: number, sizes: string) => (
+              <a href={r.url} className="h2-art" tabIndex={-1} aria-hidden="true" {...ext(r.url)}>
+                <img src={IMG(r.image, w)} srcSet={`${IMG(r.image, 400)} 400w, ${IMG(r.image, 800)} 800w`}
+                  sizes={sizes} width={800} height={800} loading="lazy" decoding="async" alt="" />
+              </a>
+            );
+            return view === 'list' ? (
+              <article key={r.id} className="h2-line" hidden={!shown.has(i)}>
+                {art(400, '85px')}
+                <div className="h2-name"><small>{TYPES[r.type]}</small><h3><a href={r.url} {...ext(r.url)}>{r.name}</a></h3></div>
+                {flag(r.id, r.name)}
+                {cta(r)}
+              </article>
+            ) : (
+              <article key={r.id} className="h2-card" hidden={!shown.has(i)}>
+                {art(800, '(max-width:950px) 46vw, 23vw')}
                 <h3 className="sr">{r.name}</h3>
-                <div className="h2-meta">
-                  <span>{TYPES[r.type]}</span>
-                  <button type="button" className={'h2-flag' + (marked ? ' on' : '')} aria-pressed={marked}
-                    aria-label={(marked ? 'Remove ' : 'Save ') + r.name} onClick={() => toggleSaved(r.id, r.name)}><Icon d={MARK} /></button>
-                </div>
-                <a className="h2-cta" href={r.url} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                  {r.cta}<span className="sr"> · {r.name}{external ? ' (opens in a new tab)' : ''}</span>
-                </a>
+                <div className="h2-meta"><span>{TYPES[r.type]}</span>{flag(r.id, r.name)}</div>
+                {cta(r)}
               </article>
             );
           })}
