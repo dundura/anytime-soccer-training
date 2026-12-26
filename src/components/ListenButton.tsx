@@ -69,7 +69,11 @@ function pickVoice(): SpeechSynthesisVoice | null {
   return pool[0] ?? null;
 }
 
-export default function ListenButton({ target = 'main', className = '' }: { target?: string; className?: string }) {
+/**
+ * target: CSS selector(s); every match is read in page order.
+ * variant "discreet": small gray text link for blog bylines (renders a <span>, safe inside a <p>).
+ */
+export default function ListenButton({ target = 'main', className = '', variant = 'pill' }: { target?: string; className?: string; variant?: 'pill' | 'discreet' }) {
   const [ok, setOk] = useState(false);
   const [state, setState] = useState<State>('idle');
   const chunks = useRef<string[]>([]);
@@ -114,8 +118,8 @@ export default function ListenButton({ target = 'main', className = '' }: { targ
       return;
     }
     if (state === 'paused') { speakFrom(idx.current); return; }
-    const root = document.querySelector(target);
-    chunks.current = root ? chunk(collect(root)) : [];
+    const roots = Array.from(document.querySelectorAll(target));
+    chunks.current = chunk(roots.flatMap((r) => collect(r)));
     if (chunks.current.length) speakFrom(0);
   };
 
@@ -127,6 +131,17 @@ export default function ListenButton({ target = 'main', className = '' }: { targ
   };
 
   if (!ok) return null;
+  if (variant === 'discreet') {
+    const link = 'bg-transparent border-0 p-0 m-0 font-[inherit] text-[inherit] text-gray-500 hover:text-navy underline-offset-2 hover:underline cursor-pointer';
+    return (
+      <span className={className} data-listen-skip>
+        <button type="button" onClick={onMain} aria-pressed={state === 'playing'} className={link}>
+          {state === 'playing' ? '⏸ Pause' : state === 'paused' ? '▶ Resume' : '🔊 Listen'}
+        </button>
+        {state !== 'idle' && <><span aria-hidden="true"> · </span><button type="button" onClick={onStop} className={link}>Stop</button></>}
+      </span>
+    );
+  }
   const pill = 'inline-flex items-center gap-2 rounded-full font-bold text-[15px] leading-none px-5 py-2.5 transition-colors cursor-pointer';
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`} data-listen-skip>

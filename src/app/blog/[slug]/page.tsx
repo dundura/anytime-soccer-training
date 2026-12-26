@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import ListenButton from '@/components/ListenButton';
 import Link from 'next/link';
 import Script from 'next/script';
 import type { Metadata } from 'next';
@@ -18,6 +19,9 @@ import YouMayAlsoLike from '@/components/article/YouMayAlsoLike';
 import ArticleRankings, { hasRankingsCta } from '@/components/article/ArticleRankings';
 import { Fragment, type ReactNode } from 'react';
 import './article.css';
+
+// Read-aloud sample on one post first (Neil 2026-12-25); all posts once he OKs it.
+const LISTEN_SAMPLE = 'protect-college-sports-act-5-things-parents-need-to-know';
 
 /*
  * Blog article template (blog redesign, 2026-12-21, from Neil's Soccer-AEO design pack).
@@ -213,6 +217,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span aria-hidden="true"> · </span>
               {minutes} min read
+              {slug === LISTEN_SAMPLE && <>
+                <span aria-hidden="true"> · </span>
+                <ListenButton variant="discreet" target=".astpost article h1, .astpost .ast-lead, .astpost #article-story > .wp-content" />
+              </>}
             </p>
             {amazonInBody && <p className="ast-disclosure">{AMAZON_DISCLOSURE}</p>}
           </header>
