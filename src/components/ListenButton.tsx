@@ -61,6 +61,14 @@ function pickVoice(): SpeechSynthesisVoice | null {
   const all = window.speechSynthesis.getVoices();
   const en = all.filter((v) => /^en[-_]/i.test(v.lang) || v.lang === 'en');
   const pool = en.length ? en : all;
+  // A man's voice where the device has one (Neil 2026-12-25), natural ones first; otherwise the best English voice.
+  const male = /\b(guy|andrew|brian|christopher|eric|roger|steffan|davis|tony|jason|david|mark|george|ryan|thomas|daniel|alex|aaron|fred|male|man)\b/i;
+  const natMale = pool.find((x) => /natural|online/i.test(x.name) && male.test(x.name));
+  if (natMale) return natMale;
+  const gMale = pool.find((x) => /google uk english male/i.test(x.name));
+  if (gMale) return gMale;
+  const anyMale = pool.find((x) => male.test(x.name));
+  if (anyMale) return anyMale;
   const prefer = [/natural/i, /google us english/i, /samantha/i, /aria|jenny|guy/i, /google uk english/i, /en[-_]us/i];
   for (const re of prefer) {
     const v = pool.find((x) => re.test(x.name) || re.test(x.lang));
