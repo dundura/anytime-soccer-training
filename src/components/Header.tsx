@@ -65,7 +65,10 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="hdr-row flex items-center justify-between h-16">
           <Link href="/" className="hdr-brand flex items-center gap-2 text-white font-bold text-lg">
-            <img src="/brand/ast-crest.png" alt="Anytime Soccer Training" className="h-8 w-auto" />
+            {/* On the navy header the crest sits in a white circle (Neil 2026-12-26); the light homepage header shows it plain. */}
+            <span className={light ? 'inline-flex' : 'inline-flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm'}>
+              <img src="/brand/ast-crest.png" alt="Anytime Soccer Training" className={light ? 'h-8 w-auto' : 'h-7 w-auto'} />
+            </span>
             <span className="text-xl">Anytime Soccer Training</span>
           </Link>
 
