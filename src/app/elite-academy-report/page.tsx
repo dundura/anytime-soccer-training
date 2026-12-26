@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ListenButton from '@/components/ListenButton';
 
 export const metadata: Metadata = {
   title: 'Elite Soccer Academy Training Data',
@@ -601,6 +602,9 @@ export default function EliteAcademyReport() {
 
         <div className="ast-inner">
 
+        {/* Read-aloud (Neil 2026-12-25): the browser reads the report. */}
+        <ListenButton target=".ast-report" className="mt-6 -mb-2" />
+
         {/* ── ABOUT THIS REPORT ── */}
         <details className="ast-section-collapse" style={{ marginTop: '32px', marginBottom: '36px' }}>
           <summary>
@@ -623,7 +627,7 @@ export default function EliteAcademyReport() {
         </details>
 
         {/* ── QUICK NAV ── */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '32px' }}>
+        <div data-listen-skip style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '32px' }}>
           <span style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9ca3af', alignSelf: 'center', marginRight: '4px' }}>Jump to</span>
           {[
             { label: 'Age Group', href: '#age-breakdown' },
