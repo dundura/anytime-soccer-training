@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { SevenDayFormCard } from '@/components/SevenDayForm';
 
-const SHIELD = 'https://media.anytime-soccer.com/wp-content/uploads/2026/02/ast_logo_shield_only_blue.png';
+const SHIELD = '/brand/ast-crest.png';
 const FAMILY = '/images/resources/neil-and-sons.jpg';
 const PARENT_REACTIONS = 'https://media.anytime-soccer.com/wp-content/themes/anytime/images/home/review-1.png';
 

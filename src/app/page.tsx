@@ -41,7 +41,7 @@ const homeJsonLd = {
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: 'https://media.anytime-soccer.com/wp-content/uploads/2026/02/ast_logo_shield_only_blue.png',
+        url: 'https://www.anytime-soccer.com/brand/ast-crest.png',
       },
       founder: {
         '@type': 'Person',
