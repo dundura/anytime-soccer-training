@@ -9,9 +9,9 @@ import { SkillMoveSearchDesktop } from './SkillMoveSearch';
 // (shown with CSS), so Google can follow them; the old menu only rendered them after a click.
 type Item = { href: string; label: string; app?: boolean };
 const trainingDropdown: Item[] = [
-  { href: '/#tonight', label: 'How it works' },
   { href: '/our-programs', label: 'Programs' },
   { href: '/moves', label: 'Skill Moves' },
+  { href: '/for-coaches', label: 'For Coaches' },
 ];
 const resourcesDropdown: Item[] = [
   { href: '/free-resource-hub', label: 'Free Resources' },
@@ -71,7 +71,7 @@ export default function Header() {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6" ref={navRef}>
-            {/* "Training" renamed Explore; Skill Moves moved into it; For Coaches taken out of the menu (Neil 2026-12-26). */}
+            {/* "Training" renamed Explore; Explore = Programs, Skill Moves, For Coaches (Neil 2026-12-26). */}
             {/* Get the app sits where For Coaches was (Neil 2026-12-26). */}
             <Link href="/install" className={link} onClick={(e) => { e.preventDefault(); setInstallOpen(true); }}>Get the app</Link>
             {dropdown('training', 'Explore', trainingDropdown)}
