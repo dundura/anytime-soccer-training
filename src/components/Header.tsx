@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { SkillMoveSearchDesktop, SkillMoveSearchMobile } from './SkillMoveSearch';
+import { SkillMoveSearchDesktop } from './SkillMoveSearch';
 
 // New menu (website redesign v3 kit, Neil 2026-12-20). Dropdown links are always in the HTML
 // (shown with CSS), so Google can follow them; the old menu only rendered them after a click.
@@ -104,14 +104,18 @@ export default function Header() {
         {mobileOpen && (
           <div className="md:hidden pb-4 border-t border-white/10">
             <nav className="flex flex-col gap-1 pt-4">
-              <SkillMoveSearchMobile onDone={() => setMobileOpen(false)} />
+              {/* No Search in the phone menu (Neil 2026-12-26). */}
               {([['Training', trainingDropdown], ['Free Resources', resourcesDropdown]] as [string, Item[]][]).map(([h, items]) => (
-                <div key={h} className="flex flex-col">
-                  <p className="px-3 pt-3 pb-1 text-xs text-white/50 uppercase tracking-wider">{h}</p>
+                // Folded by default; tap the heading to open (Neil 2026-12-26).
+                <details key={h} className="group flex flex-col">
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-white/90 [&::-webkit-details-marker]:hidden">
+                    {h}
+                    <svg className="h-4 w-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                  </summary>
                   {items.map((it) => (
-                    <Link key={it.href} href={it.href} className="text-white/90 hover:text-white px-6 py-2 text-sm font-medium" onClick={(e) => { if (it.app) { e.preventDefault(); setInstallOpen(true); } setMobileOpen(false); }}>{it.label}</Link>
+                    <Link key={it.href} href={it.href} className="block text-white/90 hover:text-white px-6 py-2 text-sm font-medium" onClick={(e) => { if (it.app) { e.preventDefault(); setInstallOpen(true); } setMobileOpen(false); }}>{it.label}</Link>
                   ))}
-                </div>
+                </details>
               ))}
               <div className="border-t border-white/10 my-2" />
               <Link href="/moves" className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium" onClick={() => setMobileOpen(false)}>Skill Moves</Link>
