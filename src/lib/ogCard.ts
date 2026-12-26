@@ -15,8 +15,8 @@ export type OgCardGroup = (typeof OG_CARD_GROUPS)[number];
 
 const SITE_NAME = 'Anytime Soccer Training';
 
-const decode = (s: string) =>
-  s.replace(/&#8217;|&#039;|&#39;|&rsquo;/g, "'").replace(/&#8220;|&#8221;|&quot;|&ldquo;|&rdquo;/g, '"')
+const decode = (s: string | undefined | null) =>
+  (s || '').replace(/&#8217;|&#039;|&#39;|&rsquo;/g, "'").replace(/&#8220;|&#8221;|&quot;|&ldquo;|&rdquo;/g, '"')
     .replace(/&#8211;|&#8212;|&ndash;|&mdash;/g, '-').replace(/&amp;|&#038;/g, '&').replace(/&nbsp;|&#160;/g, ' ')
     .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
@@ -39,7 +39,7 @@ export function isStockBlogImage(url: string | undefined | null): boolean {
 }
 
 type SocialInput = {
-  title: string;
+  title: string | undefined;
   description?: string;
   /** The page's own image. Leave out to use the generated title card. */
   image?: string;
@@ -53,7 +53,7 @@ type SocialInput = {
 
 /** openGraph + twitter metadata for one page, with that page's own preview image. */
 export function socialMeta(s: SocialInput): Pick<Metadata, 'openGraph' | 'twitter'> {
-  const title = decode(s.title);
+  const title = decode(s.title) || SITE_NAME;
   const image = s.image
     ? { url: s.image, ...(s.width && s.height ? { width: s.width, height: s.height } : {}), alt: s.imageAlt || title }
     : { url: ogCardUrl(title, s.group), width: 1200, height: 630, alt: title };
