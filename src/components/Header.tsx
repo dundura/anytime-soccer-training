@@ -72,11 +72,11 @@ export default function Header() {
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6" ref={navRef}>
             {/* "Training" renamed Explore; Explore = For Coaches, Programs, Skill Moves (Neil 2026-12-26). */}
-            {/* Get the app sits where For Coaches was (Neil 2026-12-26). */}
-            <Link href="/install" className={link} onClick={(e) => { e.preventDefault(); setInstallOpen(true); }}>Get the app</Link>
             {dropdown('training', 'Explore', trainingDropdown)}
             {dropdown('resources', 'Free Resources', resourcesDropdown)}
             <SkillMoveSearchDesktop />
+            {/* Get the app sits just left of Sign in (Neil 2026-12-26). */}
+            <Link href="/install" className={link} onClick={(e) => { e.preventDefault(); setInstallOpen(true); }}>Get the app</Link>
             <Link href="https://app.anytime-soccer.com/auth/login" className={link}>Sign in</Link>
             <Link href="/pricing" className="bg-red hover:bg-red-dark text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">
               Start training free
