@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { SkillMoveSearchDesktop } from './SkillMoveSearch';
 
 // New menu (website redesign v3 kit, Neil 2026-12-20). Dropdown links are always in the HTML
 // (shown with CSS), so Google can follow them; the old menu only rendered them after a click.
@@ -74,7 +73,7 @@ export default function Header() {
             {/* "Training" renamed Explore; Explore = For Coaches, Programs, Skill Moves (Neil 2026-12-26). */}
             {dropdown('training', 'Explore', trainingDropdown)}
             {dropdown('resources', 'Free Resources', resourcesDropdown)}
-            <SkillMoveSearchDesktop />
+            {/* No search in the top menu (Neil 2026-12-26). */}
             {/* Get the app sits just left of Sign in (Neil 2026-12-26). */}
             <Link href="/install" className={link} onClick={(e) => { e.preventDefault(); setInstallOpen(true); }}>Get the app</Link>
             <Link href="https://app.anytime-soccer.com/auth/login" className={link}>Sign in</Link>
