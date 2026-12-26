@@ -20,7 +20,7 @@ export default function BeginnerParentsPage() {
     <>
       <div className="bg-navy">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2.5">
-          <img src={SHIELD} alt="" className="h-7 w-auto brightness-0 invert" />
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white"><img src={SHIELD} alt="" className="h-7 w-auto" /></span>
           <span className="text-white font-black tracking-wide text-sm sm:text-base">ANYTIME SOCCER TRAINING</span>
         </div>
       </div>
