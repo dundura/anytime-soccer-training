@@ -132,13 +132,14 @@ export default function ListenButton({ target = 'main', className = '', variant 
 
   if (!ok) return null;
   if (variant === 'discreet') {
-    const link = 'bg-transparent border-0 p-0 m-0 font-[inherit] text-[inherit] text-gray-500 hover:text-navy underline-offset-2 hover:underline cursor-pointer';
+    // Easier to see (Neil 2026-12-25): a small light-blue pill with bold navy text, not gray text.
+    const link = 'inline-flex items-center gap-1 rounded-full border border-[#cfe0f3] bg-[#eaf2fb] hover:bg-[#d9e8f8] text-[#0f3154] font-semibold text-[13px] leading-none px-2.5 py-1 m-0 cursor-pointer align-middle';
     return (
       <span className={className} data-listen-skip>
         <button type="button" onClick={onMain} aria-pressed={state === 'playing'} className={link}>
           {state === 'playing' ? '⏸ Pause' : state === 'paused' ? '▶ Resume' : '🔊 Listen'}
         </button>
-        {state !== 'idle' && <><span aria-hidden="true"> · </span><button type="button" onClick={onStop} className={link}>Stop</button></>}
+        {state !== 'idle' && <><span aria-hidden="true"> </span><button type="button" onClick={onStop} className={link}>Stop</button></>}
       </span>
     );
   }
