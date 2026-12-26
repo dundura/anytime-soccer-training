@@ -672,6 +672,135 @@ export const MOVES: Move[] = [
     ],
     "howTo": "Roll the ball backward and forward with your left sole. Hop lightly on your right foot.",
     "tip": "Start slowly. Keep the ball within one step and build speed once you can repeat the pattern."
+  },
+  {
+    "slug": "inside-outside-right-foot-only",
+    "name": "Inside Outside - Right Foot Only",
+    "day": 26,
+    "youtubeId": "DxLrRdqQLmA",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "Push the ball side to side with the inside and then the outside of the right foot. It builds close control and a soft touch on both sides of the foot.",
+    "mistakes": "Pushing the ball too far, so you have to chase it.",
+    "agesLine": "Great for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "Small space",
+    "equipment": "1 ball",
+    "alsoCalled": [
+      "inside outsides",
+      "in and outs"
+    ],
+    "keywords": [
+      "inside outside",
+      "in out",
+      "outside foot",
+      "close control"
+    ],
+    "howTo": "Tap the ball across with the inside of your right foot, then bring it back with the outside of the same foot. Keep it under your body.",
+    "tip": "Small touches. The ball should never go wider than your shoulders."
+  },
+  {
+    "slug": "inside-outside-left-foot-only",
+    "name": "Inside Outside - Left Foot Only",
+    "day": 27,
+    "youtubeId": "FRjpCovrsIk",
+    "category": "Ball Mastery",
+    "level": "Beginner",
+    "summary": "The same inside-outside pattern with the left foot only. It builds the weaker foot so your player is comfortable on both sides.",
+    "mistakes": "Switching back to the stronger foot when it gets hard.",
+    "agesLine": "Great for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "Small space",
+    "equipment": "1 ball",
+    "alsoCalled": [
+      "inside outsides",
+      "in and outs"
+    ],
+    "keywords": [
+      "inside outside",
+      "in out",
+      "weak foot",
+      "left foot",
+      "close control"
+    ],
+    "howTo": "Tap the ball across with the inside of your left foot, then bring it back with the outside of the same foot. Keep it under your body.",
+    "tip": "Go slow on the weak foot first. Speed comes after the touch is clean."
+  },
+  {
+    "slug": "inside-outside-both-feet",
+    "name": "Inside Outside - Both Feet",
+    "day": 28,
+    "youtubeId": "QIT6KHzfkQg",
+    "category": "Ball Mastery",
+    "level": "Intermediate",
+    "summary": "Inside-outside touches with the right foot, then the left, back and forth. It puts both feet together for quick, balanced close control.",
+    "mistakes": "Rushing the switch between feet and losing the ball.",
+    "agesLine": "Good for ages 7 and up.",
+    "ages": "7 and up",
+    "space": "Small space",
+    "equipment": "1 ball",
+    "alsoCalled": [
+      "inside outsides",
+      "in and outs"
+    ],
+    "keywords": [
+      "inside outside",
+      "in out",
+      "both feet",
+      "close control"
+    ],
+    "howTo": "Do an inside-outside with your right foot, then pass it across and do an inside-outside with your left. Keep switching.",
+    "tip": "Stay light on your toes so you can switch feet fast."
+  },
+  {
+    "slug": "touch-challenge-toe-taps",
+    "name": "12 Touch Challenge: Toe Taps",
+    "day": 29,
+    "youtubeId": "TO6f2smNQSQ",
+    "category": "Touch Challenge",
+    "level": "Beginner",
+    "summary": "Twelve quick toe tap challenges in a row. Can your player do all 12? A fun way to turn toe taps into a game at home.",
+    "mistakes": "Going too fast and losing the rhythm.",
+    "agesLine": "Great for ages 5 and up.",
+    "ages": "5 and up",
+    "space": "Small space",
+    "equipment": "1 ball",
+    "alsoCalled": [
+      "toe tap challenge"
+    ],
+    "keywords": [
+      "touch challenge",
+      "toe taps",
+      "12 touches",
+      "challenge"
+    ],
+    "howTo": "Watch each challenge, then copy it. Try to get through all 12 without stopping.",
+    "tip": "Count out loud. It keeps the rhythm and makes it a game."
+  },
+  {
+    "slug": "touch-challenge-tick-tocks",
+    "name": "12 Touch Challenge: Tick Tocks",
+    "day": 30,
+    "youtubeId": "u8I3z463PUM",
+    "category": "Touch Challenge",
+    "level": "Beginner",
+    "summary": "Twelve tick tock challenges in a row. Can your player do all 12? It builds quick feet and makes practice feel like a game.",
+    "mistakes": "Letting the ball roll away between touches.",
+    "agesLine": "Great for ages 5 and up.",
+    "ages": "5 and up",
+    "space": "Small space",
+    "equipment": "1 ball",
+    "alsoCalled": [
+      "tick tock challenge"
+    ],
+    "keywords": [
+      "touch challenge",
+      "tick tocks",
+      "12 touches",
+      "challenge"
+    ],
+    "howTo": "Watch each challenge, then copy it. Try to get through all 12 without stopping.",
+    "tip": "Keep the ball between your feet and stay on your toes."
   }
 ];
 
@@ -684,6 +813,8 @@ export const MOVE_GROUPS: { id: string; label: string; test: (m: Move) => boolea
   { id: 'all', label: 'All moves', test: () => true },
   { id: 'toe-taps', label: 'Toe Taps', test: (m) => /toe tap/i.test(m.name) },
   { id: 'tick-tocks', label: 'Tick Tocks', test: (m) => /tick tock/i.test(m.name) },
+  { id: 'inside-outside', label: 'Inside Outside', test: (m) => /inside outside/i.test(m.name) },
+  { id: 'touch-challenges', label: 'Touch Challenges', test: (m) => m.category === 'Touch Challenge' },
   { id: 'pull-backs', label: 'Pull Backs', test: (m) => /pull/i.test(m.name) },
   { id: 'sole-rolls', label: 'Sole Rolls', test: (m) => /roll/i.test(m.name) },
   { id: 'combinations', label: 'Combinations', test: (m) => /combo|combination| & | and | with |\+|, /i.test(m.name) },
