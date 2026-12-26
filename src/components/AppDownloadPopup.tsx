@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 
 /**
- * "Get the app." popup (ChatGPT design, Neil 2026-12-26): crest, headline, one line, store badges,
+ * "Get the app." popup (ChatGPT design, Neil 2026-12-26): headline, one line (no logo, Neil 2026-12-26), store badges,
  * and a phone mockup on navy with red stripes. Stacks on phones; the art hides on very short screens.
  */
 const CSS = `
@@ -12,9 +12,9 @@ const CSS = `
 .adp *{box-sizing:border-box}
 .adp img{display:block;margin:0}
 .adp-frame{display:grid;grid-template-columns:56% 44%;position:relative}
-.adp-info{padding:42px 40px;text-align:left}
+.adp-info{padding:42px 40px;text-align:left;align-self:center}
 .adp-shield{height:61px;width:auto}
-.adp h2{color:#0F3154;font:850 49px/1.06 Inter,sans-serif;letter-spacing:-.055em;margin:21px 0 13px}
+.adp h2{color:#0F3154;font:850 49px/1.06 Inter,sans-serif;letter-spacing:-.055em;margin:0 0 13px}
 .adp h2 span{color:#DC373E}
 .adp p{font:450 17px/1.5 Inter,sans-serif;color:#445870;margin:0;max-width:31ch;text-wrap:balance}
 .adp strong{color:#0F3154;font-weight:750}
@@ -28,8 +28,8 @@ const CSS = `
 .adp-art:after{background:radial-gradient(circle at center,transparent 93px,#ffffff23 94px 95px,transparent 96px),linear-gradient(90deg,transparent calc(50% - 1px),#ffffff23 50%,transparent calc(50% + 1px));transform:rotate(24deg) scale(1.45)}
 .adp-phone{width:69%;height:auto;position:absolute;z-index:1;top:14%;left:14%;border-radius:14% 14% 0 0 / 8% 8% 0 0;transform:rotate(7deg);box-shadow:0 10px 28px #03142699}
 .adp-close{position:absolute;z-index:2;top:9px;right:9px;display:grid;place-items:center;background:transparent;color:#0F3154;border:none;padding:0;width:46px;height:46px;cursor:pointer}
-.adp-close svg{width:33px;height:33px;background:#fff;border-radius:50%;padding:7px}
-.adp-close:hover svg{color:#DC373E}
+.adp-close svg{width:30px;height:30px;color:#fff;filter:drop-shadow(0 1px 2px #0006)}
+.adp-close:hover svg{opacity:.8}
 .adp :focus-visible{outline:3px solid #dc373e;outline-offset:2px}
 @media(max-width:775px){
  .adp{width:min(390px,calc(100vw - 28px));border-radius:22px}
@@ -38,7 +38,7 @@ const CSS = `
  .adp-phone{width:59%;left:19%;top:13%}
  .adp-info{text-align:center;padding:24px 6% 27px}
  .adp-shield{margin:auto;height:48px}
- .adp h2{font-size:clamp(34px,10vw,42px);margin:12px 0 10px}
+ .adp h2{font-size:clamp(34px,10vw,42px);margin:0 0 10px}
  .adp p{font-size:16px;margin:auto}
  .adp-links{gap:9px;margin-top:20px}
 }
@@ -63,7 +63,6 @@ export default function AppDownloadPopup({ onClose }: { onClose: () => void }) {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
           </button>
           <div className="adp-info">
-            <img className="adp-shield" src="/app-popup/crest.png" alt="Anytime Soccer Training" width={120} height={144} />
             <h2 id="adp-title">Get the app<span>.</span></h2>
             <p><strong>Free forever.</strong> Easy drills to help your child get better.</p>
             <div className="adp-links">
