@@ -6,7 +6,9 @@ import { AMAZON_DISCLOSURE } from './ArticleCta';
  * and The Academy by T.Z. Layton (Amazon affiliate link). No ratings or reviews.
  * `disclosed` = the page already shows the Amazon disclosure in the header.
  */
-const BOOKS = [
+type Book = { title: string; author: string; line: string; href: string; image: string | null; action: string; amazon: boolean };
+
+const BOOKS: Book[] = [
   {
     title: 'England or Bust! Book 1: Benched',
     author: 'Neil Crawford',
@@ -25,7 +27,7 @@ const BOOKS = [
     action: 'View on Amazon',
     amazon: true,
   },
-] as const;
+];
 
 export default function ArticleBooks({ disclosed = false }: { disclosed?: boolean }) {
   return (
