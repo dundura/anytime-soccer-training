@@ -141,7 +141,7 @@ export default function ListenButton({ target = 'main', className = '', variant 
   if (!ok) return null;
   if (variant === 'discreet') {
     // Easier to see (Neil 2026-12-25): a small light-blue pill with bold navy text, not gray text.
-    const link = 'inline-flex items-center gap-1 rounded-full border border-[#cfe0f3] bg-[#eaf2fb] hover:bg-[#d9e8f8] text-[#0f3154] font-semibold text-[13px] leading-none px-2.5 py-1 m-0 cursor-pointer align-middle';
+    const link = 'inline-flex items-center gap-1 rounded-full border border-[#0f3154] bg-[#dcebfa] hover:bg-[#c8def5] text-[#0f3154] font-bold text-[14px] leading-none px-3 py-1.5 m-0 cursor-pointer align-middle';
     return (
       <span className={className} data-listen-skip>
         <button type="button" onClick={onMain} aria-pressed={state === 'playing'} className={link}>
