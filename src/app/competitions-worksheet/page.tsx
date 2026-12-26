@@ -1,9 +1,11 @@
 import CompetitionsWorksheet from '@/components/CompetitionsWorksheet';
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Competitions & Leagues Worksheet | Anytime Soccer Training',
   description: 'Plan all your club competition costs — league fees, state cup, showcases, indoor, futsal, and more. Totals sync automatically to the club budget calculator.',
+  ...socialMeta({ title: 'Competitions & Leagues Worksheet | Anytime Soccer Training', description: 'Plan all your club competition costs — league fees, state cup, showcases, indoor, futsal, and more. Totals sync automatically to the club budget calculator.' }),
 };
 
 export default function CompetitionsWorksheetPage() {

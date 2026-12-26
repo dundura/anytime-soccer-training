@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Roster Template | Anytime Soccer Training',
   description:
     'Download the Anytime Soccer Training player signup form. One row per player — we use it to invite your families to the platform.',
+  ...socialMeta({ title: 'Roster Template | Anytime Soccer Training', description: 'Download the Anytime Soccer Training player signup form. One row per player — we use it to invite your families to the platform.' }),
 };
 
 const FILE = '/anytime-soccer-player-signup-form.xlsx';

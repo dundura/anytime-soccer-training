@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import FaqSearch from '@/components/FaqSearch';
 import { ONBOARDING_FAQ } from '@/data/onboardingFaq';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'FAQ | Anytime Soccer Training',
   description: 'Frequently asked questions about onboarding your team with Anytime Soccer Training.',
+  ...socialMeta({ title: 'FAQ | Anytime Soccer Training', description: 'Frequently asked questions about onboarding your team with Anytime Soccer Training.' }),
 };
 
 export default function OnboardingFaqPage() {

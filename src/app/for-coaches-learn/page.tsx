@@ -5,10 +5,12 @@ import { AutoplayYouTube } from '@/components/AutoplayYouTube';
 import CoachFeatureCards from '@/components/CoachFeatureCards';
 import WhoIsItForTabs from '@/components/WhoIsItForTabs';
 import Link from 'next/link';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Explore Anytime Soccer Training | For Coaches',
   description: 'Give your players a structured home training system. Assign homework, track progress, and keep players motivated — starting free.',
+  ...socialMeta({ title: 'Explore Anytime Soccer Training | For Coaches', description: 'Give your players a structured home training system. Assign homework, track progress, and keep players motivated — starting free.', image: 'https://media.anytime-soccer.com/wp-content/uploads/2025/12/coach-scaled.jpg', width: 2192, height: 2560 }),
 };
 
 const reviews = [

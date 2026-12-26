@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Dribbling',
   description: 'Master close control, change of direction, and creative moves with Anytime Soccer Training.',
+  ...socialMeta({ title: 'Dribbling', description: 'Master close control, change of direction, and creative moves with Anytime Soccer Training.', group: 'program' }),
 };
 
 export default function DribblingPage() {

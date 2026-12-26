@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Club Partnership',
   description: 'Your players want to improve. Give them a system that works. See how clubs use Anytime Soccer Training to develop players faster.',
+  ...socialMeta({ title: 'Club Partnership', description: 'Your players want to improve. Give them a system that works. See how clubs use Anytime Soccer Training to develop players faster.', image: 'https://media.anytime-soccer.com/wp-content/uploads/2025/12/coach-scaled.jpg', width: 2192, height: 2560 }),
 };
 
 export default function ClubPartnershipPage() {

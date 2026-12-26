@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import CoachRenewalChecklist from '@/components/CoachRenewalChecklist';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Team Renewal Checklist | Anytime Soccer Training',
   description: 'Follow these steps to renew your team for another season with Anytime Soccer Training.',
+  ...socialMeta({ title: 'Team Renewal Checklist | Anytime Soccer Training', description: 'Follow these steps to renew your team for another season with Anytime Soccer Training.' }),
 };
 
 export default function CoachRenewalPage() {

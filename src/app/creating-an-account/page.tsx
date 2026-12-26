@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Creating an Anytime Soccer Training Account',
   description: 'Step-by-step guide to creating your Anytime Soccer Training account. Join for free, apply your team code, and start training.',
+  ...socialMeta({ title: 'Creating an Anytime Soccer Training Account', description: 'Step-by-step guide to creating your Anytime Soccer Training account. Join for free, apply your team code, and start training.' }),
 };
 
 const steps = [

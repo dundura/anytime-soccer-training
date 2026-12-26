@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Soccer Training Resources & Tips',
   description: 'Expert training advice, drills, and resources to help players, parents, and coaches develop better soccer skills at home.',
+  ...socialMeta({ title: 'Soccer Training Resources & Tips', description: 'Expert training advice, drills, and resources to help players, parents, and coaches develop better soccer skills at home.' }),
 };
 
 const categories = [

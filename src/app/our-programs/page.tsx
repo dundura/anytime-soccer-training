@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Inter, Oswald } from 'next/font/google';
 import ProgramsExplorer, { HowItWorksButton } from '@/components/our-programs/ProgramsExplorer';
 import '@/components/our-programs/our-programs.css';
+import { socialMeta } from '@/lib/ogCard';
 
 /**
  * Our Programs. This used to render the old WordPress HTML through the catch-all page, but that
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   title: 'Our Programs',
   description:
     '5,000+ follow-along soccer training videos covering ball mastery, juggling, dribbling, 1v1, passing and more, from absolute beginner to advanced.',
+  ...socialMeta({ title: 'Our Programs', description: '5,000+ follow-along soccer training videos covering ball mastery, juggling, dribbling, 1v1, passing and more, from absolute beginner to advanced.', image: 'https://www.anytime-soccer.com/programs/touch.webp', width: 900, height: 300 }),
 };
 
 const inter = Inter({ subsets: ['latin'], variable: '--op-inter' });

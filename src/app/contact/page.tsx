@@ -1,8 +1,10 @@
 import ContactForm from '@/components/ContactForm';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata = {
   title: 'Contact Us | Anytime Soccer Training',
   description: 'Get in touch with the Anytime Soccer Training team. We\'d love to hear from you.',
+  ...socialMeta({ title: 'Contact Us | Anytime Soccer Training', description: 'Get in touch with the Anytime Soccer Training team. We\'d love to hear from you.' }),
 };
 
 export default function ContactPage() {

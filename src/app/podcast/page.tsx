@@ -5,6 +5,7 @@ import snapshot from '@/data/podcast.json';
 import './podcast.css';
 import PodcastBehavior from './PodcastBehavior';
 import { renderTop, renderBottom, podcastJsonLd, prepareEpisodes } from './podcastContent';
+import { socialMeta } from '@/lib/ogCard';
 
 const TITLE = 'The Inside Scoop Podcast — Anytime Soccer Training';
 const DESC = 'A weekly podcast where youth soccer parents and coaches from across the globe break down how the game is played and developed in their corner of the world.';
@@ -12,6 +13,7 @@ const DESC = 'A weekly podcast where youth soccer parents and coaches from acros
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
+  ...socialMeta({ title: TITLE, description: DESC, image: 'https://www.anytime-soccer.com/ast-pod/podcast/show.webp', width: 920, height: 920 }),
 };
 
 export default async function PodcastPage() {

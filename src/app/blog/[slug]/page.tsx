@@ -7,6 +7,7 @@ import { Oswald, Inter } from 'next/font/google';
 import { getPostBySlug, getAllSlugs, formatDate, getExcerpt } from '@/lib/posts';
 import { pickFor } from '@/lib/amazon-picks';
 import { seoTitle } from '@/lib/seoTitle';
+import { ogCardUrl, isStockBlogImage } from '@/lib/ogCard';
 import { recommendationsFor } from '@/lib/blogRecs';
 import cardMeta from '@/data/blogCardMeta.json';
 import {
@@ -53,6 +54,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       // Video- or form-only posts have no text to excerpt (SEO check 2026-12-20).
       || `${post.title.replace(/&amp;/g, '&')}. Free tips and follow-along soccer training for kids from Anytime Soccer Training.`.slice(0, 160);
   const url = `${SITE}/blog/${slug}`;
+  // Link preview: the post's own image; old posts with a rotating stock photo (Boys1-10.jpg) or
+  // none get a title card instead. The article itself still shows its image (2026-12-26).
+  const shareImage = isStockBlogImage(post.featuredImage)
+    ? { url: ogCardUrl(post.title, 'blog'), width: 1200, height: 630, alt: decodeText(post.title) }
+    : { url: post.featuredImage, width: 1200, height: 630, alt: post.title };
   return {
     title: seoTitle(post.title),
     description,
@@ -68,13 +74,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       publishedTime: post.date,
       authors: [post.author || 'Neil Crawford'],
       tags: post.tags,
-      images: post.featuredImage ? [{ url: post.featuredImage, width: 1200, height: 630, alt: post.title }] : [],
+      images: [shareImage],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description,
-      images: post.featuredImage ? [post.featuredImage] : [],
+      images: [shareImage.url],
     },
   };
 }

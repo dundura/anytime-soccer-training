@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import './comparison.css';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'YouTube vs. Anytime Soccer Training',
   description: 'See the difference between searching YouTube for soccer drills and using Anytime Soccer Training — structured, follow-along sessions with real progression.',
+  ...socialMeta({ title: 'YouTube vs. Anytime Soccer Training', description: 'See the difference between searching YouTube for soccer drills and using Anytime Soccer Training — structured, follow-along sessions with real progression.' }),
 };
 
 export default function ComparePage() {

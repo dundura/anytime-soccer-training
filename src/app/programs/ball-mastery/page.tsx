@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Ball Mastery Program',
   description: 'The most comprehensive ball mastery program in the world. 1,000+ follow-along videos.',
+  ...socialMeta({ title: 'Ball Mastery Program', description: 'The most comprehensive ball mastery program in the world. 1,000+ follow-along videos.', group: 'program' }),
 };
 
 export default function BallMasteryPage() {

@@ -9,6 +9,8 @@ const blogRedirects = (postsData as { slug: string }[]).map((post) => ({
 }));
 
 const nextConfig: NextConfig = {
+  // The link-preview card reads its font and logo from disk at request time.
+  outputFileTracingIncludes: { '/og-card': ['./src/app/og-card/*.ttf', './src/app/og-card/*.png'] },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'd2vm0l3c6tu9qp.cloudfront.net' },

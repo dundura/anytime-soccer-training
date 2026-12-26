@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: { params: Promise<{ n: string
     title: { absolute: title },
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'website', url, title, description, siteName: 'Anytime Soccer Training' },
+    // Archive pages share with the blog index picture (2026-12-26).
+    openGraph: { type: 'website', url, title, description, siteName: 'Anytime Soccer Training', images: [`${SITE}/blog2/blog-2172.webp`] },
+    twitter: { card: 'summary_large_image', title, description, images: [`${SITE}/blog2/blog-2172.webp`] },
   };
 }
 

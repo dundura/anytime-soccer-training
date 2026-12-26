@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Wall & Passing',
   description: 'Build passing accuracy, first touch, and receiving skills. Perfect for solo training.',
+  ...socialMeta({ title: 'Wall & Passing', description: 'Build passing accuracy, first touch, and receiving skills. Perfect for solo training.', group: 'program' }),
 };
 
 export default function WallPassingPage() {

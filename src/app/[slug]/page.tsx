@@ -8,6 +8,13 @@ import LeadMagnetForms from '@/components/LeadMagnetForms';
 import AgeCalculator from '@/components/AgeCalculator';
 import { replaceLeadForms } from '@/lib/leadMagnets';
 import { seoTitle } from '@/lib/seoTitle';
+import { socialMeta } from '@/lib/ogCard';
+
+// Hero photos of WordPress pages that have no featured image (link previews, 2026-12-26).
+const OWN_HERO: Record<string, string> = {
+  'for-parents': 'https://media.anytime-soccer.com/wp-content/uploads/2024/04/2024-04-13-23.08.34.jpg',
+  partnership: 'https://media.anytime-soccer.com/wp-content/themes/anytime/images/partnership/image-1.png',
+};
 
 export async function generateStaticParams() {
   return getCatchAllSlugs().map((slug) => ({ slug }));
@@ -23,15 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ...(description && { description }),
     // Team-only setup pages and junk/empty WordPress pages stay live but out of search results.
     ...(isHiddenFromSearch(page) && { robots: { index: false, follow: true } }),
-    ...(page.featuredImage && {
-      openGraph: {
-        images: [{ url: page.featuredImage }],
-      },
-      twitter: {
-        card: 'summary_large_image',
-        images: [page.featuredImage],
-      },
-    }),
+    // Each page shares with its own picture: its featured image, else its hero, else a title card.
+    ...socialMeta({ title: page.title, description, image: page.featuredImage || OWN_HERO[slug] }),
   };
 }
 

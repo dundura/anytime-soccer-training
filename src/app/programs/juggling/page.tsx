@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Juggling & Aerial Control',
   description: 'Step-by-step juggling progression from zero to 1,000. Build aerial control and first touch.',
+  ...socialMeta({ title: 'Juggling & Aerial Control', description: 'Step-by-step juggling progression from zero to 1,000. Build aerial control and first touch.', group: 'program' }),
 };
 
 export default function JugglingPage() {

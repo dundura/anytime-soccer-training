@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import GuestPlayingContent from '@/components/GuestPlayingContent';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Guest Playing Guide | Anytime Soccer Training',
   description: 'Everything you need to know about guest playing — understand player cards, carding bodies, costs, and how to get your child more exposure and experience.',
+  ...socialMeta({ title: 'Guest Playing Guide | Anytime Soccer Training', description: 'Everything you need to know about guest playing — understand player cards, carding bodies, costs, and how to get your child more exposure and experience.', image: 'https://media.anytime-soccer.com/wp-content/uploads/2024/12/is-soccer-in-the-u.s.-really-that-expensive-.png', width: 1280, height: 720 }),
 };
 
 export default function GuestPlayingGuidePage() {

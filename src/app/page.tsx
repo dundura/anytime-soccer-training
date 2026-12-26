@@ -16,14 +16,15 @@ const SITE_URL = 'https://www.anytime-soccer.com';
 
 const TITLE = 'Soccer Training at Home for Kids | Anytime Soccer Training';
 const DESC = 'Help your child improve their first touch and ball control at home. Get a guided soccer training plan and follow-along videos.';
-const IMG = `${SITE_URL}/ast-home/home-2172.webp`;
+// Link preview uses the homepage hero photo (2026-12-26).
+const IMG = `${SITE_URL}/ast-home/v2/hero-family-1672.webp`;
 
 // title.absolute: the root layout's "%s | Anytime Soccer Training" template would double the brand.
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: `${SITE_URL}/` },
-  openGraph: { type: 'website', siteName: 'Anytime Soccer Training', title: TITLE, description: DESC, url: `${SITE_URL}/`, images: [{ url: IMG, width: 2172, height: 853, alt: 'A father watches his son practice soccer in their backyard.' }] },
+  openGraph: { type: 'website', siteName: 'Anytime Soccer Training', title: TITLE, description: DESC, url: `${SITE_URL}/`, images: [{ url: IMG, width: 1672, height: 941, alt: 'A father watches his son practice soccer in their backyard.' }] },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: [IMG] },
 };
 

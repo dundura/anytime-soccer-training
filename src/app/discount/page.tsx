@@ -3,10 +3,12 @@ import type { Metadata } from 'next';
 import { AutoplayYouTube } from '@/components/AutoplayYouTube';
 import CoachFeatureCards from '@/components/CoachFeatureCards';
 import TabbedVideoSection from '@/components/TabbedVideoSection';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Our Team Uses Anytime Soccer Training — You Should Too',
   description: 'A fellow coach shared this with you. See why their team uses Anytime Soccer Training for home training, homework, and player development.',
+  ...socialMeta({ title: 'Our Team Uses Anytime Soccer Training — You Should Too', description: 'A fellow coach shared this with you. See why their team uses Anytime Soccer Training for home training, homework, and player development.' }),
 };
 
 export default function ReferralPage() {

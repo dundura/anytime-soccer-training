@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import './homework.css';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'How to Access Your Homework',
   description: 'Step-by-step guide to accessing and completing your assigned homework on Anytime Soccer Training.',
+  ...socialMeta({ title: 'How to Access Your Homework', description: 'Step-by-step guide to accessing and completing your assigned homework on Anytime Soccer Training.' }),
 };
 
 const steps = [

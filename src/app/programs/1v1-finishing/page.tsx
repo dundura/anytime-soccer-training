@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: '1v1 & Finishing',
   description: 'Learn to beat defenders and finish with precision. Develop attacking skills that win games.',
+  ...socialMeta({ title: '1v1 & Finishing', description: 'Learn to beat defenders and finish with precision. Develop attacking skills that win games.', group: 'program' }),
 };
 
 export default function OneVOneFinishingPage() {

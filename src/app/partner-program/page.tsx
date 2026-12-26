@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import PartnerApplyForm from '@/components/PartnerApplyForm';
 import PartnerCommissionGuide from '@/components/PartnerCommissionGuide';
+import { socialMeta } from '@/lib/ogCard';
 
 const API = 'https://api.anytime-soccer.com';
 
 export const metadata: Metadata = {
   title: 'Partner Program',
   description: 'Earn on every club and family you send to Anytime Soccer Training - a share of every membership, and of a team\'s first payment.',
+  ...socialMeta({ title: 'Partner Program', description: 'Earn on every club and family you send to Anytime Soccer Training - a share of every membership, and of a team\'s first payment.' }),
 };
 
 // Built from the live rules rather than typed out, so the terms a partner

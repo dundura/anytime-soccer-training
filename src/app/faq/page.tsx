@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import FaqHub from '@/components/FaqHub';
 import { FAQ_ENTRIES } from '@/data/faqHub';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'FAQ',
   description: 'Answers for players, teams and coaches: getting started, pricing, rosters, assigning homework and more, with how-to videos.',
   // Hidden from the site (Neil 2026-12-18): no nav link, not in the sitemap, not indexed. Still opens by direct link.
   robots: { index: false, follow: false },
+  ...socialMeta({ title: 'FAQ', description: 'Answers for players, teams and coaches: getting started, pricing, rosters, assigning homework and more, with how-to videos.' }),
 };
 
 // FAQPage structured data so Google can show these answers in search.

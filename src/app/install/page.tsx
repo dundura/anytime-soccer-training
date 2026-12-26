@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Install the App | Anytime Soccer Training',
   description: 'Install Anytime Soccer Training on your phone, tablet, or computer. No app store needed — add it to your home screen in seconds.',
+  ...socialMeta({ title: 'Install the App | Anytime Soccer Training', description: 'Install Anytime Soccer Training on your phone, tablet, or computer. No app store needed — add it to your home screen in seconds.' }),
 };
 
 const steps = [

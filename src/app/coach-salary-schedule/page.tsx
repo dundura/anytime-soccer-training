@@ -1,9 +1,11 @@
 import CoachSchedule from '@/components/CoachSchedule';
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Coach Salary Schedule | Anytime Soccer Training',
   description: 'Build a detailed coach salary schedule with multiple roles and rates. Total syncs automatically to the club budget calculator.',
+  ...socialMeta({ title: 'Coach Salary Schedule | Anytime Soccer Training', description: 'Build a detailed coach salary schedule with multiple roles and rates. Total syncs automatically to the club budget calculator.' }),
 };
 
 export default function CoachSalarySchedulePage() {

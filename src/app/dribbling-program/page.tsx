@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Dribbling Program | Anytime Soccer Training',
   description: 'The world\'s most comprehensive dribbling program. Build ball control, confidence, and the ability to beat defenders — one short session at a time.',
+  ...socialMeta({ title: 'Dribbling Program | Anytime Soccer Training', description: 'The world\'s most comprehensive dribbling program. Build ball control, confidence, and the ability to beat defenders — one short session at a time.' }),
 };
 
 const benefits = [

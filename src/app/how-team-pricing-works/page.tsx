@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'How Team Pricing Works | Anytime Soccer Training',
   description: 'How a team gets started: pay one invoice, we add the slots, you share the link with families, and each player you add gets 365 days of free access.',
+  ...socialMeta({ title: 'How Team Pricing Works | Anytime Soccer Training', description: 'How a team gets started: pay one invoice, we add the slots, you share the link with families, and each player you add gets 365 days of free access.' }),
 };
 
 // Same palette as the pricing email: blue header, orange rule, blue callouts on a slate page.

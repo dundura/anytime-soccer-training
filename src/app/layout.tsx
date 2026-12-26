@@ -9,6 +9,7 @@ import PopupManager from "@/components/PopupManager";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import MetaPixel from "@/components/MetaPixel";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { ogCardUrl } from "@/lib/ogCard";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.anytime-soccer.com"),
@@ -21,26 +22,21 @@ export const metadata: Metadata = {
     template: "%s | Anytime Soccer Training",
   },
   description: "5,000+ follow-along soccer training videos. Players follow step-by-step videos to get better fast. Coaches assign and track homework.",
+  // Fallback preview for pages that set none of their own: a generated title card, not one shared
+  // photo (2026-12-26). Pages pass their own image or title card via socialMeta() in lib/ogCard.
+  // No og:url here: a fixed home URL made every inheriting page share as the homepage.
   openGraph: {
     type: "website",
     siteName: "Anytime Soccer Training",
     title: "Anytime Soccer Training | #1 Soccer Training App",
     description: "5,000+ follow-along soccer training videos. Players follow step-by-step videos to get better fast. Coaches assign and track homework.",
-    url: "https://www.anytime-soccer.com",
-    images: [
-      {
-        url: "https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1787496082641-g6c473.png",
-        width: 1200,
-        height: 630,
-        alt: "Anytime Soccer Training",
-      },
-    ],
+    images: [{ url: ogCardUrl("Soccer training at home for kids"), width: 1200, height: 630, alt: "Anytime Soccer Training" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Anytime Soccer Training | #1 Soccer Training App",
     description: "5,000+ follow-along soccer training videos. Players follow step-by-step videos to get better fast. Coaches assign and track homework.",
-    images: ["https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1787496082641-g6c473.png"],
+    images: [ogCardUrl("Soccer training at home for kids")],
   },
   verification: {
     google: "v_EsnPWgePWCDUXfM-gqwV6SUTDx_hnnh5XIws01rnI",

@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import ListenButton from '@/components/ListenButton';
+import { socialMeta } from '@/lib/ogCard';
 
 export const metadata: Metadata = {
   title: 'Elite Soccer Academy Training Data',
   description: 'A data-driven breakdown of training hours, session types, and weekly schedules across elite academies in Argentina, Brazil, and Europe.',
+  ...socialMeta({ title: 'Elite Soccer Academy Training Data', description: 'A data-driven breakdown of training hours, session types, and weekly schedules across elite academies in Argentina, Brazil, and Europe.' }),
 };
 
 const css = `
