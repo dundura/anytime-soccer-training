@@ -11,6 +11,8 @@ type Item = { href: string; label: string; app?: boolean };
 const trainingDropdown: Item[] = [
   { href: '/#tonight', label: 'How it works' },
   { href: '/our-programs', label: 'Programs' },
+  { href: '/moves', label: 'Skill Moves' },
+  { href: '/for-coaches', label: 'For Coaches' },
   { href: '/install', label: 'Get the app', app: true },
 ];
 const resourcesDropdown: Item[] = [
@@ -71,9 +73,8 @@ export default function Header() {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6" ref={navRef}>
-            <Link href="/for-coaches" className={link}>For Coaches</Link>
-            {dropdown('training', 'Training', trainingDropdown)}
-            <Link href="/moves" className={link}>Skill Moves</Link>
+            {/* "Training" renamed Explore; For Coaches + Skill Moves moved into it (Neil 2026-12-26). */}
+            {dropdown('training', 'Explore', trainingDropdown)}
             {dropdown('resources', 'Free Resources', resourcesDropdown)}
             <SkillMoveSearchDesktop />
             <Link href="https://app.anytime-soccer.com/auth/login" className={link}>Sign in</Link>
@@ -105,7 +106,7 @@ export default function Header() {
           <div className="md:hidden pb-4 border-t border-white/10">
             <nav className="flex flex-col gap-1 pt-4">
               {/* No Search in the phone menu (Neil 2026-12-26). */}
-              {([['Training', trainingDropdown], ['Free Resources', resourcesDropdown]] as [string, Item[]][]).map(([h, items]) => (
+              {([['Explore', trainingDropdown], ['Free Resources', resourcesDropdown]] as [string, Item[]][]).map(([h, items]) => (
                 // Folded by default; tap the heading to open (Neil 2026-12-26).
                 <details key={h} className="group flex flex-col">
                   <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2.5 text-sm font-semibold text-[#0F3154] [&::-webkit-details-marker]:hidden">
@@ -117,9 +118,6 @@ export default function Header() {
                   ))}
                 </details>
               ))}
-              <div className="border-t border-white/10 my-2" />
-              <Link href="/moves" className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium" onClick={() => setMobileOpen(false)}>Skill Moves</Link>
-              <Link href="/for-coaches" className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium" onClick={() => setMobileOpen(false)}>For Coaches</Link>
               <div className="border-t border-white/10 my-2" />
               <Link href="/pricing" className="bg-red hover:bg-red-dark text-white mx-3 px-4 py-2.5 rounded-lg text-sm font-semibold text-center transition-colors" onClick={() => setMobileOpen(false)}>Start training free</Link>
               <Link href="https://app.anytime-soccer.com/auth/login" className="text-white/90 hover:text-white mx-3 px-4 py-2 text-sm font-medium text-center">Sign in</Link>
