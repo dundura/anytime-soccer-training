@@ -12,7 +12,6 @@ const trainingDropdown: Item[] = [
   { href: '/#tonight', label: 'How it works' },
   { href: '/our-programs', label: 'Programs' },
   { href: '/moves', label: 'Skill Moves' },
-  { href: '/install', label: 'Get the app', app: true },
 ];
 const resourcesDropdown: Item[] = [
   { href: '/free-resource-hub', label: 'Free Resources' },
@@ -73,6 +72,8 @@ export default function Header() {
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6" ref={navRef}>
             {/* "Training" renamed Explore; Skill Moves moved into it; For Coaches taken out of the menu (Neil 2026-12-26). */}
+            {/* Get the app sits where For Coaches was (Neil 2026-12-26). */}
+            <Link href="/install" className={link} onClick={(e) => { e.preventDefault(); setInstallOpen(true); }}>Get the app</Link>
             {dropdown('training', 'Explore', trainingDropdown)}
             {dropdown('resources', 'Free Resources', resourcesDropdown)}
             <SkillMoveSearchDesktop />
@@ -117,6 +118,7 @@ export default function Header() {
                   ))}
                 </details>
               ))}
+              <Link href="/install" className="text-white/90 hover:text-white px-3 py-2 text-sm font-medium" onClick={(e) => { e.preventDefault(); setMobileOpen(false); setInstallOpen(true); }}>Get the app</Link>
               <div className="border-t border-white/10 my-2" />
               <Link href="/pricing" className="bg-red hover:bg-red-dark text-white mx-3 px-4 py-2.5 rounded-lg text-sm font-semibold text-center transition-colors" onClick={() => setMobileOpen(false)}>Start training free</Link>
               <Link href="https://app.anytime-soccer.com/auth/login" className="text-white/90 hover:text-white mx-3 px-4 py-2 text-sm font-medium text-center">Sign in</Link>
