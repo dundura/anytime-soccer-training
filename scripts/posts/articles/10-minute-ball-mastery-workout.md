@@ -7,12 +7,12 @@ image: /images/blog/10-minute-ball-mastery-workout.jpg
 excerpt: What is ball mastery, why is it so important, and how often should your child do it? A simple guide for parents, plus a free 10-minute follow-along ball mastery workout with 12 drills.
 categories: Blog, Parent Guide, At-Home Training, Ball Mastery
 tags: ball mastery, ball mastery for kids, 10 minute workout, follow along, at-home training, soccer footwork drills, free soccer workout, parents
-youtube: HFYfpqb1eM8
+youtube: 0ogIBNIdbP8
 ---
 > Ball mastery is how comfortable and in control a player is with the ball at their feet. Ten minutes a few times a week, with a ball and a small space at home, is all it takes to build it. Press play on the free workout above and follow along.
 If your child plays soccer, you've probably heard a coach say "they need more touches on the ball" or "work on your ball mastery." But what does that actually mean, and how can you help at home if you've never played soccer yourself?
 This guide answers the questions parents ask me most: what ball mastery is, why it's so important, when to do it, how long it takes and what equipment you need. Want to jump straight in? The free 10-minute ball mastery workout is right above this. Your child can press play and follow along now: 12 moves, a short demo for each, then 30 seconds to do it with me.
-**Watch the free workout on YouTube:** [10 Minute Ball Mastery Workout (Follow Along)](https://youtu.be/HFYfpqb1eM8)
+**Watch the free workout on YouTube:** [10 Minute Ball Mastery Workout (Follow Along)](https://youtu.be/0ogIBNIdbP8)
 
 ## What is ball mastery?
 Ball mastery is how comfortable and in control a player is with the ball at their feet.
@@ -51,7 +51,7 @@ Very little: a ball and a few feet of space. No cones, no goals and no partner n
 
 ## The free 10-minute ball mastery workout
 The workout is 100% follow-along, so you don't need to know anything about soccer to help.
-It's the free video at the top of this page. Bookmark it, save it on YouTube or put it on the TV, and your child has a ready-made session any time: [watch it here](https://youtu.be/HFYfpqb1eM8).
+It's the free video at the top of this page. Bookmark it, save it on YouTube or put it on the TV, and your child has a ready-made session any time: [watch it here](https://youtu.be/0ogIBNIdbP8).
 For each of the 12 moves:
 1. **Watch the demo.** A short demonstration shows exactly what the move looks like.
 2. **Do it with me.** Your child gets 30 seconds to work on the move, with a timer on screen so they know when to start and stop.
@@ -86,7 +86,7 @@ Your job is to make it easy to start. The video does the coaching.
 **For coaches:** this workout makes easy homework between practices or over the off-season. Players can do it on their own, it covers a wide range of moves, and it keeps their touch sharp.
 
 ## Ready? Press play
-Grab a ball, clear a little space and start the free 10-minute workout now: [10 Minute Ball Mastery Workout](https://youtu.be/HFYfpqb1eM8).
+Grab a ball, clear a little space and start the free 10-minute workout now: [10 Minute Ball Mastery Workout](https://youtu.be/0ogIBNIdbP8).
 Want a plan for the whole week? Grab the [free 7-Day Soccer Training Plan](https://www.anytime-soccer.com/free-training-plan): seven follow-along sessions your child can do at home.
 And when you're ready for more, join free at [anytime-soccer.com](https://www.anytime-soccer.com).
 See you on the ball,
