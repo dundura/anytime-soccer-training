@@ -227,3 +227,23 @@
 .astpost .ast-gear-divider:has(+ .ast-cta) { margin-bottom: 0; }
 .astpost .ast-gear-divider + .ast-cta { margin-top: 0 !important; }
 .astpost .ast-gear-divider + .ast-cta a.cta-link { border-top: 0; }
+
+/* Best soccer books for kids. (end of every article, Neil 2026-12-26) */
+.astpost .ast-books { max-width: 720px; margin: 36px 0 8px; padding-top: 14px; border-top: 4px solid var(--team); }
+.astpost .ast-books h2 { font: 700 25px/1.1 var(--oswald); text-transform: uppercase; color: var(--dark); margin: 0 0 14px; letter-spacing: -0.01em; }
+.astpost .ast-books ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.astpost .ast-books li { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.astpost .ast-books .bk-cover { aspect-ratio: 16 / 9; background: var(--navy); }
+.astpost .ast-books .bk-cover img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
+.astpost .ast-books .bk-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 100%; color: #fff; text-align: center; padding: 12px; }
+.astpost .ast-books .bk-tile b { font: 700 30px/1 var(--oswald); text-transform: uppercase; letter-spacing: 0.02em; }
+.astpost .ast-books .bk-tile small { font: 600 13px/1.3 var(--inter); color: #cfd9e4; letter-spacing: 0.08em; text-transform: uppercase; }
+.astpost .ast-books .bk-text { display: flex; flex-direction: column; flex: 1; padding: 12px 14px 14px; }
+.astpost .ast-books .bk-title { font: 700 18px/1.25 var(--oswald); text-transform: uppercase; color: var(--dark); }
+.astpost .ast-books .bk-author { font: 600 14px/1.4 var(--inter); color: var(--muted); }
+.astpost .ast-books .bk-text p { margin: 6px 0 12px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.astpost .ast-books a.bk-btn { margin-top: auto; align-self: flex-start; display: inline-block; background: var(--team); color: #fff; font: 700 14px/1 var(--inter); padding: 11px 18px; border-radius: 999px; text-decoration: none; }
+.astpost .ast-books a.bk-btn:hover { background: #bd2432; }
+.astpost .ast-books .bk-earn { margin: 10px 0 0; font-size: 13px; color: #475569; }
+@media (min-width: 960px) { .astpost .ast-body > .ast-books { grid-column: 2; } }
+@media (max-width: 600px) { .astpost .ast-books ul { grid-template-columns: 1fr; } }

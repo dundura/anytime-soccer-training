@@ -17,6 +17,7 @@ import {
 import ArticleCta, { AMAZON_DISCLOSURE } from '@/components/article/ArticleCta';
 import ArticleGear from '@/components/article/ArticleGear';
 import YouMayAlsoLike from '@/components/article/YouMayAlsoLike';
+import ArticleBooks from '@/components/article/ArticleBooks';
 import ArticleRankings, { hasRankingsCta } from '@/components/article/ArticleRankings';
 import { Fragment, type ReactNode } from 'react';
 import './article.css';
@@ -268,6 +269,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div className="ast-story" id="article-story" tabIndex={-1}>
               {story}
             </div>
+
+            <ArticleBooks disclosed={amazonInBody} />
           </div>
         </article>
 
