@@ -12,7 +12,6 @@ const trainingDropdown: Item[] = [
   { href: '/#tonight', label: 'How it works' },
   { href: '/our-programs', label: 'Programs' },
   { href: '/moves', label: 'Skill Moves' },
-  { href: '/for-coaches', label: 'For Coaches' },
   { href: '/install', label: 'Get the app', app: true },
 ];
 const resourcesDropdown: Item[] = [
@@ -73,7 +72,7 @@ export default function Header() {
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-6" ref={navRef}>
-            {/* "Training" renamed Explore; For Coaches + Skill Moves moved into it (Neil 2026-12-26). */}
+            {/* "Training" renamed Explore; Skill Moves moved into it; For Coaches taken out of the menu (Neil 2026-12-26). */}
             {dropdown('training', 'Explore', trainingDropdown)}
             {dropdown('resources', 'Free Resources', resourcesDropdown)}
             <SkillMoveSearchDesktop />
