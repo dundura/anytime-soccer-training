@@ -31,7 +31,7 @@ export default function PricingContent() {
       <div className="wrap">
         <section className="intro" aria-labelledby="page-name">
           <h1 id="page-name">Choose your training plan</h1>
-          <p>Coach-led soccer training for players and teams.</p>
+          <p>Follow-along soccer training for players and teams.</p>
           <fieldset className="billing">
             <legend className="sr">All Access billing frequency</legend>
             <label>

@@ -96,7 +96,7 @@
  .prc .price strong{font-size:2.52rem}
  .prc .plan li{padding-left:26px}
  .prc .plan ul{gap:10px}
- .prc .access{order:-1}
+ .prc .free{order:-1} /* Free first on phones (Neil 2026-12-27) */
  .prc .intro{padding:30px 0 22px}
  .prc h1{font-size:clamp(2.08rem,5.5vw,2.75rem)}
  .prc .intro p{font-size:1.05rem;text-wrap:balance;margin:9px auto 0}
