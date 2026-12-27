@@ -247,3 +247,12 @@
 .astpost .ast-books .bk-earn { margin: 10px 0 0; font-size: 13px; color: #475569; }
 @media (min-width: 960px) { .astpost .ast-body > .ast-books { grid-column: 2; } }
 @media (max-width: 600px) { .astpost .ast-books ul { grid-template-columns: 1fr; } }
+
+/* Free Training Plan row inside podcast posts (Neil 2026-12-27): same row as Free Skill Moves, "See all free resources" above it. */
+.astpost .wp-content .ast-plan, .astpost .wp-content .ast-plan a.cta-link { background: transparent; }
+.astpost .wp-content .ast-plan { margin: 30px 0; }
+.astpost .wp-content .ast-plan .ast-gear-foot { margin: 0 0 8px; font: 400 13px/1.45 var(--inter); }
+.astpost .wp-content .ast-plan .ast-gear-foot a { color: #bd2432; font-weight: 700; text-decoration: none; }
+.astpost .wp-content .ast-plan a.cta-link { text-decoration: none; color: var(--navy); }
+.astpost .wp-content .ast-plan .cta-link img { height: 62px; border-radius: 4px; }
+@media (max-width: 600px) { .astpost .wp-content .ast-plan .cta-link img { height: 54px; } }
