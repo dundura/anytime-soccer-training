@@ -108,10 +108,11 @@ Prices below were checked on December 28, 2026, and they change often. We haven'
 
 The price on the front page may not be the full price. Before you buy a camera or sign up for any AI tool, look for these:
 
+- **Full game downloads.** Some plans don't let you download the full game. That's a big problem, because a coach who likes the highlights may ask for one.
 - **The contract.** Is it month to month, or are you locked in for a year?
 - **Auto-renewal.** When will you be charged again, and how do you cancel?
 - **Extra fees.** Do you pay more for player clips, storage or downloads?
-- **Your video.** Can you download full games and clips, and do you keep them if you cancel?
+- **Your clips.** Do you keep them if you cancel?
 - **The camera.** Do you own it, or do you have to send it back?
 - **Privacy.** Who can see video of your child, and can the company use it?
 
