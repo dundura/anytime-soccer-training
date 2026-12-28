@@ -99,6 +99,7 @@ Prices below were checked on December 28, 2026, and they change often. We haven'
 | Trace | Films the game and makes a reel for each player | $300 a year, camera included |
 | XbotGo Falcon | Follows the game by itself | About $799, no subscription |
 | Veo | Films the full field, with player clips as an add-on | About $1,299 plus $999 a year, according to Trace |
+| Taka | Builds player highlights from full game video | Check the site |
 | PlayerTrac | Follows one player in video you upload | Check the site |
 | CapCut | Edits, and makes a label follow a player | Free to try |
 | Football Clipper | Turns wide clips into tall ones | Free to start |
@@ -121,6 +122,12 @@ These are usually team purchases. Veo says its [player clips add-on](https://sup
 
 **Tip:** ask your coach for a login. Then search by your child's number and save the clips after every game, not at the end of the season.
 
+### Taka: for finding the clips fast
+
+[Taka](https://taka.io/help-center) takes full game video and builds highlights from it. I used Taka for the clips in the example reel below, and it was a major time saver.
+
+**Tip:** let it find the plays, then choose the best ones yourself.
+
 ### PlayerTrac: for video you already have
 
 Have a phone full of old games? [PlayerTrac](https://playertrac.ai/blog/best-ai-soccer-player-tracking-software/) says you can upload video from any source, click your child and let the AI follow them.
@@ -139,9 +146,9 @@ Have a phone full of old games? [PlayerTrac](https://playertrac.ai/blog/best-ai-
 
 **Tip:** keep two versions. Tall is for social media. Wide is for coaches.
 
-### ChatGPT or Claude: for the words
+### ChatGPT or Claude: for the words, graphics and editing
 
-A chat tool can't judge your child's game. It can help you shorten your email, build a clip list or plan the order.
+A chat tool can't judge your child's game. It can help you shorten your email, build a clip list or plan the order. I also used ChatGPT for the graphics and Claude Code for the editing on my own reel.
 
 **Tip:** paste in your own facts and ask for a shorter version. Then check every line. Never let AI add a stat, an award or a quote that isn't true.
 
@@ -191,6 +198,12 @@ Here is a simple plan you can copy:
 Here's an example of a highlight reel I created. It opens with a short player profile, then groups the clips by skill: winning the ball back, keeping possession, beating defenders and more. The contact information comes at the end.
 
 [[youtube:JVP7tWHLM1g|Example soccer highlight video for a class of 2028 midfielder]]
+
+Here are the three AI tools I used to make it:
+
+- **Taka for the clips.** This was the major time saver.
+- **ChatGPT for the graphics.**
+- **Claude Code for the editing.**
 
 Watch it once as a parent. Then watch it again as a coach, and notice how fast you can tell what kind of player you're looking at.
 
