@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { row, clock, title, svg, esc, type PodEpisode } from './podUI';
 
-// Playback, seek, speed, search, tabs, local bookmarks and on-click YouTube for /podcast.
+// Playback, seek, speed, search, tabs and local bookmarks for /podcast.
 // Ported from the design package's player.js. The server renders the page; this only enhances it.
 export default function PodcastBehavior() {
   useEffect(() => {
@@ -11,16 +11,16 @@ export default function PodcastBehavior() {
     if (!root || !dataNode) return;
     const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
     const all = <T extends Element = HTMLElement>(s: string) => Array.from(root.querySelectorAll(s)) as T[];
-    const { episodes, picks } = JSON.parse(dataNode.textContent || '{}') as { episodes: PodEpisode[]; picks: string[] };
+    const { episodes, themes } = JSON.parse(dataNode.textContent || '{}') as { episodes: PodEpisode[]; themes: { slug: string; name: string; ids: number[] }[] };
     if (!episodes?.length) return;
 
     const audio = $<HTMLAudioElement>('#pod-audio'), query = $<HTMLInputElement>('#pod-search'), rows = $('#pod-rows'),
-      more = $<HTMLAnchorElement>('#pod-more'), count = $('#match-count'), clips = $('#pod-films'), empty = $('#pod-empty');
+      more = $<HTMLAnchorElement>('#pod-more'), count = $('#match-count'), empty = $('#pod-empty'),
+      themeGrid = $('#pod-themes'), themeHead = $('#pod-theme-head');
     const dock = $('#pod-dock'), mainPlay = $('.head-player .pod-play'), dockPlay = $<HTMLAnchorElement>('#dock-play'),
       scrub = $<HTMLInputElement>('#dock-scrub'), wave = $<HTMLInputElement>('#featured-scrub');
-    const modal = $<HTMLDialogElement>('#pod-screen');
     const key = 'ast.podcast.saved.v1';
-    let current = -1, rate = 1, view = 'recent', limit = 6, seenHero = true, showPlayer = false, hasError = false, loading = false;
+    let current = -1, rate = 1, view = 'recent', theme = '', limit = 6, seenHero = true, showPlayer = false, hasError = false, loading = false;
     let saved = new Set<string>();
     try {
       const ids = JSON.parse(localStorage.getItem(key) || '[]');
@@ -29,7 +29,6 @@ export default function PodcastBehavior() {
     const catalog = episodes.map((_, i) => i);
     const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ'’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
     const library = episodes.map(e => normalize(e.title + ' ' + e.summary + ' ' + e.date));
-    const pickIDs = picks.map(id => episodes.findIndex(e => e.id === id)).filter(i => i >= 0);
     const speedList = [1, 1.25, 1.5, 1.75, 2, 0.75];
     const remembered = new Map<number, number>();
     let waitingSeek: number | null = null;
@@ -45,29 +44,37 @@ export default function PodcastBehavior() {
       latestSave();
       const words = normalize(query.value).split(' ').filter(Boolean);
       const searching = !!words.length;
-      const video = view === 'videos';
-      let ids = view === 'picks' ? pickIDs : view === 'saved' ? catalog.filter(i => saved.has(episodes[i].id)) : searching ? catalog : catalog.slice(1);
+      const open = view === 'themes' ? themes.find(t => t.slug === theme) : undefined;
+      const grid = view === 'themes' && !open;
+      let ids = open ? open.ids : view === 'saved' ? catalog.filter(i => saved.has(episodes[i].id)) : searching ? catalog : catalog.slice(1);
       if (searching) ids = ids.filter(i => match(library[i], words));
-      rows.hidden = video; clips.hidden = !video;
       let total = ids.length;
-      if (video) {
+      if (grid) {
         total = 0;
-        all('.film').forEach(a => { a.hidden = !match(normalize(a.textContent || ''), words); if (!a.hidden) total++; });
-      } else rows.innerHTML = ids.slice(0, limit).map(i => row(episodes[i], i, saved.has(episodes[i].id))).join('');
+        all('.pod-theme').forEach(el => { el.hidden = !match(normalize(el.textContent || ''), words); if (!el.hidden) total++; });
+      }
+      themeGrid.hidden = !grid; rows.hidden = grid; themeHead.hidden = !open;
+      if (open) $('#pod-theme-head h3').textContent = open.name;
+      rows.innerHTML = grid ? '' : ids.slice(0, limit).map(i => row(episodes[i], i, saved.has(episodes[i].id))).join('');
       $('#reset-search').hidden = !query.value;
       $('#pod-results-label').textContent = $('[data-view][aria-pressed=true]').textContent;
-      more.hidden = video || limit >= total;
+      more.hidden = grid || limit >= total;
       count.hidden = !searching || !total;
-      count.textContent = total + ' ' + (video ? 'video' : 'episode') + (total === 1 ? '' : 's') + ' found';
+      count.textContent = total + ' ' + (grid ? 'theme' : 'episode') + (total === 1 ? '' : 's') + ' found';
       empty.hidden = !!total;
       $('#pod-empty p').textContent = searching ? 'No matches here. Try another name or topic.' : 'Use the bookmark beside an episode to save it on this device.';
-      query.placeholder = ({ recent: 'Search episodes', saved: 'Search saved', picks: 'Search top picks', videos: 'Search videos' } as Record<string, string>)[view];
+      query.placeholder = view === 'saved' ? 'Search saved' : grid ? 'Search themes' : open ? 'Search this theme' : 'Search episodes';
       syncButtons();
     }
     function changeView(name: string) {
-      view = name; limit = 6; query.value = '';
+      view = name; theme = ''; limit = 6; query.value = '';
+      if (location.hash.startsWith('#theme-')) history.replaceState(null, '', location.pathname + location.search);
       all('[data-view]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.view === view)));
       draw();
+    }
+    function openTheme(slug: string) {
+      changeView('themes'); theme = slug; draw();
+      history.replaceState(null, '', slug ? '#theme-' + slug : location.pathname + location.search);
     }
     function save(button: HTMLElement) {
       const e = episodes[Number(button.dataset.save)], on = !saved.has(e.id);
@@ -158,16 +165,6 @@ export default function PodcastBehavior() {
       else waitingSeek = n;
       update();
     }
-    function video(link: HTMLAnchorElement) {
-      audio.pause();
-      const f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.clip + '?autoplay=1&rel=0&playsinline=1';
-      f.title = $('#video-name').textContent = link.querySelector('h3')?.textContent || 'Episode video';
-      f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      $<HTMLAnchorElement>('#pod-screen a').href = link.href;
-      $('.video-frame').replaceChildren(f); modal.showModal();
-    }
 
     const off: (() => void)[] = [];
     const on = (el: EventTarget, ev: string, fn: EventListenerOrEventListenerObject, opt?: boolean) => {
@@ -175,6 +172,15 @@ export default function PodcastBehavior() {
     };
 
     all('[data-view]').forEach(el => on(el, 'click', () => changeView(el.dataset.view || 'recent')));
+    all('.pod-theme').forEach(el => on(el, 'click', () => {
+      openTheme(el.dataset.theme || '');
+      $('#theme-back').focus({ preventScroll: true });
+      $('.pod-library').scrollIntoView({ block: 'start' });
+    }));
+    on($('#theme-back'), 'click', () => {
+      const from = theme; openTheme('');
+      all('.pod-theme').find(el => el.dataset.theme === from)?.focus();
+    });
     on(query, 'input', () => { limit = 6; draw(); });
     on($('#reset-search'), 'click', () => { query.value = ''; limit = 6; draw(); query.focus(); });
     on($('#pod-empty button'), 'click', () => { changeView('recent'); query.focus(); });
@@ -215,18 +221,18 @@ export default function PodcastBehavior() {
       observer = new IntersectionObserver(([entry]) => { seenHero = entry.isIntersecting; syncDock(); }, { threshold: 0.4 });
       observer.observe($('#headline-player'));
     }
-    on(modal, 'close', () => $('.video-frame').replaceChildren());
-    on(modal, 'click', e => { if (e.target === modal) modal.close(); });
     on(root, 'click', ev => {
       const e = ev as MouseEvent;
       if (e.ctrlKey || e.shiftKey || e.altKey || e.metaKey || e.button !== 0) return;
-      const b = (e.target as Element).closest<HTMLElement>('[data-save],[data-play],[data-clip]'); if (!b) return;
+      const b = (e.target as Element).closest<HTMLElement>('[data-save],[data-play]'); if (!b) return;
       if (b.hasAttribute('data-save')) save(b);
-      else if (b.hasAttribute('data-play')) { e.preventDefault(); play(Number(b.dataset.play)); }
-      else if (typeof modal.showModal === 'function') { e.preventDefault(); video(b as HTMLAnchorElement); }
+      else { e.preventDefault(); play(Number(b.dataset.play)); }
     });
 
-    draw();
+    const linked = location.hash.replace(/^#theme-/, '');
+    if (location.hash.startsWith('#theme-') && themes.some(t => t.slug === linked)) {
+      openTheme(linked); $('.pod-library').scrollIntoView({ block: 'start' });
+    } else draw();
     return () => {
       off.forEach(fn => fn());
       observer?.disconnect();

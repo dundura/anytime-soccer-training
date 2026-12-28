@@ -24,6 +24,8 @@ const paths: Record<string, string> = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   top: '<path d="m12 3 2.85 5.92L21.5 10l-4.8 4.6 1.15 6.4L12 18l-5.85 3 1.15-6.4L2.5 10l6.65-1.08Z"/>',
   audio: '<path d="M2 10v4m4-7v10m4-14v18m4-15v12m4-10v8m4-6v4"/>',
+  themes: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+  back: '<path d="M20 12H4m7-7-7 7 7 7"/>',
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
   down: '<path d="m5 9 7 7 7-7"/>',
   out: '<path d="M6 18 18 6m-11 0h11v11"/>',

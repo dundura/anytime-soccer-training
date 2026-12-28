@@ -3,6 +3,7 @@
 // episode link works without JavaScript. PodcastBehavior adds playback, search and saving.
 import wave from '@/data/podcast-wave.json';
 import copy from '@/data/podcast-copy.json';
+import themes from '@/data/podcast-themes.json';
 import { esc as safe, svg, date, clock, row, type PodEpisode } from './podUI';
 
 export const PAGE_URL = 'https://www.anytime-soccer.com/podcast';
@@ -10,23 +11,6 @@ const APPLE = 'https://podcasts.apple.com/us/podcast/the-inside-scoop-with-anyti
 const SPOTIFY = 'https://open.spotify.com/show/1NADYi7Hd7kIJQD08Z9Mx6';
 const YOUTUBE = 'https://www.youtube.com/@AnytimeSoccerTraining';
 const IMG = '/ast-pod/podcast/';
-
-// Six editorial picks (episode GUIDs), from the design.
-const PICKS = [
-  '48606a53-7ae5-43ac-a085-df574393719d',
-  'a6a00131-7606-4638-81a4-e90b4300f35a',
-  'd7151e84-1ced-42e2-8b8b-d6b97daf84ce',
-  'd68c7fc0-7bb4-46be-8b8d-8e75d6685c2a',
-  '15833e1d-567f-443f-8f6d-fd5622faa332',
-  '0123cb4c-056e-446e-a765-bbea0341400b',
-];
-
-// Same three videos as the previous page. Titles shortened from the YouTube titles.
-const VIDEOS: [string, string, string][] = [
-  ['gGYWD_uzlZE', 'A FIFA agent’s advice for families hoping to go pro', '43:49'],
-  ['ZkkJqZscFso', 'How practice rewires your brain', '1:24'],
-  ['l5IWHHn62U0', 'Why is youth soccer so expensive? With Coach Rory', '7:51'],
-];
 
 const RELATED = [
   { short: 'The one thing I’d tell every soccer parent', url: '/blog/the-one-thing-10-to-20-minutes-a-day', image: IMG + 'related-0.webp' },
@@ -64,8 +48,9 @@ function drawWave(featured: PodEpisode) {
 /** Hero, episode library and sidebar (everything above the guest form). */
 export function renderTop(episodes: PodEpisode[]) {
   const featured = episodes[0];
-  const tabs = [['recent', 'Episodes', 'audio'], ['picks', 'Top picks', 'top'], ['videos', 'Videos', 'video'], ['saved', 'Saved', 'heart']];
-  const clips = VIDEOS.map(([id, t, length]) => `<a class="film" href="https://www.youtube.com/watch?v=${id}" data-clip="${id}"><div><img src="${IMG}${id}.webp" width="700" height="394" alt="" loading="lazy"><span>${length}</span></div><h3>${svg('play', 18)}${t}</h3></a>`).join('');
+  const tabs = [['recent', 'Episodes', 'audio'], ['themes', 'Themes', 'themes'], ['saved', 'Saved', 'heart']];
+  // Episodes grouped by topic (Neil, 2026-12-28). /podcast#theme-<slug> opens one theme.
+  const groups = themes.map((t) => `<button type="button" class="pod-theme" data-theme="${t.slug}"><span><strong>${safe(t.name)}</strong><em>${safe(t.line)}</em></span>${svg('arrow', 18)}</button>`).join('');
   const reads = RELATED.map((a) => `<a class="pod-read" href="${safe(a.url)}"><img alt="" loading="lazy" src="${a.image}" width="440" height="248"><span>${safe(a.short)}</span></a>`).join('');
   const detail = featured.id === wave.id
     ? 'What do you tell your daughter when she asks why other teams hate your club? Juan Martinez shares his answer with Neil Crawford.'
@@ -98,8 +83,9 @@ export function renderTop(episodes: PodEpisode[]) {
    <div id="pod-shelf">
     <h2 class="sr" id="pod-results-label">Recent episodes</h2>
     <div id="match-count" role="status" hidden></div>
+    <div id="pod-themes" hidden>${groups}</div>
+    <div id="pod-theme-head" hidden><button type="button" id="theme-back">${svg('back', 18)}Back</button><h3></h3></div>
     <div id="pod-rows">${episodes.slice(1, 7).map((entry, i) => row(entry, i + 1)).join('')}</div>
-    <div id="pod-films" hidden>${clips}</div>
     <div id="pod-empty" hidden><p></p><button type="button">Browse episodes</button></div>
     <a id="pod-more" href="${SPOTIFY}">Show more episodes ${svg('down', 17)}</a>
    </div>
@@ -120,12 +106,13 @@ export function renderTop(episodes: PodEpisode[]) {
  </div>`;
 }
 
-/** Free-plan band, video dialog, audio element, sticky player and episode data. */
+/** Free-plan band, audio element, sticky player and episode data. */
 export function renderBottom(episodes: PodEpisode[]) {
   const featured = episodes[0];
-  const data = JSON.stringify({ episodes, picks: PICKS }).replaceAll('<', '\\u003c');
+  const at = new Map(episodes.map((e, i) => [e.id, i]));
+  const themeIndex = themes.map((t) => ({ slug: t.slug, name: t.name, ids: t.episodes.map((id) => at.get(id)).filter((i) => i !== undefined) }));
+  const data = JSON.stringify({ episodes, themes: themeIndex }).replaceAll('<', '\\u003c');
   return `<section class="pod-free"><div class="wrap"><div><h2>Ready to try it with your player?</h2><p>Follow along with a free week of soccer training.</p></div><a class="join" href="/free-soccer-drills-for-kids">Get the free training plan ${svg('arrow')}</a></div></section>
- <dialog id="pod-screen" aria-labelledby="video-name"><div><h2 id="video-name">Watch the episode</h2><form method="dialog"><button aria-label="Close video">${svg('close', 24)}</button></form></div><div class="video-frame"></div><a href="${YOUTUBE}" target="_blank" rel="noopener">Watch on YouTube ${svg('out', 17)}</a></dialog>
  <audio id="pod-audio" preload="none"></audio>
  <div id="pod-dock" role="region" aria-label="Episode player" hidden>
   <div class="wrap dock-content">
