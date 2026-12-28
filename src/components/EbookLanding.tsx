@@ -13,6 +13,7 @@ import type { ResourceLandingProps } from './ResourceLanding';
 const anton = Anton({ weight: '400', subsets: ['latin'], display: 'swap' });
 
 const FAMILY = '/images/resources/neil-and-sons.jpg';
+const RESOURCE_STORY = 'When my sons moved from rec to club, they were behind. We trained at home, a few minutes a day. Adam made the Charlotte FC Academy.';
 
 /** Word joiner after each hyphen, so "IN-HOME" never splits across lines. */
 const keep = (t: string) => t.replace(/-/g, '-\u2060');
@@ -35,7 +36,7 @@ export default function EbookLanding(p: ResourceLandingProps & { noGear?: boolea
     '--hero-h1-m': '17cqw',
     ...(p.heroTextWidth ? { '--hero-w': p.heroTextWidth } : {}),
   } as CSSProperties;
-  const story = typeof p.story === 'string' ? p.story : '';
+  const story = typeof p.story === 'string' ? p.story : p.story ? RESOURCE_STORY : '';
   return (
     <div className="ebook-landing">
       {/* Same container as the site header (Header.tsx), so the hero and cards line up with the nav. */}
@@ -72,7 +73,7 @@ export default function EbookLanding(p: ResourceLandingProps & { noGear?: boolea
         <aside className="ebook-card ebook-form">
           <h2>Get Your Free <em>{p.formRed ?? 'Guide'}</em></h2>
           {p.formSub && <p className="ebook-form-sub">{p.formSub}</p>}
-          <LeadMagnetForm formId={formId} bare />
+          {p.form ?? <LeadMagnetForm formId={formId} bare />}
         </aside>
       </div>
       </div>

@@ -21,8 +21,9 @@ export default function JoinMailingListPage() {
     <ResourceLanding
       noGear
       pill=""
-      title="Join the mailing list"
-      red="mailing list"
+      title="Join the Mailing List"
+      red="Mailing List"
+      heroImage="/images/7-day/hero-day-7.webp"
       sub="Valuable resources I learned over the years helping my sons."
       story
       summary="I’ll share the resources that helped my sons, straight to your inbox."

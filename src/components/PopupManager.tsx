@@ -14,7 +14,7 @@ const SKIP = ['/admin', '/console', '/onboarding-portal', '/player-portal', '/pr
 const VARIANTS = {
   '7day': {
     image: 'https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/uploads/1780777965295-ngesx2.png',
-    alt: 'Free 7-Day Soccer Training Plan',
+    alt: 'Free Soccer Training Plan',
     href: '/free-soccer-drills-for-kids',
   },
   'plan-builder': {
@@ -76,7 +76,7 @@ export default function PopupManager() {
       >
         <div className="sd-pop-cover">
           <button type="button" onClick={dismiss} className="sd-pop-close" aria-label="Close">&times;</button>
-          <h2 id="sd-pop-title" className={anton.className}><em>Free 7-Day</em><br />Soccer<br />Plan</h2>
+          <h2 id="sd-pop-title" className={anton.className}><em>Free Soccer</em><br />Training<br />Plan</h2>
         </div>
         <div className="sd-week" role="list" aria-label="Your training plan">
           {WEEK.map((d, i) => <div key={d} role="listitem"><b>Day {i + 1}</b>{d}</div>)}

@@ -35,15 +35,18 @@ export function Week({ today }: { today?: number }) {
  * Hero + schedule card. `white` is the first line, `red` the second.
  * The type size comes from the longest line so every page keeps its words on the
  * navy side (cqw = % of the hero width): ~134px on a 1280 screen, ~55px on a phone.
+ * A line break (\n) in `red` breaks the line on phones only, so long words stay off the player.
  */
 export function SevenDayTop({
   image, white, red, label, dot = true, today,
 }: { image: string; white: string; red: string; label?: string; dot?: boolean; today?: number }) {
   const n = Math.max(white.length, red.length);
+  const redLines = red.split('\n');
+  const nPhone = Math.max(white.length, ...redLines.map((l) => l.length));
   const style = {
     '--sd-img': `url(${image})`,
     '--sd-h1': `${Math.min(11, 128 / n).toFixed(2)}cqw`,
-    '--sd-h1-m': `${Math.min(15.4, 190 / n).toFixed(2)}cqw`,
+    '--sd-h1-m': `${Math.min(15.4, (redLines.length > 1 ? 155 : 190) / nPhone).toFixed(2)}cqw`,
   } as CSSProperties;
   return (
     <div className="sd-wrap">
@@ -52,7 +55,7 @@ export function SevenDayTop({
         {label && <p className="sd-label">{label}</p>}
         <h1 className={anton.className}>
           <span>{white}</span>
-          <em>{red}{dot && <Dot />}</em>
+          <em>{redLines.map((l, i) => <span key={l}>{i > 0 && <><br className="md:hidden" /><span className="hidden md:inline"> </span></>}{l}</span>)}{dot && <Dot />}</em>
         </h1>
       </section>
       <Week today={today} />
