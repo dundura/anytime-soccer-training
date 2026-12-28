@@ -186,6 +186,14 @@ Here is a simple plan you can copy:
 
 **Not sure a clip belongs? Cut it.** A strong 3 minutes beats a stretched 5.
 
+### What does a finished highlight video look like?
+
+Here's an example of a highlight reel I created. It opens with a short player profile, then groups the clips by skill: winning the ball back, keeping possession, beating defenders and more. The contact information comes at the end.
+
+[[youtube:JVP7tWHLM1g|Example soccer highlight video for a class of 2028 midfielder]]
+
+Watch it once as a parent. Then watch it again as a coach, and notice how fast you can tell what kind of player you're looking at.
+
 ## How do you edit the video step by step?
 
 Edit in this order, and it will go much faster.
