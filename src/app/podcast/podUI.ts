@@ -10,6 +10,7 @@ export interface PodEpisode {
   audio: string; // original feed enclosure
   image: string;
   summary: string;
+  article?: string; // the episode's blog post, e.g. /blog/slug
 }
 
 export const esc = (val: unknown) =>
@@ -57,5 +58,6 @@ export const row = (e: PodEpisode, i: number, saved = false) => {
         <span class="ep-play">${svg('play', 22)}</span>
       </a>
       <button type="button" class="ep-save" data-save="${i}" aria-pressed="${saved}" aria-label="${saved ? 'Unsave' : 'Save'} ${t}" title="${saved ? 'Remove from saved' : 'Save episode'}">${svg('heart', 24)}</button>
+      ${e.article ? `<a class="ep-read" href="${esc(e.article)}" aria-label="Read the article: ${t}">Read the article ${svg('arrow', 15)}</a>` : ''}
     </article>`;
 };

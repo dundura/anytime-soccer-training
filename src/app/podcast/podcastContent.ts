@@ -2,6 +2,7 @@
 // Rendered on the server from src/data/podcast.json (+ newer feed items), so every
 // episode link works without JavaScript. PodcastBehavior adds playback, search and saving.
 import wave from '@/data/podcast-wave.json';
+import copy from '@/data/podcast-copy.json';
 import { esc as safe, svg, date, clock, row, type PodEpisode } from './podUI';
 
 export const PAGE_URL = 'https://www.anytime-soccer.com/podcast';
@@ -33,11 +34,16 @@ const RELATED = [
   { short: 'Why the best practice starts before team training', url: '/blog/soccer-training-starts-at-home-best-practice-happens-before-practice', image: IMG + 'related-2.webp' },
 ];
 
-/** Map the design's relative asset paths to the deployed ones. */
+// New titles, summaries, art and article links per episode GUID (Neil, 2026-12-28). They win over the
+// snapshot and the feed, so the page can be refreshed without waiting for Spotify.
+const COPY: Record<string, { title?: string; summary?: string; image?: string; article?: string }> = copy;
+
+/** Map the design's relative asset paths to the deployed ones, then apply the new copy. */
 export function prepareEpisodes<T extends PodEpisode>(list: T[]): PodEpisode[] {
   return list.map((e) => ({
     id: e.id, title: e.title, date: e.date, duration: e.duration, url: e.url, audio: e.audio, summary: e.summary,
     image: e.image.startsWith('assets/podcast/') ? IMG + e.image.slice('assets/podcast/'.length) : e.image,
+    ...COPY[e.id],
   }));
 }
 
@@ -78,6 +84,7 @@ export function renderTop(episodes: PodEpisode[]) {
      <button type="button" data-rate aria-label="Playback speed, 1 times">1×</button>
     </div>
     <p class="pod-alert" id="featured-error" role="status" hidden></p>
+    ${featured.article ? `<a class="ep-read latest-read" href="${safe(featured.article)}">Read the article ${svg('arrow', 16)}</a>` : ''}
     ${platforms}
    </div>
   </div>

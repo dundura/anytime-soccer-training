@@ -252,3 +252,9 @@ body:has(#pod-dock:not([hidden])){padding-bottom:158px}}
 .ast-pod .pod-guest-card{background:#fff;border:1px solid #d5e0ea;border-radius:17px;padding:26px}
 .ast-pod #be-a-guest{scroll-margin-top:120px}
 @media(max-width:840px){.ast-pod .pod-guest>.wrap{display:block;padding-block:36px}.ast-pod .pod-guest-card{margin-top:22px;padding:20px}}
+/* Link from an episode to its blog post (Neil, 2026-12-28). */
+.ast-pod .ep:has(.ep-read){flex-wrap:wrap}
+.ast-pod .ep-read{display:inline-flex;align-items:center;gap:6px;color:#bd2734;font-weight:700;font-size:.95rem;min-height:32px}
+.ast-pod .ep .ep-read{flex-basis:100%;position:relative;margin:-34px 0 12px;width:0;padding-left:calc(clamp(86px,7.7vw,108px) + 19px)}
+.ast-pod .latest-read{color:#fff;text-decoration:underline;text-underline-offset:4px;margin:14px 0 4px}
+@media(max-width:700px){.ast-pod .ep:has(.ep-read) .ep-target{position:relative}.ast-pod .ep .ep-read{padding-left:84px;margin-top:-12px}}
