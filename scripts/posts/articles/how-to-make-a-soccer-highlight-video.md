@@ -104,6 +104,19 @@ Prices below were checked on December 28, 2026, and they change often. We haven'
 | CapCut | Edits, and makes a label follow a player | Free to try |
 | Football Clipper | Turns wide clips into tall ones | Free to start |
 
+### Major tip: check the fine print before you pay
+
+The price on the front page may not be the full price. Before you buy a camera or sign up for any AI tool, look for these:
+
+- **The contract.** Is it month to month, or are you locked in for a year?
+- **Auto-renewal.** When will you be charged again, and how do you cancel?
+- **Extra fees.** Do you pay more for player clips, storage or downloads?
+- **Your video.** Can you download full games and clips, and do you keep them if you cancel?
+- **The camera.** Do you own it, or do you have to send it back?
+- **Privacy.** Who can see video of your child, and can the company use it?
+
+**Can't find the answer? Email the company and save the reply.** Do it before you pay, not after.
+
 ### Trace: for the parent who hates editing
 
 [Trace](https://traceup.com/pricing) says it finds and circles each player, then builds that player's own reel. The camera and tripod come with the plan.
