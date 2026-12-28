@@ -66,6 +66,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const redirected = new Set([
     "9-best-soccer-training-apps-for-players-and-coaches-2024",
     "9473-2",
+    "8974-2",
+    "help-bring-anytime-soccer-training-to-your-team-for-free",
     "7-best-soccer-coaching-apps",
     "5-best-soccer-rebounders-for-players-and-coaches-in-2025",
     // SEO check 2026-12-20: these 301 too

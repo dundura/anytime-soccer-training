@@ -134,8 +134,8 @@ const nextConfig: NextConfig = {
       { source: '/soccer-chasing-anytime-soccer-fun-games-series', destination: '/blog/4-fun-soccer-drills-games-to-keep-kids-engaged', permanent: true },
       { source: '/6-drills-to-improve-your-ball-control-dribbling-and-foot-skills', destination: '/blog/5-drills-to-improve-your-ball-control-dribbling-and-foot-skills', permanent: true },
       { source: '/figure-8-dribbling-ball-mastery-series', destination: '/blog/anytime-soccer-training-figure-8-dribbling-program', permanent: true },
-      { source: '/help-bring-anytime-soccer-training-to-your-team-for-free-:rest', destination: '/blog/help-bring-anytime-soccer-training-to-your-team-for-free', permanent: true },
-      { source: '/blog/help-bring-anytime-soccer-training-to-your-team-for-free-:rest', destination: '/blog/help-bring-anytime-soccer-training-to-your-team-for-free', permanent: true },
+      { source: '/help-bring-anytime-soccer-training-to-your-team-for-free-:rest', destination: '/team-demo-request-anytime-soccer-training', permanent: true },
+      { source: '/blog/help-bring-anytime-soccer-training-to-your-team-for-free-:rest', destination: '/team-demo-request-anytime-soccer-training', permanent: true },
       { source: '/blogs/:slug', destination: '/blog/:slug', permanent: true },
       { source: '/tag/:path*', destination: '/blog', permanent: true },
       { source: '/category/:path*', destination: '/blog', permanent: true },
@@ -176,6 +176,11 @@ const nextConfig: NextConfig = {
         destination: 'https://media.anytime-soccer.com/wp-admin/:path*',
         permanent: false,
       },
+      // Form-only posts hidden by Neil, 2026-12-28. Temporary so they can come back.
+      { source: '/blog/help-bring-anytime-soccer-training-to-your-team-for-free', destination: '/team-demo-request-anytime-soccer-training', permanent: false },
+      { source: '/help-bring-anytime-soccer-training-to-your-team-for-free', destination: '/team-demo-request-anytime-soccer-training', permanent: false },
+      { source: '/blog/8974-2', destination: '/getting-started', permanent: false },
+      { source: '/8974-2', destination: '/getting-started', permanent: false },
       // Exact-duplicate posts 301 to their full versions (Neil, 2026-12-20).
       { source: '/blog/the-hidden-problem-with-overcrowded-soccer-practices-2', destination: '/blog/the-hidden-problem-with-overcrowded-soccer-practices', permanent: true },
       { source: '/the-hidden-problem-with-overcrowded-soccer-practices-2', destination: '/blog/the-hidden-problem-with-overcrowded-soccer-practices', permanent: true },

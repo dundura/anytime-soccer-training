@@ -25,6 +25,8 @@ export const REDIRECTED_BLOG_SLUGS = new Set([
   '5-best-soccer-rebounders-for-players-and-coaches-in-2025',
   '9-best-soccer-training-apps-for-players-and-coaches-2024',
   '9473-2',
+  '8974-2',
+  'help-bring-anytime-soccer-training-to-your-team-for-free',
   '7-best-soccer-coaching-apps',
   'free-7-day-soccer-skills-challenge',
 ]);

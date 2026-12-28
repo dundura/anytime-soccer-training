@@ -16,6 +16,8 @@ const REDIRECTED = [
   '7-best-soccer-coaching-apps',
   '9-best-soccer-training-apps-for-players-and-coaches-2024',
   '9473-2',
+  '8974-2',
+  'help-bring-anytime-soccer-training-to-your-team-for-free',
   'best-youth-soccer-tournaments',
   'free-7-day-soccer-skills-challenge',
   'the-hidden-problem-with-overcrowded-soccer-practices-2',
