@@ -90,7 +90,7 @@ export default function BlogRedesign({ page }: { page: number }) {
           <div className="labelrow"><h2 className="heading" id="result-count">Search results</h2><button id="reset" type="button">Clear filters</button></div>
           <div className="cards" id="results"></div><p id="empty" hidden></p><button type="button" id="more">Show more articles</button>
         </section>
-        <section className="callout"><div><h2>Ready to practice?</h2><p>Pick a free training plan or find a drill for your player’s age.</p></div><Link className="join" href="/free-resource-hub">Explore free resources</Link></section>
+        <section className="callout"><img src="/images/blog/ready-to-practice.webp" alt="" width="1300" height="850" loading="lazy" decoding="async" /><div><h2>Ready to <em>practice?</em></h2><p>Pick a free training plan or find a drill for your player’s age.</p></div><Link className="join" href="/free-resource-hub">Explore free resources</Link></section>
       </div>
       <BlogBehavior cards={cards} />
     </div>
