@@ -56,7 +56,7 @@ export default function BlogRedesign({ page }: { page: number }) {
         <img className="banner" src="/blog2/blog-2172.webp" srcSet="/blog2/blog-1080.webp 1080w, /blog2/blog-2172.webp 2172w" sizes="(max-width:650px) 160vw, 100vw" alt="" width={2172} height={724} fetchPriority="high" />
         <div className="wrap intro">
           <h1>{page === 1 ? 'Youth Soccer Blog' : `Youth Soccer Blog: Page ${page}`}</h1>
-          <p>Drills for players, practice ideas for coaches and advice for soccer parents.</p>
+          <p>What nobody tells you about youth soccer.</p>
           <form id="search" role="search">
             <label className="sr" htmlFor="query">Search blog articles</label><IconSearch />
             <input type="search" id="query" autoComplete="off" placeholder={`Search all ${cards.length} articles`} />
