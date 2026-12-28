@@ -99,7 +99,7 @@ Prices below were checked on December 28, 2026, and they change often. We haven'
 | Trace | Films the game and makes a reel for each player | $300 a year, camera included |
 | XbotGo Falcon | Follows the game by itself | About $799, no subscription |
 | Veo | Films the full field, with player clips as an add-on | About $1,299 plus $999 a year, according to Trace |
-| Taka | Builds player highlights from full game video | Check the site |
+| Taka | Builds player highlights from full game video | Free for MLS NEXT players |
 | PlayerTrac | Follows one player in video you upload | Check the site |
 | CapCut | Edits, and makes a label follow a player | Free to try |
 | Football Clipper | Turns wide clips into tall ones | Free to start |
@@ -108,7 +108,7 @@ Prices below were checked on December 28, 2026, and they change often. We haven'
 
 The price on the front page may not be the full price. Before you buy a camera or sign up for any AI tool, look for these:
 
-- **Full game downloads.** Some plans don't let you download the full game. That's a big problem, because a coach who likes the highlights may ask for one.
+- **Full game downloads.** Some plans don't let you download the full game. I learned that the hard way. It's a big problem, because a coach who likes the highlights may ask for one.
 - **The contract.** Is it month to month, or are you locked in for a year?
 - **Auto-renewal.** When will you be charged again, and how do you cancel?
 - **Extra fees.** Do you pay more for player clips, storage or downloads?
@@ -139,6 +139,8 @@ These are usually team purchases. Veo says its [player clips add-on](https://sup
 ### Taka: for finding the clips fast
 
 [Taka](https://taka.io/help-center) takes full game video and builds highlights from it. I used Taka for the clips in the example reel below, and it was a major time saver.
+
+**Does your child play in MLS NEXT?** Then Taka comes free. [MLS NEXT says](https://www.mlssoccer.com/mlsnext/news/mls-next-and-taka-renew-partnership-to-advance-player-development) every player in its Homegrown and Academy Divisions gets premium access. Ask your club how to log in.
 
 **Tip:** let it find the plays, then choose the best ones yourself.
 
