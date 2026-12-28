@@ -6,7 +6,7 @@ date: Wed, 25 Nov 2026 11:00:00 +0000
 image: /images/blog/podcast-club-soccer-individual-development-promise.jpg
 excerpt: Club soccer often promises individual development. But what if a great coach still can't deliver it? Here is the simple math and what you can do.
 categories: Blog, Podcast, Parent Guide, At-Home Training
-youtube: 488o1gZ7nPk
+youtube: QcFyexx4RhE
 spotify: 3jHhlaTqVCnp7DbS5cm8Bc
 tags: the inside scoop, podcast, club soccer, individual development, team development, player development, parent trainer, at-home training
 ---

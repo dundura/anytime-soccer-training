@@ -6,7 +6,7 @@ date: Wed, 25 Nov 2026 12:00:00 +0000
 image: /images/blog/podcast-never-played-soccer-help-your-child-without-bad-habits.jpg
 excerpt: Never played soccer and scared of teaching your child the wrong thing? I had the same fear. Here is what you can do at home, and what to leave alone.
 categories: Blog, Podcast, Parent Guide, At-Home Training
-youtube: A9nqJDTUNJQ
+youtube: rK5vp0177o8
 spotify: 745F3tHhnq4KYh99SWNJAr
 tags: the inside scoop, podcast, parent trainer, never played soccer, bad habits, at-home training, weak foot, growth mindset
 ---
