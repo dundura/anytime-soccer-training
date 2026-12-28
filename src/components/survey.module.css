@@ -14,7 +14,7 @@
     linear-gradient(90deg, #0f3154 1%, rgba(15, 49, 84, 0.93) 29%, rgba(15, 49, 84, 0) 68%),
     url('/images/survey/survey-hero.webp') center top / cover;
   color: #fff;
-  padding: 16px max(7%, calc((100% - 1280px) / 2)) 92px;
+  padding: 38px max(7%, calc((100% - 1280px) / 2)) 104px;
 }
 /* Blog-thumbnail lettering: red bar, three heavy lines, red brush line (Neil 2026-12-28). */
 .page .hero .head {
@@ -288,12 +288,12 @@
 @media (max-width: 760px) {
   /* Phone: laid out like a blog thumbnail, words on the left and the players on the right. */
   .hero {
-    padding: 7vw 5% 62px;
+    padding: 10vw 5% 62px;
     min-height: 0;
     background:
-      linear-gradient(90deg, #0f3154 30%, rgba(15, 49, 84, 0.72) 52%, rgba(15, 49, 84, 0) 80%) top / 100% 70vw no-repeat,
-      linear-gradient(rgba(15, 49, 84, 0) 74%, #0f3154 100%) top / 100% 70vw no-repeat,
-      url('/images/survey/survey-hero.webp') right -4vw top / auto 70vw no-repeat,
+      linear-gradient(90deg, #0f3154 30%, rgba(15, 49, 84, 0.72) 52%, rgba(15, 49, 84, 0) 80%) top / 100% 73vw no-repeat,
+      linear-gradient(rgba(15, 49, 84, 0) 74%, #0f3154 100%) top / 100% 73vw no-repeat,
+      url('/images/survey/survey-hero.webp') right -4vw top / auto 73vw no-repeat,
       #0f3154;
   }
   .tag {
