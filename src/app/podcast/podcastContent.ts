@@ -84,7 +84,7 @@ export function renderTop(episodes: PodEpisode[]) {
     <h2 class="sr" id="pod-results-label">Recent episodes</h2>
     <div id="match-count" role="status" hidden></div>
     <div id="pod-themes" hidden>${groups}</div>
-    <div id="pod-theme-head" hidden><button type="button" id="theme-back">${svg('back', 18)}Back</button><h3></h3></div>
+    <div id="pod-theme-head" hidden><button type="button" id="theme-back">${svg('back', 18)}Back</button><div class="theme-bar"><h3></h3><label class="theme-sort">Sort <select id="theme-sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="short">Shortest</option><option value="long">Longest</option></select></label></div></div>
     <div id="pod-rows">${episodes.slice(1, 7).map((entry, i) => row(entry, i + 1)).join('')}</div>
     <div id="pod-empty" hidden><p></p><button type="button">Browse episodes</button></div>
     <a id="pod-more" href="${SPOTIFY}">Show more episodes ${svg('down', 17)}</a>

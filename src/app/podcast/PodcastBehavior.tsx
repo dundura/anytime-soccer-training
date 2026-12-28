@@ -20,7 +20,7 @@ export default function PodcastBehavior() {
     const dock = $('#pod-dock'), mainPlay = $('.head-player .pod-play'), dockPlay = $<HTMLAnchorElement>('#dock-play'),
       scrub = $<HTMLInputElement>('#dock-scrub'), wave = $<HTMLInputElement>('#featured-scrub');
     const key = 'ast.podcast.saved.v1';
-    let current = -1, rate = 1, view = 'recent', theme = '', limit = 6, seenHero = true, showPlayer = false, hasError = false, loading = false;
+    let current = -1, rate = 1, view = 'recent', theme = '', sort = 'new', limit = 6, seenHero = true, showPlayer = false, hasError = false, loading = false;
     let saved = new Set<string>();
     try {
       const ids = JSON.parse(localStorage.getItem(key) || '[]');
@@ -40,13 +40,20 @@ export default function PodcastBehavior() {
       button.title = (on ? 'Unsave' : 'Save') + ' latest episode';
       button.setAttribute('aria-label', button.title);
     }
+    // Episodes are listed newest first, so the index is the date order.
+    const sorters: Record<string, (a: number, b: number) => number> = {
+      new: (a, b) => a - b,
+      old: (a, b) => b - a,
+      short: (a, b) => episodes[a].duration - episodes[b].duration || a - b,
+      long: (a, b) => episodes[b].duration - episodes[a].duration || a - b,
+    };
     function draw() {
       latestSave();
       const words = normalize(query.value).split(' ').filter(Boolean);
       const searching = !!words.length;
       const open = view === 'themes' ? themes.find(t => t.slug === theme) : undefined;
       const grid = view === 'themes' && !open;
-      let ids = open ? open.ids : view === 'saved' ? catalog.filter(i => saved.has(episodes[i].id)) : searching ? catalog : catalog.slice(1);
+      let ids = open ? [...open.ids].sort(sorters[sort]) : view === 'saved' ? catalog.filter(i => saved.has(episodes[i].id)) : searching ? catalog : catalog.slice(1);
       if (searching) ids = ids.filter(i => match(library[i], words));
       let total = ids.length;
       if (grid) {
@@ -181,6 +188,7 @@ export default function PodcastBehavior() {
       const from = theme; openTheme('');
       all('.pod-theme').find(el => el.dataset.theme === from)?.focus();
     });
+    on($('#theme-sort'), 'change', () => { sort = $<HTMLSelectElement>('#theme-sort').value; limit = 6; draw(); });
     on(query, 'input', () => { limit = 6; draw(); });
     on($('#reset-search'), 'click', () => { query.value = ''; limit = 6; draw(); query.focus(); });
     on($('#pod-empty button'), 'click', () => { changeView('recent'); query.focus(); });

@@ -79,6 +79,9 @@
 :where(.ast-pod) .pod-theme svg{flex:none;color:var(--red)}
 :where(.ast-pod) #pod-theme-head{padding-top:18px}
 :where(.ast-pod) #theme-back{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:700;color:var(--navy)}
+:where(.ast-pod) .theme-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+:where(.ast-pod) .theme-sort{display:inline-flex;align-items:center;gap:8px;font-size:1rem;font-weight:700;color:var(--navy)}
+:where(.ast-pod) .theme-sort select{min-height:44px;padding:0 10px;border:1px solid #c9d3de;border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-weight:600;cursor:pointer}
 :where(.ast-pod) #pod-theme-head h3{font-size:1.5rem;letter-spacing:-.025em;line-height:1.2;color:var(--navy);margin-top:2px}
 :where(.ast-pod) .pod-library{scroll-margin-top:84px}
 :where(.ast-pod) .ep{position:relative;gap:6px;border-bottom:1px solid var(--line)}
