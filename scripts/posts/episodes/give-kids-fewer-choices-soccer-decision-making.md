@@ -7,6 +7,7 @@ image: /images/blog/podcast-give-kids-fewer-choices-soccer-decision-making.jpg
 excerpt: Your child gets the ball and freezes. Too many choices? See how one small rule in a small game can help young players make better decisions.
 categories: Blog, Podcast, Parent Guide, Coaching
 spotify: 5Imv8f8SiUa70Dhhv58diy
+youtube: tgs8swSTwjQ
 tags: the inside scoop, podcast, decision making, small-sided games, constraints, soccer iq, dribbling
 ---
 > Your child gets the ball. Five choices. One second. What happens?

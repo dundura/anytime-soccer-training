@@ -7,6 +7,7 @@ image: /images/blog/podcast-youth-soccer-coach-team-cant-connect-passes.jpg
 excerpt: Your child's coach sounds great. But the team can't connect passes. Should you worry? Here is what you can count and film to find out for yourself.
 categories: Blog, Podcast, Parent Guide, Coaching
 spotify: 0p9GlzSSi7w2uM8hv7djD3
+youtube: 6MKsgCOakG4
 tags: the inside scoop, podcast, passing, coaching quality, player development, youth soccer clubs
 ---
 > The coach says all the right things. But the team can't string three passes together. Is that a warning sign?
