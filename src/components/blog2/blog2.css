@@ -15,3 +15,6 @@
 
 /* Neil 2026-12-28: blog title on one line on phones. */
 @media(max-width:740px){.ast-blog .hero .intro h1{max-width:none;white-space:nowrap;font-size:clamp(1.3rem,6.6vw,2.6rem)}}
+/* Neil 2026-12-28: phones show the whole thumbnail (its words) with the full title under it. */
+@media(max-width:740px){.ast-blog .lead .article-link,.ast-blog .compact .article-link{flex-direction:column;align-items:stretch;gap:0;padding:0}.ast-blog .lead img,.ast-blog .compact img,.ast-blog .lead:nth-child(n) img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%;border-radius:0}.ast-blog .lead .copy,.ast-blog .compact .copy{padding:13px 15px 15px}.ast-blog .lead h3,.ast-blog .compact h3{font-size:1.12rem;display:block;overflow:visible;-webkit-line-clamp:unset;line-clamp:unset;padding-right:0}.ast-blog .save,.ast-blog .compact .save{top:9px;right:9px;background:white;color:var(--navy);box-shadow:0 2px 12px #102e5026}.ast-blog .save[aria-pressed=true],.ast-blog .compact .save[aria-pressed=true]{color:var(--red)}}
+@media(min-width:741px){.ast-blog .compact img{width:clamp(190px,17vw,215px);height:auto;aspect-ratio:16/9;object-position:50% 50%;flex:none}}
