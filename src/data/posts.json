@@ -40,7 +40,7 @@
       "age groups 2026-27",
       "soccer parents"
     ],
-    "featuredImage": "https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/blog/moving-to-america-youth-soccer-guide/moving-to-america-hero.jpg",
+    "featuredImage": "/images/blog/thumbs/moving-to-america.jpg",
     "thumbnailId": "",
     "isBasedOn": "https://myguestplayers.com/blog/moving-to-america-youth-soccer-guide",
     "id": "100054"
@@ -62,7 +62,7 @@
       "soccer scholarships Canada",
       "player development"
     ],
-    "featuredImage": "https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/blog/college-soccer-in-canada-2026-27/college-soccer-in-canada.jpg",
+    "featuredImage": "/images/blog/thumbs/college-soccer-canada.jpg",
     "thumbnailId": "",
     "isBasedOn": "https://myguestplayers.com/blog/college-soccer-in-canada-2026-27",
     "id": "100053"
@@ -86,7 +86,7 @@
       "college soccer recruiting",
       "soccer parent"
     ],
-    "featuredImage": "https://myguestplayers.com/blog-club-soccer/club-soccer-hero.jpg",
+    "featuredImage": "/images/blog/thumbs/college-club-soccer.jpg",
     "thumbnailId": "",
     "isBasedOn": "https://myguestplayers.com/blog/college-club-soccer-guide-2026-27",
     "id": "100052"
@@ -109,7 +109,7 @@
       "youth soccer leagues",
       "player development"
     ],
-    "featuredImage": "https://myguestplayers.com/blog-npl/n1-hero-v1.jpg",
+    "featuredImage": "/images/blog/thumbs/npl-is-gone.jpg",
     "thumbnailId": "",
     "isBasedOn": "https://myguestplayers.com/blog/npl-soccer-leagues-clubs-2026-27",
     "id": "100051"
@@ -134,7 +134,7 @@
       "youth soccer",
       "parents"
     ],
-    "featuredImage": "/images/blog/girls-playing-on-boys-soccer-teams-hero.jpg",
+    "featuredImage": "/images/blog/thumbs/girls-on-boys-teams.jpg",
     "thumbnailId": "",
     "id": 100050
   },
@@ -158,7 +158,7 @@
       "youth soccer",
       "parents"
     ],
-    "featuredImage": "/images/blog/what-is-odp-soccer-hero.jpg",
+    "featuredImage": "/images/blog/thumbs/odp-soccer.jpg",
     "thumbnailId": "",
     "id": 100049
   },
@@ -182,7 +182,7 @@
       "club soccer",
       "parents"
     ],
-    "featuredImage": "/images/blog/high-school-soccer-vs-club-soccer-recruiting-hero.jpg",
+    "featuredImage": "/images/blog/thumbs/high-school-vs-club.jpg",
     "thumbnailId": "",
     "id": 100048
   },
