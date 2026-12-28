@@ -35,7 +35,7 @@ export type ResourceLandingProps = {
   form?: ReactNode;
   /** Redesigned look (EbookLanding): 1600x720 hero photo, navy on the left for the headline. */
   heroImage?: string;
-  /** Logo in a white pill above the headline (e.g. YouTube on the drills library). */
+  /** Logo in a white pill, bottom right of the hero (e.g. YouTube on the drills library). */
   heroLogo?: { src: string; alt: string };
   /** Desktop headline box width, when a long headline needs a little more room (default 72%). */
   heroTextWidth?: string;

@@ -42,13 +42,11 @@ export default function EbookLanding(p: ResourceLandingProps & { noGear?: boolea
       {/* Same container as the site header (Header.tsx), so the hero and cards line up with the nav. */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <link rel="preload" as="image" href={p.heroImage} fetchPriority="high" />
-      <section className="ebook-hero" style={heroStyle}>
-        <div className="ebook-hero-words">
-          {p.heroLogo && <span className="ebook-hero-logo"><img src={p.heroLogo.src} alt={p.heroLogo.alt} /></span>}
-          <h1 className={anton.className}>
-            <Line text={words} red={p.red} />
-          </h1>
-        </div>
+      <section className={p.heroLogo ? 'ebook-hero has-logo' : 'ebook-hero'} style={heroStyle}>
+        <h1 className={anton.className}>
+          <Line text={words} red={p.red} />
+        </h1>
+        {p.heroLogo && <span className="ebook-hero-logo"><img src={p.heroLogo.src} alt={p.heroLogo.alt} /></span>}
       </section>
 
       <div className="ebook-main">
