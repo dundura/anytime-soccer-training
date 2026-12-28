@@ -16,34 +16,45 @@
   color: #fff;
   padding: 16px max(7%, calc((100% - 1280px) / 2)) 92px;
 }
-.tag {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 20px;
-  letter-spacing: 2.2px;
-  font-weight: 700;
+/* Blog-thumbnail lettering: red bar, three heavy lines, red brush line (Neil 2026-12-28). */
+.page .hero .head {
+  margin: 0;
+  transform: none; /* the sitewide headline slant is for Anton only */
+  max-width: none;
+  font-weight: 400;
+  color: #fff;
   text-transform: uppercase;
 }
-.tag::before {
-  content: '';
-  width: 52px;
-  height: 6px;
-  background: #dc373e;
+.tag {
+  display: table;
+  padding: 7px 16px 8px;
+  background: #e30613;
+  font-family: var(--font-slab), Rockwell, serif !important; /* beats the sitewide h1 rule */
+  font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
 }
 .title {
-  font-family: var(--font-anton), Impact, sans-serif;
-  font-weight: 400;
-  font-size: clamp(44px, 4.7vw, 66px); /* ChatGPT design size (Neil 2026-12-25) */
-  line-height: 1.02;
-  letter-spacing: 0.01em;
-  max-width: min(9.2em, 62vw); /* three lines like the ChatGPT design */
-  text-transform: uppercase;
-  margin: 20px 0 18px;
-  color: #fff;
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-slab), Rockwell, serif !important; /* beats the sitewide h1 rule */
+  font-size: clamp(52px, 6.3vw, 90px);
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+  text-shadow: 0 3px 14px rgba(3, 14, 28, 0.55);
+}
+.title span {
+  display: block;
+  white-space: nowrap;
+}
+.brush {
+  display: block;
+  width: min(560px, 44vw);
+  height: 20px;
+  margin: 8px 0 14px -6px;
 }
 .lede {
-  max-width: 640px;
+  max-width: 600px;
   margin: 0;
   font-size: 20px;
   line-height: 1.5;
@@ -275,40 +286,39 @@
 }
 
 @media (max-width: 760px) {
+  /* Phone: laid out like a blog thumbnail, words on the left and the players on the right. */
   .hero {
-    padding: 25px 5% 0;
-    background: #0f3154;
+    padding: 7vw 5% 62px;
     min-height: 0;
-  }
-  .hero::after {
-    display: block;
-    content: '';
-    margin: 0 -5.56%;
-    height: clamp(220px, 61vw, 340px);
     background:
-      linear-gradient(#0f3154, transparent 12%),
-      url('/images/survey/survey-hero.webp') 91% 45% / cover;
+      linear-gradient(90deg, #0f3154 30%, rgba(15, 49, 84, 0.72) 52%, rgba(15, 49, 84, 0) 80%) top / 100% 70vw no-repeat,
+      linear-gradient(rgba(15, 49, 84, 0) 74%, #0f3154 100%) top / 100% 70vw no-repeat,
+      url('/images/survey/survey-hero.webp') right -4vw top / auto 70vw no-repeat,
+      #0f3154;
   }
   .tag {
-    font-size: 16px;
-    letter-spacing: 1.6px;
+    font-size: 4.3vw;
+    padding: 5px 10px 6px;
   }
   .progressLine {
     font-size: 10px;
   }
   .title {
-    font-size: clamp(42px, 12.8vw, 50px);
-    line-height: 1.1;
-    max-width: none;
-    margin: 20px 0 14px;
+    font-size: 10.4vw;
+    margin-top: 10px;
+  }
+  .brush {
+    width: 60vw;
+    height: 14px;
+    margin: 6px 0 8vw -4px;
   }
   .lede {
-    font-size: 21px;
+    font-size: 18px;
     line-height: 1.5;
     max-width: none;
   }
   .wrap {
-    margin-top: -224px;
+    margin-top: -40px;
     padding-bottom: 12px;
   }
   .card {

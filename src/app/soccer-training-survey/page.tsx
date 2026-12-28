@@ -1,9 +1,11 @@
 import SurveyForm from '@/components/SurveyForm';
 import type { Metadata } from 'next';
-import { Anton, Inter } from 'next/font/google';
+import { Alfa_Slab_One, Anton, Inter } from 'next/font/google';
 import styles from '@/components/survey.module.css';
 
 const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--font-anton', display: 'swap' });
+// Same heavy block lettering as the blog thumbnails (Neil 2026-12-28).
+const slab = Alfa_Slab_One({ weight: '400', subsets: ['latin'], variable: '--font-slab', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-inter', display: 'swap' });
 
 export const metadata: Metadata = {
@@ -22,14 +24,19 @@ export const metadata: Metadata = {
 
 export default function SurveyPage() {
   return (
-    <main className={`${anton.variable} ${inter.variable} ${styles.page}`}>
+    <main className={`${anton.variable} ${inter.variable} ${slab.variable} ${styles.page}`}>
       <section className={styles.hero}>
-        <div className={styles.tag}>Free training report.</div>
-        <h1 className={styles.title}>
-          See how your child compares to the world&rsquo;s top academies.
+        <h1 className={styles.head}>
+          <span className={styles.tag}>Free training report</span>{' '}
+          <span className={styles.title}>
+            <span>How does</span> <span>your child</span> <span>compare?</span>
+          </span>
         </h1>
+        <svg className={styles.brush} viewBox="0 0 600 26" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M4 17C120 7 330 3 596 5c-90 2-170 5-236 9 60-1 110 0 150 2-140-2-330 0-470 8 20-4 46-7 74-9-40 1-76 2-110 2z" fill="#e30613" />
+        </svg>
         <p className={styles.lede}>
-          Enter your child&rsquo;s weekly hours. We&rsquo;ll email you a free PDF that compares their routine by age and activity with MLS NEXT, ECNL and Manchester City Academy.
+          See your child&rsquo;s weekly hours next to MLS NEXT, ECNL and Manchester City Academy. We&rsquo;ll email you a free PDF.
         </p>
       </section>
       <SurveyForm />
