@@ -6,6 +6,7 @@ date: Fri, 11 Dec 2026 12:00:00 +0000
 image: /images/blog/podcast-thomas-dooley-11th-division-to-usmnt-captain.jpg
 excerpt: At 19, Thomas Dooley was in the lowest division in Germany. Then a man he had just met asked him one question. Six months later, everything was different.
 categories: Blog, Podcast, Parent Guide
+youtube: tlRMnDvdPB4
 spotify: 5YEg16TrV7thwnFpzdLxSO
 tags: the inside scoop, podcast, thomas dooley, usmnt captain, how to become a professional soccer player, soccer mentality, youth soccer in germany, soccer parents
 ---

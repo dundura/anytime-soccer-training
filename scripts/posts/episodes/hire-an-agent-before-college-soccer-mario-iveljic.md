@@ -6,6 +6,7 @@ date: Thu, 26 Nov 2026 12:00:00 +0000
 image: /images/blog/podcast-hire-an-agent-before-college-soccer-mario-iveljic.jpg
 excerpt: It used to be the move that could end a college career before it began. An agent and attorney explains college soccer recruiting and the new agent rule.
 categories: Blog, Podcast, College Soccer, Parent Guide
+youtube: THnSfC_4IvE
 spotify: 7MPTBUVoSMaoEPbwRgB8sO
 tags: the inside scoop, podcast, college soccer recruiting, soccer agent, ncaa eligibility, nil, training compensation, mario iveljic
 ---

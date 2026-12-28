@@ -6,6 +6,7 @@ date: Sun, 06 Dec 2026 12:00:00 +0000
 image: /images/blog/podcast-what-separates-soccer-players-who-make-it.jpg
 excerpt: Two players have the same touch and the same coach. One makes it and one doesn't. Former USMNT player Thomas Dooley says most kids never train the reason.
 categories: Blog, Podcast, Parent Guide
+youtube: TzwYihATLYE
 spotify: 1zJ0TQUvFDNjuTwz0TKe4H
 tags: the inside scoop, podcast, thomas dooley, golden age of soccer, soccer mentality, playing soccer abroad, soccer training by age, soccer parents
 ---

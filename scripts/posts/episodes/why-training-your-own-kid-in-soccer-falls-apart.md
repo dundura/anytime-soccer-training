@@ -6,6 +6,7 @@ date: Wed, 16 Dec 2026 12:00:00 +0000
 image: /images/blog/podcast-why-training-your-own-kid-in-soccer-falls-apart.jpg
 excerpt: You mean well. Your child loves soccer. So why does the backyard session end in a fight? The cause is easy to miss, and you can change it today.
 categories: Blog, Podcast, Parent Guide, At-Home Training
+youtube: B8_hHLgzRp0
 spotify: 3vn83FSr0G4Yq0jyqm8Ye7
 tags: the inside scoop, podcast, parent trainer, training your own kid, weak foot, juggling, growth mindset, at-home training
 ---

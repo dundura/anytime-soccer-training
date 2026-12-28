@@ -6,6 +6,7 @@ date: Tue, 01 Dec 2026 12:00:00 +0000
 image: /images/blog/podcast-is-your-soccer-club-too-small-kai-velmer.jpg
 excerpt: Your child is happy, but the club can't get into the "right" league. Should you leave? A youth soccer league director shares his honest take.
 categories: Blog, Podcast, Parent Guide
+youtube: zf58TbvEhQI
 spotify: 55bwOln3BPzo4NvLNdTVjL
 tags: the inside scoop, podcast, club soccer, youth soccer leagues, national 1 league, n1, ecnl, mls next, id camps, kai velmer
 ---

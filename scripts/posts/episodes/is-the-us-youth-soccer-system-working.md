@@ -6,6 +6,7 @@ date: Mon, 30 Nov 2026 12:00:00 +0000
 image: /images/blog/podcast-is-the-us-youth-soccer-system-working.jpg
 excerpt: I asked a youth soccer director one true or false question and told him to get ready for hate mail. His answer could change how you pick your next club.
 categories: Blog, Podcast, Parent Guide
+youtube: lMt8QPJG9hs
 spotify: 0X2OmqviRSMSAi88M6Ws6a
 tags: the inside scoop, podcast, us youth soccer system, kai velmer, choosing a soccer club, best youth soccer league, club soccer cost, n1 league
 ---

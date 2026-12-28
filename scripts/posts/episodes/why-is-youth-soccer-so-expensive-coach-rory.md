@@ -6,6 +6,7 @@ date: Wed, 02 Dec 2026 12:00:00 +0000
 image: /images/blog/podcast-why-is-youth-soccer-so-expensive-coach-rory.jpg
 excerpt: Why is youth soccer so expensive in the US? Coach Rory follows the money and finds a problem that sits far above your club director.
 categories: Blog, Podcast, Parent Guide
+youtube: ZApV_fI3byE
 spotify: 2Q90aIwEm5BvqRoLSabJiK
 tags: the inside scoop, podcast, youth soccer costs, pay to play, club soccer, promotion and relegation, coach rory
 ---

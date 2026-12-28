@@ -6,6 +6,7 @@ date: Fri, 18 Dec 2026 12:00:00 +0000
 image: /images/blog/podcast-race-in-youth-soccer-juan-martinez.jpg
 excerpt: A young player got in the car and asked her dad, "why do they hate us so much?" He runs the club. Here is what he told her, and what he asks of you.
 categories: Blog, Podcast, Parent Guide
+youtube: xqXFyyVbtvY
 spotify: 0mDdapD8J0nYbQFOaRv10n
 tags: the inside scoop, podcast, race in youth soccer, hispanic players, juan martinez, soccer parents, sideline behavior, club culture
 ---
