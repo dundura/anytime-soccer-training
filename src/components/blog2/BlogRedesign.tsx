@@ -24,17 +24,14 @@ function Card({ a, featured }: { a: BlogCard; featured: boolean }) {
   );
 }
 
+// Neil 2026-12-28: simple Back and Next only, no page numbers.
 function Pagination({ page, total }: { page: number; total: number }) {
-  const nums = new Set([1, total, page - 1, page, page + 1].filter((n) => n >= 1 && n <= total));
-  const list = [...nums].sort((a, b) => a - b);
-  const out: React.ReactNode[] = [];
-  list.forEach((n, i) => {
-    if (i > 0 && n - list[i - 1] > 1) out.push(<span key={`gap${n}`} className="gap">…</span>);
-    out.push(n === page
-      ? <span key={n} aria-current="page">{n}</span>
-      : <a key={n} href={`${blogPageHref(n)}#browse`} aria-label={`Page ${n}`}>{n}</a>);
-  });
-  return <nav className="pagination" aria-label="Blog pages">{out}</nav>;
+  return (
+    <nav className="pagination" aria-label="Blog pages">
+      {page > 1 && <a rel="prev" href={`${blogPageHref(page - 1)}#browse`}>Back</a>}
+      {page < total && <a rel="next" className="next" href={`${blogPageHref(page + 1)}#browse`}>Next</a>}
+    </nav>
+  );
 }
 
 export default function BlogRedesign({ page }: { page: number }) {
