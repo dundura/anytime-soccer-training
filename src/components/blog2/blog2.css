@@ -12,3 +12,6 @@
 .ast-blog .lead h3{font-size:1.35rem;line-height:1.2}
 .ast-blog .compact h3{font-size:1.05rem;line-height:1.25}
 .ast-blog .article-link:hover .post h3,.ast-blog .post .article-link:hover h3{color:#dc373e}
+
+/* Neil 2026-12-28: blog title on one line on phones. */
+@media(max-width:740px){.ast-blog .hero .intro h1{max-width:none;white-space:nowrap;font-size:clamp(1.3rem,6.6vw,2.6rem)}}
