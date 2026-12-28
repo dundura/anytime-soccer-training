@@ -167,6 +167,8 @@ export default function HomePage() {
           <div className="label">At-home training</div>
           <div className="plan-head">
             <h2 id="plan-title">Get your free <em>training plan.</em></h2>
+            {/* Phones only: fills the space beside the heading (Neil 2026-12-28). */}
+            <img className="plan-photo" src="/ast-home/v2/plan-backyard.webp" alt="" width={440} height={479} loading="lazy" decoding="async" />
             <Link className="btn" href="/free-soccer-drills-for-kids">Get the free training plan</Link>
           </div>
           <SkillPicker />

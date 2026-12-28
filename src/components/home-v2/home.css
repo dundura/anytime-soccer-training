@@ -60,6 +60,7 @@
 .ast-hp .strip .go{margin-left:auto;white-space:nowrap}
 
 /* training plan skill picker */
+.ast-hp .plan-photo{display:none}
 .ast-hp .plan-head{display:flex;align-items:center;justify-content:space-between;gap:24px 40px}
 .ast-hp .plan-head .btn{margin-top:0;flex:none;white-space:nowrap}
 .ast-hp .training{display:grid;grid-template-columns:30% 1fr;gap:4%;margin:38px 0 20px}
@@ -194,7 +195,9 @@ body:has(.ast-hp dialog[open]){overflow:hidden}
   .ast-hp .training{margin:22px 0 0;gap:16px}
   .ast-hp #plan h2 em{display:block}
   .ast-hp #plan h2{font-size:min(8.8vw,48px)}
-  .ast-hp .plan-head{display:block}
+  .ast-hp .plan-head{display:grid;grid-template-columns:1fr 34vw;align-items:end;gap:0 12px}
+  .ast-hp .plan-photo{display:block;width:100%;height:auto;margin-top:-32px;border-radius:12px}
+  .ast-hp .plan-head .btn{grid-column:1/-1}
   .ast-hp .plan-head .btn{margin-top:18px}
   .ast-hp .tabs{display:flex;flex-wrap:wrap;gap:7px}
   .ast-hp .tabs button{font-size:13px;padding:10px 11px;border-radius:6px}
