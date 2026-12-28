@@ -1,0 +1,47 @@
+/* Team demo hero in the blog thumbnail style, like the survey page (Neil 2026-12-28).
+   Headline, red bar, brush line and lede styles come from survey.module.css.
+   Fixed height on computers, so the photo width (height x 960/570) and its fade always line up. */
+.hero.hero {
+  --photo: 842px;
+  box-sizing: border-box;
+  min-height: 500px;
+  height: 500px;
+  padding-bottom: 0;
+  background:
+    linear-gradient(90deg, rgba(15, 49, 84, 0) calc(100% - var(--photo) - 1px), #0f3154 calc(100% - var(--photo)), rgba(15, 49, 84, 0) calc(100% - var(--photo) + 210px)),
+    url('/images/team-demo/team-demo-hero.webp') right top / var(--photo) 100% no-repeat,
+    #0f3154;
+}
+.photo {
+  display: none;
+}
+@media (min-width: 1001px) and (max-width: 1279px) {
+  .hero.hero {
+    --photo: 657px;
+    min-height: 390px;
+    height: 390px;
+  }
+  .hero.hero h1 > span:last-child {
+    font-size: 4.5vw;
+  }
+  .hero.hero p {
+    max-width: 370px;
+    font-size: 18px;
+  }
+}
+@media (max-width: 1000px) {
+  .hero.hero {
+    min-height: 0;
+    height: auto;
+    padding: 0 5% 32px;
+    background: #0f3154;
+  }
+  .photo {
+    display: block;
+    height: clamp(200px, 52vw, 420px);
+    margin: 0 -5.6%;
+    background:
+      linear-gradient(rgba(15, 49, 84, 0) 62%, #0f3154 100%),
+      url('/images/team-demo/team-demo-hero.webp') 72% 40% / cover no-repeat;
+  }
+}

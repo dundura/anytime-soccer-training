@@ -1,5 +1,11 @@
 import type { Metadata } from 'next';
+import { Alfa_Slab_One, Inter } from 'next/font/google';
 import DemoRequestForm from '@/components/DemoRequestForm';
+import survey from '@/components/survey.module.css';
+import hero from './demo-hero.module.css';
+
+const slab = Alfa_Slab_One({ weight: '400', subsets: ['latin'], variable: '--font-slab', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-inter', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Request a Team Demo',
@@ -13,22 +19,30 @@ const BENEFITS = [
   { title: '5,000+ training videos' },
 ];
 
-// Same one-screen layout as the Training Plan page (/free-soccer-drills-for-kids):
-// light background, centered headline, white form card on the right (first on
+// Blog-thumbnail-style hero on top (Neil 2026-12-28), then the same layout as the Training Plan page (/free-soccer-drills-for-kids):
+// light background, white form card on the right (first on
 // phones), white info cards on the left. Copy is the page's existing copy.
 export default function TeamDemoPage() {
   return (
     <div className="bg-gray-50">
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 lg:py-8">
-        <div className="text-center mb-6 lg:mb-8">
-          <h1 className="text-3xl md:text-5xl font-black text-navy leading-tight">
-            Training homework for <span className="text-red">the entire season</span>
+      <div className={`${slab.variable} ${inter.variable} ${survey.page}`}>
+        <section className={`${survey.hero} ${hero.hero}`}>
+          <div className={hero.photo} role="img" aria-label="A coach showing his team the plan on a tablet" />
+          <h1 className={survey.head}>
+            <span className={survey.tag}>Free team demo</span>{' '}
+            <span className={survey.title}>
+              <span>Who trained</span> <span>at home</span> <span>this week?</span>
+            </span>
           </h1>
-          <p className="text-gray-600 text-lg md:text-xl mt-3 max-w-3xl mx-auto">
-            Give the whole team the same plan or give each player their own homework.
+          <svg className={survey.brush} viewBox="0 0 600 26" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 17C120 7 330 3 596 5c-90 2-170 5-236 9 60-1 110 0 150 2-140-2-330 0-470 8 20-4 46-7 74-9-40 1-76 2-110 2z" fill="#e30613" />
+          </svg>
+          <p className={survey.lede}>
+            Give your team training homework for the entire season. See who did the work.
           </p>
-        </div>
-
+        </section>
+      </div>
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 lg:py-8">
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
           {/* Form: first on phones, right on desktop */}
           <div className="order-1 lg:order-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
