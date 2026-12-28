@@ -256,11 +256,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <nav className="ast-contents" aria-label="Table of contents">
                 <b>In this article</b>
                 <ol>
-                  {toc.length ? toc.map(({ id, text }) => (
-                    <li key={id}><a href={`#${id}`}>{text}</a></li>
+                  {toc.length ? toc.map(({ id, text, num }) => (
+                    <li key={id}><a href={`#${id}`} data-num={num}>{text}</a></li>
                   )) : (
                     // No headings in the post: one link to the article itself (flagged for headings).
-                    <li><a href="#article-story">{meta?.short || title}</a></li>
+                    <li><a href="#article-story" data-num="01">{meta?.short || title}</a></li>
                   )}
                 </ol>
               </nav>

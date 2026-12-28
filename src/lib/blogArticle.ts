@@ -4,7 +4,8 @@
  * so the copy, links and embeds of every post stay exactly as they were.
  */
 
-export type TocItem = { id: string; text: string };
+/** `num` is the two-digit label shown next to the heading; empty when the heading has none. */
+export type TocItem = { id: string; text: string; num: string };
 
 // Same slug rule as the old template, so existing #bookmarks keep working.
 function slugify(text: string): string {
@@ -13,33 +14,43 @@ function slugify(text: string): string {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
+// A post's own number box sitting right before a heading: <div style="...">3</div><h2>.
+const OWN_BADGE = /<(div|span|p)\b[^>]*>\s*0?(\d{1,2})\s*<\/\1>\s*(?=<h2\b)/gi;
+
 /**
  * Gives every editorial H2 a stable id (the same ids the old template made, so old
  * #bookmarks still work) and a horizontal 01, 02, 03 badge, and returns the list for the
  * table of contents. A post with no H2s falls back to its H3s. A leading "1. " is dropped from the visible
- * heading, so a listicle doesn't read "01 1. Weekly Plans".
+ * heading, so a listicle doesn't read "01 1. Weekly Plans". Number boxes the post drew itself
+ * are dropped so no heading shows two numbers. When those boxes don't line up with the section
+ * count (a top 10 whose intro is also an H2), the post's own numbers are the ones shown.
  */
-export function numberSections(html: string): { toc: TocItem[]; html: string; level: 2 | 3 | 0 } {
+export function numberSections(source: string): { toc: TocItem[]; html: string; level: 2 | 3 | 0 } {
+  const html = source.replace(OWN_BADGE, (_m, _tag, num: string) => `<!--own:${num}-->`);
   const hasH2 = /<h2[^>]*>[\s\S]*?\S[\s\S]*?<\/h2>/i.test(html.replace(/<h2[^>]*data-toc-skip[^>]*>[\s\S]*?<\/h2>/gi, ''));
   const level: 2 | 3 = hasH2 ? 2 : 3;
   const toc: TocItem[] = [];
   const used = new Map<string, number>();
-  const re = new RegExp(`<h${level}([^>]*)>([\\s\\S]*?)<\\/h${level}>`, 'gi');
-  const out = html.replace(re, (match, attrs: string, inner: string) => {
+  const re = new RegExp(`(?:<!--own:(\\d+)-->)?<h${level}([^>]*)>([\\s\\S]*?)<\\/h${level}>`, 'gi');
+  const isSection = (attrs: string, inner: string) => !!inner.replace(/<[^>]+>/g, '').trim() && !/\bdata-toc-skip\b/.test(attrs);
+  const own = [...html.matchAll(re)].filter((m) => isSection(m[2], m[3])).map((m) => (m[1] ? Number(m[1]) : 0));
+  const useOwn = own.some((num, i) => num > 0 && num !== i + 1);
+  const out = html.replace(re, (match, _own: string | undefined, attrs: string, inner: string) => {
     const raw = inner.replace(/<[^>]+>/g, '').trim();
-    if (!raw || /\bdata-toc-skip\b/.test(attrs)) return match;
+    if (!isSection(attrs, inner)) return match;
     const n = toc.length + 1;
+    const num = useOwn ? (own[n - 1] ? pad(own[n - 1]) : '') : pad(n);
     const lead = raw.match(/^(\d+)[.):]\s*/);
     const text = raw.replace(/^\d+\.\s*/, '');
     // The generated id goes first (the browser uses the first id), exactly as before.
     let id = slugify(text) || `section-${n}`;
     if (used.has(id)) { const k = used.get(id)! + 1; used.set(id, k); id = `${id}-${k}`; } else used.set(id, 1);
-    toc.push({ id, text: decodeText(text).replace(/\s+/g, ' ') });
+    toc.push({ id, text: decodeText(text).replace(/\s+/g, ' '), num });
     let body = inner;
     // The badge carries the number, as the contents list already did (it never showed "3.").
     if (lead && /^\d+\.\s/.test(raw)) body = inner.replace(/^(\s*(?:<[^>]+>\s*)*)\d+[.):]\s*/, '$1');
     const cls = /\bclass="/.test(attrs) ? attrs.replace(/\bclass="/, 'class="ast-numbered ') : `${attrs} class="ast-numbered"`;
-    return `<h${level} id="${id}"${cls} tabindex="-1"><span class="ast-num" aria-hidden="true">${pad(n)}</span><span class="ast-htext">${body}</span></h${level}>`;
+    return `<h${level} id="${id}"${cls} tabindex="-1">${num ? `<span class="ast-num" aria-hidden="true">${num}</span>` : ''}<span class="ast-htext">${body}</span></h${level}>`;
   });
   return { toc, html: out, level: toc.length ? level : 0 };
 }
