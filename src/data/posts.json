@@ -206,7 +206,7 @@
       "parents",
       "motivation"
     ],
-    "featuredImage": "/images/blog/my-child-wants-to-quit-soccer-hero.jpg",
+    "featuredImage": "/images/blog/thumbs/my-child-wants-to-quit-soccer.jpg",
     "thumbnailId": "",
     "id": 100047
   },
@@ -230,7 +230,7 @@
       "parents",
       "confidence"
     ],
-    "featuredImage": "/images/blog/a-team-or-b-team-playing-time-hero.jpg",
+    "featuredImage": "/images/blog/thumbs/a-team-or-b-team-playing-time.jpg",
     "thumbnailId": "",
     "id": 100046
   },
@@ -253,7 +253,7 @@
       "small group soccer training",
       "parents"
     ],
-    "featuredImage": "/images/blog/is-private-soccer-training-worth-it-hero.jpg",
+    "featuredImage": "/images/blog/thumbs/is-private-soccer-training-worth-it.jpg",
     "thumbnailId": "",
     "id": 100045
   },
@@ -277,7 +277,7 @@
       "center back",
       "parents"
     ],
-    "featuredImage": "/images/blog/soccer-positions-for-kids-hero.jpg",
+    "featuredImage": "/images/blog/thumbs/soccer-positions-for-kids.jpg",
     "thumbnailId": "",
     "id": 100044
   },
@@ -298,7 +298,7 @@
       "player development",
       "youth soccer"
     ],
-    "featuredImage": "https://myguestplayers.com/blog-camps/camps-hero.jpg",
+    "featuredImage": "/images/blog/thumbs/youth-soccer-camps-player-development.jpg",
     "thumbnailId": "",
     "isBasedOn": "https://myguestplayers.com/blog/youth-soccer-camps-2026-27",
     "id": "100043"
@@ -321,7 +321,7 @@
       "player development",
       "youth soccer"
     ],
-    "featuredImage": "https://d2vm0l3c6tu9qp.cloudfront.net/soccer-directory/blog/college-soccer-guide-2026-27/college-soccer-guide-social.jpg",
+    "featuredImage": "/images/blog/thumbs/college-soccer-what-matters-player-developmen.jpg",
     "thumbnailId": "",
     "isBasedOn": "https://myguestplayers.com/blog/college-soccer-guide-2026-27",
     "id": "100041"
