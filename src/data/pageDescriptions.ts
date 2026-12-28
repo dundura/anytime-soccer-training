@@ -23,7 +23,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   'free-soccer-training-videos':
     'Free soccer training videos: 100+ hand-picked YouTube drills sorted by age group, from U6 to U13+. Dribbling, juggling, ball control and games. Click and train.',
   'free-soccer-training-videos-100-youtube-drills-by-age-group':
-    'Download a free library of 100+ YouTube soccer drills organized by age group, U6 to advanced. Dribbling, ball control and more. Enter your email to get it.',
+    'Coaches: get 101 free YouTube soccer drills sorted by age group, U6 to advanced. Dribbling, ball control and more. Enter your email to get the list.',
   'free-soccer-training-video-library':
     'A free spreadsheet of 100+ of the best soccer training videos on YouTube, organized by age group from U6 to advanced, so you stop searching before practice.',
   'become-a-rec-coach-superhero':
