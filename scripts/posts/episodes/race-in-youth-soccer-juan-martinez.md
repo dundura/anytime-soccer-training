@@ -8,6 +8,7 @@ excerpt: A young player got in the car and asked her dad, "why do they hate us s
 categories: Blog, Podcast, Parent Guide
 youtube: xqXFyyVbtvY
 spotify: 0mDdapD8J0nYbQFOaRv10n
+spotify_after_intro: yes
 tags: the inside scoop, podcast, race in youth soccer, hispanic players, juan martinez, soccer parents, sideline behavior, club culture
 ---
 > A girl gets in the car after soccer and asks her dad, "why do they hate us so much?" What would you say?

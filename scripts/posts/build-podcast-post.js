@@ -168,7 +168,10 @@ const spotify = meta.spotify ? `<iframe data-testid="embed-iframe" style="border
 // Optional second Spotify player, e.g. a follow-up recap episode (Neil, 2026-12-13).
 //   spotify2: EPISODE_ID   spotify2_title: Title shown above it
 const spotify2 = meta.spotify2 ? `<p style="margin:0 0 10px;font-weight:700;color:#0F3154;">Listen to the follow-up: ${esc(meta.spotify2_title || 'The Quick Recap')}</p><iframe data-testid="embed-iframe" style="border-radius:12px;margin:0 0 28px;" src="https://open.spotify.com/embed/episode/${meta.spotify2}?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${esc(meta.spotify2_title || 'Follow-up episode')} on Spotify"></iframe>` : '';
-const media = [video, spotify, spotify2].filter(Boolean).join(String.fromCharCode(10, 10));
+// `spotify_after_intro: yes` puts the Spotify player after the intro, right before the first section (Neil, 2026-12-28).
+const introEnd = meta.spotify_after_intro ? out.findIndex((h) => h.includes('<h2')) : -1;
+if (introEnd > 0 && spotify) out.splice(introEnd, 0, spotify);
+const media = [video, introEnd > 0 ? '' : spotify, spotify2].filter(Boolean).join(String.fromCharCode(10, 10));
 const body = firstQuote === 0 ? [out[0], media, ...out.slice(1)] : [media, ...out];
 const content = `<div class="post-content">\n\n${[...head, ...body].filter(Boolean).join('\n\n')}${usedGear ? '\n\n' + DISCLOSURE : ''}${faqLd ? '\n\n' + faqLd : ''}\n\n</div>`;
 
