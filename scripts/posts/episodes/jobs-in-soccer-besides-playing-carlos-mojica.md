@@ -7,6 +7,7 @@ image: /images/blog/podcast-jobs-in-soccer-besides-playing-carlos-mojica.jpg
 excerpt: Most kids will not go pro. So does the dream end there? See the jobs in soccer besides playing that nobody tells your child about.
 categories: Blog, Podcast, Parent Guide, Youth Soccer
 spotify: 2w7G65ef78kMGdQIK5996O
+youtube: 2XMg9Zts7Ho
 tags: the inside scoop, podcast, careers in soccer, jobs in soccer, sports internships, carlos mojica, soccer media
 ---
 > Your child loves soccer. They probably won't get paid to play it. So what happens to the dream?
