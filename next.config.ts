@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Rewritten 2026-12-28 as an honest training plan (the old post told an invented family story).
+      // Shorter address for the Sarah and Jake family story, 2026-12-28.
       { source: '/blog/from-backyard-to-club-team-how-one-familys-home-training-journey-changed-everything-complete-guide-training-plan', destination: '/blog/backyard-to-club-soccer-training-plan', permanent: true },
       { source: '/from-backyard-to-club-team-how-one-familys-home-training-journey-changed-everything-complete-guide-training-plan', destination: '/blog/backyard-to-club-soccer-training-plan', permanent: true },
       // Free 30-Day plan retired 2026-12-25 (Neil: "it's not needed").
