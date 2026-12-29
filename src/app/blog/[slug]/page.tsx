@@ -160,7 +160,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   // Shown once: after the opening paragraph, or at the end of a post with no usable opening paragraph.
   // Posts written by someone else say "Shared by Neil Crawford" in the author box.
   const guestWritten = post.author === 'A-Champs' ||
-    /This article comes from|contributed by Mega|excerpt written by|(?:article|post)(?: was)?(?: originally)? (?:written|published) by(?! Neil)|Written by Bill/i.test(post.content.replace(/<[^>]+>|&nbsp;/g, ' ').replace(/\s+/g, ' '));
+    /This article comes from|contributed by Mega|excerpt written by|(?<!According to an )(?:article|post)(?: was)?(?: originally)? (?:written|published) by(?! Neil)|Written by Bill/i.test(post.content.replace(/<[^>]+>|&nbsp;/g, ' ').replace(/\s+/g, ' '));
   const gearBlock = gear.length ? <ArticleGear picks={gear} divider /> : null;
 
   // Rankings callout (Neil 2026-12-23): at the section break nearest the middle of the story
