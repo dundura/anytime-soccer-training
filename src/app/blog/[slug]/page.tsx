@@ -12,9 +12,10 @@ import { recommendationsFor } from '@/lib/blogRecs';
 import cardMeta from '@/data/blogCardMeta.json';
 import {
   numberSections, splitLead, splitBeforeSection, sectionCount, lazyImages, wordCount,
-  isGearPost, hasAmazonLinks, decodeText, stripPastedByline, splitNearRatio,
+  isGearPost, decodeText, stripPastedByline, splitNearRatio,
 } from '@/lib/blogArticle';
-import ArticleCta, { AMAZON_DISCLOSURE } from '@/components/article/ArticleCta';
+import ArticleAuthor from '@/components/article/ArticleAuthor';
+import ArticleCta from '@/components/article/ArticleCta';
 import ArticleGear from '@/components/article/ArticleGear';
 import YouMayAlsoLike from '@/components/article/YouMayAlsoLike';
 import ArticleBooks from '@/components/article/ArticleBooks';
@@ -101,7 +102,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const words = wordCount(post.content);
   const minutes = Math.max(1, Math.round(words / 200));
   const gearPost = isGearPost(post);
-  const amazonInBody = hasAmazonLinks(post.content);
 
   // Opening paragraph, then Free Skill Moves, then the rest.
   const lead = splitLead(numbered);
@@ -158,7 +158,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   ];
 
   // Shown once: after the opening paragraph, or at the end of a post with no usable opening paragraph.
-  const gearBlock = gear.length ? <ArticleGear picks={gear} disclosed={amazonInBody} divider /> : null;
+  // Posts written by someone else say "Shared by Neil Crawford" in the author box.
+  const guestWritten = post.author === 'A-Champs' ||
+    /This article comes from|contributed by Mega|excerpt written by|(?:article|post)(?: was)?(?: originally)? (?:written|published) by(?! Neil)|Written by Bill/i.test(post.content.replace(/<[^>]+>|&nbsp;/g, ' ').replace(/\s+/g, ' '));
+  const gearBlock = gear.length ? <ArticleGear picks={gear} divider /> : null;
 
   // Rankings callout (Neil 2026-12-23): at the section break nearest the middle of the story
   // (~45% of its text), never on the gear or resources break.
@@ -229,7 +232,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <ListenButton variant="discreet" target=".astpost article h1, .astpost .ast-lead, .astpost #article-story > .wp-content" />
               </>}
             </p>
-            {amazonInBody && <p className="ast-disclosure">{AMAZON_DISCLOSURE}</p>}
           </header>
 
           {post.featuredImage && (
@@ -270,7 +272,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               {story}
             </div>
 
-            <ArticleBooks disclosed={amazonInBody} />
+            <ArticleAuthor shared={guestWritten} />
+
+            <ArticleBooks />
           </div>
         </article>
 

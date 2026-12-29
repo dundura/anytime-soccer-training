@@ -131,7 +131,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-14 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
           <p className="text-xs" style={{ color: 'rgba(255,255,255,0.35)' }}>
-            &copy; {new Date().getFullYear()} Anytime Soccer Training. All rights reserved.
+            &copy; {new Date().getFullYear()} Anytime Soccer Training. All rights reserved. As an Amazon Associate we earn from qualifying purchases.
           </p>
           <div className="flex gap-6">
             <Link href="/privacy-policy" className="text-xs transition-colors duration-200" style={{ color: 'rgba(255,255,255,0.35)' }}>Privacy</Link>

@@ -1,10 +1,8 @@
-import { AMAZON_DISCLOSURE } from './ArticleCta';
 
 /**
  * "Best soccer books for kids." card at the end of every blog article (Neil 2026-12-26),
  * above "You may also like". Two books: Neil's England or Bust! (MyGuestPlayers book page)
  * and The Academy by T.Z. Layton (Amazon affiliate link). No ratings or reviews.
- * `disclosed` = the page already shows the Amazon disclosure in the header.
  */
 type Book = { title: string; author: string; line: string; href: string; image: string | null; action: string; amazon: boolean };
 
@@ -29,7 +27,7 @@ const BOOKS: Book[] = [
   },
 ];
 
-export default function ArticleBooks({ disclosed = false }: { disclosed?: boolean }) {
+export default function ArticleBooks() {
   return (
     <aside className="ast-books" aria-labelledby="ast-books-h">
       <h2 id="ast-books-h">Best soccer books for kids.</h2>
@@ -58,7 +56,7 @@ export default function ArticleBooks({ disclosed = false }: { disclosed?: boolea
           </li>
         ))}
       </ul>
-      {!disclosed && <p className="bk-earn">{AMAZON_DISCLOSURE}</p>}
+
     </aside>
   );
 }

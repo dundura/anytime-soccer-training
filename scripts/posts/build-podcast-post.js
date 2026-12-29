@@ -74,7 +74,6 @@ const GEARBOX = (key) => {
 };
 // Neil 2026-12-27: small row like Free Skill Moves, with the resources link above it.
 const CTA = `<aside class="ast-cta ast-plan" data-kind="plan"><p class="ast-gear-foot"><a href="/free-resource-hub">See all free resources <span aria-hidden="true">→</span></a></p><a class="cta-link" href="/free-training-plan"><img src="/images/resources/thumbs/01-7-day-soccer-training-plan.jpg" alt="" width="110" height="62" loading="lazy" decoding="async" /><b>Free Training Plan</b><span>Get the plan <span aria-hidden="true">→</span></span></a></aside>`;
-const DISCLOSURE = `<p style="font-size:0.8em;color:#9CA3AF;line-height:1.6;margin:28px 0 0;">As an Amazon Associate, Anytime Soccer Training earns from qualifying purchases. Gear links in this post are affiliate links; they cost you nothing extra.</p>`;
 
 const file = process.argv[2];
 if (!file) { console.error('usage: node build-podcast-post.js <episode.md>'); process.exit(1); }
@@ -173,7 +172,7 @@ const introEnd = out.findIndex((h) => h.includes("<h2"));
 if (introEnd > 0 && spotify) out.splice(introEnd, 0, spotify);
 const media = [video, introEnd > 0 ? '' : spotify, spotify2].filter(Boolean).join(String.fromCharCode(10, 10));
 const body = firstQuote === 0 ? [out[0], media, ...out.slice(1)] : [media, ...out];
-const content = `<div class="post-content">\n\n${[...head, ...body].filter(Boolean).join('\n\n')}${usedGear ? '\n\n' + DISCLOSURE : ''}${faqLd ? '\n\n' + faqLd : ''}\n\n</div>`;
+const content = `<div class="post-content">\n\n${[...head, ...body].filter(Boolean).join('\n\n')}${faqLd ? '\n\n' + faqLd : ''}\n\n</div>`;
 
 const postsPath = path.join(ROOT, 'src/data/posts.json');
 const posts = JSON.parse(fs.readFileSync(postsPath, 'utf8'));

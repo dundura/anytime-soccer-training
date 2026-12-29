@@ -1,5 +1,5 @@
 import { type Pick, pickHref, isAmazon } from '@/lib/amazon-picks';
-import ArticleCta, { AMAZON_DISCLOSURE } from './ArticleCta';
+import ArticleCta from './ArticleCta';
 
 /**
  * Gear block in blog posts (blog redesign, 2026-12-21): one or two matching products
@@ -9,9 +9,7 @@ import ArticleCta, { AMAZON_DISCLOSURE } from './ArticleCta';
  * divider (Neil's rule, 2026-12-20/24): the block sits right after the first paragraph
  * as a divider, under a "Before we dive in..." line, with a fine rule closing it.
  */
-export default function ArticleGear({ picks, disclosed = false, divider = false }: { picks: Pick[]; disclosed?: boolean; divider?: boolean }) {
-  // disclosed: the post already shows the disclosure under the byline (it has Amazon links in its body).
-  const amazon = picks.some(isAmazon) && !disclosed;
+export default function ArticleGear({ picks, divider = false }: { picks: Pick[]; divider?: boolean }) {
   const products = (
     <div className="ast-products" data-count={picks.length}>
       {picks.map((p) => (
@@ -40,7 +38,7 @@ export default function ArticleGear({ picks, disclosed = false, divider = false 
         {products}
         <p className="ast-gear-foot">
           <a href="/our-picks">See all our gear picks <span aria-hidden="true">→</span></a>
-          {amazon && <span>{AMAZON_DISCLOSURE}</span>}
+
         </p>
       </aside>
     );
@@ -48,7 +46,7 @@ export default function ArticleGear({ picks, disclosed = false, divider = false 
 
   return (
     <aside className="ast-gear" aria-label="Gear we recommend">
-      <ArticleCta kind="picks" disclosure={amazon} />
+      <ArticleCta kind="picks" />
       {products}
     </aside>
   );
