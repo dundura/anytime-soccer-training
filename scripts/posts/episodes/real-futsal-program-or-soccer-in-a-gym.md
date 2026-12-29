@@ -7,6 +7,7 @@ image: /images/blog/podcast-real-futsal-program-or-soccer-in-a-gym.jpg
 excerpt: The flyer says futsal. The kids are inside. But is it a real futsal program? Coach Andy Barrero shares the signs you can spot in one visit.
 categories: Blog, Podcast, Parent Guide, Youth Soccer
 spotify: 0QqJnkwTCA8dYAaWp76afb
+youtube: vuarhW4Vg30
 tags: the inside scoop, podcast, futsal program, futsal for kids, futsal ball size, futsal shoes, andy barrero
 ---
 > The sign says futsal. The kids are in a gym. So why did my guest say that may not be enough?

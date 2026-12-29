@@ -7,6 +7,7 @@ image: /images/blog/podcast-futsal-vs-small-sided-soccer-what-grass-hides.jpg
 excerpt: Futsal vs small-sided soccer looks like the same game. It isn't. Coach Andy Barrero shows what a hard floor reveals about your child's first touch.
 categories: Blog, Podcast, Parent Guide, Youth Soccer
 spotify: 57s1AUc7JEQ7xa1tCwQZ3n
+youtube: TUXzcnFYrRE
 tags: the inside scoop, podcast, futsal vs soccer, small-sided games, futsal for kids, futsal goalkeeper, andy barrero
 ---
 > On grass, a bad touch stays close. On a hard floor, it's gone.

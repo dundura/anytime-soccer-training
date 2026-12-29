@@ -7,6 +7,7 @@ image: /images/blog/podcast-south-american-soccer-culture-what-kids-learn.jpg
 excerpt: South American soccer culture isn't about more practice. Coach Andy Barrero says the magic happens at the barbecue. Here's how to bring it home.
 categories: Blog, Podcast, Parent Guide, Youth Soccer
 spotify: 1qxVjI5xDtME07KEB7xBLi
+youtube: xyS7_Ty6D30
 tags: the inside scoop, podcast, south american soccer culture, street soccer, free play, futsal, andy barrero
 ---
 > Same number of practices. So why do they play so differently?
