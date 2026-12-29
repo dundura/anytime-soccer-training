@@ -147,7 +147,7 @@ export default function HubV2() {
             <button type="button" key={t.group} className={'h2-tile ' + t.word} aria-pressed={group === t.group} onClick={() => pickGroup(t.group)}>
               <img className="h2-photo" src={IMG(t.word, 800)} srcSet={`${IMG(t.word, 480)} 480w, ${IMG(t.word, 800)} 800w`}
                 sizes="(max-width:900px) 52vw, 31vw" width={800} height={800} alt="" />
-              <span className="h2-tile-title">I’m a <em>{t.word}.</em></span>
+              <span className="h2-tile-title ast-display">I’m a <em>{t.word}.</em></span>
               <span className="h2-tile-line">{t.line}</span>
               <span className="h2-go"><Icon d={ARROW} /></span>
             </button>

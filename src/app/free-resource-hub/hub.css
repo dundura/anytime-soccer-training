@@ -129,6 +129,9 @@
   .hub2 .h2-faq p{font-size:15px}
 }
 @media(max-width:700px){
+  /* Search gets its own row on phones so "Search resources" is never cut off. */
+  .hub2 .h2-toolbar{flex-wrap:wrap;height:auto;gap:10px 8px;padding:12px 0}
+  .hub2 .h2-search{flex:1 0 100%;height:42px;padding:0 14px}
   .hub2 .h2-modes{padding:3px}
   .hub2 .h2-modes button{padding:7px 8px}
   .hub2 .h2-modes span{display:none}
