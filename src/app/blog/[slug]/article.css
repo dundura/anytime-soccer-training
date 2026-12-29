@@ -260,3 +260,5 @@
 .astpost .ast-author img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex: none; }
 .astpost .ast-author p { margin: 0; font: 400 15px/1.5 var(--inter); color: #334155; }
 .astpost .ast-author b { display: block; font-size: 16px; color: #0f3154; }
+.astpost .ast-author { max-width: 720px; }
+@media (min-width: 960px) { .astpost .ast-body > .ast-author { grid-column: 2; } }
