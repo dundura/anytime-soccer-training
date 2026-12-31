@@ -56,7 +56,7 @@ export const MOVES: Move[] = [
     "slug": "tick-tocks",
     "name": "Tick Tocks",
     "day": 2,
-    "youtubeId": "CGMGn6Tdq5A",
+    "youtubeId": "G8vAp1Xz6Q8",
     "category": "Ball Mastery",
     "level": "Beginner",
     "summary": "Knock the ball side to side between the insides of both feet, keeping it under your body. It trains soft touches with both feet and keeps the ball close in tight spaces.",
@@ -856,6 +856,34 @@ export const MOVES: Move[] = [
     "tip": "Lock your ankle and stay on your toes so you are ready for the next pass."
   },
   {
+    "slug": "wall-passing-one-touch-left-foot-only",
+    "name": "Wall Passing: One Touch, Left Foot Only",
+    "day": 2,
+    "youtubeId": "Svs_oOqg1eU",
+    "category": "Wall Passing",
+    "level": "Beginner",
+    "summary": "Pass the ball against a wall and send it straight back with one touch, using only the left foot. It builds a cleaner first touch and firmer, more accurate passes.",
+    "mistakes": "Leaning back, or swinging at the ball instead of passing through it.",
+    "agesLine": "Good for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "A wall and a few steps of space",
+    "equipment": "1 ball and a wall",
+    "alsoCalled": [
+      "one touch wall pass",
+      "wall ball"
+    ],
+    "keywords": [
+      "wall passing",
+      "one touch",
+      "passing",
+      "left foot",
+      "first touch",
+      "rebound"
+    ],
+    "howTo": "Stand a few steps from the wall. Pass with the inside of your left foot, then pass it straight back each time it returns.",
+    "tip": "Lock your ankle and stay on your toes so you are ready for the next pass."
+  },
+  {
     "slug": "ronaldinho-freestyle-dribbling-both-feet",
     "name": "Ronaldinho Freestyle Dribbling, Both Feet",
     "day": 1,
@@ -889,16 +917,15 @@ export function getMove(slug: string): Move | undefined {
 }
 
 /**
- * What /moves shows: only the videos in the updated YouTube playlists, starting again at Day 1 (Neil 2026-12-31). To show
+ * What /moves shows: only the Day 1 and Day 2 videos in the updated YouTube playlists (Neil 2026-12-31). To show
  * another move, add its slug here. The older moves keep their own pages, so saved links and Google results still open.
  */
 const LIBRARY = [
   'toe-taps',
   'wall-passing-one-touch-right-foot-only',
   'ronaldinho-freestyle-dribbling-both-feet',
-  'touch-challenge-toe-taps',
-  'touch-challenge-tick-tocks',
-  'touch-challenge-sole-rolls',
+  'tick-tocks',
+  'wall-passing-one-touch-left-foot-only',
 ];
 export const LIBRARY_MOVES: Move[] = LIBRARY.map((s) => getMove(s)).filter((m): m is Move => !!m);
 

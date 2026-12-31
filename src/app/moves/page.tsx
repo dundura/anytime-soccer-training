@@ -7,7 +7,7 @@ import './moves.css';
 const URL = 'https://www.anytime-soccer.com/moves';
 const TITLE = 'Soccer Skill Moves for Kids: Free Video Library';
 const DESCRIPTION =
-  'Free soccer skill moves for kids, from toe taps to sole rolls. Each move has a short follow-along video, coaching tips, common mistakes and the right age to start.';
+  'Free soccer skill moves for kids, from toe taps to wall passing. Each move has a short follow-along video, coaching tips, common mistakes and the right age to start.';
 const PLAN_URL = '/free-soccer-drills-for-kids';
 
 export const metadata: Metadata = {
