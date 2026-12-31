@@ -30,7 +30,7 @@ export const MOVES: Move[] = [
     "slug": "toe-taps",
     "name": "Toe Taps",
     "day": 1,
-    "youtubeId": "A56HAf0kHmQ",
+    "youtubeId": "OWCMwxTjHjI",
     "category": "Ball Mastery",
     "level": "Beginner",
     "summary": "Tap the top of the ball with the bottom of one foot, then the other, staying on the balls of your feet. It builds quick feet, balance and the light touch every other move needs.",
@@ -801,6 +801,86 @@ export const MOVES: Move[] = [
     ],
     "howTo": "Watch each challenge, then copy it. Try to get through all 12 without stopping.",
     "tip": "Keep the ball between your feet and stay on your toes."
+  },
+  {
+    "slug": "touch-challenge-sole-rolls",
+    "name": "12 Touch Challenge: Sole Rolls",
+    "day": 31,
+    "youtubeId": "LXZFzNNQEWI",
+    "category": "Touch Challenge",
+    "level": "Beginner",
+    "summary": "Twelve sole roll challenges in a row, from right foot only to both feet. Can your player do all 12? It builds a soft touch with the bottom of the foot.",
+    "mistakes": "Pressing down too hard, so the ball sticks or runs away.",
+    "agesLine": "Great for ages 5 and up.",
+    "ages": "5 and up",
+    "space": "Small space",
+    "equipment": "1 ball",
+    "alsoCalled": [
+      "sole roll challenge"
+    ],
+    "keywords": [
+      "touch challenge",
+      "sole rolls",
+      "12 touches",
+      "challenge"
+    ],
+    "howTo": "Watch each challenge, then copy it. Try to get through all 12 without stopping.",
+    "tip": "Roll the ball with the front of your foot and keep your knees soft."
+  },
+  {
+    "slug": "wall-passing-one-touch-right-foot-only",
+    "name": "Wall Passing: One Touch, Right Foot Only",
+    "day": 1,
+    "youtubeId": "0XtUcQ8k_7M",
+    "category": "Wall Passing",
+    "level": "Beginner",
+    "summary": "Pass the ball against a wall and send it straight back with one touch, using only the right foot. It builds a cleaner first touch and firmer, more accurate passes.",
+    "mistakes": "Leaning back, or swinging at the ball instead of passing through it.",
+    "agesLine": "Good for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "A wall and a few steps of space",
+    "equipment": "1 ball and a wall",
+    "alsoCalled": [
+      "one touch wall pass",
+      "wall ball"
+    ],
+    "keywords": [
+      "wall passing",
+      "one touch",
+      "passing",
+      "right foot",
+      "first touch",
+      "rebound"
+    ],
+    "howTo": "Stand a few steps from the wall. Pass with the inside of your right foot, then pass it straight back each time it returns.",
+    "tip": "Lock your ankle and stay on your toes so you are ready for the next pass."
+  },
+  {
+    "slug": "ronaldinho-freestyle-dribbling-both-feet",
+    "name": "Ronaldinho Freestyle Dribbling, Both Feet",
+    "day": 1,
+    "youtubeId": "S8Vvkhd6hq8",
+    "category": "Dribbling",
+    "level": "Beginner",
+    "summary": "Dribble freely in a small area, using both feet and changing direction as you like. It builds close control, creativity and confidence on the ball.",
+    "mistakes": "Taking big touches, or using only the stronger foot.",
+    "agesLine": "Good for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "Small area",
+    "equipment": "1 ball, cones optional",
+    "alsoCalled": [
+      "freestyle dribbling",
+      "free dribbling"
+    ],
+    "keywords": [
+      "dribbling",
+      "freestyle",
+      "ronaldinho",
+      "both feet",
+      "close control"
+    ],
+    "howTo": "Move around your space with small touches. Use the inside, outside and sole of both feet, and change direction often.",
+    "tip": "Keep the ball close enough to touch on every step, and look up when you can."
   }
 ];
 
@@ -814,6 +894,8 @@ export const MOVE_GROUPS: { id: string; label: string; test: (m: Move) => boolea
   { id: 'toe-taps', label: 'Toe Taps', test: (m) => /toe tap/i.test(m.name) },
   { id: 'tick-tocks', label: 'Tick Tocks', test: (m) => /tick tock/i.test(m.name) },
   { id: 'inside-outside', label: 'Inside Outside', test: (m) => /inside outside/i.test(m.name) },
+  { id: 'wall-passing', label: 'Wall Passing', test: (m) => m.category === 'Wall Passing' },
+  { id: 'dribbling', label: 'Dribbling', test: (m) => m.category === 'Dribbling' },
   { id: 'touch-challenges', label: 'Touch Challenges', test: (m) => m.category === 'Touch Challenge' },
   { id: 'pull-backs', label: 'Pull Backs', test: (m) => /pull/i.test(m.name) },
   { id: 'sole-rolls', label: 'Sole Rolls', test: (m) => /roll/i.test(m.name) },
