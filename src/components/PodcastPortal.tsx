@@ -5,12 +5,12 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 /**
  * Podcast guests: the same board as the demo requests (stage pills, a list, a drawer with a
  * timeline) with its own stages and its own email sequence. A guest, or somebody who recommended one,
- * moves New guest -> Contacted -> Call booked -> Recorded -> Aired, or Not now.
+ * moves New guest (or HBCU soccer coaches, the cold list) -> Contacted -> Call booked -> Recorded -> Aired, or Not now.
  */
 
 const API = 'https://api.anytime-soccer.com';
 
-type Stage = 'New guest' | 'Contacted' | 'Call booked' | 'Recorded' | 'Aired' | 'Not now';
+type Stage = 'New guest' | 'HBCU soccer coaches' | 'Contacted' | 'Call booked' | 'Recorded' | 'Aired' | 'Not now';
 
 type Lead = {
   id: number;
@@ -34,6 +34,7 @@ type SeqEmail = { id: number; emailKey: string; sequence: string; position: numb
 
 const STAGE_TINT: Record<string, string> = {
   'New guest': 'bg-amber-500 text-white',
+  'HBCU soccer coaches': 'bg-red text-white',
   Contacted: 'bg-blue-600 text-white',
   'Call booked': 'bg-violet-600 text-white',
   Recorded: 'bg-teal-600 text-white',
@@ -137,6 +138,8 @@ export default function PodcastPortal({ token }: { token: string | null }) {
   const [note, setNote] = useState('');
   const [stageFilter, setStageFilter] = useState<Stage>('New guest');
   const [search, setSearch] = useState('');
+  // Search is an icon at the end of the pills; opened, it takes the row (Neil 2026-12-31).
+  const [searching, setSearching] = useState(false);
   const [openId, setOpenId] = useState<number | null>(null);
   const [detail, setDetail] = useState<{ lead: Lead; activities: Activity[]; autoSent?: { subject: string | null }[]; templates?: { key: string; label: string; subject: string; body: string }[] } | null>(null);
   const [busy, setBusy] = useState('');
@@ -306,23 +309,46 @@ export default function PodcastPortal({ token }: { token: string | null }) {
       {note && <div className="mb-3 px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">{note}</div>}
       {error && <div className="mb-3 px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">{error}</div>}
 
-      <div className="flex flex-wrap gap-2 mb-3">
-        {stages.map((s) => (
+      {searching ? (
+        <div className="flex items-center gap-2 mb-3">
+          <input
+            autoFocus
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Escape') { setSearch(''); setSearching(false); } }}
+            placeholder={`Search ${stageFilter}`}
+            aria-label={`Search ${stageFilter}`}
+            className="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-gray-200 text-xs"
+          />
           <button
-            key={s}
-            onClick={() => setStageFilter(s)}
-            className={`px-3 py-1.5 rounded-full text-xs font-bold ${stageFilter === s ? 'bg-navy text-white' : 'bg-gray-100 text-gray-600'}`}
+            onClick={() => { setSearch(''); setSearching(false); }}
+            aria-label="Close search"
+            className="w-8 h-8 flex-shrink-0 rounded-full bg-gray-100 text-gray-600 text-sm font-bold"
           >
-            {s} ({counts[s] || 0})
+            ✕
           </button>
-        ))}
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search name, email, country"
-          className="ml-auto px-3 py-1.5 rounded-lg border border-gray-200 text-xs w-full sm:w-64"
-        />
-      </div>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center gap-1.5 mb-3">
+          {stages.map((s) => (
+            <button
+              key={s}
+              onClick={() => setStageFilter(s)}
+              className={`px-2.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${stageFilter === s ? 'bg-navy text-white' : 'bg-gray-100 text-gray-600'}`}
+            >
+              {s} ({counts[s] || 0})
+            </button>
+          ))}
+          <button
+            onClick={() => setSearching(true)}
+            aria-label="Search"
+            title="Search"
+            className="ml-auto w-8 h-8 flex-shrink-0 rounded-full bg-gray-100 text-gray-600 inline-flex items-center justify-center hover:bg-gray-200"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.4" /><path d="m15.5 15.5 5 5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+          </button>
+        </div>
+      )}
 
       <div className="border border-gray-200 rounded-xl overflow-hidden bg-white">
         <div className="overflow-x-auto">
