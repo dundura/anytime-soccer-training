@@ -37,7 +37,7 @@ Here's the one we use most. **For every hour you give your team, give yourself 3
 
 It isn't stiff. If they're deep in the season, sore or growing fast, it may drop to 10 minutes. But it doesn't drop to nothing.
 
-My younger son has a friend who sleeps over a lot. If we skipped every time, we'd miss half our weekends. So I still get him up, we do our hour before it gets hot, and then he's free to play.
+My younger son has a friend who sleeps over a lot. If we skipped every time, we'd miss half our weekends. So we still find time to do our hour, and then he's free to play.
 
 [[cta]]
 
