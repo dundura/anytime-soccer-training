@@ -8,7 +8,7 @@ import MovesUnlockForm, { isUnlocked, onUnlockElsewhere } from './MovesUnlockFor
  * the free account form until this browser is unlocked; the page text stays
  * open either way (Google reads the text, not the video).
  */
-export default function MoveVideo({ youtubeId, thumb, name, free, total }: { youtubeId: string; thumb: string; name: string; free: boolean; total: number }) {
+export default function MoveVideo({ youtubeId, video, thumb, name, free, total }: { youtubeId: string; video?: string; thumb: string; name: string; free: boolean; total: number }) {
   const [open, setOpen] = useState(free);
   useEffect(() => {
     if (free) return;
@@ -17,6 +17,13 @@ export default function MoveVideo({ youtubeId, thumb, name, free, total }: { you
     return () => { clearTimeout(t); off(); };
   }, [free]);
 
+  if (open && !youtubeId && video) {
+    return (
+      <div className="aspect-[9/16] bg-black">
+        <video src={video} poster={thumb} aria-label={`${name} soccer move video`} autoPlay muted loop playsInline controls className="w-full h-full object-contain" />
+      </div>
+    );
+  }
   if (open) {
     const src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&rel=0&playsinline=1&modestbranding=1&cc_load_policy=1`;
     return (

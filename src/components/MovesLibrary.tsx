@@ -193,7 +193,7 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
 
           <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
             <h2 className="mv-display text-4xl text-navy leading-none">
-              {group === 'all' ? 'Ball Mastery' : groupDef.label}
+              {group === 'all' ? 'All moves' : groupDef.label}
               <span className="font-sans font-normal text-sm text-navy/60 ml-2 tracking-normal">
                 {list.length} {list.length === 1 ? 'move' : 'moves'}
               </span>

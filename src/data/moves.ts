@@ -7,7 +7,10 @@ export type Move = {
   slug: string;
   name: string;
   day: number;
+  /** The YouTube Short. Empty = not on YouTube yet: `video` plays instead. */
   youtubeId: string;
+  /** Our own mp4 in /public, used only while youtubeId is empty. */
+  video?: string;
   category: string;
   level: 'Beginner' | 'Intermediate';
   summary: string;
@@ -909,6 +912,35 @@ export const MOVES: Move[] = [
     ],
     "howTo": "Move around your space with small touches. Use the inside, outside and sole of both feet, and change direction often.",
     "tip": "Keep the ball close enough to touch on every step, and look up when you can."
+  },
+  {
+    "slug": "freestyle-maze-dribbling-right-foot-only",
+    "name": "Freestyle Maze Dribbling, Right Foot Only",
+    "day": 2,
+    "youtubeId": "",
+    "video": "/moves/videos/freestyle-maze-dribbling.mp4",
+    "category": "Dribbling",
+    "level": "Beginner",
+    "summary": "Dribble through a maze of cones any way you like, using only the right foot. It builds close control and teaches your player to keep the ball in a crowd.",
+    "mistakes": "Taking big touches, or looking down the whole time.",
+    "agesLine": "Good for ages 6 and up.",
+    "ages": "6 and up",
+    "space": "Small area",
+    "equipment": "1 ball and a few cones",
+    "alsoCalled": [
+      "maze dribbling",
+      "cone maze"
+    ],
+    "keywords": [
+      "dribbling",
+      "freestyle",
+      "maze",
+      "cones",
+      "right foot",
+      "close control"
+    ],
+    "howTo": "Scatter a few cones in a small area. Weave between them with small touches, using only your right foot, and change direction often.",
+    "tip": "Keep the ball close enough to touch on every step, and look up for the next gap."
   }
 ];
 
@@ -926,6 +958,7 @@ const LIBRARY = [
   'ronaldinho-freestyle-dribbling-both-feet',
   'tick-tocks',
   'wall-passing-one-touch-left-foot-only',
+  'freestyle-maze-dribbling-right-foot-only',
 ];
 /** The moves on the page use the new preview images (thumbs/<slug>-new.jpg); a move added to LIBRARY needs one too. */
 export const moveThumb = (slug: string) => `/moves/thumbs/${slug}${LIBRARY.includes(slug) ? '-new' : ''}.jpg`;
@@ -945,7 +978,7 @@ export const MOVE_GROUPS: { id: string; label: string; test: (m: Move) => boolea
   { id: 'touch-challenges', label: 'Touch Challenges', test: (m) => m.category === 'Touch Challenge' },
   { id: 'pull-backs', label: 'Pull Backs', test: (m) => /pull/i.test(m.name) },
   { id: 'sole-rolls', label: 'Sole Rolls', test: (m) => /roll/i.test(m.name) },
-  { id: 'combinations', label: 'Combinations', test: (m) => /combo|combination| & | and | with |\+|, /i.test(m.name) },
+  { id: 'combinations', label: 'Combinations', test: (m) => m.category === 'Ball Mastery' && /combo|combination| & | and | with |\+|, /i.test(m.name) },
 ];
 
 /** How many moves anyone can open from the library; the rest need a free account. */

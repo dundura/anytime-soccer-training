@@ -83,7 +83,7 @@ export default async function MovePage({ params }: { params: Promise<{ slug: str
           </header>
 
           <div className="mv-demo w-full max-w-[420px] mx-auto md:mx-0 md:ml-auto rounded-2xl overflow-hidden shadow-xl">
-            <MoveVideo youtubeId={m.youtubeId} thumb={moveThumb(m.slug)} name={m.name} free={isFreeMove(m)} total={LIBRARY_MOVES.length} />
+            <MoveVideo youtubeId={m.youtubeId} video={m.video} thumb={moveThumb(m.slug)} name={m.name} free={isFreeMove(m)} total={LIBRARY_MOVES.length} />
             <MoveTimer />
           </div>
 
