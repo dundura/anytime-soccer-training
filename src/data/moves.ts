@@ -917,15 +917,13 @@ export function getMove(slug: string): Move | undefined {
 }
 
 /**
- * What /moves shows: only the Day 1 and Day 2 videos in the updated YouTube playlists (Neil 2026-12-31). To show
+ * What /moves shows: only the new Day 1 videos (Neil 2026-12-31; the Day 2 videos posted that day were the old versions). To show
  * another move, add its slug here. The older moves keep their own pages, so saved links and Google results still open.
  */
 const LIBRARY = [
   'toe-taps',
   'wall-passing-one-touch-right-foot-only',
   'ronaldinho-freestyle-dribbling-both-feet',
-  'tick-tocks',
-  'wall-passing-one-touch-left-foot-only',
 ];
 export const LIBRARY_MOVES: Move[] = LIBRARY.map((s) => getMove(s)).filter((m): m is Move => !!m);
 
