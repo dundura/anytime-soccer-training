@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { LIBRARY_MOVES, MOVES, getMove, isFreeMove, nextMoves } from '@/data/moves';
+import { moveThumb, LIBRARY_MOVES, MOVES, getMove, isFreeMove, nextMoves } from '@/data/moves';
 import { PICKS, pickHref } from '@/lib/amazon-picks';
 import MoveTimer from '@/components/MoveTimer';
 import MoveVideo from '@/components/MoveVideo';
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = `${m.name}: Soccer ${m.category} Move for Kids`;
   const description = `How to do ${m.name.toLowerCase()} in soccer: a free follow-along video, what the move builds, common mistakes and the right age to start.`;
   const url = `${BASE}/${m.slug}`;
-  const img = `/moves/thumbs/${m.slug}.jpg`;
+  const img = moveThumb(m.slug);
   return {
     title: seoTitle(title),
     description,
@@ -83,7 +83,7 @@ export default async function MovePage({ params }: { params: Promise<{ slug: str
           </header>
 
           <div className="mv-demo w-full max-w-[420px] mx-auto md:mx-0 md:ml-auto rounded-2xl overflow-hidden shadow-xl">
-            <MoveVideo youtubeId={m.youtubeId} slug={m.slug} name={m.name} free={isFreeMove(m)} total={LIBRARY_MOVES.length} />
+            <MoveVideo youtubeId={m.youtubeId} thumb={moveThumb(m.slug)} name={m.name} free={isFreeMove(m)} total={LIBRARY_MOVES.length} />
             <MoveTimer />
           </div>
 

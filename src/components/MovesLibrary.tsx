@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FREE_MOVES, MOVE_GROUPS, type Move } from '@/data/moves';
+import { moveThumb, FREE_MOVES, MOVE_GROUPS, type Move } from '@/data/moves';
 import MovesUnlockForm, { isUnlocked, onUnlockElsewhere } from './MovesUnlockForm';
 
 // Skill Moves library (/moves), v2 design 2026-12-20. Visitors see the first
@@ -129,7 +129,7 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
                     <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-navy">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={`/moves/thumbs/${m.slug}.jpg`}
+                        src={moveThumb(m.slug)}
                         onError={(e) => { const t = e.currentTarget; if (!t.dataset.fb) { t.dataset.fb = '1'; t.src = `/moves/${m.slug}.jpg`; } }}
                         alt={free ? `${m.name} soccer move` : ''}
                         loading="lazy"

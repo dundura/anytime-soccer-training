@@ -8,7 +8,7 @@ import MovesUnlockForm, { isUnlocked, onUnlockElsewhere } from './MovesUnlockFor
  * the free account form until this browser is unlocked; the page text stays
  * open either way (Google reads the text, not the video).
  */
-export default function MoveVideo({ youtubeId, slug, name, free, total }: { youtubeId: string; slug: string; name: string; free: boolean; total: number }) {
+export default function MoveVideo({ youtubeId, thumb, name, free, total }: { youtubeId: string; thumb: string; name: string; free: boolean; total: number }) {
   const [open, setOpen] = useState(free);
   useEffect(() => {
     if (free) return;
@@ -28,7 +28,7 @@ export default function MoveVideo({ youtubeId, slug, name, free, total }: { yout
   return (
     <div className="relative aspect-[9/16] bg-navy overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/moves/thumbs/${slug}.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-60" />
+      <img src={thumb} alt="" className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-60" />
       <div className="absolute inset-0 flex flex-col justify-center p-5 text-white">
         <p className="font-extrabold text-xl leading-snug">Create a free account to watch {name}</p>
         <p className="text-white/85 text-sm mt-1 mb-4">Confirm your email and every skill move opens. New ones are added every day.</p>
