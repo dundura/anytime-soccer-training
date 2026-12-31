@@ -138,7 +138,7 @@ export default function PodcastPortal({ token }: { token: string | null }) {
   const [stageFilter, setStageFilter] = useState<Stage>('New guest');
   const [search, setSearch] = useState('');
   const [openId, setOpenId] = useState<number | null>(null);
-  const [detail, setDetail] = useState<{ lead: Lead; activities: Activity[]; autoSent?: { subject: string | null }[] } | null>(null);
+  const [detail, setDetail] = useState<{ lead: Lead; activities: Activity[]; autoSent?: { subject: string | null }[]; templates?: { key: string; label: string; subject: string; body: string }[] } | null>(null);
   const [busy, setBusy] = useState('');
   const [noteDraft, setNoteDraft] = useState('');
   const [callDraft, setCallDraft] = useState('');
@@ -493,14 +493,14 @@ export default function PodcastPortal({ token }: { token: string | null }) {
                       </div>
                     );
                   })}
-                  {MANUAL_EMAILS.map((m, i) => {
+                  {[...MANUAL_EMAILS.map((m) => ({ ...m, body: m.body(current.name) })), ...(detail?.templates || [])].map((m, i) => {
                     const done = alreadySent(m.subject);
                     return (
                       <div key={m.key} className="flex items-center gap-2">
                         <span className={`w-4 text-center text-[11px] ${done ? 'text-emerald-600' : 'text-gray-300'}`}>{done ? '✓' : '○'}</span>
                         <span className={`flex-1 text-[11px] ${done ? 'text-gray-400 line-through' : 'text-navy font-semibold'}`}>{emails.length + i + 1}. {m.label}</span>
                         <button
-                          onClick={() => setManualPreview({ subject: m.subject, body: m.body(current.name) })}
+                          onClick={() => setManualPreview({ subject: m.subject, body: m.body })}
                           className="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[10px] font-bold hover:bg-gray-200 shrink-0"
                         >
                           {done ? 'Send again' : 'Send'}
@@ -584,7 +584,7 @@ export default function PodcastPortal({ token }: { token: string | null }) {
         <div className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4" onClick={() => setManualPreview(null)}>
           <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="px-5 py-4 border-b border-gray-100">
-              <div className="text-[10px] font-bold uppercase tracking-wide text-gray-400">From Megan Chambers</div>
+              <div className="text-[10px] font-bold uppercase tracking-wide text-gray-400">From Neil Crawford</div>
               <div className="text-[10px] font-bold uppercase tracking-wide text-gray-400">To {current.email || ''}</div>
               <div className="mt-1 text-sm font-semibold text-navy">{manualPreview.subject}</div>
             </div>
