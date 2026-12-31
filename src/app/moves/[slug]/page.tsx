@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FREE_MOVES, MOVES, getMove, nextMoves } from '@/data/moves';
+import { LIBRARY_MOVES, MOVES, getMove, isFreeMove, nextMoves } from '@/data/moves';
 import { PICKS, pickHref } from '@/lib/amazon-picks';
 import MoveTimer from '@/components/MoveTimer';
 import MoveVideo from '@/components/MoveVideo';
@@ -49,7 +49,7 @@ export default async function MovePage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const m = getMove(slug);
   if (!m) notFound();
-  const n = MOVES.indexOf(m) + 1;
+  const n = LIBRARY_MOVES.indexOf(m) + 1; // 0 = an older move, not on /moves now
   const next = nextMoves(m.slug);
   const ages = m.ages === 'All ages' ? 'All ages' : `Ages ${m.ages.replace(' and up', '+')}`;
 
@@ -72,7 +72,7 @@ export default async function MovePage({ params }: { params: Promise<{ slug: str
         <article className="mv-lesson">
           <header className="mv-intro">
             <p className="text-xs font-bold tracking-[0.18em] uppercase text-red">
-              {m.category} &nbsp;/&nbsp; Move {num(n)}
+              {m.category}{n > 0 && <> &nbsp;/&nbsp; Move {num(n)}</>}
             </p>
             <h1 className="mv-display mv-italic text-5xl sm:text-6xl leading-[0.95] mt-2">{m.name}</h1>
             <ul className="flex flex-wrap items-center gap-y-1 mt-4 text-[15px] font-bold">
@@ -83,7 +83,7 @@ export default async function MovePage({ params }: { params: Promise<{ slug: str
           </header>
 
           <div className="mv-demo w-full max-w-[420px] mx-auto md:mx-0 md:ml-auto rounded-2xl overflow-hidden shadow-xl">
-            <MoveVideo youtubeId={m.youtubeId} slug={m.slug} name={m.name} free={n <= FREE_MOVES} total={MOVES.length} />
+            <MoveVideo youtubeId={m.youtubeId} slug={m.slug} name={m.name} free={isFreeMove(m)} total={LIBRARY_MOVES.length} />
             <MoveTimer />
           </div>
 
@@ -154,7 +154,7 @@ export default async function MovePage({ params }: { params: Promise<{ slug: str
             {next.map((x) => (
               <li key={x.slug}>
                 <Link href={`/moves/${x.slug}`} className="block h-full border border-[#DCE3EA] hover:border-red rounded-xl p-4 transition-colors">
-                  <span className="block text-red font-bold text-sm">{num(MOVES.indexOf(x) + 1)} →</span>
+                  <span className="block text-red font-bold text-sm">{num(LIBRARY_MOVES.indexOf(x) + 1)} →</span>
                   <span className="block font-bold leading-snug mt-1">{x.name}</span>
                 </Link>
               </li>

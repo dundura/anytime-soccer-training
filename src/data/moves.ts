@@ -888,6 +888,23 @@ export function getMove(slug: string): Move | undefined {
   return MOVES.find((m) => m.slug === slug);
 }
 
+/**
+ * What /moves shows: only the videos in the updated YouTube playlists, starting again at Day 1 (Neil 2026-12-31). To show
+ * another move, add its slug here. The older moves keep their own pages, so saved links and Google results still open.
+ */
+const LIBRARY = [
+  'toe-taps',
+  'wall-passing-one-touch-right-foot-only',
+  'ronaldinho-freestyle-dribbling-both-feet',
+  'touch-challenge-toe-taps',
+  'touch-challenge-tick-tocks',
+  'touch-challenge-sole-rolls',
+];
+export const LIBRARY_MOVES: Move[] = LIBRARY.map((s) => getMove(s)).filter((m): m is Move => !!m);
+
+/** Open without an account: the first FREE_MOVES on the page, and the older ones that were always open. */
+export const isFreeMove = (m: Move) => LIBRARY_MOVES.indexOf(m) >= 0 ? LIBRARY_MOVES.indexOf(m) < FREE_MOVES : MOVES.indexOf(m) < FREE_MOVES;
+
 /** Library menu groups (a move can be in several). */
 export const MOVE_GROUPS: { id: string; label: string; test: (m: Move) => boolean }[] = [
   { id: 'all', label: 'All moves', test: () => true },
@@ -907,6 +924,6 @@ export const FREE_MOVES = 4;
 
 /** The next moves in the library order (wraps around). */
 export function nextMoves(slug: string, count = 4): Move[] {
-  const i = MOVES.findIndex((m) => m.slug === slug);
-  return Array.from({ length: Math.min(count, MOVES.length - 1) }, (_, k) => MOVES[(i + 1 + k) % MOVES.length]);
+  const i = LIBRARY_MOVES.findIndex((m) => m.slug === slug); // an older move (-1) leads to the first ones on the page
+  return Array.from({ length: Math.min(count, LIBRARY_MOVES.length - 1) }, (_, k) => LIBRARY_MOVES[(i + 1 + k) % LIBRARY_MOVES.length]);
 }

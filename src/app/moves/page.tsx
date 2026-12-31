@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import MovesLibrary from '@/components/MovesLibrary';
-import { MOVES } from '@/data/moves';
+import { LIBRARY_MOVES } from '@/data/moves';
 import './moves.css';
 
 const URL = 'https://www.anytime-soccer.com/moves';
@@ -32,7 +32,7 @@ export default function MovesPage() {
     url: URL,
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: MOVES.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.name, url: `${URL}/${m.slug}` })),
+      itemListElement: LIBRARY_MOVES.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.name, url: `${URL}/${m.slug}` })),
     },
   };
 
@@ -51,7 +51,7 @@ export default function MovesPage() {
           </Link>
         </div>
       </section>
-      <MovesLibrary moves={MOVES} />
+      <MovesLibrary moves={LIBRARY_MOVES} />
     </div>
   );
 }

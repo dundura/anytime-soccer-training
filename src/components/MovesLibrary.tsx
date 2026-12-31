@@ -98,6 +98,7 @@ export default function MovesLibrary({ moves }: { moves: Move[] }) {
       <ul className="space-y-1">
         {MOVE_GROUPS.map((g) => {
           const count = moves.filter(g.test).length;
+          if (!count) return null;
           const active = g.id === group;
           return (
             <li key={g.id}>
