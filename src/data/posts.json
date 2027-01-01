@@ -1,6 +1,5 @@
 [
   {
-    "id": 100376,
     "title": "The hard part of training your child isn't the soccer",
     "slug": "the-hard-part-of-training-your-child-isnt-the-soccer",
     "date": "Fri, 12 Jan 2024 21:34:50 +0000",
@@ -23,10 +22,10 @@
       "soccer parents"
     ],
     "featuredImage": "/images/blog/podcast-the-hard-part-of-training-your-child-isnt-the-soccer.jpg",
-    "thumbnailId": ""
+    "thumbnailId": "",
+    "id": 100376
   },
   {
-    "id": 100375,
     "title": "Is your child on the wrong soccer team? Don't wait a year",
     "slug": "child-on-the-wrong-soccer-team-do-you-have-to-wait-a-year",
     "date": "Fri, 19 Jan 2024 11:46:00 +0000",
@@ -49,7 +48,8 @@
       "soccer parents"
     ],
     "featuredImage": "/images/blog/podcast-child-on-the-wrong-soccer-team-do-you-have-to-wait-a-year.jpg",
-    "thumbnailId": ""
+    "thumbnailId": "",
+    "id": 100375
   },
   {
     "id": 100374,
