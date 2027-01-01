@@ -6,7 +6,7 @@ date: Fri, 08 Dec 2023 15:00:00 +0000
 image: /images/blog/podcast-parent-kicked-out-of-soccer-game-whose-job-is-it.jpg
 excerpt: The ref made the coach walk across the field and send a parent home. Everybody online loved it. I didn't, and here's who I think should do it instead.
 categories: Blog, Podcast, Parent Guide, Youth Soccer
-spotify: The-Sideline-Dilemma---Can-Coaches-and-Referees-Really-Improve-Parental-Behavior-e2bh316
+spotify: 2w5JJmkt1GAW9wVvkDpKV8
 tags: the inside scoop, podcast, soccer parents, sideline behavior, soccer referees, youth soccer coach, code of conduct, youth soccer clubs
 ---
 A parent won't stop yelling at the ref. The ref walks over to the coach. Now the coach has to cross the whole field, in front of everybody, and tell that parent to go home.
