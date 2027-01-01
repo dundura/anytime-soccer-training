@@ -6,7 +6,7 @@ date: Fri, 09 Feb 2024 21:59:00 +0000
 image: /images/blog/podcast-should-the-best-soccer-coach-teach-the-beginners.jpg
 excerpt: Gold, silver, bronze. The gold team gets the best coach, right? If I ran a club, I'd send that coach somewhere else.
 categories: Blog, Podcast, Parent Guide, Youth Soccer
-spotify: Challenging-the-Notion-of-Elite-Teams-in-Youth-Soccer-A-Critical-Discussion-e2dp197
+spotify: 2RL9DKzcpFxaeXwN4GnrwX
 tags: the inside scoop, podcast, soccer tryouts, gold silver bronze teams, soccer club, player development, 703 warriors, soccer parents
 ---
 Most clubs do it the same way. They make a gold team, a silver team and a bronze team. Then the gold team gets the best coach.
