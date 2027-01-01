@@ -31,7 +31,7 @@ One coach's team won 10-0. The other coach saw it coming, so he'd put three or f
 
 It was a close game. But the coaches were yelling at each other, and each one said the other was cheating.
 
-I keep thinking about the girls. They just wanted to play.
+And the girls? They were 10. They came to play.
 
 ## How does a good tournament stop it?
 Dutch does three things before he makes the brackets.
