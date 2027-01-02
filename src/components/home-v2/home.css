@@ -63,6 +63,7 @@
 .ast-hp .plan-photo{display:none}
 .ast-hp .plan-head{display:flex;align-items:center;justify-content:space-between;gap:24px 40px}
 .ast-hp .plan-head .btn{margin-top:0;flex:none;white-space:nowrap}
+.ast-hp .what-it-is{max-width:760px;margin:16px 0 0;font-size:18px;line-height:1.55}
 .ast-hp .training{display:grid;grid-template-columns:30% 1fr;gap:4%;margin:38px 0 20px}
 .ast-hp .tabs{display:grid;gap:10px}
 .ast-hp .tabs button{display:flex;align-items:center;justify-content:flex-start;gap:20px;padding:12px;border:0;border-radius:9px;background:var(--ice);color:var(--navy);font-size:19px;font-weight:700;cursor:pointer;text-align:left}

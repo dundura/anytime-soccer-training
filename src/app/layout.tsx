@@ -18,24 +18,24 @@ export const metadata: Metadata = {
   // `alternates` (e.g. blog posts) override this.
   alternates: { canonical: "./" },
   title: {
-    default: "Anytime Soccer Training | #1 Soccer Training App",
+    default: "Anytime Soccer Training | Follow-Along Soccer Training for Kids",
     template: "%s | Anytime Soccer Training",
   },
-  description: "5,000+ follow-along soccer training videos. Players follow step-by-step videos to get better fast. Coaches assign and track homework.",
+  description: "Follow-along soccer training for players ages 6 to 17. Press play and train at home with one ball. Coaches can assign homework.",
   // Fallback preview for pages that set none of their own: a generated title card, not one shared
   // photo (2026-12-26). Pages pass their own image or title card via socialMeta() in lib/ogCard.
   // No og:url here: a fixed home URL made every inheriting page share as the homepage.
   openGraph: {
     type: "website",
     siteName: "Anytime Soccer Training",
-    title: "Anytime Soccer Training | #1 Soccer Training App",
-    description: "5,000+ follow-along soccer training videos. Players follow step-by-step videos to get better fast. Coaches assign and track homework.",
+    title: "Anytime Soccer Training | Follow-Along Soccer Training for Kids",
+    description: "Follow-along soccer training for players ages 6 to 17. Press play and train at home with one ball. Coaches can assign homework.",
     images: [{ url: ogCardUrl("Soccer training at home for kids"), width: 1200, height: 630, alt: "Anytime Soccer Training" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anytime Soccer Training | #1 Soccer Training App",
-    description: "5,000+ follow-along soccer training videos. Players follow step-by-step videos to get better fast. Coaches assign and track homework.",
+    title: "Anytime Soccer Training | Follow-Along Soccer Training for Kids",
+    description: "Follow-along soccer training for players ages 6 to 17. Press play and train at home with one ball. Coaches can assign homework.",
     images: [ogCardUrl("Soccer training at home for kids")],
   },
   verification: {

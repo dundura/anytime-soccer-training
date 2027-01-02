@@ -64,6 +64,8 @@ const homeJsonLd = {
       '@type': 'SoftwareApplication',
       '@id': `${SITE_URL}/#app`,
       name: 'Anytime Soccer Training',
+      description: "Anytime Soccer Training is a follow-along soccer training app for players ages 6 to 17. Kids press play and train at home with one ball. Parents don't need to know soccer, and coaches can assign homework.",
+      audience: { '@type': 'PeopleAudience', suggestedMinAge: 6, suggestedMaxAge: 17 },
       url: SITE_URL,
       applicationCategory: 'SportsApplication',
       operatingSystem: 'iOS, Android, Web',
@@ -171,6 +173,8 @@ export default function HomePage() {
             <img className="plan-photo" src="/ast-home/v2/plan-juggler.webp" alt="" width={560} height={280} loading="lazy" decoding="async" />
             <Link className="btn" href="/free-soccer-drills-for-kids">Get the free training plan</Link>
           </div>
+          {/* One plain sentence on what the app is and who it's for, for parents and AI search (Neil 2027-01-02). */}
+          <p className="what-it-is">Anytime Soccer Training is a follow-along soccer training app for players ages 6 to 17. Kids press play and train at home with one ball. Parents don&apos;t need to know soccer, and coaches can assign homework.</p>
           <SkillPicker />
         </section>
 
